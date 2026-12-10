@@ -3,7 +3,7 @@
 // and renders a labelled multi-angle contact sheet PNG using headless Chromium.
 //
 // Usage:
-//   node cli/check-move.mjs <move.json> [--id <move-id>] [--look ink|facet|chalk] [--out <file.png>] [--json]
+//   node cli/check-move.mjs <move.json> [--id <move-id>] [--look blocky|round] [--out <file.png>] [--json]
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +19,7 @@ import { secondaryViewFor } from '../src/camera.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const args = { file: null, id: null, look: 'ink', out: null, json: false, noSheet: false };
+  const args = { file: null, id: null, look: 'blocky', out: null, json: false, noSheet: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--id') args.id = argv[++i];
@@ -237,7 +237,7 @@ function escapeHtml(s) {
 
 const args = parseArgs(process.argv.slice(2));
 if (!args.file) {
-  console.error('Usage: node cli/check-move.mjs <move.json> [--id <move-id>] [--look ink|facet|chalk] [--out <sheet.png>] [--json]');
+  console.error('Usage: node cli/check-move.mjs <move.json> [--id <move-id>] [--look blocky|round] [--out <sheet.png>] [--json]');
   process.exit(2);
 }
 

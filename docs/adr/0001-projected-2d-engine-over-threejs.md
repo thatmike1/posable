@@ -14,7 +14,7 @@ Keep all figure kinematics, grounding, and two-bone IK in true 3D space (right-h
 
 - **Three.js + WebGL**: Mature 3D pipeline, but ~567 KB raw runtime weight, WebGL context limits on comparison pages, and fragile inverted-hull outlines.
 - **Pure 2D stick/flat poses**: Tiny, but loses true 3D camera angles, foreshortening, and direct compatibility with Desk Break's 3D joint-angle data.
-- **Projected 3D on Canvas 2D (chosen)**: ~25–35 KB raw for the entire player + 3 looks + solver, zero runtime dependencies, unlimited canvases per page, crisp pixel-accurate ink outlines, deterministic headless rendering, and full 3D compatibility with all 435 Desk Break moves.
+- **Projected 3D on Canvas 2D (chosen)**: ~87 KB raw (~23.5 KB gzip) for the entire player + `blocky` and `round` looks + solver + checker, zero runtime dependencies, unlimited canvases per page, crisp pixel-accurate ink outlines, deterministic headless rendering, and full 3D compatibility with all 435 Desk Break moves.
 
 ## Consequences
 

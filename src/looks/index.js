@@ -1,15 +1,15 @@
 // Look registry: the clean seam between Figure/Solver and visual rendering.
-// Any Look adapter implementing { id, name, summary, palette, render(ctx, state) }
-// can be swapped in without changing moves, skeleton, solver, or player.
+// Two built-in looks: "blocky" (default) and "round". Any custom Look adapter
+// implementing { id, name, summary, palette, render(ctx, state) } can be registered.
 
-import { inkLook } from './ink.js';
-import { facetLook } from './facet.js';
-import { chalkLook } from './chalk.js';
+import { blockyLook } from './blocky.js';
+import { roundLook } from './round.js';
+
+export const DEFAULT_LOOK = 'blocky';
 
 const registry = new Map([
-  [inkLook.id, inkLook],
-  [facetLook.id, facetLook],
-  [chalkLook.id, chalkLook],
+  [blockyLook.id, blockyLook],
+  [roundLook.id, roundLook],
 ]);
 
 export function registerLook(look) {
@@ -22,11 +22,11 @@ export function registerLook(look) {
 
 export function getLook(id) {
   if (id && typeof id === 'object' && typeof id.render === 'function') return id;
-  return registry.get(id) || registry.get('ink');
+  return registry.get(id) || registry.get(DEFAULT_LOOK);
 }
 
 export function listLooks() {
   return [...registry.values()];
 }
 
-export { inkLook, facetLook, chalkLook };
+export { blockyLook, roundLook };

@@ -221,6 +221,36 @@ function buildTimeline(move) {
   return { keyframes, poseTimes, duration };
 }
 
+function focusListToWeights(list) {
+  const w = {};
+  if (!list || list.length === 0) return w;
+  for (const f of list) {
+    if (f === 'armL') { w.armL = 1; w.elbowL = 1; w.handL = 1; }
+    else if (f === 'armR') { w.armR = 1; w.elbowR = 1; w.handR = 1; }
+    else if (f === 'legL') { w.legL = 1; w.kneeL = 1; w.footL = 1; }
+    else if (f === 'legR') { w.legR = 1; w.kneeR = 1; w.footR = 1; }
+    else if (f === 'arms') {
+      w.armL = 1; w.elbowL = 1; w.handL = 1;
+      w.armR = 1; w.elbowR = 1; w.handR = 1;
+    } else if (f === 'legs') {
+      w.legL = 1; w.kneeL = 1; w.footL = 1;
+      w.legR = 1; w.kneeR = 1; w.footR = 1;
+    } else if (f === 'torso') { w.hips = 1; w.spine = 1; }
+    else { w[f] = 1; }
+  }
+  return w;
+}
+
+function lerpFocusWeights(wa, wb, u) {
+  const out = {};
+  const keys = new Set([...Object.keys(wa), ...Object.keys(wb)]);
+  for (const k of keys) {
+    const val = (wa[k] || 0) * (1 - u) + (wb[k] || 0) * u;
+    if (val > 0.005) out[k] = val;
+  }
+  return out;
+}
+
 /**
  * Sample raw interpolated FK at time `t` from the keyframe timeline (before contact settling).
  */
@@ -237,6 +267,7 @@ function sampleRawAt(timeline, t, linear) {
       label: k.label,
       contacts: k.contacts,
       focus: k.focus,
+      focusWeights: focusListToWeights(k.focus),
     };
   }
   const last = keyframes[keyframes.length - 1];
@@ -250,6 +281,7 @@ function sampleRawAt(timeline, t, linear) {
       label: last.label,
       contacts: last.contacts,
       focus: last.focus,
+      focusWeights: focusListToWeights(last.focus),
     };
   }
 
@@ -277,7 +309,6 @@ function sampleRawAt(timeline, t, linear) {
     }
   }
 
-  // Contacts active across transition: intersection if both declare, else nearest
   let contacts = null;
   if (a.contacts && b.contacts) {
     const setB = new Set(b.contacts);
@@ -295,6 +326,7 @@ function sampleRawAt(timeline, t, linear) {
     label: rawU < 0.5 ? a.label : b.label,
     contacts,
     focus: rawU < 0.5 ? a.focus : b.focus,
+    focusWeights: lerpFocusWeights(focusListToWeights(a.focus), focusListToWeights(b.focus), u),
   };
 }
 
@@ -600,6 +632,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         planted: [...plantedNow],
         declaredContacts: sample.raw.contacts ? [...sample.raw.contacts] : [],
         focus: sample.raw.focus,
+        focusWeights: sample.raw.focusWeights,
       });
     }
   }
@@ -663,6 +696,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
       bounds: figureBounds(fk),
       planted: alpha < 0.5 ? f0.planted : f1.planted,
       focus: alpha < 0.5 ? f0.focus : f1.focus,
+      focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
     };
   }
 

@@ -5,7 +5,7 @@
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
 import { createCamera } from './camera.js';
-import { getLook } from './looks/index.js';
+import { DEFAULT_LOOK, getLook } from './looks/index.js';
 
 const STYLES = `
 .fp-root {
@@ -76,13 +76,13 @@ const STYLES = `
   transform: scale(0.97);
 }
 .fp-btn:focus-visible {
-  outline: 2px solid #1b76ff;
+  outline: 2px solid #d45534;
   outline-offset: 2px;
 }
 .fp-scrubber {
   flex: 1 1 70px;
   min-width: 0;
-  accent-color: #1b76ff;
+  accent-color: #d45534;
   cursor: pointer;
 }
 .fp-time {
@@ -109,7 +109,8 @@ function ensureStyles() {
  */
 export function renderFrameToCanvas(canvas, solved, {
   time = 0,
-  look = 'ink',
+  look = DEFAULT_LOOK,
+  palette = null,
   view = null,
   azimuthOffsetDeg = 0,
   elevOffsetDeg = 0,
@@ -155,6 +156,7 @@ export function renderFrameToCanvas(canvas, solved, {
     focus: frame.focus || solved.move.focus,
     seated: solved.move.seated,
     planted: frame.planted,
+    palette,
   });
 
   ctx.restore();
@@ -172,7 +174,8 @@ export function mountPlayer(container, options = {}) {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let currentLook = options.look || 'ink';
+  let currentLook = options.look || DEFAULT_LOOK;
+  let currentPalette = options.palette || null;
   let currentView = options.view || null;
   let speed = typeof options.speed === 'number' ? options.speed : 1;
   let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
@@ -285,6 +288,7 @@ export function mountPlayer(container, options = {}) {
     const frame = renderFrameToCanvas(canvas, solved, {
       time,
       look: currentLook,
+      palette: currentPalette,
       view: currentView,
       azimuthOffsetDeg,
       elevOffsetDeg,
@@ -367,6 +371,11 @@ export function mountPlayer(container, options = {}) {
     draw();
   }
 
+  function setPalette(p) {
+    currentPalette = p || null;
+    draw();
+  }
+
   function setView(viewName) {
     currentView = viewName === 'auto' ? null : viewName;
     draw();
@@ -405,6 +414,7 @@ export function mountPlayer(container, options = {}) {
     stepPose,
     setMove,
     setLook,
+    setPalette,
     setView,
     setTime,
     setSpeed,
@@ -419,12 +429,13 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
   class FigurePlayerElement extends HTMLElement {
     connectedCallback() {
       if (this._player) return;
-      const look = this.getAttribute('look') || 'ink';
+      const look = this.getAttribute('look') || DEFAULT_LOOK;
+      const palette = this.getAttribute('palette') || null;
       const view = this.getAttribute('view') || null;
       const controls = this.getAttribute('controls') !== 'false';
       const autoplay = this.hasAttribute('paused') ? false : undefined;
       const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
-      this._player = mountPlayer(this, { look, view, controls, autoplay, aspectRatio });
+      this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
       if (this._pendingMove) {
         this._player.setMove(this._pendingMove);
         this._pendingMove = null;

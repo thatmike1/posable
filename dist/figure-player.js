@@ -784,6 +784,34 @@ function buildTimeline(move) {
  const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;
  return { keyframes, poseTimes, duration };
 }
+function focusListToWeights(list) {
+ const w = {};
+ if (!list || list.length === 0) return w;
+ for (const f of list) {
+ if (f === 'armL') { w.armL = 1; w.elbowL = 1; w.handL = 1; }
+ else if (f === 'armR') { w.armR = 1; w.elbowR = 1; w.handR = 1; }
+ else if (f === 'legL') { w.legL = 1; w.kneeL = 1; w.footL = 1; }
+ else if (f === 'legR') { w.legR = 1; w.kneeR = 1; w.footR = 1; }
+ else if (f === 'arms') {
+ w.armL = 1; w.elbowL = 1; w.handL = 1;
+ w.armR = 1; w.elbowR = 1; w.handR = 1;
+ } else if (f === 'legs') {
+ w.legL = 1; w.kneeL = 1; w.footL = 1;
+ w.legR = 1; w.kneeR = 1; w.footR = 1;
+ } else if (f === 'torso') { w.hips = 1; w.spine = 1; }
+ else { w[f] = 1; }
+ }
+ return w;
+}
+function lerpFocusWeights(wa, wb, u) {
+ const out = {};
+ const keys = new Set([...Object.keys(wa), ...Object.keys(wb)]);
+ for (const k of keys) {
+ const val = (wa[k] || 0) * (1 - u) + (wb[k] || 0) * u;
+ if (val > 0.005) out[k] = val;
+ }
+ return out;
+}
 function sampleRawAt(timeline, t, linear) {
  const { keyframes } = timeline;
  if (keyframes.length === 1 || t <= keyframes[0].time) {
@@ -797,6 +825,7 @@ function sampleRawAt(timeline, t, linear) {
  label: k.label,
  contacts: k.contacts,
  focus: k.focus,
+ focusWeights: focusListToWeights(k.focus),
  };
  }
  const last = keyframes[keyframes.length - 1];
@@ -810,6 +839,7 @@ function sampleRawAt(timeline, t, linear) {
  label: last.label,
  contacts: last.contacts,
  focus: last.focus,
+ focusWeights: focusListToWeights(last.focus),
  };
  }
  let idx = 0;
@@ -850,6 +880,7 @@ function sampleRawAt(timeline, t, linear) {
  label: rawU < 0.5 ? a.label : b.label,
  contacts,
  focus: rawU < 0.5 ? a.focus : b.focus,
+ focusWeights: lerpFocusWeights(focusListToWeights(a.focus), focusListToWeights(b.focus), u),
  };
 }
 function solveMove(move, { fps = BAKE_FPS } = {}) {
@@ -1099,6 +1130,7 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  planted: [...plantedNow],
  declaredContacts: sample.raw.contacts ? [...sample.raw.contacts] : [],
  focus: sample.raw.focus,
+ focusWeights: sample.raw.focusWeights,
  });
  }
  }
@@ -1155,6 +1187,7 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  bounds: figureBounds(fk),
  planted: alpha < 0.5 ? f0.planted : f1.planted,
  focus: alpha < 0.5 ? f0.focus : f1.focus,
+ focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
  };
  }
  return {
@@ -1546,8 +1579,62 @@ function recordContactWindow(bone, win, metrics, errors, warnings) {
 }
 
 // --- src/looks/primitives.js ---
-const LIGHT_DIR = v3Norm([0.38, 0.82, 0.44]);
-const BOX_VERTS = [
+const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
+const WARM_PALETTE = {
+ id: 'warm',
+ bgTop: '#faf8f4',
+ bgBottom: '#efeae0',
+ outline: '#2b2622',
+ innerEdge: 'rgba(43, 38, 34, 0.34)',
+ torso: '#9c958a',
+ pelvis: '#847d73',
+ waist: '#6c655c',
+ head: '#aea79c',
+ nearSide: '#e5dfd4',
+ nearLower: '#ece6dc',
+ farSide: '#645e56',
+ farLower: '#726b62',
+ joint: '#59534c',
+ jointFocused: '#943520',
+ accentNear: '#e25b38',
+ accentNearLower: '#ef7654',
+ accentFar: '#ab4027',
+ accentFarLower: '#be5339',
+ chair: '#d8d0c4',
+ grid: 'rgba(43, 38, 34, 0.08)',
+ axis: 'rgba(43, 38, 34, 0.14)',
+ shadow: 'rgba(38, 32, 26, 0.15)',
+ mat: 'rgba(222, 213, 198, 0.58)',
+ matBorder: 'rgba(43, 38, 34, 0.16)',
+};
+const SAGE_PALETTE = {
+ id: 'sage',
+ bgTop: '#f8f6f1',
+ bgBottom: '#edeae1',
+ outline: '#2b332f',
+ innerEdge: 'rgba(43, 51, 47, 0.28)',
+ torso: '#7c8d83',
+ pelvis: '#68786f',
+ waist: '#5a6961',
+ head: '#91a298',
+ nearSide: '#dfe6e0',
+ nearLower: '#e8eee9',
+ farSide: '#596961',
+ farLower: '#66776e',
+ joint: '#4e5d56',
+ jointFocused: '#96471f',
+ accentNear: '#e57a3c',
+ accentNearLower: '#f09259',
+ accentFar: '#b35624',
+ accentFarLower: '#c76935',
+ chair: '#cfd8d2',
+ grid: 'rgba(43, 51, 47, 0.075)',
+ axis: 'rgba(43, 51, 47, 0.14)',
+ shadow: 'rgba(32, 42, 37, 0.14)',
+ mat: 'rgba(212, 222, 215, 0.56)',
+ matBorder: 'rgba(43, 51, 47, 0.15)',
+};
+const BOX_CORNERS = [
  [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
  [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
 ];
@@ -1559,35 +1646,132 @@ const BOX_FACES = [
  { idx: [7, 6, 2, 3], n: [ 0,  1,  0] }, // +Y top
  { idx: [0, 1, 5, 4], n: [ 0, -1,  0] }, // -Y bottom
 ];
-function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
- const worldVerts = BOX_VERTS.map((v) => {
- const local = [v[0] * halfSize[0], v[1] * halfSize[1], v[2] * halfSize[2]];
- return v3Add(center, m3MulVec(rot, local));
- });
+function projectMesh(center, rot, verts, faceDefs, camera, baseColor, shadeRange = [0.74, 1.12]) {
+ const worldVerts = verts.map((v) => v3Add(center, m3MulVec(rot, v)));
  const projVerts = worldVerts.map((w) => camera.project(w));
  const faces = [];
- for (const f of BOX_FACES) {
+ let sumDepth = 0;
+ for (const f of faceDefs) {
  const wNormal = m3MulVec(rot, f.n);
- const faceCenter = [
- (worldVerts[f.idx[0]][0] + worldVerts[f.idx[1]][0] + worldVerts[f.idx[2]][0] + worldVerts[f.idx[3]][0]) * 0.25,
- (worldVerts[f.idx[0]][1] + worldVerts[f.idx[1]][1] + worldVerts[f.idx[2]][1] + worldVerts[f.idx[3]][1]) * 0.25,
- (worldVerts[f.idx[0]][2] + worldVerts[f.idx[1]][2] + worldVerts[f.idx[2]][2] + worldVerts[f.idx[3]][2]) * 0.25,
- ];
+ const nIdx = f.idx.length;
+ let cx = 0, cy = 0, cz = 0;
+ for (let i = 0; i < nIdx; i++) {
+ const w = worldVerts[f.idx[i]];
+ cx += w[0]; cy += w[1]; cz += w[2];
+ }
+ const faceCenter = [cx / nIdx, cy / nIdx, cz / nIdx];
  const toCam = v3Sub(camera.pos, faceCenter);
- if (v3Dot(wNormal, toCam) <= 0) continue; // backface cull
+ if (v3Dot(wNormal, toCam) <= 0) continue;
  const pts = f.idx.map((i) => projVerts[i]);
- const avgDepth = (pts[0].depth + pts[1].depth + pts[2].depth + pts[3].depth) * 0.25;
+ let avgDepth = 0;
+ for (const p of pts) avgDepth += p.depth;
+ avgDepth /= pts.length;
+ sumDepth += avgDepth;
  const ndl = Math.max(0, v3Dot(wNormal, LIGHT_DIR));
  const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
  faces.push({
  pts,
  depth: avgDepth,
  color: scaleHexColor(baseColor, shade),
- flatColor: baseColor,
  ndl,
  });
  }
- return faces;
+ const hull = convexHull2D(projVerts);
+ const depth = faces.length > 0 ? sumDepth / faces.length : camera.project(center).depth;
+ return { faces, hull, depth, scale: projVerts[0] ? projVerts[0].scale : 100 };
+}
+function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}) {
+ const verts = BOX_CORNERS.map(([sx, sy, sz]) => {
+ const fx = sy > 0 ? topScaleX : botScaleX;
+ const fz = sy > 0 ? topScaleZ : botScaleZ;
+ return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
+ });
+ return { verts, faces: BOX_FACES };
+}
+function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
+ const N = 8;
+ const ringPos = [];
+ const ringNeg = [];
+ for (let i = 0; i < N; i++) {
+ const a = ((i + 0.5) / N) * Math.PI * 2;
+ const ca = Math.cos(a) * radiusA;
+ const sa = Math.sin(a) * radiusB;
+ if (axis === 'x') {
+ ringPos.push([ halfLen, ca, sa]);
+ ringNeg.push([-halfLen, ca, sa]);
+ } else if (axis === 'y') {
+ ringPos.push([ca,  halfLen, sa]);
+ ringNeg.push([ca, -halfLen, sa]);
+ } else {
+ ringPos.push([ca, sa,  halfLen]);
+ ringNeg.push([ca, sa, -halfLen]);
+ }
+ }
+ const verts = [...ringNeg, ...ringPos]; // 0..7 neg, 8..15 pos
+ const faces = [];
+ for (let i = 0; i < N; i++) {
+ const j = (i + 1) % N;
+ const a = ((i + 1) / N) * Math.PI * 2;
+ const nx = Math.cos(a);
+ const ny = Math.sin(a);
+ let n;
+ if (axis === 'x') n = [0, nx, ny];
+ else if (axis === 'y') n = [nx, 0, ny];
+ else n = [nx, ny, 0];
+ if (axis === 'y') {
+ faces.push({ idx: [i, j, N + j, N + i], n });
+ } else if (axis === 'x') {
+ faces.push({ idx: [i, N + i, N + j, j], n });
+ } else {
+ faces.push({ idx: [i, j, N + j, N + i], n });
+ }
+ }
+ if (axis === 'x') {
+ faces.push({ idx: [0, 1, 2, 3, 4, 5, 6, 7], n: [-1, 0, 0] });
+ faces.push({ idx: [15, 14, 13, 12, 11, 10, 9, 8], n: [1, 0, 0] });
+ } else if (axis === 'y') {
+ faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
+ faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 1, 0] });
+ } else {
+ faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, 0, -1] });
+ faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 0, 1] });
+ }
+ return { verts, faces };
+}
+function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
+ const N = 8;
+ const rings = [
+ { y: -ry,        s: 0.56 }, // chin/jaw cap
+ { y: -ry * 0.52, s: 0.94 }, // lower cheek ring
+ { y:  ry * 0.48, s: 1.00 }, // temple ring
+ { y:  ry,        s: 0.62 }, // crown cap
+ ];
+ const verts = [];
+ for (const r of rings) {
+ for (let i = 0; i < N; i++) {
+ const a = ((i + 0.5) / N) * Math.PI * 2;
+ verts.push([Math.cos(a) * rx * r.s, r.y, Math.sin(a) * rz * r.s]);
+ }
+ }
+ const faces = [];
+ const ringNormalY = [-0.62, 0.0, 0.58];
+ for (let band = 0; band < 3; band++) {
+ const r0 = band * N;
+ const r1 = (band + 1) * N;
+ for (let i = 0; i < N; i++) {
+ const j = (i + 1) % N;
+ const a = ((i + 1) / N) * Math.PI * 2;
+ const n = v3Norm([Math.cos(a), ringNormalY[band], Math.sin(a)]);
+ faces.push({ idx: [r0 + i, r0 + j, r1 + j, r1 + i], n });
+ }
+ }
+ faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
+ faces.push({ idx: [24, 25, 26, 27, 28, 29, 30, 31], n: [0, 1, 0] });
+ return { verts, faces };
+}
+function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
+ const mesh = buildBoxMesh(halfSize);
+ return projectMesh(center, rot, mesh.verts, mesh.faces, camera, baseColor, shadeRange).faces;
 }
 function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  const {
@@ -1601,10 +1785,10 @@ function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  const cz = fk.worldPos.hips[2];
  if (matColor) {
  const corners = [
- [cx - 0.52, 0.001, cz - 0.92],
- [cx + 0.52, 0.001, cz - 0.92],
- [cx + 0.52, 0.001, cz + 0.92],
- [cx - 0.52, 0.001, cz + 0.92],
+ [cx - 0.56, 0.001, cz - 0.96],
+ [cx + 0.56, 0.001, cz - 0.96],
+ [cx + 0.56, 0.001, cz + 0.96],
+ [cx - 0.56, 0.001, cz + 0.96],
  ].map((p) => camera.project(p));
  ctx.save();
  ctx.beginPath();
@@ -1620,7 +1804,7 @@ function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  }
  ctx.restore();
  }
- const step = 0.32;
+ const step = 0.34;
  const halfCount = 3;
  const gx0 = Math.round(cx / step) * step;
  const gz0 = Math.round(cz / step) * step;
@@ -1646,14 +1830,14 @@ function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  ctx.stroke();
  }
  const shadowBones = [
- { bone: 'footL', r: 0.12, maxH: 0.55 },
- { bone: 'footR', r: 0.12, maxH: 0.55 },
- { bone: 'kneeL', r: 0.10, maxH: 0.25 },
- { bone: 'kneeR', r: 0.10, maxH: 0.25 },
- { bone: 'handL', r: 0.09, maxH: 0.30 },
- { bone: 'handR', r: 0.09, maxH: 0.30 },
- { bone: 'hips',  r: 0.22, maxH: 0.50 },
- { bone: 'spine', r: 0.20, maxH: 0.45 },
+ { bone: 'footL', r: 0.14, maxH: 0.55 },
+ { bone: 'footR', r: 0.14, maxH: 0.55 },
+ { bone: 'kneeL', r: 0.11, maxH: 0.25 },
+ { bone: 'kneeR', r: 0.11, maxH: 0.25 },
+ { bone: 'handL', r: 0.10, maxH: 0.30 },
+ { bone: 'handR', r: 0.10, maxH: 0.30 },
+ { bone: 'hips',  r: 0.24, maxH: 0.50 },
+ { bone: 'spine', r: 0.22, maxH: 0.45 },
  ];
  for (const sb of shadowBones) {
  const wp = fk.worldPos[sb.bone];
@@ -1662,8 +1846,8 @@ function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  const p0 = camera.project([wp[0], 0, wp[2]]);
  const pX = camera.project([wp[0] + sb.r, 0, wp[2]]);
  const pZ = camera.project([wp[0], 0, wp[2] + sb.r]);
- const rx = Math.max(4, Math.hypot(pX.x - p0.x, pX.y - p0.y));
- const ry = Math.max(2.5, Math.min(rx * 0.55, Math.hypot(pZ.x - p0.x, pZ.y - p0.y) + 2));
+ const rx = Math.max(5, Math.hypot(pX.x - p0.x, pX.y - p0.y));
+ const ry = Math.max(3, Math.min(rx * 0.52, Math.hypot(pZ.x - p0.x, pZ.y - p0.y) + 2));
  ctx.globalAlpha = alpha;
  ctx.fillStyle = shadowColor;
  ctx.beginPath();
@@ -1672,15 +1856,15 @@ function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
  }
  ctx.restore();
 }
-function buildChairPrimitives(camera, color = '#d6dce4', outline = '#26303d') {
+function buildChairPrimitives(camera, color = '#d8d0c4', outline = '#2b2622') {
  const id = [1, 0, 0, 0, 1, 0, 0, 0, 1];
  const parts = [
- { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.23, 0.02, 0.22] },
- { c: [0, SEAT_HEIGHT + 0.25, -0.31], h: [0.22, 0.24, 0.02] },
- { c: [-0.19, (SEAT_HEIGHT - 0.04) * 0.5, -0.28], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
- { c: [ 0.19, (SEAT_HEIGHT - 0.04) * 0.5, -0.28], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
- { c: [-0.19, (SEAT_HEIGHT - 0.04) * 0.5,  0.07], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
- { c: [ 0.19, (SEAT_HEIGHT - 0.04) * 0.5,  0.07], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
+ { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.25, 0.022, 0.23] },
+ { c: [0, SEAT_HEIGHT + 0.25, -0.32], h: [0.24, 0.24, 0.02] },
+ { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+ { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+ { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+ { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
  ];
  return parts.map((p) => {
  const faces = buildBoxFaces(p.c, id, p.h, camera, color, [0.85, 1.04]);
@@ -1690,7 +1874,7 @@ function buildChairPrimitives(camera, color = '#d6dce4', outline = '#26303d') {
  draw(ctx) {
  ctx.save();
  ctx.lineJoin = 'round';
- ctx.lineWidth = 1.6;
+ ctx.lineWidth = 1.5;
  ctx.strokeStyle = outline;
  for (const f of faces) {
  ctx.beginPath();
@@ -1729,6 +1913,13 @@ function convexHull2D(points) {
  lower.pop();
  return lower.concat(upper);
 }
+function tracePoly(ctx, pts) {
+ if (pts.length < 3) return;
+ ctx.beginPath();
+ ctx.moveTo(pts[0].x, pts[0].y);
+ for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+ ctx.closePath();
+}
 function traceRoundedPoly(ctx, pts, r) {
  const n = pts.length;
  if (n < 3) return;
@@ -1755,7 +1946,22 @@ function scaleHexColor(hex, factor) {
  const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
  const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
  const b = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
- return `rgb(${r}, ${g}, ${b})`;
+ return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+}
+function lerpHexColor(hexA, hexB, t) {
+ if (t <= 0.001) return hexA;
+ if (t >= 0.999) return hexB;
+ const a = hexA.replace('#', '');
+ const b = hexB.replace('#', '');
+ const r = Math.round(parseInt(a.slice(0, 2), 16) * (1 - t) + parseInt(b.slice(0, 2), 16) * t);
+ const g = Math.round(parseInt(a.slice(2, 4), 16) * (1 - t) + parseInt(b.slice(2, 4), 16) * t);
+ const bl = Math.round(parseInt(a.slice(4, 6), 16) * (1 - t) + parseInt(b.slice(4, 6), 16) * t);
+ return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${bl.toString(16).padStart(2, '0')}`;
+}
+function boneFocusWeight(bone, state) {
+ const fw = state.frame && state.frame.focusWeights;
+ if (fw) return fw[bone] || 0;
+ return isBoneFocused(bone, state.focus) ? 1 : 0;
 }
 function isBoneFocused(bone, focusList) {
  if (!focusList || focusList.length === 0) return false;
@@ -1771,370 +1977,197 @@ function isBoneFocused(bone, focusList) {
  }
  return false;
 }
+function visualHipOffset(fk, side) {
+ const sx = side === 'L' ? 0.022 : -0.022;
+ return m3MulVec(fk.worldRot.hips, [sx, 0, 0]);
+}
+function visualShoulderOffset(fk, side) {
+ const sx = side === 'L' ? 0.015 : -0.015;
+ return m3MulVec(fk.worldRot.spine, [sx, 0, 0]);
+}
 
-// --- src/looks/ink.js ---
-const INK_PALETTE = {
- bgTop: '#f5f8fc',
- bgBottom: '#eef2f7',
- outline: '#1a1f28',
- torso: '#8b93a0',
- head: '#949ca8',
- nearSide: '#dde2ea',
- farSide: '#343b46',
- accent: '#227dff',
- accentDark: '#1356b8',
-};
-const INK_BOX_CORNERS = [
- [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
- [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
-];
-function inkProjectBoxHull(center, rot, half, camera) {
- const pts = INK_BOX_CORNERS.map((c) => {
- const w = v3Add(center, m3MulVec(rot, [c[0] * half[0], c[1] * half[1], c[2] * half[2]]));
- return camera.project(w);
+// --- src/looks/blocky.js ---
+const BLOCKY_HEAD_MESH = buildSculptedHeadMesh(0.124, 0.138, 0.128);
+const BLOCKY_ELBOW_DRUM = buildOctagonPrismMesh(0.050, 0.050, 0.051, 'x');
+const BLOCKY_KNEE_DRUM = buildOctagonPrismMesh(0.062, 0.062, 0.062, 'x');
+const BLOCKY_SHOULDER_DRUM = buildOctagonPrismMesh(0.054, 0.054, 0.053, 'x');
+const BLOCKY_HIP_DRUM = buildOctagonPrismMesh(0.065, 0.065, 0.061, 'x');
+const BLOCKY_CHEST_MESH = buildBoxMesh([0.208, 0.196, 0.105], { topScaleX: 1.05, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
+const BLOCKY_PELVIS_MESH = buildBoxMesh([0.176, 0.096, 0.096], { topScaleX: 0.94, botScaleX: 1.02 });
+const BLOCKY_WAIST_MESH = buildOctagonPrismMesh(0.148, 0.088, 0.056, 'y');
+function blockyPushMesh(list, center, rot, mesh, camera, color, palette, outlinePx, opts = {}) {
+ const { depthBias = 0, innerEdgeAlpha = 1 } = opts;
+ const proj = projectMesh(center, rot, mesh.verts, mesh.faces, camera, color, [0.75, 1.12]);
+ if (proj.faces.length === 0) return;
+ list.push({
+ depth: proj.depth + depthBias,
+ draw(c) {
+ proj.faces.sort((a, b) => b.depth - a.depth);
+ c.save();
+ c.lineJoin = 'round';
+ tracePoly(c, proj.hull);
+ c.lineWidth = outlinePx * 2.05;
+ c.strokeStyle = palette.outline;
+ c.stroke();
+ c.lineWidth = Math.max(0.75, outlinePx * 0.50);
+ c.strokeStyle = palette.innerEdge;
+ for (const f of proj.faces) {
+ tracePoly(c, f.pts);
+ c.fillStyle = f.color;
+ c.fill();
+ if (innerEdgeAlpha > 0) {
+ c.save();
+ c.globalAlpha = innerEdgeAlpha;
+ c.stroke();
+ c.restore();
+ }
+ }
+ c.restore();
+ },
  });
+}
+function blockyPaletteFor(paletteName) {
+ if (paletteName === 'sage') return SAGE_PALETTE;
+ return WARM_PALETTE;
+}
+const blockyLook = {
+ id: 'blocky',
+ name: 'Blocky',
+ summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and warm stone/terracotta tones.',
+ palette: WARM_PALETTE,
+ render(ctx, state) {
+ const { fk, camera, width, height, seated, move, palette: paletteName } = state;
+ const P = blockyPaletteFor(paletteName);
+ const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+ grad.addColorStop(0, P.bgTop);
+ grad.addColorStop(1, P.bgBottom);
+ ctx.fillStyle = grad;
+ ctx.fillRect(0, 0, width, height);
+ const isFloor = move && move.view === 'floor';
+ drawFloorAndShadows(ctx, fk, camera, {
+ gridColor: P.grid,
+ axisColor: P.axis,
+ shadowColor: P.shadow,
+ matColor: isFloor ? P.mat : null,
+ matBorder: isFloor ? P.matBorder : null,
+ });
+ const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
+ const drawables = [];
+ if (seated) {
+ drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
+ }
+ const segColor = (side, bone, isLower) => {
+ const w = boneFocusWeight(bone, state);
+ const neutral = side === 'L'
+ ? (isLower ? P.nearLower : P.nearSide)
+ : (isLower ? P.farLower : P.farSide);
+ const accent = side === 'L'
+ ? (isLower ? P.accentNearLower : P.accentNear)
+ : (isLower ? P.accentFarLower : P.accentFar);
+ return lerpHexColor(neutral, accent, w);
+ };
+ const pelvisFill = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
+ const chestFill = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
+ const waistFill = lerpHexColor(P.waist, P.jointFocused, boneFocusWeight('spine', state));
+ const headFill = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
+ const pelvisC = v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, [0, 0.0, 0]));
+ const chestC = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.215, 0]));
+ blockyPushMesh(drawables, pelvisC, fk.worldRot.hips, BLOCKY_PELVIS_MESH, camera, pelvisFill, P, outlinePx);
+ blockyPushMesh(drawables, fk.worldPos.spine, fk.worldRot.spine, BLOCKY_WAIST_MESH, camera, waistFill, P, outlinePx, { depthBias: 0.012, innerEdgeAlpha: 0.4 });
+ blockyPushMesh(drawables, chestC, fk.worldRot.spine, BLOCKY_CHEST_MESH, camera, chestFill, P, outlinePx);
+ const neckMesh = buildOctagonPrismMesh(0.050, 0.050, 0.048, 'y');
+ const neckC = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.036, 0]));
+ const headC = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.188, 0.008]));
+ blockyPushMesh(drawables, neckC, fk.worldRot.neck, neckMesh, camera, P.waist, P, outlinePx, { depthBias: 0.006, innerEdgeAlpha: 0.35 });
+ blockyPushMesh(drawables, headC, fk.worldRot.neck, BLOCKY_HEAD_MESH, camera, headFill, P, outlinePx, { depthBias: -0.012, innerEdgeAlpha: 0.32 });
+ const upperArmMesh = buildBoxMesh([0.051, 0.130, 0.051], { topScaleX: 1.04, topScaleZ: 1.04, botScaleX: 0.96, botScaleZ: 0.96 });
+ const forearmMesh = buildBoxMesh([0.048, 0.114, 0.048], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.95, botScaleZ: 0.95 });
+ const handMesh = buildBoxMesh([0.053, 0.062, 0.032], { topScaleX: 0.94, botScaleX: 1.06 });
+ for (const side of ['L', 'R']) {
+ const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
+ const off = visualShoulderOffset(fk, side);
+ const pU = v3Add(fk.worldPos[u], off);
+ const pM = v3Add(fk.worldPos[m], off);
+ const pE = v3Add(fk.worldPos[e], off);
+ const upperC = v3Lerp(pU, pM, 0.5);
+ const lowerC = v3Lerp(pM, pE, 0.5);
+ const handC = v3Add(pE, m3MulVec(fk.worldRot[e], [0, -0.062, 0.012]));
+ const colU = segColor(side, u, false);
+ const colL = segColor(side, u, true);
+ const colJ = scaleHexColor(colU, 0.80);
+ blockyPushMesh(drawables, pU, fk.worldRot[u], BLOCKY_SHOULDER_DRUM, camera, colJ, P, outlinePx, { depthBias: 0.006, innerEdgeAlpha: 0.35 });
+ blockyPushMesh(drawables, upperC, fk.worldRot[u], upperArmMesh, camera, colU, P, outlinePx);
+ blockyPushMesh(drawables, pM, fk.worldRot[m], BLOCKY_ELBOW_DRUM, camera, colJ, P, outlinePx, { depthBias: -0.003, innerEdgeAlpha: 0.35 });
+ blockyPushMesh(drawables, lowerC, fk.worldRot[m], forearmMesh, camera, colL, P, outlinePx);
+ blockyPushMesh(drawables, handC, fk.worldRot[e], handMesh, camera, colL, P, outlinePx);
+ }
+ const thighMesh = buildBoxMesh([0.064, 0.192, 0.066], { topScaleX: 1.05, topScaleZ: 1.04, botScaleX: 0.96, botScaleZ: 0.96 });
+ const shinMesh = buildBoxMesh([0.058, 0.184, 0.060], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.93, botScaleZ: 0.93 });
+ const footMesh = buildBoxMesh([0.062, 0.041, 0.116], { topScaleX: 0.90, topScaleZ: 0.86, botScaleX: 1.04, botScaleZ: 1.04 });
+ for (const side of ['L', 'R']) {
+ const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;
+ const off = visualHipOffset(fk, side);
+ const pU = v3Add(fk.worldPos[u], off);
+ const pM = v3Add(fk.worldPos[m], off);
+ const pE = v3Add(fk.worldPos[e], off);
+ const thighC = v3Lerp(pU, pM, 0.5);
+ const shinC = v3Lerp(pM, pE, 0.5);
+ const footC = v3Add(pE, m3MulVec(fk.worldRot[e], [0, -0.040, 0.056]));
+ const colU = segColor(side, u, false);
+ const colL = segColor(side, u, true);
+ const colJ = scaleHexColor(colU, 0.80);
+ blockyPushMesh(drawables, pU, fk.worldRot[u], BLOCKY_HIP_DRUM, camera, colJ, P, outlinePx, { depthBias: 0.008, innerEdgeAlpha: 0.35 });
+ blockyPushMesh(drawables, thighC, fk.worldRot[u], thighMesh, camera, colU, P, outlinePx);
+ blockyPushMesh(drawables, pM, fk.worldRot[m], BLOCKY_KNEE_DRUM, camera, colJ, P, outlinePx, { depthBias: -0.004, innerEdgeAlpha: 0.35 });
+ blockyPushMesh(drawables, shinC, fk.worldRot[m], shinMesh, camera, colL, P, outlinePx);
+ blockyPushMesh(drawables, footC, fk.worldRot[e], footMesh, camera, colL, P, outlinePx);
+ }
+ drawables.sort((a, b) => b.depth - a.depth);
+ for (const item of drawables) {
+ item.draw(ctx);
+ }
+ },
+};
+
+// --- src/looks/round.js ---
+const ROUND_CHEST_MESH = buildBoxMesh([0.206, 0.202, 0.098], { topScaleX: 1.07, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
+const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92, botScaleX: 1.02 });
+const ROUND_HAND_MESH = buildBoxMesh([0.053, 0.058, 0.032], { topScaleX: 0.92, botScaleX: 1.06 });
+const ROUND_FOOT_MESH = buildBoxMesh([0.060, 0.039, 0.114], { topScaleX: 0.88, topScaleZ: 0.86, botScaleX: 1.05, botScaleZ: 1.04 });
+function roundProjectMeshHull(center, rot, mesh, camera) {
+ const pts = mesh.verts.map((v) => camera.project(v3Add(center, m3MulVec(rot, v))));
  let depth = 0;
  for (const p of pts) depth += p.depth;
  return { hull: convexHull2D(pts), depth: depth / pts.length, scale: pts[0].scale };
 }
-function inkCapsulePass(ctx, a, b, radiusPx, strokeStyle, extraWidth = 0) {
+function roundCylindricalGrad(ctx, a, b, radiusPx, baseColor) {
+ const dx = b.x - a.x;
+ const dy = b.y - a.y;
+ const len = Math.hypot(dx, dy);
+ const nx = len > 1e-3 ? -dy / len : 0;
+ const ny = len > 1e-3 ? dx / len : -1;
+ const mx = (a.x + b.x) * 0.5;
+ const my = (a.y + b.y) * 0.5;
+ const grad = ctx.createLinearGradient(
+ mx - nx * radiusPx, my - ny * radiusPx,
+ mx + nx * radiusPx, my + ny * radiusPx
+ );
+ grad.addColorStop(0, scaleHexColor(baseColor, 1.10));
+ grad.addColorStop(0.55, baseColor);
+ grad.addColorStop(1, scaleHexColor(baseColor, 0.86));
+ return grad;
+}
+function roundStrokeSegment(ctx, a, b, width, style, cap = 'round') {
  ctx.beginPath();
  ctx.moveTo(a.x, a.y);
  ctx.lineTo(b.x, b.y);
- ctx.lineCap = 'round';
+ ctx.lineCap = cap;
  ctx.lineJoin = 'round';
- ctx.lineWidth = Math.max(2, radiusPx * 2 + extraWidth);
- ctx.strokeStyle = strokeStyle;
+ ctx.lineWidth = Math.max(2, width);
+ ctx.strokeStyle = style;
  ctx.stroke();
 }
-const inkLook = {
- id: 'ink',
- name: 'Ink Block',
- summary: 'Repio-inspired bold outlines, flat two-tone monochrome depth, unified bent limbs, cobalt focus accent.',
- palette: INK_PALETTE,
- render(ctx, state) {
- const { fk, camera, width, height, focus, seated, move } = state;
- const grad = ctx.createLinearGradient(0, 0, width * 0.4, height);
- grad.addColorStop(0, INK_PALETTE.bgTop);
- grad.addColorStop(1, INK_PALETTE.bgBottom);
- ctx.fillStyle = grad;
- ctx.fillRect(0, 0, width, height);
- const isFloor = move && move.view === 'floor';
- drawFloorAndShadows(ctx, fk, camera, {
- gridColor: 'rgba(26, 31, 40, 0.08)',
- axisColor: 'rgba(26, 31, 40, 0.14)',
- shadowColor: 'rgba(20, 26, 36, 0.13)',
- matColor: isFloor ? 'rgba(218, 226, 236, 0.55)' : null,
- matBorder: isFloor ? 'rgba(26, 31, 40, 0.14)' : null,
- });
- const outlinePx = Math.max(2.1, Math.min(3.2, width * 0.008));
- const drawables = [];
- if (seated) {
- drawables.push(...buildChairPrimitives(camera, '#cfd6e0', INK_PALETTE.outline));
- }
- const sideColor = (side, bone) => {
- if (isBoneFocused(bone, focus)) {
- return side === 'L' ? INK_PALETTE.accent : INK_PALETTE.accentDark;
- }
- return side === 'L' ? INK_PALETTE.nearSide : INK_PALETTE.farSide;
- };
- const pelvisCenter = v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, [0, 0.015, 0]));
- const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.20, 0]));
- const pelvisHull = inkProjectBoxHull(pelvisCenter, fk.worldRot.hips, [0.148, 0.115, 0.082], camera);
- const chestHull = inkProjectBoxHull(chestCenter, fk.worldRot.spine, [0.168, 0.215, 0.088], camera);
- const torsoFill = isBoneFocused('spine', focus) ? INK_PALETTE.accent : INK_PALETTE.torso;
- const torsoDepth = (pelvisHull.depth + chestHull.depth) * 0.5;
- drawables.push({
- depth: torsoDepth,
- draw(c) {
- const cornerR = Math.max(5, chestHull.scale * 0.048);
- c.save();
- c.lineJoin = 'round';
- c.lineWidth = outlinePx * 2;
- c.strokeStyle = INK_PALETTE.outline;
- for (const block of [pelvisHull, chestHull]) {
- traceRoundedPoly(c, block.hull, cornerR);
- c.stroke();
- }
- c.fillStyle = torsoFill;
- for (const block of [pelvisHull, chestHull]) {
- traceRoundedPoly(c, block.hull, cornerR);
- c.fill();
- }
- c.restore();
- },
- });
- const headWorld = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.168, 0.01]));
- const neckBase = camera.project(fk.worldPos.neck);
- const headProj = camera.project(headWorld);
- const headR = Math.max(7, headProj.scale * 0.112);
- const headFill = isBoneFocused('neck', focus) ? INK_PALETTE.accent : INK_PALETTE.head;
- drawables.push({
- depth: headProj.depth - 0.015,
- draw(c) {
- c.save();
- inkCapsulePass(c, neckBase, headProj, headR * 0.30, INK_PALETTE.outline, outlinePx * 2);
- inkCapsulePass(c, neckBase, headProj, headR * 0.30, headFill, 0);
- c.beginPath();
- c.arc(headProj.x, headProj.y, headR, 0, Math.PI * 2);
- c.fillStyle = headFill;
- c.fill();
- c.lineWidth = outlinePx;
- c.strokeStyle = INK_PALETTE.outline;
- c.stroke();
- c.restore();
- },
- });
- for (const side of ['L', 'R']) {
- const uName = `arm${side}`;
- const mName = `elbow${side}`;
- const eName = `hand${side}`;
- const pU = camera.project(fk.worldPos[uName]);
- const pM = camera.project(fk.worldPos[mName]);
- const pE = camera.project(fk.worldPos[eName]);
- const handCenter = v3Add(fk.worldPos[eName], m3MulVec(fk.worldRot[eName], [0, -0.052, 0.01]));
- const handBlock = inkProjectBoxHull(handCenter, fk.worldRot[eName], [0.043, 0.052, 0.030], camera);
- const armFill = sideColor(side, uName);
- const rUpper = Math.max(4, ((pU.scale + pM.scale) * 0.5) * 0.044);
- const rLower = Math.max(4, ((pM.scale + pE.scale) * 0.5) * 0.042);
- const depth = pU.depth * 0.25 + pM.depth * 0.45 + pE.depth * 0.30;
- drawables.push({
- depth,
- draw(c) {
- c.save();
- const hr = Math.max(3, handBlock.scale * 0.016);
- inkCapsulePass(c, pU, pM, rUpper, INK_PALETTE.outline, outlinePx * 2);
- inkCapsulePass(c, pM, pE, rLower, INK_PALETTE.outline, outlinePx * 2);
- c.lineJoin = 'round';
- c.lineWidth = outlinePx * 2;
- c.strokeStyle = INK_PALETTE.outline;
- traceRoundedPoly(c, handBlock.hull, hr);
- c.stroke();
- inkCapsulePass(c, pU, pM, rUpper, armFill, 0);
- inkCapsulePass(c, pM, pE, rLower, armFill, 0);
- c.fillStyle = armFill;
- traceRoundedPoly(c, handBlock.hull, hr);
- c.fill();
- c.restore();
- },
- });
- }
- for (const side of ['L', 'R']) {
- const uName = `leg${side}`;
- const mName = `knee${side}`;
- const eName = `foot${side}`;
- const pU = camera.project(fk.worldPos[uName]);
- const pM = camera.project(fk.worldPos[mName]);
- const pE = camera.project(fk.worldPos[eName]);
- const footCenter = v3Add(fk.worldPos[eName], m3MulVec(fk.worldRot[eName], [0, -0.047, 0.055]));
- const footBlock = inkProjectBoxHull(footCenter, fk.worldRot[eName], [0.045, 0.033, 0.102], camera);
- const legFill = sideColor(side, uName);
- const rThigh = Math.max(4.5, ((pU.scale + pM.scale) * 0.5) * 0.050);
- const rShin = Math.max(4.5, ((pM.scale + pE.scale) * 0.5) * 0.047);
- const depth = pU.depth * 0.30 + pM.depth * 0.40 + pE.depth * 0.30;
- drawables.push({
- depth,
- draw(c) {
- c.save();
- const fr = Math.max(3, footBlock.scale * 0.015);
- inkCapsulePass(c, pU, pM, rThigh, INK_PALETTE.outline, outlinePx * 2);
- inkCapsulePass(c, pM, pE, rShin, INK_PALETTE.outline, outlinePx * 2);
- c.lineJoin = 'round';
- c.lineWidth = outlinePx * 2;
- c.strokeStyle = INK_PALETTE.outline;
- traceRoundedPoly(c, footBlock.hull, fr);
- c.stroke();
- inkCapsulePass(c, pU, pM, rThigh, legFill, 0);
- inkCapsulePass(c, pM, pE, rShin, legFill, 0);
- c.fillStyle = legFill;
- traceRoundedPoly(c, footBlock.hull, fr);
- c.fill();
- c.restore();
- },
- });
- }
- drawables.sort((a, b) => b.depth - a.depth);
- for (const item of drawables) {
- item.draw(ctx);
- }
- },
-};
-
-// --- src/looks/facet.js ---
-const FACET_PALETTE = {
- bgTop: '#faf8f5',
- bgBottom: '#f1ede6',
- outline: '#22201d',
- torso: '#98948c',
- pelvis: '#7f7b74',
- waist: '#68645e',
- head: '#aba79f',
- nearSide: '#e4dfd7',
- farSide: '#4a4742',
- accent: '#e55b3c',
- accentDark: '#b33b20',
-};
-function facetPushBlock(list, center, rot, half, camera, color, outlinePx, depthBias = 0) {
- const faces = buildBoxFaces(center, rot, half, camera, color, [0.72, 1.12]);
- if (faces.length === 0) return;
- let avgDepth = 0;
- for (const f of faces) avgDepth += f.depth;
- avgDepth = avgDepth / faces.length + depthBias;
- list.push({
- depth: avgDepth,
- draw(c) {
- faces.sort((a, b) => b.depth - a.depth);
- c.save();
- c.lineJoin = 'round';
- c.lineWidth = outlinePx;
- c.strokeStyle = FACET_PALETTE.outline;
- for (const f of faces) {
- c.beginPath();
- c.moveTo(f.pts[0].x, f.pts[0].y);
- for (let i = 1; i < f.pts.length; i++) c.lineTo(f.pts[i].x, f.pts[i].y);
- c.closePath();
- c.fillStyle = f.color;
- c.fill();
- c.stroke();
- }
- c.restore();
- },
- });
-}
-const facetLook = {
- id: 'facet',
- name: 'Faceted 3D',
- summary: 'True 3D extruded blocks with directional face lighting, fine ink edges, warm stone palette, terracotta focus.',
- palette: FACET_PALETTE,
- render(ctx, state) {
- const { fk, camera, width, height, focus, seated, move } = state;
- const grad = ctx.createLinearGradient(0, 0, width * 0.3, height);
- grad.addColorStop(0, FACET_PALETTE.bgTop);
- grad.addColorStop(1, FACET_PALETTE.bgBottom);
- ctx.fillStyle = grad;
- ctx.fillRect(0, 0, width, height);
- const isFloor = move && move.view === 'floor';
- drawFloorAndShadows(ctx, fk, camera, {
- gridColor: 'rgba(34, 32, 29, 0.08)',
- axisColor: 'rgba(34, 32, 29, 0.14)',
- shadowColor: 'rgba(34, 30, 24, 0.14)',
- matColor: isFloor ? 'rgba(222, 214, 202, 0.55)' : null,
- matBorder: isFloor ? 'rgba(34, 32, 29, 0.16)' : null,
- });
- const outlinePx = Math.max(1.5, Math.min(2.2, width * 0.0055));
- const drawables = [];
- if (seated) {
- drawables.push(...buildChairPrimitives(camera, '#d6cfc5', FACET_PALETTE.outline));
- }
- const sideColor = (side, bone) => {
- if (isBoneFocused(bone, focus)) {
- return side === 'L' ? FACET_PALETTE.accent : FACET_PALETTE.accentDark;
- }
- return side === 'L' ? FACET_PALETTE.nearSide : FACET_PALETTE.farSide;
- };
- const pelvisC = v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, [0, 0.0, 0]));
- const chestC = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.21, 0]));
- facetPushBlock(
- drawables,
- pelvisC,
- fk.worldRot.hips,
- [0.145, 0.095, 0.086],
- camera,
- isBoneFocused('hips', focus) ? FACET_PALETTE.accent : FACET_PALETTE.pelvis,
- outlinePx
- );
- facetPushBlock(
- drawables,
- fk.worldPos.spine,
- fk.worldRot.spine,
- [0.125, 0.06, 0.076],
- camera,
- isBoneFocused('spine', focus) ? FACET_PALETTE.accentDark : FACET_PALETTE.waist,
- outlinePx,
- 0.01
- );
- facetPushBlock(
- drawables,
- chestC,
- fk.worldRot.spine,
- [0.175, 0.195, 0.092],
- camera,
- isBoneFocused('spine', focus) ? FACET_PALETTE.accent : FACET_PALETTE.torso,
- outlinePx
- );
- const neckC = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.035, 0]));
- const headC = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.17, 0.008]));
- const headCol = isBoneFocused('neck', focus) ? FACET_PALETTE.accent : FACET_PALETTE.head;
- facetPushBlock(drawables, neckC, fk.worldRot.neck, [0.042, 0.04, 0.042], camera, headCol, outlinePx);
- facetPushBlock(drawables, headC, fk.worldRot.neck, [0.092, 0.105, 0.098], camera, headCol, outlinePx, -0.01);
- for (const side of ['L', 'R']) {
- const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
- const col = sideColor(side, u);
- const upperC = v3Lerp(fk.worldPos[u], fk.worldPos[m], 0.5);
- const lowerC = v3Lerp(fk.worldPos[m], fk.worldPos[e], 0.5);
- const handC = v3Add(fk.worldPos[e], m3MulVec(fk.worldRot[e], [0, -0.055, 0.01]));
- facetPushBlock(drawables, upperC, fk.worldRot[u], [0.044, 0.145, 0.044], camera, col, outlinePx);
- facetPushBlock(drawables, lowerC, fk.worldRot[m], [0.041, 0.125, 0.041], camera, col, outlinePx);
- facetPushBlock(drawables, handC, fk.worldRot[e], [0.044, 0.055, 0.028], camera, col, outlinePx);
- }
- for (const side of ['L', 'R']) {
- const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;
- const col = sideColor(side, u);
- const thighC = v3Lerp(fk.worldPos[u], fk.worldPos[m], 0.5);
- const shinC = v3Lerp(fk.worldPos[m], fk.worldPos[e], 0.5);
- const footC = v3Add(fk.worldPos[e], m3MulVec(fk.worldRot[e], [0, -0.046, 0.055]));
- facetPushBlock(drawables, thighC, fk.worldRot[u], [0.050, 0.21, 0.052], camera, col, outlinePx);
- facetPushBlock(drawables, shinC, fk.worldRot[m], [0.046, 0.20, 0.048], camera, col, outlinePx);
- facetPushBlock(drawables, footC, fk.worldRot[e], [0.046, 0.034, 0.104], camera, col, outlinePx);
- }
- drawables.sort((a, b) => b.depth - a.depth);
- for (const item of drawables) {
- item.draw(ctx);
- }
- },
-};
-
-// --- src/looks/chalk.js ---
-const CHALK_PALETTE = {
- bgTop: '#f3f5f8',
- bgBottom: '#e9edf3',
- outline: '#1d2633',
- torso: '#6c7a8e',
- head: '#808fa3',
- nearSide: '#f7f9fc',
- farSide: '#2c394d',
- jointPin: '#ffffff',
- jointRing: '#1d2633',
- accent: '#ea951c',
- accentDark: '#b86c0b',
-};
-const CHALK_BOX_CORNERS = [
- [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
- [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
-];
-function chalkSoftBlock(center, rot, half, camera, color, outlinePx, cornerMeters = 0.022, depthBias = 0) {
- const faces = buildBoxFaces(center, rot, half, camera, color, [0.84, 1.06]);
- const pts = CHALK_BOX_CORNERS.map((c) => {
- const w = v3Add(center, m3MulVec(rot, [c[0] * half[0], c[1] * half[1], c[2] * half[2]]));
- return camera.project(w);
- });
- const hull = convexHull2D(pts);
- let depth = 0;
- for (const p of pts) depth += p.depth;
- depth = depth / pts.length + depthBias;
- const rPx = Math.max(3, pts[0].scale * cornerMeters);
- return {
- depth,
- draw(c) {
- c.save();
- let bestColor = color;
- let darkColor = color;
- let maxNdl = -1;
- let minNdl = 2;
- for (const f of faces) {
- if (f.ndl > maxNdl) { maxNdl = f.ndl; bestColor = f.color; }
- if (f.ndl < minNdl) { minNdl = f.ndl; darkColor = f.color; }
- }
+function roundDrawShadedHull(ctx, hull, cornerR, baseColor, outlineColor, outlinePx) {
  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
  for (const p of hull) {
  if (p.x < minX) minX = p.x;
@@ -2142,139 +2175,217 @@ function chalkSoftBlock(center, rot, half, camera, color, outlinePx, cornerMeter
  if (p.x > maxX) maxX = p.x;
  if (p.y > maxY) maxY = p.y;
  }
- const g = c.createLinearGradient(minX, minY, maxX, maxY);
- g.addColorStop(0, bestColor);
- g.addColorStop(1, darkColor);
- traceRoundedPoly(c, hull, rPx);
- c.fillStyle = g;
- c.fill();
- c.lineJoin = 'round';
- c.lineWidth = outlinePx;
- c.strokeStyle = CHALK_PALETTE.outline;
- c.stroke();
- c.restore();
- },
+ const grad = ctx.createLinearGradient(minX, minY, maxX, maxY);
+ grad.addColorStop(0, scaleHexColor(baseColor, 1.09));
+ grad.addColorStop(0.6, baseColor);
+ grad.addColorStop(1, scaleHexColor(baseColor, 0.87));
+ ctx.save();
+ ctx.lineJoin = 'round';
+ traceRoundedPoly(ctx, hull, cornerR);
+ ctx.fillStyle = grad;
+ ctx.fill();
+ ctx.lineWidth = outlinePx;
+ ctx.strokeStyle = outlineColor;
+ ctx.stroke();
+ ctx.restore();
+}
+function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower, colU, colL, bendDeg, P, outlinePx) {
+ ctx.save();
+ roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 2, P.outline);
+ roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 2, P.outline);
+ ctx.lineJoin = 'round';
+ ctx.lineWidth = outlinePx * 2;
+ ctx.strokeStyle = P.outline;
+ traceRoundedPoly(ctx, endHull, endCornerR);
+ ctx.stroke();
+ const upperFirst = pU.depth >= pE.depth;
+ const drawUpper = () => {
+ const g = roundCylindricalGrad(ctx, pU, pM, rUpper, colU);
+ roundStrokeSegment(ctx, pU, pM, rUpper * 2, g);
  };
+ const drawLower = () => {
+ if (bendDeg > 20) {
+ const creaseAlpha = Math.min(0.62, (bendDeg - 20) / 70);
+ ctx.save();
+ ctx.globalAlpha = creaseAlpha;
+ roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 1.5, P.outline);
+ ctx.restore();
+ }
+ const g = roundCylindricalGrad(ctx, pM, pE, rLower, colL);
+ roundStrokeSegment(ctx, pM, pE, rLower * 2, g);
+ };
+ if (upperFirst) {
+ drawUpper();
+ drawLower();
+ } else {
+ drawLower();
+ if (bendDeg > 20) {
+ const creaseAlpha = Math.min(0.62, (bendDeg - 20) / 70);
+ ctx.save();
+ ctx.globalAlpha = creaseAlpha;
+ roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 1.5, P.outline);
+ ctx.restore();
+ }
+ drawUpper();
+ }
+ let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+ for (const p of endHull) {
+ if (p.x < minX) minX = p.x;
+ if (p.y < minY) minY = p.y;
+ if (p.x > maxX) maxX = p.x;
+ if (p.y > maxY) maxY = p.y;
+ }
+ const eg = ctx.createLinearGradient(minX, minY, maxX, maxY);
+ eg.addColorStop(0, scaleHexColor(colL, 1.08));
+ eg.addColorStop(1, scaleHexColor(colL, 0.88));
+ traceRoundedPoly(ctx, endHull, endCornerR);
+ ctx.fillStyle = eg;
+ ctx.fill();
+ ctx.restore();
 }
-function chalkPushPin(list, worldPt, camera, radiusMeters, focused, outlinePx) {
- const p = camera.project(worldPt);
- const r = Math.max(2.6, p.scale * radiusMeters);
- list.push({
- depth: p.depth - 0.04,
- draw(c) {
- c.save();
- c.beginPath();
- c.arc(p.x, p.y, r, 0, Math.PI * 2);
- c.fillStyle = focused ? CHALK_PALETTE.accent : CHALK_PALETTE.jointPin;
- c.fill();
- c.lineWidth = Math.max(1.4, outlinePx * 0.85);
- c.strokeStyle = CHALK_PALETTE.jointRing;
- c.stroke();
- c.restore();
- },
- });
+function roundPaletteFor(paletteName) {
+ if (paletteName === 'warm') return WARM_PALETTE;
+ return SAGE_PALETTE;
 }
-const chalkLook = {
- id: 'chalk',
- name: 'Studio Solid',
- summary: 'Softly shaded architectural blocks with crisp joint pivot pins, chalk-white vs slate contrast, amber focus.',
- palette: CHALK_PALETTE,
+const roundLook = {
+ id: 'round',
+ name: 'Round',
+ summary: 'Softly shaded sculptural forms with a structured shoulder line, warm ivory/sage studio palette, and clean joint articulation.',
+ palette: SAGE_PALETTE,
  render(ctx, state) {
- const { fk, camera, width, height, focus, seated, move } = state;
- const grad = ctx.createLinearGradient(0, 0, 0, height);
- grad.addColorStop(0, CHALK_PALETTE.bgTop);
- grad.addColorStop(1, CHALK_PALETTE.bgBottom);
+ const { fk, camera, width, height, seated, move, palette: paletteName } = state;
+ const P = roundPaletteFor(paletteName);
+ const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+ grad.addColorStop(0, P.bgTop);
+ grad.addColorStop(1, P.bgBottom);
  ctx.fillStyle = grad;
  ctx.fillRect(0, 0, width, height);
  const isFloor = move && move.view === 'floor';
  drawFloorAndShadows(ctx, fk, camera, {
- gridColor: 'rgba(29, 38, 51, 0.075)',
- axisColor: 'rgba(29, 38, 51, 0.14)',
- shadowColor: 'rgba(22, 30, 44, 0.13)',
- matColor: isFloor ? 'rgba(208, 217, 230, 0.52)' : null,
- matBorder: isFloor ? 'rgba(29, 38, 51, 0.16)' : null,
+ gridColor: P.grid,
+ axisColor: P.axis,
+ shadowColor: P.shadow,
+ matColor: isFloor ? P.mat : null,
+ matBorder: isFloor ? P.matBorder : null,
  });
- const outlinePx = Math.max(1.8, Math.min(2.6, width * 0.0065));
+ const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
  const drawables = [];
  if (seated) {
- drawables.push(...buildChairPrimitives(camera, '#ccd4df', CHALK_PALETTE.outline));
+ drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
  }
- const sideColor = (side, bone) => {
- if (isBoneFocused(bone, focus)) {
- return side === 'L' ? CHALK_PALETTE.accent : CHALK_PALETTE.accentDark;
- }
- return side === 'L' ? CHALK_PALETTE.nearSide : CHALK_PALETTE.farSide;
+ const segColor = (side, bone, isLower) => {
+ const w = boneFocusWeight(bone, state);
+ const neutral = side === 'L'
+ ? (isLower ? P.nearLower : P.nearSide)
+ : (isLower ? P.farLower : P.farSide);
+ const accent = side === 'L'
+ ? (isLower ? P.accentNearLower : P.accentNear)
+ : (isLower ? P.accentFarLower : P.accentFar);
+ return lerpHexColor(neutral, accent, w);
  };
+ const pelvisFill = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
+ const chestFill = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
+ const headFill = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
  const pelvisC = v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, [0, 0.015, 0]));
- const chestC = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.20, 0]));
- drawables.push(
- chalkSoftBlock(
- pelvisC,
- fk.worldRot.hips,
- [0.145, 0.11, 0.082],
- camera,
- isBoneFocused('hips', focus) ? CHALK_PALETTE.accent : '#556275',
- outlinePx,
- 0.036,
- 0.01
- )
- );
- drawables.push(
- chalkSoftBlock(
- chestC,
- fk.worldRot.spine,
- [0.172, 0.21, 0.088],
- camera,
- isBoneFocused('spine', focus) ? CHALK_PALETTE.accent : CHALK_PALETTE.torso,
- outlinePx,
- 0.044
- )
- );
- const headWorld = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.17, 0.01]));
- const hp = camera.project(headWorld);
- const hr = Math.max(7, hp.scale * 0.108);
- const headCol = isBoneFocused('neck', focus) ? CHALK_PALETTE.accent : CHALK_PALETTE.head;
+ const chestC = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.215, 0]));
+ const pelvisHull = roundProjectMeshHull(pelvisC, fk.worldRot.hips, ROUND_PELVIS_MESH, camera);
+ const chestHull = roundProjectMeshHull(chestC, fk.worldRot.spine, ROUND_CHEST_MESH, camera);
  drawables.push({
- depth: hp.depth - 0.015,
+ depth: (pelvisHull.depth + chestHull.depth) * 0.5,
  draw(c) {
+ const rPelv = Math.max(5, pelvisHull.scale * 0.044);
+ const rChest = Math.max(6, chestHull.scale * 0.052);
  c.save();
- const hg = c.createRadialGradient(hp.x - hr * 0.28, hp.y - hr * 0.3, hr * 0.1, hp.x, hp.y, hr);
- hg.addColorStop(0, '#a3b1c2');
- hg.addColorStop(1, headCol);
+ c.lineJoin = 'round';
+ c.lineWidth = outlinePx * 2;
+ c.strokeStyle = P.outline;
+ traceRoundedPoly(c, pelvisHull.hull, rPelv); c.stroke();
+ traceRoundedPoly(c, chestHull.hull, rChest); c.stroke();
+ roundDrawShadedHull(c, pelvisHull.hull, rPelv, pelvisFill, 'rgba(0,0,0,0)', 0);
+ roundDrawShadedHull(c, chestHull.hull, rChest, chestFill, P.innerEdge, Math.max(0.9, outlinePx * 0.55));
+ c.restore();
+ },
+ });
+ const headWorld = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.186, 0.01]));
+ const neckBase = camera.project(fk.worldPos.neck);
+ const headProj = camera.project(headWorld);
+ const headR = Math.max(9, headProj.scale * 0.132);
+ drawables.push({
+ depth: headProj.depth - 0.015,
+ draw(c) {
+ roundStrokeSegment(c, neckBase, headProj, headR * 0.58 + outlinePx * 2, P.outline);
+ roundStrokeSegment(c, neckBase, headProj, headR * 0.58, P.pelvis);
+ c.save();
+ const hg = c.createRadialGradient(
+ headProj.x - headR * 0.32, headProj.y - headR * 0.34, headR * 0.12,
+ headProj.x, headProj.y, headR
+ );
+ hg.addColorStop(0, scaleHexColor(headFill, 1.13));
+ hg.addColorStop(0.65, headFill);
+ hg.addColorStop(1, scaleHexColor(headFill, 0.84));
  c.beginPath();
- c.arc(hp.x, hp.y, hr, 0, Math.PI * 2);
- c.fillStyle = isBoneFocused('neck', focus) ? CHALK_PALETTE.accent : hg;
+ c.arc(headProj.x, headProj.y, headR, 0, Math.PI * 2);
+ c.fillStyle = hg;
  c.fill();
  c.lineWidth = outlinePx;
- c.strokeStyle = CHALK_PALETTE.outline;
+ c.strokeStyle = P.outline;
  c.stroke();
  c.restore();
  },
  });
  for (const side of ['L', 'R']) {
  const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
- const col = sideColor(side, u);
- const foc = isBoneFocused(u, focus);
- const upperC = v3Lerp(fk.worldPos[u], fk.worldPos[m], 0.5);
- const lowerC = v3Lerp(fk.worldPos[m], fk.worldPos[e], 0.5);
- const handC = v3Add(fk.worldPos[e], m3MulVec(fk.worldRot[e], [0, -0.052, 0.01]));
- drawables.push(chalkSoftBlock(upperC, fk.worldRot[u], [0.044, 0.145, 0.044], camera, col, outlinePx, 0.024));
- drawables.push(chalkSoftBlock(lowerC, fk.worldRot[m], [0.042, 0.125, 0.042], camera, col, outlinePx, 0.022));
- drawables.push(chalkSoftBlock(handC, fk.worldRot[e], [0.044, 0.052, 0.028], camera, col, outlinePx, 0.016));
- chalkPushPin(drawables, fk.worldPos[u], camera, 0.020, foc, outlinePx);
- chalkPushPin(drawables, fk.worldPos[m], camera, 0.018, foc, outlinePx);
+ const off = visualShoulderOffset(fk, side);
+ const wU = v3Add(fk.worldPos[u], off);
+ const wM = v3Add(fk.worldPos[m], off);
+ const wE = v3Add(fk.worldPos[e], off);
+ const pU = camera.project(wU);
+ const pM = camera.project(wM);
+ const pE = camera.project(wE);
+ const handC = v3Add(wE, m3MulVec(fk.worldRot[e], [0, -0.058, 0.012]));
+ const handHull = roundProjectMeshHull(handC, fk.worldRot[e], ROUND_HAND_MESH, camera);
+ const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
+ const colU = segColor(side, u, false);
+ const colL = segColor(side, u, true);
+ const rUpper = Math.max(5, ((pU.scale + pM.scale) * 0.5) * 0.052);
+ const rLower = Math.max(4.5, ((pM.scale + pE.scale) * 0.5) * 0.048);
+ const depth = pU.depth * 0.28 + pM.depth * 0.42 + pE.depth * 0.30;
+ drawables.push({
+ depth,
+ draw(c) {
+ roundDrawLimbChain(
+ c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024),
+ rUpper, rLower, colU, colL, bendDeg, P, outlinePx
+ );
+ },
+ });
  }
  for (const side of ['L', 'R']) {
  const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;
- const col = sideColor(side, u);
- const foc = isBoneFocused(u, focus);
- const thighC = v3Lerp(fk.worldPos[u], fk.worldPos[m], 0.5);
- const shinC = v3Lerp(fk.worldPos[m], fk.worldPos[e], 0.5);
- const footC = v3Add(fk.worldPos[e], m3MulVec(fk.worldRot[e], [0, -0.046, 0.055]));
- drawables.push(chalkSoftBlock(thighC, fk.worldRot[u], [0.049, 0.21, 0.050], camera, col, outlinePx, 0.026));
- drawables.push(chalkSoftBlock(shinC, fk.worldRot[m], [0.045, 0.20, 0.046], camera, col, outlinePx, 0.024));
- drawables.push(chalkSoftBlock(footC, fk.worldRot[e], [0.046, 0.034, 0.102], camera, col, outlinePx, 0.015));
- chalkPushPin(drawables, fk.worldPos[m], camera, 0.020, foc, outlinePx);
+ const off = visualHipOffset(fk, side);
+ const wU = v3Add(fk.worldPos[u], off);
+ const wM = v3Add(fk.worldPos[m], off);
+ const wE = v3Add(fk.worldPos[e], off);
+ const pU = camera.project(wU);
+ const pM = camera.project(wM);
+ const pE = camera.project(wE);
+ const footC = v3Add(wE, m3MulVec(fk.worldRot[e], [0, -0.041, 0.056]));
+ const footHull = roundProjectMeshHull(footC, fk.worldRot[e], ROUND_FOOT_MESH, camera);
+ const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
+ const colU = segColor(side, u, false);
+ const colL = segColor(side, u, true);
+ const rThigh = Math.max(6, ((pU.scale + pM.scale) * 0.5) * 0.063);
+ const rShin = Math.max(5.5, ((pM.scale + pE.scale) * 0.5) * 0.057);
+ const depth = pU.depth * 0.30 + pM.depth * 0.40 + pE.depth * 0.30;
+ drawables.push({
+ depth,
+ draw(c) {
+ roundDrawLimbChain(
+ c, pU, pM, pE, footHull.hull, Math.max(4, footHull.scale * 0.020),
+ rThigh, rShin, colU, colL, bendDeg, P, outlinePx
+ );
+ },
+ });
  }
  drawables.sort((a, b) => b.depth - a.depth);
  for (const item of drawables) {
@@ -2284,10 +2395,10 @@ const chalkLook = {
 };
 
 // --- src/looks/index.js ---
+const DEFAULT_LOOK = 'blocky';
 const registry = new Map([
- [inkLook.id, inkLook],
- [facetLook.id, facetLook],
- [chalkLook.id, chalkLook],
+ [blockyLook.id, blockyLook],
+ [roundLook.id, roundLook],
 ]);
 function registerLook(look) {
  if (!look || !look.id || typeof look.render !== 'function') {
@@ -2298,7 +2409,7 @@ function registerLook(look) {
 }
 function getLook(id) {
  if (id && typeof id === 'object' && typeof id.render === 'function') return id;
- return registry.get(id) || registry.get('ink');
+ return registry.get(id) || registry.get(DEFAULT_LOOK);
 }
 function listLooks() {
  return [...registry.values()];
@@ -2374,13 +2485,13 @@ const STYLES = `
  transform: scale(0.97);
 }
 .fp-btn:focus-visible {
- outline: 2px solid #1b76ff;
+ outline: 2px solid #d45534;
  outline-offset: 2px;
 }
 .fp-scrubber {
  flex: 1 1 70px;
  min-width: 0;
- accent-color: #1b76ff;
+ accent-color: #d45534;
  cursor: pointer;
 }
 .fp-time {
@@ -2401,7 +2512,8 @@ function ensureStyles() {
 }
 function renderFrameToCanvas(canvas, solved, {
  time = 0,
- look = 'ink',
+ look = DEFAULT_LOOK,
+ palette = null,
  view = null,
  azimuthOffsetDeg = 0,
  elevOffsetDeg = 0,
@@ -2443,6 +2555,7 @@ function renderFrameToCanvas(canvas, solved, {
  focus: frame.focus || solved.move.focus,
  seated: solved.move.seated,
  planted: frame.planted,
+ palette,
  });
  ctx.restore();
  return frame;
@@ -2453,7 +2566,8 @@ function mountPlayer(container, options = {}) {
  typeof window !== 'undefined' &&
  window.matchMedia &&
  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let currentLook = options.look || 'ink';
+ let currentLook = options.look || DEFAULT_LOOK;
+ let currentPalette = options.palette || null;
  let currentView = options.view || null;
  let speed = typeof options.speed === 'number' ? options.speed : 1;
  let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
@@ -2550,6 +2664,7 @@ function mountPlayer(container, options = {}) {
  const frame = renderFrameToCanvas(canvas, solved, {
  time,
  look: currentLook,
+ palette: currentPalette,
  view: currentView,
  azimuthOffsetDeg,
  elevOffsetDeg,
@@ -2625,6 +2740,10 @@ function mountPlayer(container, options = {}) {
  currentLook = lookId;
  draw();
  }
+ function setPalette(p) {
+ currentPalette = p || null;
+ draw();
+ }
  function setView(viewName) {
  currentView = viewName === 'auto' ? null : viewName;
  draw();
@@ -2656,6 +2775,7 @@ function mountPlayer(container, options = {}) {
  stepPose,
  setMove,
  setLook,
+ setPalette,
  setView,
  setTime,
  setSpeed,
@@ -2668,12 +2788,13 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
  class FigurePlayerElement extends HTMLElement {
  connectedCallback() {
  if (this._player) return;
- const look = this.getAttribute('look') || 'ink';
+ const look = this.getAttribute('look') || DEFAULT_LOOK;
+ const palette = this.getAttribute('palette') || null;
  const view = this.getAttribute('view') || null;
  const controls = this.getAttribute('controls') !== 'false';
  const autoplay = this.hasAttribute('paused') ? false : undefined;
  const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
- this._player = mountPlayer(this, { look, view, controls, autoplay, aspectRatio });
+ this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
  if (this._pendingMove) {
  this._player.setMove(this._pendingMove);
  this._pendingMove = null;
@@ -2724,6 +2845,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
     checkSolvedMove,
     createCamera,
     secondaryViewFor,
+    DEFAULT_LOOK,
     registerLook,
     getLook,
     listLooks,

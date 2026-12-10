@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f6f4ef;
       --surface: #ffffff;
-      --ink: #161b22;
-      --muted: #576273;
-      --line: rgba(22, 27, 34, 0.10);
-      --accent: #1b76ff;
+      --ink: #1f1c19;
+      --muted: #615a52;
+      --line: rgba(31, 28, 25, 0.10);
+      --accent: #d45534;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,7 +53,7 @@
     .pill-link {
       display: inline-flex;
       align-items: center;
-      height: 38px;
+      height: 40px;
       padding: 0 14px;
       border-radius: 10px;
       background: var(--surface);
@@ -61,10 +61,10 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      box-shadow: 0 1px 2px rgba(31, 28, 25, 0.06);
       transition: background-color 150ms ease, transform 120ms ease;
     }
-    .pill-link:hover { background: #edf2f8; }
+    .pill-link:hover { background: #ede8df; }
     .pill-link:active { transform: scale(0.98); }
 
     .layout {
@@ -78,7 +78,7 @@
       border-radius: var(--radius);
       padding: 18px;
       min-width: 0;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
     }
     .stage-top {
       display: flex;
@@ -106,13 +106,13 @@
       font-size: 12px;
       font-weight: 600;
     }
-    .check-pass { background: #e8f5ee; color: #117a3b; }
-    .check-fail { background: #fdecea; color: #c62828; }
+    .check-pass { background: #e8f4ec; color: #1b6e3c; }
+    .check-fail { background: #fdecea; color: #b92b27; }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
       justify-content: space-between;
       margin-top: 14px;
@@ -133,7 +133,7 @@
     }
     .seg {
       display: inline-flex;
-      background: #e9eef4;
+      background: #eae5dc;
       padding: 3px;
       border-radius: 9px;
       gap: 2px;
@@ -153,7 +153,7 @@
     .seg button[aria-pressed="true"] {
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+      box-shadow: 0 1px 2px rgba(31, 28, 25, 0.08);
     }
     .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
 
@@ -183,13 +183,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Library sidebar */
     .lib-panel {
       background: var(--surface);
       border-radius: var(--radius);
       padding: 14px;
       min-width: 0;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -202,7 +201,7 @@
       border-radius: 9px;
       font: inherit;
       font-size: 14px;
-      background: #f9fafb;
+      background: #faf9f6;
       color: var(--ink);
       transition: border-color 140ms ease, background-color 140ms ease;
     }
@@ -241,10 +240,10 @@
       cursor: pointer;
       transition: background-color 130ms ease;
     }
-    .move-item:hover { background: #f1f5fa; }
+    .move-item:hover { background: #f3efe8; }
     .move-item[aria-current="true"] {
-      background: #e6f0ff;
-      color: #0e4cb0;
+      background: #fbe7e0;
+      color: #a1391d;
       font-weight: 600;
     }
     .move-tag {
@@ -274,17 +273,17 @@
     <header>
       <div>
         <h1>Figure Player</h1>
-        <p class="lead">438 moves (3 custom stretching moves + 435 Desk Break MIT moves) running offline in one 81 KB zero-dependency script.</p>
+        <p class="lead">438 moves (3 custom stretching moves + 435 Desk Break MIT moves) running offline in one zero-dependency script.</p>
       </div>
-      <a class="pill-link" href="looks.html">&larr; Compare candidate looks</a>
+      <a class="pill-link" href="looks.html">&larr; Compare blocky &amp; round</a>
     </header>
 
     <div class="layout">
       <section class="stage-panel">
         <div class="stage-top">
           <div>
-            <div class="move-title" id="move-title">Standing side stretch</div>
-            <div class="move-sub" id="move-sub">custom · front view</div>
+            <div class="move-title" id="move-title">Bird dog</div>
+            <div class="move-sub" id="move-sub">custom · floor view</div>
           </div>
           <div class="check-pill check-pass" id="check-pill">PASS</div>
         </div>
@@ -295,6 +294,13 @@
           <div class="control-group">
             <span class="control-label">Look</span>
             <div class="seg" id="look-seg" role="group" aria-label="Look selector"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Palette</span>
+            <div class="seg" id="pal-seg" role="group" aria-label="Palette selector">
+              <button type="button" data-pal="" aria-pressed="true">Own</button>
+              <button type="button" data-pal="warm" aria-pressed="false">Same warm</button>
+            </div>
           </div>
           <div class="control-group">
             <span class="control-label">View</span>
@@ -345,7 +351,8 @@
     const DATA = window.FIGURE_PLAYER_MOVES;
     const allMoves = DATA.moves;
     let activeMove = allMoves[0];
-    let currentLook = 'ink';
+    let currentLook = 'blocky';
+    let currentPalette = '';
     let currentView = 'auto';
 
     const player = FigurePlayer.mountPlayer(document.getElementById('player-mount'), {
@@ -354,7 +361,6 @@
       controls: true,
     });
 
-    // Populate Look buttons dynamically from the Look registry
     const lookSeg = document.getElementById('look-seg');
     for (const look of FigurePlayer.listLooks()) {
       const btn = document.createElement('button');
@@ -372,7 +378,17 @@
       lookSeg.appendChild(btn);
     }
 
-    // View buttons
+    const palSeg = document.getElementById('pal-seg');
+    for (const btn of palSeg.querySelectorAll('button')) {
+      btn.addEventListener('click', () => {
+        currentPalette = btn.dataset.pal;
+        for (const b of palSeg.querySelectorAll('button')) {
+          b.setAttribute('aria-pressed', String(b.dataset.pal === currentPalette));
+        }
+        player.setPalette(currentPalette || null);
+      });
+    }
+
     const viewSeg = document.getElementById('view-seg');
     for (const btn of viewSeg.querySelectorAll('button')) {
       btn.addEventListener('click', () => {
@@ -384,7 +400,6 @@
       });
     }
 
-    // Speed buttons
     const speedSeg = document.getElementById('speed-seg');
     for (const btn of speedSeg.querySelectorAll('button')) {
       btn.addEventListener('click', () => {
@@ -396,7 +411,6 @@
       });
     }
 
-    // Populate category selector
     const catSelect = document.getElementById('cat-select');
     for (const cat of DATA.categories) {
       const count = allMoves.filter((m) => m.category === cat.id).length;

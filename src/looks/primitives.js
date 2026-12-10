@@ -1,14 +1,71 @@
-// Shared 3D-to-2D projection primitives used by Look adapters:
+// Shared 3D-to-2D projection primitives & palettes used by Look adapters:
 // perspective studio floor grid, contact shadows, chair prop, oriented 3D boxes,
-// rounded 3D capsules, and spheres with depth sorting and Lambert lighting.
+// tapered prisms, chamfered polyhedra, octagonal joint drums, and shading helpers.
 
-import { m3MulVec, v3Add, v3Cross, v3Dot, v3Norm, v3Sub } from '../math.js';
+import { m3MulVec, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 import { SEAT_HEIGHT } from '../figure.js';
 
-const LIGHT_DIR = v3Norm([0.38, 0.82, 0.44]);
+export const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
 
-// 6 faces of a unit box [-1, 1]^3 with outward normals and CCW winding
-const BOX_VERTS = [
+// Shared warm stone & terracotta palette (blocky's default, and available to round for shape-only comparison)
+export const WARM_PALETTE = {
+  id: 'warm',
+  bgTop: '#faf8f4',
+  bgBottom: '#efeae0',
+  outline: '#2b2622',
+  innerEdge: 'rgba(43, 38, 34, 0.34)',
+  torso: '#9c958a',
+  pelvis: '#847d73',
+  waist: '#6c655c',
+  head: '#aea79c',
+  nearSide: '#e5dfd4',
+  nearLower: '#ece6dc',
+  farSide: '#645e56',
+  farLower: '#726b62',
+  joint: '#59534c',
+  jointFocused: '#943520',
+  accentNear: '#e25b38',
+  accentNearLower: '#ef7654',
+  accentFar: '#ab4027',
+  accentFarLower: '#be5339',
+  chair: '#d8d0c4',
+  grid: 'rgba(43, 38, 34, 0.08)',
+  axis: 'rgba(43, 38, 34, 0.14)',
+  shadow: 'rgba(38, 32, 26, 0.15)',
+  mat: 'rgba(222, 213, 198, 0.58)',
+  matBorder: 'rgba(43, 38, 34, 0.16)',
+};
+
+// Round's own calm botanical-mineral studio palette (distinct from Repio's grey/blue/black)
+export const SAGE_PALETTE = {
+  id: 'sage',
+  bgTop: '#f8f6f1',
+  bgBottom: '#edeae1',
+  outline: '#2b332f',
+  innerEdge: 'rgba(43, 51, 47, 0.28)',
+  torso: '#7c8d83',
+  pelvis: '#68786f',
+  waist: '#5a6961',
+  head: '#91a298',
+  nearSide: '#dfe6e0',
+  nearLower: '#e8eee9',
+  farSide: '#596961',
+  farLower: '#66776e',
+  joint: '#4e5d56',
+  jointFocused: '#96471f',
+  accentNear: '#e57a3c',
+  accentNearLower: '#f09259',
+  accentFar: '#b35624',
+  accentFarLower: '#c76935',
+  chair: '#cfd8d2',
+  grid: 'rgba(43, 51, 47, 0.075)',
+  axis: 'rgba(43, 51, 47, 0.14)',
+  shadow: 'rgba(32, 42, 37, 0.14)',
+  mat: 'rgba(212, 222, 215, 0.56)',
+  matBorder: 'rgba(43, 51, 47, 0.15)',
+};
+
+export const BOX_CORNERS = [
   [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
   [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
 ];
@@ -23,28 +80,33 @@ const BOX_FACES = [
 ];
 
 /**
- * Project a 3D oriented box into visible 2D faces with Lambert light factor [0..1].
+ * Project a generic convex mesh ({ verts, faces }) into camera-culled, Lambert-shaded 2D polygons.
+ * Each face is { idx: number[], n: [nx, ny, nz] }.
  */
-export function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
-  const worldVerts = BOX_VERTS.map((v) => {
-    const local = [v[0] * halfSize[0], v[1] * halfSize[1], v[2] * halfSize[2]];
-    return v3Add(center, m3MulVec(rot, local));
-  });
+export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, shadeRange = [0.74, 1.12]) {
+  const worldVerts = verts.map((v) => v3Add(center, m3MulVec(rot, v)));
   const projVerts = worldVerts.map((w) => camera.project(w));
 
   const faces = [];
-  for (const f of BOX_FACES) {
+  let sumDepth = 0;
+  for (const f of faceDefs) {
     const wNormal = m3MulVec(rot, f.n);
-    const faceCenter = [
-      (worldVerts[f.idx[0]][0] + worldVerts[f.idx[1]][0] + worldVerts[f.idx[2]][0] + worldVerts[f.idx[3]][0]) * 0.25,
-      (worldVerts[f.idx[0]][1] + worldVerts[f.idx[1]][1] + worldVerts[f.idx[2]][1] + worldVerts[f.idx[3]][1]) * 0.25,
-      (worldVerts[f.idx[0]][2] + worldVerts[f.idx[1]][2] + worldVerts[f.idx[2]][2] + worldVerts[f.idx[3]][2]) * 0.25,
-    ];
+    const nIdx = f.idx.length;
+    let cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < nIdx; i++) {
+      const w = worldVerts[f.idx[i]];
+      cx += w[0]; cy += w[1]; cz += w[2];
+    }
+    const faceCenter = [cx / nIdx, cy / nIdx, cz / nIdx];
     const toCam = v3Sub(camera.pos, faceCenter);
-    if (v3Dot(wNormal, toCam) <= 0) continue; // backface cull
+    if (v3Dot(wNormal, toCam) <= 0) continue;
 
     const pts = f.idx.map((i) => projVerts[i]);
-    const avgDepth = (pts[0].depth + pts[1].depth + pts[2].depth + pts[3].depth) * 0.25;
+    let avgDepth = 0;
+    for (const p of pts) avgDepth += p.depth;
+    avgDepth /= pts.length;
+    sumDepth += avgDepth;
+
     const ndl = Math.max(0, v3Dot(wNormal, LIGHT_DIR));
     const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
 
@@ -52,12 +114,129 @@ export function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRan
       pts,
       depth: avgDepth,
       color: scaleHexColor(baseColor, shade),
-      flatColor: baseColor,
       ndl,
     });
   }
 
-  return faces;
+  const hull = convexHull2D(projVerts);
+  const depth = faces.length > 0 ? sumDepth / faces.length : camera.project(center).depth;
+  return { faces, hull, depth, scale: projVerts[0] ? projVerts[0].scale : 100 };
+}
+
+/**
+ * Build a 3D oriented box (optionally tapered wider at top than bottom via `topScaleX`, `topScaleZ`).
+ */
+export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}) {
+  const verts = BOX_CORNERS.map(([sx, sy, sz]) => {
+    const fx = sy > 0 ? topScaleX : botScaleX;
+    const fz = sy > 0 ? topScaleZ : botScaleZ;
+    return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
+  });
+  return { verts, faces: BOX_FACES };
+}
+
+/**
+ * Build an 8-sided (octagonal) prism along local X, Y, or Z — ideal for clean joint drums & chamfered limbs.
+ */
+export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
+  const N = 8;
+  const ringPos = [];
+  const ringNeg = [];
+  for (let i = 0; i < N; i++) {
+    const a = ((i + 0.5) / N) * Math.PI * 2;
+    const ca = Math.cos(a) * radiusA;
+    const sa = Math.sin(a) * radiusB;
+    if (axis === 'x') {
+      ringPos.push([ halfLen, ca, sa]);
+      ringNeg.push([-halfLen, ca, sa]);
+    } else if (axis === 'y') {
+      ringPos.push([ca,  halfLen, sa]);
+      ringNeg.push([ca, -halfLen, sa]);
+    } else {
+      ringPos.push([ca, sa,  halfLen]);
+      ringNeg.push([ca, sa, -halfLen]);
+    }
+  }
+  const verts = [...ringNeg, ...ringPos]; // 0..7 neg, 8..15 pos
+  const faces = [];
+
+  for (let i = 0; i < N; i++) {
+    const j = (i + 1) % N;
+    const a = ((i + 1) / N) * Math.PI * 2;
+    const nx = Math.cos(a);
+    const ny = Math.sin(a);
+    let n;
+    if (axis === 'x') n = [0, nx, ny];
+    else if (axis === 'y') n = [nx, 0, ny];
+    else n = [nx, ny, 0];
+    // Outward winding
+    if (axis === 'y') {
+      faces.push({ idx: [i, j, N + j, N + i], n });
+    } else if (axis === 'x') {
+      faces.push({ idx: [i, N + i, N + j, j], n });
+    } else {
+      faces.push({ idx: [i, j, N + j, N + i], n });
+    }
+  }
+  // End caps
+  if (axis === 'x') {
+    faces.push({ idx: [0, 1, 2, 3, 4, 5, 6, 7], n: [-1, 0, 0] });
+    faces.push({ idx: [15, 14, 13, 12, 11, 10, 9, 8], n: [1, 0, 0] });
+  } else if (axis === 'y') {
+    faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
+    faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 1, 0] });
+  } else {
+    faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, 0, -1] });
+    faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 0, 1] });
+  }
+  return { verts, faces };
+}
+
+/**
+ * Build a sculpted 26-face chamfered head polyhedron (octagonal crown + mid band + tapered jaw).
+ * Reads as an intentional carved architectural head from every angle, never a loose cube.
+ */
+export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
+  const N = 8;
+  const rings = [
+    { y: -ry,        s: 0.56 }, // chin/jaw cap
+    { y: -ry * 0.52, s: 0.94 }, // lower cheek ring
+    { y:  ry * 0.48, s: 1.00 }, // temple ring
+    { y:  ry,        s: 0.62 }, // crown cap
+  ];
+
+  const verts = [];
+  for (const r of rings) {
+    for (let i = 0; i < N; i++) {
+      const a = ((i + 0.5) / N) * Math.PI * 2;
+      verts.push([Math.cos(a) * rx * r.s, r.y, Math.sin(a) * rz * r.s]);
+    }
+  }
+
+  const faces = [];
+  const ringNormalY = [-0.62, 0.0, 0.58];
+  for (let band = 0; band < 3; band++) {
+    const r0 = band * N;
+    const r1 = (band + 1) * N;
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      const a = ((i + 1) / N) * Math.PI * 2;
+      const n = v3Norm([Math.cos(a), ringNormalY[band], Math.sin(a)]);
+      faces.push({ idx: [r0 + i, r0 + j, r1 + j, r1 + i], n });
+    }
+  }
+  // Bottom cap & top cap
+  faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
+  faces.push({ idx: [24, 25, 26, 27, 28, 29, 30, 31], n: [0, 1, 0] });
+  return { verts, faces };
+}
+
+/**
+ * Project a plain oriented box (convenience helper for chair & simple parts).
+ */
+export function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
+  const mesh = buildBoxMesh(halfSize);
+  return projectMesh(center, rot, mesh.verts, mesh.faces, camera, baseColor, shadeRange).faces;
 }
 
 /**
@@ -75,13 +254,12 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
   const cx = fk.worldPos.hips[0];
   const cz = fk.worldPos.hips[2];
 
-  // Optional subtle exercise mat rectangle for floor moves
   if (matColor) {
     const corners = [
-      [cx - 0.52, 0.001, cz - 0.92],
-      [cx + 0.52, 0.001, cz - 0.92],
-      [cx + 0.52, 0.001, cz + 0.92],
-      [cx - 0.52, 0.001, cz + 0.92],
+      [cx - 0.56, 0.001, cz - 0.96],
+      [cx + 0.56, 0.001, cz - 0.96],
+      [cx + 0.56, 0.001, cz + 0.96],
+      [cx - 0.56, 0.001, cz + 0.96],
     ].map((p) => camera.project(p));
 
     ctx.save();
@@ -99,8 +277,7 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
     ctx.restore();
   }
 
-  // Subtle Repio-style perspective tile grid around figure footprint
-  const step = 0.32;
+  const step = 0.34;
   const halfCount = 3;
   const gx0 = Math.round(cx / step) * step;
   const gz0 = Math.round(cz / step) * step;
@@ -128,16 +305,15 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
     ctx.stroke();
   }
 
-  // Soft contact shadows under feet, knees, hands, and hips when close to y = 0
   const shadowBones = [
-    { bone: 'footL', r: 0.12, maxH: 0.55 },
-    { bone: 'footR', r: 0.12, maxH: 0.55 },
-    { bone: 'kneeL', r: 0.10, maxH: 0.25 },
-    { bone: 'kneeR', r: 0.10, maxH: 0.25 },
-    { bone: 'handL', r: 0.09, maxH: 0.30 },
-    { bone: 'handR', r: 0.09, maxH: 0.30 },
-    { bone: 'hips',  r: 0.22, maxH: 0.50 },
-    { bone: 'spine', r: 0.20, maxH: 0.45 },
+    { bone: 'footL', r: 0.14, maxH: 0.55 },
+    { bone: 'footR', r: 0.14, maxH: 0.55 },
+    { bone: 'kneeL', r: 0.11, maxH: 0.25 },
+    { bone: 'kneeR', r: 0.11, maxH: 0.25 },
+    { bone: 'handL', r: 0.10, maxH: 0.30 },
+    { bone: 'handR', r: 0.10, maxH: 0.30 },
+    { bone: 'hips',  r: 0.24, maxH: 0.50 },
+    { bone: 'spine', r: 0.22, maxH: 0.45 },
   ];
 
   for (const sb of shadowBones) {
@@ -147,8 +323,8 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
     const p0 = camera.project([wp[0], 0, wp[2]]);
     const pX = camera.project([wp[0] + sb.r, 0, wp[2]]);
     const pZ = camera.project([wp[0], 0, wp[2] + sb.r]);
-    const rx = Math.max(4, Math.hypot(pX.x - p0.x, pX.y - p0.y));
-    const ry = Math.max(2.5, Math.min(rx * 0.55, Math.hypot(pZ.x - p0.x, pZ.y - p0.y) + 2));
+    const rx = Math.max(5, Math.hypot(pX.x - p0.x, pX.y - p0.y));
+    const ry = Math.max(3, Math.min(rx * 0.52, Math.hypot(pZ.x - p0.x, pZ.y - p0.y) + 2));
 
     ctx.globalAlpha = alpha;
     ctx.fillStyle = shadowColor;
@@ -162,18 +338,15 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
 /**
  * Draw a simple geometric chair for `seated: true` moves (seat top at SEAT_HEIGHT = 0.45m).
  */
-export function buildChairPrimitives(camera, color = '#d6dce4', outline = '#26303d') {
+export function buildChairPrimitives(camera, color = '#d8d0c4', outline = '#2b2622') {
   const id = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   const parts = [
-    // Seat slab
-    { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.23, 0.02, 0.22] },
-    // Backrest
-    { c: [0, SEAT_HEIGHT + 0.25, -0.31], h: [0.22, 0.24, 0.02] },
-    // 4 legs
-    { c: [-0.19, (SEAT_HEIGHT - 0.04) * 0.5, -0.28], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
-    { c: [ 0.19, (SEAT_HEIGHT - 0.04) * 0.5, -0.28], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
-    { c: [-0.19, (SEAT_HEIGHT - 0.04) * 0.5,  0.07], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
-    { c: [ 0.19, (SEAT_HEIGHT - 0.04) * 0.5,  0.07], h: [0.018, (SEAT_HEIGHT - 0.04) * 0.5, 0.018] },
+    { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.25, 0.022, 0.23] },
+    { c: [0, SEAT_HEIGHT + 0.25, -0.32], h: [0.24, 0.24, 0.02] },
+    { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+    { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+    { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
+    { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
   ];
 
   return parts.map((p) => {
@@ -184,7 +357,7 @@ export function buildChairPrimitives(camera, color = '#d6dce4', outline = '#2630
       draw(ctx) {
         ctx.save();
         ctx.lineJoin = 'round';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
         ctx.strokeStyle = outline;
         for (const f of faces) {
           ctx.beginPath();
@@ -201,9 +374,6 @@ export function buildChairPrimitives(camera, color = '#d6dce4', outline = '#2630
   });
 }
 
-/**
- * Draw a 2D convex hull polygon (used for smooth outlined 3D blocks).
- */
 export function convexHull2D(points) {
   if (points.length <= 3) return points;
   const pts = [...points].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
@@ -228,9 +398,14 @@ export function convexHull2D(points) {
   return lower.concat(upper);
 }
 
-/**
- * Trace a rounded polygon path with corner radius `r`.
- */
+export function tracePoly(ctx, pts) {
+  if (pts.length < 3) return;
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+}
+
 export function traceRoundedPoly(ctx, pts, r) {
   const n = pts.length;
   if (n < 3) return;
@@ -253,25 +428,35 @@ export function traceRoundedPoly(ctx, pts, r) {
   ctx.closePath();
 }
 
-/**
- * Scale a #rrggbb hex colour by brightness multiplier `factor`.
- */
 export function scaleHexColor(hex, factor) {
   const clean = hex.replace('#', '');
   const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
   const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
   const b = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor)));
-  return `rgb(${r}, ${g}, ${b})`;
+  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
 }
 
-/**
- * Check if a bone (or its limb chain) is highlighted by the move's `focus` list.
- */
+export function lerpHexColor(hexA, hexB, t) {
+  if (t <= 0.001) return hexA;
+  if (t >= 0.999) return hexB;
+  const a = hexA.replace('#', '');
+  const b = hexB.replace('#', '');
+  const r = Math.round(parseInt(a.slice(0, 2), 16) * (1 - t) + parseInt(b.slice(0, 2), 16) * t);
+  const g = Math.round(parseInt(a.slice(2, 4), 16) * (1 - t) + parseInt(b.slice(2, 4), 16) * t);
+  const bl = Math.round(parseInt(a.slice(4, 6), 16) * (1 - t) + parseInt(b.slice(4, 6), 16) * t);
+  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${bl.toString(16).padStart(2, '0')}`;
+}
+
+export function boneFocusWeight(bone, state) {
+  const fw = state.frame && state.frame.focusWeights;
+  if (fw) return fw[bone] || 0;
+  return isBoneFocused(bone, state.focus) ? 1 : 0;
+}
+
 export function isBoneFocused(bone, focusList) {
   if (!focusList || focusList.length === 0) return false;
   for (const f of focusList) {
     if (f === bone) return true;
-    // Allow shorthand like "armL" to highlight armL + elbowL + handL, "legR" -> legR + kneeR + footR
     if (f === 'armL' && (bone === 'armL' || bone === 'elbowL' || bone === 'handL')) return true;
     if (f === 'armR' && (bone === 'armR' || bone === 'elbowR' || bone === 'handR')) return true;
     if (f === 'legL' && (bone === 'legL' || bone === 'kneeL' || bone === 'footL')) return true;
@@ -281,4 +466,18 @@ export function isBoneFocused(bone, focusList) {
     if (f === 'torso' && (bone === 'hips' || bone === 'spine')) return true;
   }
   return false;
+}
+
+/**
+ * Visual lateral offset for hip/leg attachment so legs read with natural, sturdy stance width
+ * without altering the underlying 15-bone Desk Break skeleton.
+ */
+export function visualHipOffset(fk, side) {
+  const sx = side === 'L' ? 0.022 : -0.022;
+  return m3MulVec(fk.worldRot.hips, [sx, 0, 0]);
+}
+
+export function visualShoulderOffset(fk, side) {
+  const sx = side === 'L' ? 0.015 : -0.015;
+  return m3MulVec(fk.worldRot.spine, [sx, 0, 0]);
 }

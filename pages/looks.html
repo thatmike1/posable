@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Figure Player — Candidate Looks</title>
+  <title>Figure Player — Blocky vs Round</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f6f4ef;
       --surface: #ffffff;
-      --ink: #161b22;
-      --muted: #576273;
-      --line: rgba(22, 27, 34, 0.10);
-      --accent: #1b76ff;
+      --ink: #1f1c19;
+      --muted: #615a52;
+      --line: rgba(31, 28, 25, 0.10);
+      --accent: #d45534;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +36,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
@@ -47,93 +47,38 @@
     }
     .lead {
       color: var(--muted);
-      max-width: 680px;
+      max-width: 720px;
       margin-top: 6px;
       font-size: 15px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
     }
     .pill-link {
       display: inline-flex;
       align-items: center;
-      height: 38px;
-      padding: 0 14px;
+      height: 40px;
+      padding: 0 15px;
       border-radius: 10px;
       background: var(--surface);
       color: var(--ink);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      box-shadow: 0 1px 2px rgba(31, 28, 25, 0.06);
       transition: background-color 150ms ease, transform 120ms ease;
     }
-    .pill-link:hover { background: #edf2f8; }
+    .pill-link:hover { background: #ede8df; }
     .pill-link:active { transform: scale(0.98); }
 
-    /* Reference strip */
-    .ref-strip {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 20px;
-      align-items: center;
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 32px;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
-    }
-    .ref-strip img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 10px;
-      background: #eef2f7;
-    }
-    .ref-meta h2 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .ref-meta p {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 620px;
-    }
-    .ref-notes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .tag {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #eef2f7;
-      color: #364152;
-    }
-    .tag-pick {
-      background: #e6f0ff;
-      color: #1358c4;
-      font-weight: 600;
-    }
-
-    /* Controls bar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .seg {
       display: inline-flex;
-      background: #e7ecf3;
+      background: #e9e4da;
       padding: 3px;
       border-radius: 10px;
       gap: 2px;
@@ -153,45 +98,54 @@
     .seg button[aria-pressed="true"] {
       background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+      box-shadow: 0 1px 2px rgba(31, 28, 25, 0.08);
     }
     .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
 
-    /* Look sections */
-    .look-section {
-      margin-bottom: 36px;
+    .section {
+      margin-bottom: 42px;
     }
-    .look-head {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-bottom: 12px;
+      gap: 8px 12px;
+      margin-bottom: 6px;
     }
-    .look-head h2 {
-      font-size: 20px;
+    .section-head h2 {
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
-    .look-desc {
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ebe6dc;
+      color: #4f4840;
+    }
+    .tag-warm {
+      background: #fbe7e0;
+      color: #a83c20;
+    }
+    .section-desc {
       color: var(--muted);
       font-size: 14px;
+      max-width: 780px;
       margin-bottom: 14px;
     }
-    .pose-row {
+
+    .pose-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 340px));
+      grid-template-columns: repeat(3, minmax(0, 360px));
       gap: 16px;
     }
     .pose-cell {
       background: var(--surface);
       border-radius: var(--radius);
       padding: 10px;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
     }
     .pose-cell canvas {
       display: block;
@@ -203,10 +157,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 8px 2px 2px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
     }
     .pose-sub {
       font-size: 12px;
@@ -214,13 +168,71 @@
       color: var(--muted);
     }
 
-    @media (max-width: 820px) {
-      .wrap { padding: 18px 14px 48px; }
-      .ref-strip { grid-template-columns: 1fr; }
-      .ref-strip img { max-width: 260px; }
-      .pose-row { grid-template-columns: 1fr; }
+    /* Shape-only direct pair grid */
+    .shape-pairs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pair-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
+    }
+    .pair-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pair-col canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+    }
+    .pair-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 5px;
+      text-align: center;
     }
 
+    /* Before/After sheets */
+    .ba-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ba-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
+    }
+    .ba-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .ba-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .wrap { padding: 18px 14px 48px; }
+      .pose-grid { grid-template-columns: 1fr; }
+      .shape-pairs { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
@@ -230,39 +242,19 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Candidate looks — same skeleton, three visual layers</h1>
+        <h1>Blocky vs round — same skeleton, two looks</h1>
         <p class="lead">
-          Each candidate draws the exact same 15-bone figure in three reference poses at phone card width (~340 CSS px).
-          Swapping a look changes zero move data or kinematics.
+          Six varied poses (standing, all fours, lying bridge, knee-to-chest, seated chair, deep squat) at phone card width.
+          Below the two native palettes sits a shape-only comparison where both looks share the exact same warm stone and terracotta colours.
         </p>
       </div>
-      <nav class="nav-links">
-        <a class="pill-link" href="demo.html">Open interactive player &rarr;</a>
-      </nav>
+      <a class="pill-link" href="demo.html">Open interactive player &rarr;</a>
     </header>
-
-    <section class="ref-strip" aria-label="Visual spirit reference">
-      <img src="../../../scratch/figure-player-refs/repio-ref.png" alt="Repio reference frame showing a neutral monochrome outlined figure">
-      <div class="ref-meta">
-        <h2>Reference spirit: Repio</h2>
-        <p>
-          Sturdy blocky solids with real shoulder and hip width, limbs of even thickness ending in blocks,
-          neutral faceless body with near/far grey separation, and colour reserved strictly for what needs attention.
-          Reference image lives under <code>scratch/</code> — no assets or code copied.
-        </p>
-        <div class="ref-notes">
-          <span class="tag">Neutral monochrome body</span>
-          <span class="tag">Faceless &amp; non-skin tones</span>
-          <span class="tag">Flat soles &amp; blocky hands</span>
-          <span class="tag">Colour = focus only</span>
-        </div>
-      </div>
-    </section>
 
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Focus highlight toggle">
         <button type="button" id="btn-focus-on" aria-pressed="true">Highlight active limb</button>
-        <button type="button" id="btn-focus-off" aria-pressed="false">Pure monochrome</button>
+        <button type="button" id="btn-focus-off" aria-pressed="false">Pure neutral</button>
       </div>
       <div class="seg" role="group" aria-label="Camera angle">
         <button type="button" id="btn-cam-default" aria-pressed="true">Default view</button>
@@ -271,134 +263,127 @@
       </div>
     </div>
 
-    <main id="looks-root"></main>
+    <section class="section">
+      <div class="section-head">
+        <h2>Blocky</h2>
+        <span class="tag tag-warm">Current default · warm stone &amp; terracotta</span>
+      </div>
+      <p class="section-desc">
+        Architectural 3D solids with directional facet shading, a sculpted chamfered head, articulated limb-matched joint drums at elbows and knees, and substantial flat-sole feet and palm blocks.
+      </p>
+      <div class="pose-grid" id="grid-blocky"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Round</h2>
+        <span class="tag">Own studio identity · sage stone &amp; amber-coral</span>
+      </div>
+      <p class="section-desc">
+        Softly shaded cylindrical limbs with a broad tapered shoulder line, readable eucalyptus far-side tones that never fight the contour, seamless straight joints, and subtle bend creases on floor poses.
+      </p>
+      <div class="pose-grid" id="grid-round"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Shape-only comparison</h2>
+        <span class="tag tag-warm">Same warm palette on both looks</span>
+      </div>
+      <p class="section-desc">
+        Both looks rendered in the exact same warm stone and terracotta palette so you can judge geometry, joint clarity, and floor legibility independent of colour.
+      </p>
+      <div class="shape-pairs" id="shape-pairs"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Before &amp; after (Round 1 &rarr; Round 2)</h2>
+        <span class="tag">6 poses + dense motion strips</span>
+      </div>
+      <p class="section-desc">
+        Key fixes: fuller body proportions and larger head, sculpted chamfered head and seamless joint drums on blocky, original sage/amber identity and shouldered torso on round, clearer thigh-vs-shin separation in floor poses, and smooth focus-colour cross-fades in motion.
+      </p>
+      <div class="ba-stack">
+        <div class="ba-card">
+          <h3>Before (Round 1 baseline)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/before-6poses.png" alt="Round 1 baseline across 6 poses">
+        </div>
+        <div class="ba-card">
+          <h3>After (Round 2)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/after-6poses.png" alt="Round 2 improved blocky and round looks across 6 poses">
+        </div>
+        <div class="ba-card">
+          <h3>Motion check (8-frame transition strips)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/after-motion.png" alt="Round 2 motion check strips across bird dog, glute bridge, and standing side stretch">
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="../dist/figure-player.js"></script>
+  <script src="../dist/demo-moves.js"></script>
   <script>
+    const allMoves = window.FIGURE_PLAYER_MOVES.moves;
+    const byId = (id) => allMoves.find((m) => m.id === id);
+
     const POSES = [
       {
-        id: 'standing-overhead',
-        title: 'Standing, arm overhead',
-        subtitle: 'Free hand on hip · front view',
+        id: 'standing-side-stretch',
+        title: 'Standing side stretch',
+        subtitle: 'Free hand on hip · front',
         defaultView: 'front',
-        move: {
-          id: 'ref-standing',
-          name: 'Standing overhead reach',
-          view: 'front',
-          beat: 1,
-          focus: ['armL'],
-          contacts: ['footL', 'footR'],
-          poses: [{
-            label: 'Reach',
-            pos: [0.05, 0, 0],
-            leg: [0, 0, 9],
-            spine: [0, 0, 20],
-            neck: [0, 0, 9],
-            armL: [0, 72, 166],
-            elbowL: [-28, 0, 0],
-            armR: [0, -86, 46],
-            elbowR: [-92, 0, 0],
-          }],
-        },
+        poseIdx: 2,
+        move: byId('standing-side-stretch'),
       },
       {
-        id: 'all-fours-reach',
-        title: 'All fours, arm + opposite leg',
-        subtitle: 'Planted palm & knee · floor view',
+        id: 'bird-dog',
+        title: 'Bird dog (full reach)',
+        subtitle: 'Planted palm & knee · floor',
         defaultView: 'floor',
-        move: {
-          id: 'ref-bird-dog',
-          name: 'All fours opposite reach',
-          view: 'floor',
-          beat: 1,
-          focus: ['armL', 'legR'],
-          contacts: ['handR', 'kneeL'],
-          poses: [{
-            label: 'Extend',
-            hips: [70, 0, 0],
-            spine: [8, 0, 0],
-            neck: [-35, 0, 0],
-            legL: [-70, 0, 0],
-            kneeL: [90, 0, 0],
-            footL: [75, 0, 0],
-            armR: [-78, 0, 0],
-            elbowR: [0, 0, 0],
-            handR: [-74, 0, 0],
-            armL: [-158, 0, 4],
-            elbowL: [-4, 0, 0],
-            legR: [18, 0, 0],
-            kneeR: [4, 0, 0],
-            footR: [25, 0, 0],
-          }],
-        },
+        poseIdx: 2,
+        move: byId('bird-dog'),
       },
       {
-        id: 'lying-supine',
-        title: 'Lying on the back',
-        subtitle: 'Knees bent, feet flat · floor view',
+        id: 'glute-bridge',
+        title: 'Glute bridge (lifted)',
+        subtitle: 'Overlapping legs · floor',
         defaultView: 'floor',
-        move: {
-          id: 'ref-supine',
-          name: 'Lying on the back',
-          view: 'floor',
-          beat: 1,
-          focus: ['hips', 'legL', 'legR'],
-          contacts: ['footL', 'footR'],
-          poses: [{
-            label: 'Supine',
-            hips: [-90, 0, 0],
-            spine: [0, 0, 0],
-            neck: [4, 0, 0],
-            leg: [-48, 0, 4],
-            knee: [96, 0, 0],
-            foot: [-12, 0, 0],
-            arm: [4, 0, 18],
-            elbow: [-8, 0, 0],
-          }],
-        },
+        poseIdx: 1,
+        move: byId('glute-bridge'),
+      },
+      {
+        id: 'knee-to-chest-single',
+        title: 'Single knee to chest',
+        subtitle: 'Folded floor overlap · floor',
+        defaultView: 'floor',
+        poseIdx: 1,
+        move: { ...byId('knee-to-chest-single'), focus: ['legL'] },
+      },
+      {
+        id: 'seated-cat-cow',
+        title: 'Seated cat-cow',
+        subtitle: 'Chair prop & rounded spine',
+        defaultView: 'three-quarter',
+        poseIdx: 0,
+        move: { ...byId('seated-cat-cow'), focus: ['spine'] },
+      },
+      {
+        id: 'mini-squat',
+        title: 'Mini squat',
+        subtitle: 'Deep bent knees · 3/4',
+        defaultView: 'three-quarter',
+        poseIdx: 1,
+        move: { ...byId('mini-squat'), focus: ['legL', 'legR'] },
       },
     ];
 
-    const LOOK_NOTES = {
-      ink: {
-        badge: 'Current default pick',
-        note: 'Closest to Repio’s graphic punch: thick uniform dark outlines, smooth unified elbow/knee bends, sturdy rounded torso, and high-contrast monochrome depth. Easiest to read in a half-second glance on a phone.',
-      },
-      facet: {
-        badge: '3D architectural blocks',
-        note: 'True extruded 3D rectangular solids with directional top/front/side face shading and crisp technical contours. Makes 3D limb rotation and foot/palm orientation unmistakable, with a warm limestone & terracotta palette.',
-      },
-      chalk: {
-        badge: 'Kinematic diagram',
-        note: 'Softly shaded chamfered solids with explicit pivot pins at shoulders, elbows, and knees. Strong slate-white vs deep indigo separation and warm amber focus; reads like an ergonomic manual.',
-      },
-    };
-
-    const looks = FigurePlayer.listLooks();
-    const solvedMap = new Map(
-      POSES.map((p) => [p.id, FigurePlayer.solveMove(FigurePlayer.normalizeMove(p.move))])
-    );
-
     let showFocus = true;
     let cameraMode = 'default';
+    const slots = [];
 
-    const root = document.getElementById('looks-root');
-    const canvases = [];
-
-    for (const look of looks) {
-      const info = LOOK_NOTES[look.id] || { badge: '', note: look.summary };
-      const sec = document.createElement('section');
-      sec.className = 'look-section';
-      sec.innerHTML = `
-        <div class="look-head">
-          <h2>${look.name} ${info.badge ? `<span class="tag ${look.id === 'ink' ? 'tag-pick' : ''}">${info.badge}</span>` : ''}</h2>
-        </div>
-        <p class="look-desc">${info.note}</p>
-        <div class="pose-row"></div>
-      `;
-      const row = sec.querySelector('.pose-row');
-
+    function buildGrid(containerId, lookId, paletteOverride = null) {
+      const el = document.getElementById(containerId);
       for (const p of POSES) {
         const cell = document.createElement('div');
         cell.className = 'pose-cell';
@@ -407,26 +392,65 @@
         cap.className = 'pose-cap';
         cap.innerHTML = `<span>${p.title}</span><span class="pose-sub">${p.subtitle}</span>`;
         cell.append(c, cap);
-        row.appendChild(cell);
-        canvases.push({ canvas: c, lookId: look.id, pose: p });
+        el.appendChild(cell);
+        slots.push({ canvas: c, lookId, paletteOverride, pose: p });
       }
-      root.appendChild(sec);
+    }
+
+    function buildShapePairs() {
+      const el = document.getElementById('shape-pairs');
+      for (const p of POSES.slice(0, 3)) {
+        const card = document.createElement('div');
+        card.className = 'pair-card';
+        card.innerHTML = `<div class="pair-title">${p.title}</div><div class="pair-row"></div>`;
+        const row = card.querySelector('.pair-row');
+        for (const [lookId, label] of [['blocky', 'Blocky (warm)'], ['round', 'Round (warm)']]) {
+          const col = document.createElement('div');
+          col.className = 'pair-col';
+          const c = document.createElement('canvas');
+          const lbl = document.createElement('div');
+          lbl.className = 'pair-label';
+          lbl.textContent = label;
+          col.append(c, lbl);
+          row.appendChild(col);
+          slots.push({ canvas: c, lookId, paletteOverride: 'warm', pose: p });
+        }
+        el.appendChild(card);
+      }
+    }
+
+    buildGrid('grid-blocky', 'blocky', null);
+    buildGrid('grid-round', 'round', null);
+    buildShapePairs();
+
+    const cache = new Map();
+    function getSolved(pose, focused) {
+      const key = `${pose.id}:${focused ? '1' : '0'}`;
+      if (!cache.has(key)) {
+        const m = focused
+          ? pose.move
+          : {
+              ...pose.move,
+              focus: null,
+              poses: pose.move.poses.map((ps) => ({ ...ps, focus: null })),
+            };
+        cache.set(key, FigurePlayer.solveMove(FigurePlayer.normalizeMove(m)));
+      }
+      return cache.get(key);
     }
 
     function renderAll() {
-      for (const item of canvases) {
-        const baseMove = item.pose.move;
-        const moveForRender = showFocus ? baseMove : { ...baseMove, focus: null };
-        const solved = showFocus
-          ? solvedMap.get(item.pose.id)
-          : FigurePlayer.solveMove(FigurePlayer.normalizeMove(moveForRender));
-        const view = cameraMode === 'default' ? item.pose.defaultView : cameraMode;
-        const rect = item.canvas.getBoundingClientRect();
-        const w = Math.max(260, Math.round(rect.width || 320));
+      for (const s of slots) {
+        const solved = getSolved(s.pose, showFocus);
+        const pt = solved.poseTimes[Math.min(s.pose.poseIdx, solved.poseTimes.length - 1)];
+        const view = cameraMode === 'default' ? s.pose.defaultView : cameraMode;
+        const rect = s.canvas.getBoundingClientRect();
+        const w = Math.max(180, Math.round(rect.width || 300));
         const h = Math.round(w * 0.75);
-        FigurePlayer.renderFrameToCanvas(item.canvas, solved, {
-          time: 0,
-          look: item.lookId,
+        FigurePlayer.renderFrameToCanvas(s.canvas, solved, {
+          time: pt ? pt.time : 0,
+          look: s.lookId,
+          palette: s.paletteOverride,
           view,
           width: w,
           height: h,
@@ -435,9 +459,9 @@
       }
     }
 
-    function setGroup(buttons, activeId) {
-      for (const id of buttons) {
-        document.getElementById(id).setAttribute('aria-pressed', String(id === activeId));
+    function setGroup(ids, active) {
+      for (const id of ids) {
+        document.getElementById(id).setAttribute('aria-pressed', String(id === active));
       }
     }
 
