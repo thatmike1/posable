@@ -1,0 +1,5944 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "chair",
+    "name": "Chair exercises"
+  },
+  "moves": [
+    {
+      "id": "chair-march",
+      "name": "Seated marching",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.6,
+      "seated": true,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Sit up tall on the edge of the chair.",
+        "Lift one knee, then the other, like marching.",
+        "Swing your arms to the beat."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -118,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -35,
+            0,
+            6
+          ],
+          "armL": [
+            20,
+            0,
+            6
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -118,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "armL": [
+            -35,
+            0,
+            6
+          ],
+          "armR": [
+            20,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-knee-extension",
+      "name": "Seated knee extension",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Sit up tall with your feet flat on the floor.",
+        "Straighten one leg out in front and pull your toes toward you.",
+        "Hold for 2 seconds and lower slowly.",
+        "!If your knee hurts, straighten it only halfway."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            4,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -25,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            4,
+            0,
+            0
+          ],
+          "footR": [
+            -25,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-straight-leg-raise",
+      "name": "Seated straight leg raise",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.1,
+      "seated": true,
+      "view": "floor",
+      "amount": "8 each leg",
+      "steps": [
+        "Stretch one leg straight out in front, heel on the floor.",
+        "Lift the straight leg up a little.",
+        "Hold for 2 seconds and lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -80,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            4,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -100,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            2,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-ankle-pumps",
+      "name": "Seated ankle pumps",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.6,
+      "seated": true,
+      "view": "floor",
+      "amount": "20 times",
+      "steps": [
+        "Stretch your legs out a little, heels on the floor.",
+        "Point your toes away, then pull them back toward you.",
+        "Keep a smooth, steady rhythm. Good for blood flow."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -82,
+            0,
+            6
+          ],
+          "knee": [
+            35,
+            0,
+            0
+          ],
+          "foot": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -82,
+            0,
+            6
+          ],
+          "knee": [
+            35,
+            0,
+            0
+          ],
+          "foot": [
+            35,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-ankle-circles",
+      "name": "Seated ankle circles",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "seated": true,
+      "view": "floor",
+      "amount": "10 each direction",
+      "steps": [
+        "Lift one foot a little off the floor.",
+        "Draw circles with your foot.",
+        "Do 10 in each direction, then switch feet."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -100,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -100,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            28
+          ]
+        },
+        {
+          "legL": [
+            -100,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -28,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -100,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            -28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-heel-raises",
+      "name": "Seated heel raises",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.8,
+      "seated": true,
+      "view": "floor",
+      "amount": "15 times",
+      "steps": [
+        "Feet flat on the floor, knees hip-width apart.",
+        "Lift your heels and stay up on your toes.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            74,
+            0,
+            0
+          ],
+          "foot": [
+            32,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "chair-toe-raises",
+      "name": "Seated toe raises",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.8,
+      "seated": true,
+      "view": "floor",
+      "amount": "15 times",
+      "steps": [
+        "Keep your heels on the floor.",
+        "Lift the front of your feet up.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ],
+          "foot": [
+            -30,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "chair-heel-toe-rock",
+      "name": "Seated heel-toe rock",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.7,
+      "seated": true,
+      "view": "floor",
+      "amount": "15 times",
+      "steps": [
+        "Feet flat on the floor.",
+        "Rise up onto your toes.",
+        "Rock back onto your heels and lift your toes."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            74,
+            0,
+            0
+          ],
+          "foot": [
+            32,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ],
+          "foot": [
+            -30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-heel-taps",
+      "name": "Alternating heel taps",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.5,
+      "seated": true,
+      "view": "floor",
+      "amount": "20 times",
+      "steps": [
+        "Sit up tall.",
+        "Reach one leg forward and tap your heel on the floor.",
+        "Bring it back and switch legs, to the beat."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -82,
+            0,
+            6
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -82,
+            0,
+            6
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            30,
+            0,
+            0
+          ],
+          "footR": [
+            -30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-fast-feet",
+      "name": "Seated fast feet",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.25,
+      "seated": true,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Sit on the edge of the chair.",
+        "Lift and lower your heels quickly, one after the other.",
+        "Like running in place, sitting down."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            74,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            32,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            74,
+            0,
+            0
+          ],
+          "footR": [
+            32,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-knees-open-close",
+      "name": "Seated knee open and close",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "amount": "12 times",
+      "steps": [
+        "Knees together, feet flat on the floor.",
+        "Open your knees out to the sides.",
+        "Slowly bring them back together."
+      ],
+      "poses": [
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            2
+          ]
+        },
+        {
+          "leg": [
+            -88,
+            0,
+            24
+          ],
+          "knee": [
+            86,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "chair-knee-hug",
+      "name": "Seated knee hug",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "amount": "15 seconds each leg",
+      "steps": [
+        "Lift one knee toward your chest.",
+        "Hug it with both arms.",
+        "Keep your back straight, breathe, and switch legs.",
+        "!If your knee hurts, hold under the knee, not over it."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -140,
+            0,
+            -6
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            135,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "hold": 1.5,
+          "elbow": [
+            -95,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "arm": [
+            -5,
+            0,
+            -20
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -140,
+            0,
+            -6
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            135,
+            0,
+            0
+          ],
+          "hold": 1.5,
+          "elbow": [
+            -95,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "arm": [
+            -5,
+            0,
+            -20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-hamstring-stretch",
+      "name": "Seated hamstring stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "floor",
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Move to the edge of the chair.",
+        "Stretch one leg straight out in front, heel on the floor and toes up.",
+        "Keep your back straight and lean forward from your hips.",
+        "!Don't round your back or force the stretch."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -72,
+            0,
+            6
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            6,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            4
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -72,
+            0,
+            6
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            6,
+            0,
+            0
+          ],
+          "footR": [
+            -30,
+            0,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            4
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-figure-four",
+      "name": "Seated figure-4 stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.3,
+      "seated": true,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Rest one ankle on the opposite knee.",
+        "Keep your back straight and lean forward a little.",
+        "Feel the stretch in your buttock. Switch sides.",
+        "!If your knee hurts, lower your leg and skip this one."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -100,
+            55,
+            25
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -100,
+            55,
+            25
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            25,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            -4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -100,
+            55,
+            25
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -100,
+            55,
+            25
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ],
+          "spine": [
+            25,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            -4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-leg-out-side",
+      "name": "Seated side leg tap",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.7,
+      "seated": true,
+      "amount": "10 each side",
+      "steps": [
+        "Sit up tall.",
+        "Move one leg out to the side and tap the floor.",
+        "Bring it back and switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -84,
+            0,
+            34
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -84,
+            0,
+            34
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-knee-drive-twist",
+      "name": "Seated cross knee to elbow",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.8,
+      "seated": true,
+      "amount": "10 each side",
+      "steps": [
+        "Hands behind your head, elbows wide.",
+        "Lift one knee and turn the opposite elbow toward it.",
+        "Come back and switch sides.",
+        "!Keep the movement small and comfortable. Don't pull on your neck."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -120,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ],
+          "spine": [
+            14,
+            28,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -120,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ],
+          "spine": [
+            14,
+            -28,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-jacks",
+      "name": "Seated jumping jacks",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.5,
+      "seated": true,
+      "amount": "30 seconds",
+      "steps": [
+        "Sit on the edge of the chair.",
+        "Open your legs out to the sides and raise your arms up.",
+        "Bring them back together, to the beat."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -84,
+            0,
+            26
+          ],
+          "knee": [
+            70,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            35
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-leg-pedal",
+      "name": "Seated pedaling",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.4,
+      "seated": true,
+      "amount": "20 seconds",
+      "steps": [
+        "Hold the sides of the chair.",
+        "Pedal your legs like you're riding a bike, with small movements.",
+        "Keep your back against the backrest."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -112,
+            0,
+            4
+          ],
+          "legR": [
+            -88,
+            0,
+            4
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ],
+          "kneeR": [
+            50,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "legL": [
+            -95,
+            0,
+            4
+          ],
+          "legR": [
+            -110,
+            0,
+            4
+          ],
+          "kneeL": [
+            50,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-twist",
+      "name": "Seated twist",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "floor",
+      "amount": "15 seconds each side",
+      "steps": [
+        "Cross your arms over your chest, feet flat on the floor.",
+        "Turn your upper body to the side and look behind you.",
+        "Keep your knees facing forward. Switch sides.",
+        "!Turn slowly, and only as far as feels good."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            50,
+            0
+          ],
+          "neck": [
+            0,
+            30,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -50,
+            0
+          ],
+          "neck": [
+            0,
+            -30,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-side-bend",
+      "name": "Seated side bend",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "amount": "15 seconds each side",
+      "steps": [
+        "Sit up tall.",
+        "Raise one arm over your head and lean to the other side.",
+        "Keep your bottom on the chair. Switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            20
+          ],
+          "armL": [
+            -170,
+            0,
+            30
+          ],
+          "elbowL": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -20
+          ],
+          "armR": [
+            -170,
+            0,
+            30
+          ],
+          "elbowR": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-forward-fold",
+      "name": "Seated forward fold",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.4,
+      "seated": true,
+      "amount": "20 seconds",
+      "steps": [
+        "Legs slightly apart.",
+        "Slowly bend forward and let your hands drop toward the floor.",
+        "Breathe, then roll up slowly, one vertebra at a time.",
+        "!If you have back pain, only go down as far as your knees."
+      ],
+      "poses": [
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            12
+          ]
+        },
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            12
+          ],
+          "spine": [
+            58,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "chair-cat-cow",
+      "name": "Seated cat-cow",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.3,
+      "seated": true,
+      "view": "floor",
+      "amount": "8 times",
+      "steps": [
+        "Hands on your knees.",
+        "Cow: arch your back, push your chest out, and look up a little.",
+        "Cat: round your back and drop your chin."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -28,
+            0,
+            -4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            -14,
+            0,
+            0
+          ],
+          "neck": [
+            -18,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            4
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            28,
+            0,
+            0
+          ],
+          "neck": [
+            32,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            0.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-hip-hinge",
+      "name": "Seated hip hinge",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.1,
+      "seated": true,
+      "view": "floor",
+      "amount": "10 times",
+      "steps": [
+        "Cross your arms over your chest.",
+        "Lean forward from your hips with a straight back.",
+        "Come back to sitting up tall."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "spine": [
+            32,
+            0,
+            0
+          ],
+          "neck": [
+            -12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-back-extension",
+      "name": "Seated back extension",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "floor",
+      "amount": "8 times",
+      "steps": [
+        "Hands behind your head, elbows wide.",
+        "Lift your chest and look up a little.",
+        "Come back slowly.",
+        "!Keep it small. Don't force an arch in your lower back."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            90,
+            120
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ],
+          "spine": [
+            -18,
+            0,
+            0
+          ],
+          "neck": [
+            -16,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-torso-circles",
+      "name": "Seated torso circles",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.5,
+      "linear": true,
+      "seated": true,
+      "amount": "5 each direction",
+      "steps": [
+        "Hands on your knees.",
+        "Draw a big circle with your upper body.",
+        "Go slowly, then switch direction."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -4
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            22,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -4
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            4,
+            0,
+            18
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -4
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -4
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            4,
+            0,
+            -18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-windmill",
+      "name": "Seated windmill",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.1,
+      "seated": true,
+      "amount": "8 each side",
+      "steps": [
+        "Legs apart, arms out to the sides.",
+        "Bend down and reach one hand toward the opposite foot.",
+        "Come back up and switch sides.",
+        "!Only go down as far as feels good for your back."
+      ],
+      "poses": [
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            14
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            14
+          ],
+          "spine": [
+            42,
+            30,
+            0
+          ],
+          "armR": [
+            -75,
+            0,
+            -15
+          ],
+          "armL": [
+            -150,
+            0,
+            40
+          ],
+          "neck": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            14
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            14
+          ],
+          "spine": [
+            42,
+            -30,
+            0
+          ],
+          "armL": [
+            -75,
+            0,
+            -15
+          ],
+          "armR": [
+            -150,
+            0,
+            40
+          ],
+          "neck": [
+            15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-lean-back-hold",
+      "name": "Seated lean back",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "floor",
+      "amount": "8 times",
+      "steps": [
+        "Sit on the edge of the chair with your arms crossed.",
+        "Lean back a little with a straight back and a tight belly.",
+        "Hold for 3 seconds and come back.",
+        "!Just a little way back. If your back hurts, skip it."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            -90,
+            0
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "spine": [
+            -24,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "hold": 1.2,
+          "pos": [
+            0,
+            0,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-reach-across",
+      "name": "Seated cross reach",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "amount": "10 each side",
+      "steps": [
+        "Sit up tall.",
+        "Reach one arm across your body, as if grabbing something off a table.",
+        "Turn your body a little and come back."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -40
+          ],
+          "spine": [
+            0,
+            30,
+            0
+          ],
+          "neck": [
+            0,
+            15,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -40
+          ],
+          "spine": [
+            0,
+            -30,
+            0
+          ],
+          "neck": [
+            0,
+            -15,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-neck-tilt",
+      "name": "Seated neck side tilt",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "view": "upper",
+      "amount": "5 each side",
+      "steps": [
+        "Sit up tall, shoulders relaxed.",
+        "Bring your ear toward your shoulder without lifting the shoulder.",
+        "Hold for 3 seconds, come back, and switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            0,
+            -24
+          ],
+          "hold": 1
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            0,
+            24
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-neck-turn",
+      "name": "Seated neck rotation",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "view": "upper",
+      "amount": "5 each side",
+      "steps": [
+        "Keep your chin level with the floor.",
+        "Slowly turn your head to look over your shoulder.",
+        "Come back and turn to the other side."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            60,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            -60,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-chin-tuck",
+      "name": "Seated chin tuck",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "view": "upper",
+      "amount": "10 times",
+      "steps": [
+        "Look straight ahead, back against the backrest.",
+        "Pull your head straight back, like making a double chin.",
+        "Hold for 2 seconds and release. Good for screen time."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            6,
+            0,
+            0
+          ],
+          "neck.pos": [
+            0,
+            0,
+            -0.035
+          ],
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "chair-neck-nod",
+      "name": "Seated neck nod",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "upper",
+      "amount": "8 times",
+      "steps": [
+        "Slowly lower your chin to your chest.",
+        "Look up a little.",
+        "Don't throw your head back."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            38,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "neck": [
+            -22,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-shoulder-shrugs",
+      "name": "Seated shoulder shrugs",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.8,
+      "seated": true,
+      "view": "upper",
+      "amount": "10 times",
+      "steps": [
+        "Arms relaxed at your sides.",
+        "Lift your shoulders up to your ears.",
+        "Hold for a second and let them drop."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.055,
+            0
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "chair-shoulder-rolls",
+      "name": "Seated shoulder rolls",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "seated": true,
+      "view": "upper",
+      "amount": "10 times",
+      "steps": [
+        "Lift your shoulders up to your ears.",
+        "Roll them back and squeeze your shoulder blades together.",
+        "Lower them down. Make a big, slow circle."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.041,
+            -0.028
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.02,
+            -0.04
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            -0.001,
+            -0.028
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            -0.01,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            -0.001,
+            0.028
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.02,
+            0.04
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.041,
+            0.028
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-scapular-squeeze",
+      "name": "Seated scapular squeeze",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "view": "floor",
+      "amount": "10 times",
+      "steps": [
+        "Elbows bent, close to your body.",
+        "Squeeze your shoulder blades together and push your chest out.",
+        "Hold for 3 seconds and release."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            6
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            30,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.035
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-w-squeeze",
+      "name": "Seated W squeeze",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "view": "upper",
+      "amount": "10 times",
+      "steps": [
+        "Elbows at shoulder height, forearms pointing up.",
+        "Pull your elbows down and back, like a W.",
+        "Squeeze your shoulder blades and hold for a second."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            12,
+            90,
+            40
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "chair-chest-opener",
+      "name": "Seated chest opener",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Sit on the edge of the chair.",
+        "Clasp your hands behind your back.",
+        "Push your chest out and pull your hands a little back and down."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            38,
+            0,
+            -14
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ],
+          "spine": [
+            -10,
+            0,
+            0
+          ],
+          "neck": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-upper-back-stretch",
+      "name": "Seated upper back stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "upper",
+      "amount": "20 seconds",
+      "steps": [
+        "Hug yourself, hands on your shoulders.",
+        "Round your upper back and drop your chin.",
+        "Feel the stretch between your shoulder blades."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -80,
+            -90,
+            -25
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "neck": [
+            24,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-cross-body-stretch",
+      "name": "Seated cross-body stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "upper",
+      "amount": "20 seconds each side",
+      "steps": [
+        "Bring one straight arm across your chest.",
+        "Use your other hand to pull it closer, just above the elbow.",
+        "Keep your shoulders down. Switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -48
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            -80,
+            -90,
+            -30
+          ],
+          "elbowR": [
+            -110,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -48
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            -80,
+            -90,
+            -30
+          ],
+          "elbowL": [
+            -110,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-punches",
+      "name": "Seated punches",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.45,
+      "seated": true,
+      "amount": "30 seconds",
+      "steps": [
+        "Sit up tall with your fists by your chin.",
+        "Punch one arm forward and pull it back, alternating arms.",
+        "Turn your body a little with each punch."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            0
+          ],
+          "elbowL": [
+            -4,
+            0,
+            0
+          ],
+          "armR": [
+            -25,
+            0,
+            20
+          ],
+          "elbowR": [
+            -135,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -12,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            0
+          ],
+          "elbowR": [
+            -4,
+            0,
+            0
+          ],
+          "armL": [
+            -25,
+            0,
+            20
+          ],
+          "elbowL": [
+            -135,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-overhead-punches",
+      "name": "Seated overhead punches",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.45,
+      "seated": true,
+      "amount": "30 seconds",
+      "steps": [
+        "Fists by your shoulders.",
+        "Push one arm up and bring it back.",
+        "Alternate arms, to the beat."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -172,
+            0,
+            6
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            -25,
+            0,
+            22
+          ],
+          "elbowR": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -172,
+            0,
+            6
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            -25,
+            0,
+            22
+          ],
+          "elbowL": [
+            -140,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-arm-circles",
+      "name": "Seated arm circles",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.22,
+      "linear": true,
+      "seated": true,
+      "amount": "15 seconds each direction",
+      "steps": [
+        "Stretch your arms out to the sides at shoulder height.",
+        "Draw small circles in the air.",
+        "After 15 seconds, switch direction."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            102
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -12,
+            0,
+            90
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            78
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            12,
+            0,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-overhead-reach",
+      "name": "Seated overhead reach",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "amount": "10 each side",
+      "steps": [
+        "Sit up tall.",
+        "Reach one arm high toward the ceiling.",
+        "Lower it and switch arms."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -172,
+            0,
+            8
+          ],
+          "spine": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -172,
+            0,
+            8
+          ],
+          "spine": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-biceps-curl",
+      "name": "Seated elbow curls",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "amount": "12 times",
+      "steps": [
+        "Arms at your sides.",
+        "Bend your elbows and bring your fists up to your shoulders.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            10
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ],
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "chair-shoulder-press",
+      "name": "Seated shoulder press",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "amount": "10 times",
+      "steps": [
+        "Arms in a W shape, forearms pointing up.",
+        "Push your arms up until they are almost straight.",
+        "Slowly come back to the W."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            20
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-front-raise",
+      "name": "Seated front raise",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "amount": "10 times",
+      "steps": [
+        "Arms straight down.",
+        "Raise them in front of you to shoulder height.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -15,
+            0,
+            6
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            -3,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "chair-lateral-raise",
+      "name": "Seated lateral raise",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1,
+      "seated": true,
+      "amount": "10 times",
+      "steps": [
+        "Arms straight at your sides.",
+        "Raise them out to the sides to shoulder height.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "elbow": [
+            -3,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "chair-rowing",
+      "name": "Seated rowing",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.9,
+      "seated": true,
+      "view": "floor",
+      "amount": "12 times",
+      "steps": [
+        "Reach your arms forward.",
+        "Pull your elbows back, like rowing.",
+        "Squeeze your shoulder blades and come back."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -85,
+            0,
+            0
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            25,
+            0,
+            12
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ],
+          "spine": [
+            -4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-wrist-circles",
+      "name": "Seated wrist circles",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "seated": true,
+      "view": "upper",
+      "amount": "10 each direction",
+      "steps": [
+        "Elbows bent, forearms forward.",
+        "Turn your hands in circles.",
+        "After 10, switch direction."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            -35,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            -30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-wrist-stretch",
+      "name": "Seated wrist flexor stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.2,
+      "seated": true,
+      "view": "upper",
+      "amount": "20 seconds each hand",
+      "steps": [
+        "Stretch one arm straight out in front, palm facing away from you.",
+        "Use your other hand to gently pull your fingers toward you.",
+        "Switch hands. Great after working with a mouse.",
+        "!Gentle stretch only, no pain."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowL": [
+            -3,
+            0,
+            0
+          ],
+          "handL": [
+            -70,
+            0,
+            0
+          ],
+          "armR": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowR": [
+            -3,
+            0,
+            0
+          ],
+          "handR": [
+            -70,
+            0,
+            0
+          ],
+          "armL": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowL": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-hands-to-shoulders",
+      "name": "Seated hands to shoulders",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.7,
+      "seated": true,
+      "amount": "10 times",
+      "steps": [
+        "Fingertips on your shoulders.",
+        "Reach your arms straight up.",
+        "Bring them back to your shoulders and lower."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            30
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            12
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            30
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-breathing-arms",
+      "name": "Seated breathing with arms",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.6,
+      "seated": true,
+      "amount": "5 breaths",
+      "steps": [
+        "Breathe in and raise your arms out to the sides and up.",
+        "Breathe out and lower them slowly.",
+        "Keep a slow, easy pace."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            12
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 0.8
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-reach-up-stretch",
+      "name": "Seated full stretch",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 1.3,
+      "seated": true,
+      "amount": "3 times",
+      "steps": [
+        "Lace your fingers and raise your arms over your head.",
+        "Stretch up as if touching the ceiling.",
+        "Hold for 5 seconds and let go."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -172,
+            0,
+            -6
+          ],
+          "elbow": [
+            -4,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.03,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "chair-knee-lift-arms-up",
+      "name": "Seated knee lift with arm pull",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.7,
+      "seated": true,
+      "amount": "10 each side",
+      "steps": [
+        "Arms up over your head.",
+        "Lift one knee and pull your arms down toward it.",
+        "Come back and switch legs."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            15
+          ]
+        },
+        {
+          "legL": [
+            -120,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            10
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            15
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -120,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            10
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair-star-reach",
+      "name": "Seated diagonal star reach",
+      "category": "chair",
+      "source": "desk-break",
+      "beat": 0.8,
+      "seated": true,
+      "amount": "8 each side",
+      "steps": [
+        "Sit up tall.",
+        "Reach one arm diagonally up and the opposite leg out to the side.",
+        "Come back and switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -84,
+            0,
+            32
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            50
+          ],
+          "spine": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            4
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -84,
+            0,
+            32
+          ],
+          "legR": [
+            -90,
+            0,
+            4
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -150,
+            0,
+            50
+          ],
+          "spine": [
+            0,
+            0,
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

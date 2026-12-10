@@ -1,0 +1,3929 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "funny",
+    "name": "Funny"
+  },
+  "moves": [
+    {
+      "id": "funny-stage-dive",
+      "name": "Stage dive",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "loop": false,
+      "amount": "Once, in your imagination",
+      "steps": [
+        "Spread your arms wide like a rock star.",
+        "Lean back and trust the crowd.",
+        "Land flat on your back. The crowd didn't catch you...",
+        "!Watch only. Don't try this at home."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 0.8
+        },
+        {
+          "hips": [
+            -45,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "lift": 0.3
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "funny-mouse-drop",
+      "name": "Drop the mouse",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "loop": false,
+      "amount": "Once, after a deadline",
+      "steps": [
+        "Slowly raise the mouse in front of everyone.",
+        "Pause for a dramatic moment.",
+        "Open your hand and let the mouse drop.",
+        "Cross your arms and look away. Cool."
+      ],
+      "poses": [
+        {
+          "prop": "handR",
+          "armR": [
+            -30,
+            0,
+            15
+          ],
+          "elbowR": [
+            -60,
+            0,
+            0
+          ]
+        },
+        {
+          "prop": "handR",
+          "armR": [
+            -90,
+            0,
+            12
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "neck": [
+            -8,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "prop": [
+            -0.3,
+            0,
+            0.5
+          ],
+          "armR": [
+            -90,
+            0,
+            12
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "handR": [
+            -30,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "hold": 0.6
+        },
+        {
+          "prop": [
+            -0.3,
+            0,
+            0.5
+          ],
+          "arm": [
+            -20,
+            0,
+            -30
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            -12,
+            35,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "funny-backflip",
+      "name": "Backflip",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.35,
+      "loop": false,
+      "amount": "Once, only in the movies",
+      "steps": [
+        "Crouch down and swing your arms back.",
+        "Jump high and flip backward in the air.",
+        "Land on your feet with your arms up.",
+        "!Watch only. Don't try this at home."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -55,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.1
+          ],
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            70,
+            0
+          ],
+          "leg": [
+            -100,
+            0,
+            0
+          ],
+          "knee": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            -120,
+            0,
+            10
+          ],
+          "lift": 0.5
+        },
+        {
+          "hips": [
+            -180,
+            70,
+            0
+          ],
+          "leg": [
+            -100,
+            0,
+            0
+          ],
+          "knee": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            10
+          ],
+          "lift": 0.6
+        },
+        {
+          "hips": [
+            -270,
+            70,
+            0
+          ],
+          "leg": [
+            -100,
+            0,
+            0
+          ],
+          "knee": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            -120,
+            0,
+            10
+          ],
+          "lift": 0.4
+        },
+        {
+          "hips": [
+            -360,
+            70,
+            0
+          ],
+          "leg": [
+            -40,
+            0,
+            0
+          ],
+          "knee": [
+            60,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            40
+          ],
+          "pos": [
+            0,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "arm": [
+            -160,
+            0,
+            35
+          ],
+          "hold": 1.2,
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-cartwheel",
+      "name": "Cartwheel",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.4,
+      "loop": false,
+      "amount": "Once, to the side",
+      "steps": [
+        "Arms up and legs apart, like a star.",
+        "Flip to the side: hand, hand, foot, foot.",
+        "Land back in the star shape and smile.",
+        "!Watch only. Don't try this at home."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "leg": [
+            0,
+            0,
+            22
+          ],
+          "pos": [
+            0.3,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "leg": [
+            0,
+            0,
+            22
+          ],
+          "hips": [
+            0,
+            0,
+            90
+          ],
+          "pos": [
+            0.15,
+            0,
+            0
+          ],
+          "lift": 0.1
+        },
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "leg": [
+            0,
+            0,
+            22
+          ],
+          "hips": [
+            0,
+            0,
+            180
+          ],
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "leg": [
+            0,
+            0,
+            22
+          ],
+          "hips": [
+            0,
+            0,
+            270
+          ],
+          "pos": [
+            -0.15,
+            0,
+            0
+          ],
+          "lift": 0.1
+        },
+        {
+          "arm": [
+            -150,
+            0,
+            40
+          ],
+          "leg": [
+            0,
+            0,
+            22
+          ],
+          "hips": [
+            0,
+            0,
+            360
+          ],
+          "pos": [
+            -0.3,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "funny-dramatic-faint",
+      "name": "Dramatic faint",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.7,
+      "loop": false,
+      "amount": "Once, when you see the bill",
+      "steps": [
+        "Hand on your forehead, eyes to the sky.",
+        "Let your knees give way slowly.",
+        "Sink gently onto your side. Oscar-worthy!",
+        "!In real life: sit down before you fall."
+      ],
+      "poses": [
+        {},
+        {
+          "armR": [
+            -140,
+            0,
+            -25
+          ],
+          "elbowR": [
+            -120,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "armR": [
+            -140,
+            0,
+            -25
+          ],
+          "elbowR": [
+            -120,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            10
+          ],
+          "leg": [
+            -35,
+            0,
+            0
+          ],
+          "knee": [
+            70,
+            0,
+            0
+          ],
+          "spine": [
+            -5,
+            0,
+            10
+          ],
+          "pos": [
+            0,
+            0,
+            -0.05
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -30,
+            0,
+            0
+          ],
+          "knee": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            20
+          ],
+          "neck": [
+            0,
+            0,
+            -15
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "funny-superhero-landing",
+      "name": "Superhero landing",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.45,
+      "loop": false,
+      "amount": "Once, as you walk into the office",
+      "steps": [
+        "Fly in from above.",
+        "Land on one knee with your fist on the floor.",
+        "One arm behind you, slowly look up.",
+        "!Our knees are not superheroes: imagine it, don't land it."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            10,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -5,
+            0,
+            0
+          ],
+          "lift": 0.25,
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -60,
+            0,
+            30
+          ],
+          "leg": [
+            -30,
+            0,
+            0
+          ],
+          "knee": [
+            40,
+            0,
+            0
+          ],
+          "lift": 0.2,
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "legR": [
+            10,
+            0,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "spine": [
+            60,
+            0,
+            0
+          ],
+          "armL": [
+            -70,
+            0,
+            5
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            40,
+            0,
+            60
+          ],
+          "neck": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-code-works-victory",
+      "name": "Code finally works!",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.4,
+      "amount": "Until the bug comes back",
+      "steps": [
+        "Arms up in a big V.",
+        "Do a little happy jump.",
+        "Sway your body from side to side.",
+        "!Sensitive knees: skip the jump, just use your arms."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -160,
+            0,
+            35
+          ],
+          "spine": [
+            0,
+            0,
+            8
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -160,
+            0,
+            35
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            -20,
+            0,
+            0
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "foot": [
+            30,
+            0,
+            0
+          ],
+          "lift": 0.18
+        },
+        {
+          "arm": [
+            -160,
+            0,
+            35
+          ],
+          "spine": [
+            0,
+            0,
+            -8
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -150,
+            0,
+            50
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "legL": [
+            -50,
+            0,
+            0
+          ],
+          "kneeL": [
+            80,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-facepalm",
+      "name": "Facepalm",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "view": "upper",
+      "amount": "Every time someone sends a file on WhatsApp",
+      "steps": [
+        "Look at what just happened.",
+        "Drop your head into your palm.",
+        "Sigh deeply and slowly shake your head."
+      ],
+      "poses": [
+        {},
+        {
+          "armR": [
+            -50,
+            -50,
+            -10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "neck": [
+            25,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "armR": [
+            -50,
+            -50,
+            -10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "neck": [
+            25,
+            20,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "armR": [
+            -50,
+            -50,
+            -10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "neck": [
+            25,
+            -20,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "funny-slow-motion-run",
+      "name": "Slow-motion running",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "20 seconds, with dramatic music",
+      "steps": [
+        "Swing one arm and the opposite leg very slowly.",
+        "Keep a serious face, like in an action movie.",
+        "Switch sides, as if in slow motion."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -60,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "kneeR": [
+            50,
+            0,
+            0
+          ],
+          "armR": [
+            -70,
+            0,
+            0
+          ],
+          "armL": [
+            40,
+            0,
+            0
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "lift": 0.1,
+          "hips": [
+            0,
+            50,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -60,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "legL": [
+            20,
+            0,
+            0
+          ],
+          "kneeL": [
+            50,
+            0,
+            0
+          ],
+          "armL": [
+            -70,
+            0,
+            0
+          ],
+          "armR": [
+            40,
+            0,
+            0
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "lift": 0.1,
+          "hips": [
+            0,
+            50,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-moonwalk",
+      "name": "Moonwalk",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "loop": false,
+      "amount": "4 steps back",
+      "steps": [
+        "Bend one knee, heel in the air.",
+        "Slide your straight leg back.",
+        "Switch legs. It looks like walking forward, but you move back!"
+      ],
+      "poses": [
+        {
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "kneeL": [
+            45,
+            0,
+            0
+          ],
+          "footL": [
+            35,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0.4,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -15,
+            0,
+            0
+          ],
+          "kneeR": [
+            45,
+            0,
+            0
+          ],
+          "footR": [
+            35,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0.2,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "kneeL": [
+            45,
+            0,
+            0
+          ],
+          "footL": [
+            35,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -15,
+            0,
+            0
+          ],
+          "kneeR": [
+            45,
+            0,
+            0
+          ],
+          "footR": [
+            35,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            -0.2,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "kneeL": [
+            45,
+            0,
+            0
+          ],
+          "footL": [
+            35,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            -0.4,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -150,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "pos": [
+            -0.4,
+            0,
+            0
+          ],
+          "hold": 1,
+          "hips": [
+            0,
+            90,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-chicken-dance",
+      "name": "Chicken dance",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.3,
+      "amount": "4 rounds",
+      "steps": [
+        "Hands under your armpits, like wings.",
+        "Flap 4 times.",
+        "Bend down a little and wiggle your behind.",
+        "!Sensitive knees: just a small bend."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            65
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0,
+            -8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-zombie-walk",
+      "name": "Zombie walk",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.8,
+      "amount": "10 steps, in the morning before coffee",
+      "steps": [
+        "Arms straight out in front, hands limp.",
+        "Tilt your head to the side.",
+        "Take stiff steps without bending your knees. Uuurrrgh..."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -88,
+            0,
+            4
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ],
+          "hand": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            0,
+            0
+          ],
+          "neck": [
+            15,
+            0,
+            22
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -88,
+            0,
+            4
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ],
+          "hand": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            0,
+            0
+          ],
+          "neck": [
+            15,
+            0,
+            -22
+          ],
+          "legR": [
+            -25,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            60,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-t-rex-arms",
+      "name": "T-rex arms",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "10 steps, with a roar",
+      "steps": [
+        "Elbows tucked in, little hands in front.",
+        "Let your hands hang limp.",
+        "Stomp heavily and roar. You can't reach a single shelf."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -25,
+            0,
+            5
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "hand": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -50,
+            0,
+            0
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -25,
+            0,
+            5
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "hand": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -25,
+            0,
+            5
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "hand": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -50,
+            0,
+            0
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -25,
+            0,
+            5
+          ],
+          "elbow": [
+            -110,
+            0,
+            0
+          ],
+          "hand": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-air-guitar",
+      "name": "Air guitar",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.3,
+      "amount": "A 30-second solo",
+      "steps": [
+        "Feet apart, lean back a little.",
+        "Hold the neck of the guitar with one hand.",
+        "Strum up and down with the other hand.",
+        "Nod your head to the beat."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            0,
+            16
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            70
+          ],
+          "elbowL": [
+            -20,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            -25
+          ],
+          "elbowR": [
+            -85,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -20,
+            0
+          ]
+        },
+        {
+          "leg": [
+            0,
+            0,
+            16
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            70
+          ],
+          "elbowL": [
+            -20,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            -20
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -20,
+            0
+          ]
+        },
+        {
+          "leg": [
+            0,
+            0,
+            16
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            70
+          ],
+          "elbowL": [
+            -20,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            -25
+          ],
+          "elbowR": [
+            -85,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -20,
+            0
+          ]
+        },
+        {
+          "leg": [
+            0,
+            0,
+            16
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "armL": [
+            -20,
+            0,
+            70
+          ],
+          "elbowL": [
+            -20,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            -20
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -20,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-sumo-stomp",
+      "name": "Sumo stomp",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "6 stomps",
+      "steps": [
+        "Feet wide, hands on your thighs.",
+        "Lift one leg to the side and lean the other way.",
+        "Stomp hard and switch sides.",
+        "!Sensitive knees: lift your leg low and don't squat deep."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -35,
+            0,
+            40
+          ],
+          "knee": [
+            60,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            0,
+            25
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.06
+          ]
+        },
+        {
+          "legL": [
+            -20,
+            0,
+            65
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            12
+          ],
+          "spine": [
+            10,
+            0,
+            22
+          ],
+          "arm": [
+            -30,
+            0,
+            25
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "hold": 0.3
+        },
+        {
+          "leg": [
+            -35,
+            0,
+            40
+          ],
+          "knee": [
+            60,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            0,
+            25
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.06
+          ]
+        },
+        {
+          "legR": [
+            -20,
+            0,
+            65
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            12
+          ],
+          "spine": [
+            10,
+            0,
+            -22
+          ],
+          "arm": [
+            -30,
+            0,
+            25
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "funny-keyboard-smash",
+      "name": "Frustrated keyboard smash",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.25,
+      "seated": true,
+      "view": "upper",
+      "amount": "5 seconds, then breathe",
+      "steps": [
+        "Sit in front of the computer that isn't working.",
+        "Raise your hands and... hit the air above the keyboard.",
+        "Shake your head in despair.",
+        "!Don't really hit it: your wrists (and your keyboard) will thank you."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -110,
+            0,
+            15
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            12
+          ],
+          "leg": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -50,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -110,
+            0,
+            15
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            -12
+          ],
+          "leg": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -50,
+            0,
+            10
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            4
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-it-compiles-fist-pump",
+      "name": "It compiles!",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.35,
+      "amount": "3 times, out loud",
+      "steps": [
+        "Get your fist ready by your shoulder.",
+        "Shoot your fist up to the sky.",
+        "Pull it down and lift a knee: Yes!"
+      ],
+      "poses": [
+        {
+          "armR": [
+            -30,
+            0,
+            10
+          ],
+          "elbowR": [
+            -120,
+            0,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -175,
+            0,
+            5
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 0.3
+        },
+        {
+          "armR": [
+            10,
+            0,
+            10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "legL": [
+            -70,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "armR": [
+            -175,
+            0,
+            5
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-sneaky-tiptoe",
+      "name": "Sneaky tiptoe",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 quiet steps",
+      "steps": [
+        "Bend down a little, hands like cat paws.",
+        "Lift your knee high and land on your toes.",
+        "Peek to the sides. Nobody noticed."
+      ],
+      "poses": [
+        {
+          "spine": [
+            25,
+            0,
+            0
+          ],
+          "arm": [
+            -60,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            70,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "knee": [
+            15,
+            0,
+            0
+          ],
+          "legL": [
+            -50,
+            0,
+            0
+          ],
+          "kneeL": [
+            80,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            35,
+            0
+          ],
+          "hips": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "spine": [
+            25,
+            0,
+            0
+          ],
+          "arm": [
+            -60,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            70,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "knee": [
+            15,
+            0,
+            0
+          ],
+          "legR": [
+            -50,
+            0,
+            0
+          ],
+          "kneeR": [
+            80,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            -35,
+            0
+          ],
+          "hips": [
+            0,
+            60,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-grand-bow",
+      "name": "Bow to the audience",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.7,
+      "loop": false,
+      "amount": "Once, after the presentation",
+      "steps": [
+        "Sweep one arm open in a big gesture.",
+        "One hand on your belly, the other behind you.",
+        "Bend into a bow and hold. Thank you, thank you!",
+        "!Sensitive back: a small bow is enough."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -120,
+            0,
+            70
+          ],
+          "elbowR": [
+            -10,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "spine": [
+            60,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "armR": [
+            10,
+            0,
+            -40
+          ],
+          "elbowR": [
+            -110,
+            0,
+            0
+          ],
+          "armL": [
+            30,
+            0,
+            50
+          ],
+          "legR": [
+            15,
+            0,
+            0
+          ],
+          "hold": 1.5,
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-whatever-shrug",
+      "name": "Whatever shrug",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "loop": false,
+      "view": "upper",
+      "amount": "Once, it is what it is",
+      "steps": [
+        "Lift your shoulders to your ears.",
+        "Open your hands, palms up.",
+        "Tilt your head: what can I do?"
+      ],
+      "poses": [
+        {},
+        {
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            25
+          ],
+          "elbow": [
+            -90,
+            70,
+            0
+          ],
+          "neck": [
+            0,
+            0,
+            18
+          ],
+          "hold": 1
+        },
+        {
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            25
+          ],
+          "elbow": [
+            -90,
+            70,
+            0
+          ],
+          "neck": [
+            0,
+            0,
+            -18
+          ],
+          "hold": 0.6
+        },
+        {
+          "neck": [
+            -10,
+            40,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "funny-dab",
+      "name": "Dab",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "4 times each side",
+      "steps": [
+        "Stretch one arm straight up on a diagonal.",
+        "Tuck your face into the elbow of your other arm.",
+        "Switch sides quickly."
+      ],
+      "poses": [
+        {},
+        {
+          "armL": [
+            -130,
+            0,
+            55
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            -105,
+            0,
+            -60
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "neck": [
+            48,
+            -10,
+            8
+          ],
+          "hold": 0.6,
+          "spine": [
+            8,
+            0,
+            -6
+          ]
+        },
+        {},
+        {
+          "armR": [
+            -130,
+            0,
+            55
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            -105,
+            0,
+            -60
+          ],
+          "elbowL": [
+            -55,
+            0,
+            0
+          ],
+          "neck": [
+            48,
+            10,
+            -8
+          ],
+          "hold": 0.6,
+          "spine": [
+            8,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-floss",
+      "name": "Floss dance",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.3,
+      "amount": "20 seconds",
+      "steps": [
+        "Swing your straight arms from side to side.",
+        "First in front of your body, then behind.",
+        "Move your hips the opposite way from your arms."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -30,
+            0,
+            40
+          ],
+          "armR": [
+            -30,
+            0,
+            -28
+          ],
+          "hips": [
+            0,
+            0,
+            9
+          ],
+          "spine": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {
+          "armL": [
+            30,
+            0,
+            -28
+          ],
+          "armR": [
+            30,
+            0,
+            40
+          ],
+          "hips": [
+            0,
+            0,
+            -9
+          ],
+          "spine": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "armL": [
+            30,
+            0,
+            40
+          ],
+          "armR": [
+            30,
+            0,
+            -28
+          ],
+          "hips": [
+            0,
+            0,
+            9
+          ],
+          "spine": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {
+          "armL": [
+            -30,
+            0,
+            -28
+          ],
+          "armR": [
+            -30,
+            0,
+            40
+          ],
+          "hips": [
+            0,
+            0,
+            -9
+          ],
+          "spine": [
+            0,
+            0,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-robot-dance",
+      "name": "Robot dance",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.18,
+      "amount": "20 seconds, no smiling",
+      "steps": [
+        "Forearms forward, choppy moves.",
+        "Throw an arm to the side and stop all at once.",
+        "Snap your head to the side. Beep boop."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "armL": [
+            0,
+            0,
+            88
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            10
+          ],
+          "elbowR": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            60,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "armR": [
+            0,
+            0,
+            88
+          ],
+          "elbowR": [
+            -90,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            10
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            -60,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            35,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "funny-big-sneeze",
+      "name": "Giant sneeze",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.4,
+      "loop": false,
+      "view": "upper",
+      "amount": "Once, achoo!",
+      "steps": [
+        "Ah... ah... breathe in and lean back.",
+        "Hand ready by your nose.",
+        "Achoo! Bend forward all at once."
+      ],
+      "poses": [
+        {},
+        {
+          "armR": [
+            -50,
+            -50,
+            -10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "neck": [
+            -30,
+            0,
+            0
+          ],
+          "spine": [
+            -12,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0.04,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "armR": [
+            -50,
+            -50,
+            -10
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "neck": [
+            35,
+            0,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "hold": 0.8
+        },
+        {
+          "neck": [
+            -5,
+            0,
+            10
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "funny-penguin-waddle",
+      "name": "Penguin waddle",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.35,
+      "amount": "10 steps",
+      "steps": [
+        "Arms straight at your sides, palms turned out.",
+        "Stiff legs, small steps.",
+        "Waddle from side to side."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "elbow": [
+            -4,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            50
+          ],
+          "hips": [
+            0,
+            0,
+            7
+          ],
+          "spine": [
+            0,
+            0,
+            -4
+          ],
+          "legR": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "elbow": [
+            -4,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            50
+          ],
+          "hips": [
+            0,
+            0,
+            -7
+          ],
+          "spine": [
+            0,
+            0,
+            4
+          ],
+          "legL": [
+            0,
+            0,
+            -6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-disco-point",
+      "name": "Disco point",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "bpm": 120,
+      "amount": "8 times, to the beat",
+      "steps": [
+        "Point one hand at the ceiling on a diagonal.",
+        "Bring it down across to the opposite hip.",
+        "Move your hips along. Stayin' alive!"
+      ],
+      "poses": [
+        {
+          "armR": [
+            -150,
+            0,
+            30
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            20
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -10
+          ],
+          "kneeL": [
+            25,
+            0,
+            0
+          ],
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            20,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -25,
+            0,
+            -40
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            20
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            10
+          ],
+          "kneeR": [
+            25,
+            0,
+            0
+          ],
+          "legR": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            20,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-surrender-to-bug",
+      "name": "Surrender to the bug",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "loop": false,
+      "amount": "Once, on a Friday",
+      "steps": [
+        "Raise your hands in surrender.",
+        "Hang your head in shame.",
+        "Drop to your knees. The bug won.",
+        "!Sensitive knees: stay standing."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 0.8
+        },
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            25,
+            0,
+            0
+          ],
+          "hold": 0.5
+        },
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            25,
+            0,
+            0
+          ],
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "funny-monkey",
+      "name": "Monkey",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.35,
+      "amount": "10 little hops, ooh-ooh-aah-aah",
+      "steps": [
+        "Knees bent and wide.",
+        "One hand scratches your head, the other your armpit.",
+        "Hop a little and switch hands.",
+        "!Sensitive knees: no hopping."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -30,
+            0,
+            30
+          ],
+          "knee": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            30
+          ],
+          "elbowL": [
+            -120,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            40
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -30,
+            0,
+            30
+          ],
+          "knee": [
+            50,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "armR": [
+            -150,
+            0,
+            30
+          ],
+          "elbowR": [
+            -120,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            40
+          ],
+          "elbowL": [
+            -130,
+            0,
+            0
+          ],
+          "lift": 0.1
+        }
+      ]
+    },
+    {
+      "id": "funny-air-swim",
+      "name": "Swimming on dry land",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "amount": "20 seconds",
+      "steps": [
+        "Do the front crawl in the air, one arm after the other.",
+        "Turn your head to the side to breathe.",
+        "Wait for someone to bring you a towel."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -180,
+            0,
+            10
+          ],
+          "armR": [
+            0,
+            0,
+            10
+          ],
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        },
+        {
+          "armL": [
+            -90,
+            0,
+            10
+          ],
+          "armR": [
+            90,
+            0,
+            10
+          ],
+          "neck": [
+            0,
+            -45,
+            0
+          ],
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        },
+        {
+          "armL": [
+            0,
+            0,
+            10
+          ],
+          "armR": [
+            180,
+            0,
+            10
+          ],
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        },
+        {
+          "armL": [
+            90,
+            0,
+            10
+          ],
+          "armR": [
+            -90,
+            0,
+            10
+          ],
+          "neck": [
+            0,
+            45,
+            0
+          ],
+          "hips": [
+            0,
+            70,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-floor-tantrum",
+      "name": "Floor tantrum",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.25,
+      "view": "floor",
+      "amount": "10 seconds, then get up with dignity",
+      "steps": [
+        "Lie on your back.",
+        "Kick your legs and pound the floor with your hands.",
+        "Shake your head side to side: I don't want to!",
+        "!Sensitive back: kick slowly and softly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "legL": [
+            -60,
+            0,
+            0
+          ],
+          "legR": [
+            -10,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            40
+          ],
+          "armR": [
+            -20,
+            0,
+            40
+          ],
+          "neck": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "legR": [
+            -60,
+            0,
+            0
+          ],
+          "legL": [
+            -10,
+            0,
+            0
+          ],
+          "armR": [
+            -150,
+            0,
+            40
+          ],
+          "armL": [
+            -20,
+            0,
+            40
+          ],
+          "neck": [
+            0,
+            -30,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-sleepy-nod-off",
+      "name": "Falling asleep standing up",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.7,
+      "loop": false,
+      "amount": "Once, after lunch",
+      "steps": [
+        "Yawn and stretch your arms up.",
+        "Your head drops and your body falls asleep.",
+        "Wake up with a start: I'm awake! I'm awake!"
+      ],
+      "poses": [
+        {
+          "arm": [
+            -165,
+            0,
+            25
+          ],
+          "spine": [
+            -10,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "neck": [
+            45,
+            0,
+            10
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "knee": [
+            15,
+            0,
+            0
+          ],
+          "leg": [
+            -8,
+            0,
+            0
+          ],
+          "arm": [
+            -10,
+            0,
+            4
+          ],
+          "hold": 1.5
+        },
+        {
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ],
+          "lift": 0.06
+        },
+        {
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "funny-mosquito-clap",
+      "name": "Mosquito hunt",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.4,
+      "view": "upper",
+      "amount": "Until you catch the mosquito",
+      "steps": [
+        "Follow the mosquito with your eyes.",
+        "Clap hard in front of your face.",
+        "Open slowly and peek... missed it."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            45
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            30,
+            0
+          ],
+          "hold": 0.6
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            -6
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 0.4
+        },
+        {
+          "arm": [
+            -80,
+            0,
+            -6
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ],
+          "neck": [
+            30,
+            0,
+            0
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "funny-flamingo",
+      "name": "Flamingo",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Stand on one leg with the other leg bent behind you.",
+        "Arms back like wings.",
+        "Sway a little and keep a straight face.",
+        "!Stand next to a wall or a chair."
+      ],
+      "poses": [
+        {
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            40,
+            0,
+            40
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -50,
+            4
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            40,
+            0,
+            40
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -50,
+            -4
+          ],
+          "neck": [
+            -10,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-walk-like-egyptian",
+      "name": "Walk like an Egyptian",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "8 steps",
+      "steps": [
+        "One arm forward and up, the other down and back.",
+        "Keep your hands flat.",
+        "Slide your head from side to side."
+      ],
+      "poses": [
+        {
+          "armL": [
+            0,
+            90,
+            80
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            -90,
+            80
+          ],
+          "elbowR": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            70,
+            0
+          ],
+          "neck.pos": [
+            0.035,
+            0,
+            0
+          ],
+          "legL": [
+            -20,
+            0,
+            0
+          ]
+        },
+        {
+          "armR": [
+            0,
+            90,
+            80
+          ],
+          "elbowR": [
+            -90,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            -90,
+            80
+          ],
+          "elbowL": [
+            -90,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            -70,
+            0
+          ],
+          "neck.pos": [
+            -0.035,
+            0,
+            0
+          ],
+          "legR": [
+            -20,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-hot-floor",
+      "name": "The floor is lava",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.18,
+      "amount": "10 seconds",
+      "steps": [
+        "Lift your feet fast, one after the other.",
+        "Flap your arms up high.",
+        "Ow, ow, ow!",
+        "!Sensitive knees: just lift your heels."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -70,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -140,
+            0,
+            40
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "lift": 0.06
+        },
+        {
+          "legR": [
+            -70,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -120,
+            0,
+            60
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "lift": 0.06
+        }
+      ]
+    },
+    {
+      "id": "funny-wet-dog-shake",
+      "name": "Wet dog shake",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.12,
+      "linear": true,
+      "amount": "5 seconds",
+      "steps": [
+        "Bend forward a little.",
+        "Twist your body fast from side to side.",
+        "Let your loose arms fly on their own."
+      ],
+      "poses": [
+        {
+          "spine": [
+            12,
+            40,
+            0
+          ],
+          "hips": [
+            0,
+            -12,
+            0
+          ],
+          "neck": [
+            0,
+            -35,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            30
+          ],
+          "armR": [
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "spine": [
+            12,
+            -40,
+            0
+          ],
+          "hips": [
+            0,
+            12,
+            0
+          ],
+          "neck": [
+            0,
+            35,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            30
+          ],
+          "armL": [
+            0,
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funny-peekaboo",
+      "name": "Peekaboo",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.35,
+      "view": "upper",
+      "amount": "5 times",
+      "steps": [
+        "Hide your face with both hands.",
+        "Wait a moment...",
+        "Open your hands out to the sides: peekaboo!"
+      ],
+      "poses": [
+        {
+          "arm": [
+            -110,
+            0,
+            -25
+          ],
+          "elbow": [
+            -125,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "arm": [
+            -110,
+            0,
+            50
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "funny-muscle-flex",
+      "name": "Bodybuilder flex",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "3 poses",
+      "steps": [
+        "Raise your elbows and flex your arm muscles.",
+        "Gaze at your muscle in admiration.",
+        "Lean forward a little and flex everything. Grrrr."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 0.6
+        },
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            40,
+            0
+          ],
+          "hold": 0.6
+        },
+        {
+          "arm": [
+            -30,
+            0,
+            25
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            0,
+            0
+          ],
+          "knee": [
+            15,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "funny-banana-slip",
+      "name": "Banana peel slip",
+      "category": "funny",
+      "source": "desk-break",
+      "beat": 0.4,
+      "loop": false,
+      "amount": "Once, whoops!",
+      "steps": [
+        "Walk with confidence.",
+        "One leg flies forward, arms to the sky.",
+        "Land on your back. Ouch.",
+        "!Watch only. Don't try this at home."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -20,
+            0,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            6
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            0
+          ],
+          "arm": [
+            -150,
+            0,
+            60
+          ],
+          "spine": [
+            -20,
+            0,
+            0
+          ],
+          "neck": [
+            -20,
+            0,
+            0
+          ],
+          "lift": 0.35
+        },
+        {
+          "hips": [
+            -60,
+            0,
+            0
+          ],
+          "leg": [
+            -80,
+            0,
+            0
+          ],
+          "arm": [
+            -140,
+            0,
+            70
+          ],
+          "lift": 0.5
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -30,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            70
+          ],
+          "hold": 1.5
+        }
+      ]
+    }
+  ]
+}

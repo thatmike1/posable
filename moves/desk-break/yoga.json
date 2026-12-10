@@ -1,0 +1,4445 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "yoga",
+    "name": "Yoga"
+  },
+  "moves": [
+    {
+      "id": "mountain-pose-breath",
+      "name": "Mountain pose with breath",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "6 breaths",
+      "steps": [
+        "Stand tall with your feet hip-width apart.",
+        "Breathe in and raise your arms out to the sides and up.",
+        "Breathe out and slowly lower them back down."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "hold": 1
+        },
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upward-salute-gentle",
+      "name": "Gentle upward salute",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "5 times",
+      "steps": [
+        "Stand in mountain pose.",
+        "Raise your arms up and lengthen your back.",
+        "Look up a little, without forcing a backbend.",
+        "!If your lower back feels pressure, stay upright."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "standing-crescent-side-bend",
+      "name": "Standing crescent side bend",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "4 each side",
+      "steps": [
+        "Raise your arms up and press your palms together.",
+        "Slowly lean to one side, like a crescent moon.",
+        "Come back to center and lean to the other side."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -172,
+            0,
+            2
+          ]
+        },
+        {
+          "arm": [
+            -172,
+            0,
+            2
+          ],
+          "spine": [
+            0,
+            0,
+            24
+          ],
+          "hold": 1.5
+        },
+        {
+          "arm": [
+            -172,
+            0,
+            2
+          ]
+        },
+        {
+          "arm": [
+            -172,
+            0,
+            2
+          ],
+          "spine": [
+            0,
+            0,
+            -24
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair-pose-gentle",
+      "name": "Gentle chair pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "5 breaths",
+      "steps": [
+        "Bring your feet together and bend your knees as if sitting down.",
+        "Push your hips back and keep your knees behind your toes.",
+        "Raise your arms and breathe.",
+        "!Bend only a little if your knees are sensitive."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "arm": [
+            -150,
+            0,
+            8
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "chair-pose-prayer-twist",
+      "name": "Chair pose prayer twist",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "3 each side",
+      "steps": [
+        "Sink into a gentle chair pose with your palms together in front of your chest.",
+        "Turn your chest to one side.",
+        "Come back to center and turn to the other side.",
+        "!Keep your knees pointing straight ahead. Twist only from the chest."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            35,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            -35,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "warrior-1-gentle",
+      "name": "Warrior 1",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "5 breaths each side",
+      "steps": [
+        "Take a big step forward and keep your back leg straight.",
+        "Bend your front knee over your ankle.",
+        "Raise your arms and look ahead.",
+        "!If your knee hurts, take a shorter step and bend less."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            50,
+            0,
+            0
+          ],
+          "footL": [
+            -5,
+            0,
+            0
+          ],
+          "legR": [
+            22,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "footR": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "hold": 3
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            -45,
+            0,
+            0
+          ],
+          "kneeR": [
+            50,
+            0,
+            0
+          ],
+          "footR": [
+            -5,
+            0,
+            0
+          ],
+          "legL": [
+            22,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "warrior-2",
+      "name": "Warrior 2",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "5 breaths each side",
+      "steps": [
+        "Stand with your feet wide and turn your front foot out to the side.",
+        "Bend your front knee over your ankle.",
+        "Stretch your arms out to the sides and look out over your front hand.",
+        "!Keep your knee over your ankle, not dropping inward."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            90,
+            30
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legL": [
+            0,
+            90,
+            45
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "neck": [
+            0,
+            60,
+            0
+          ],
+          "hold": 3
+        },
+        {
+          "leg": [
+            0,
+            90,
+            30
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legR": [
+            0,
+            90,
+            45
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "neck": [
+            0,
+            -60,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "reverse-warrior-gentle",
+      "name": "Reverse warrior",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "3 each side",
+      "steps": [
+        "Start in warrior 2.",
+        "Sweep your front arm up and back in an arc.",
+        "Slide your back hand down your back leg.",
+        "Breathe, then return to warrior 2."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            90,
+            45
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "neck": [
+            0,
+            60,
+            0
+          ]
+        },
+        {
+          "legL": [
+            0,
+            90,
+            45
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            20
+          ],
+          "armL": [
+            0,
+            0,
+            160
+          ],
+          "armR": [
+            0,
+            0,
+            15
+          ],
+          "neck": [
+            0,
+            20,
+            0
+          ],
+          "hold": 2
+        },
+        {
+          "legR": [
+            0,
+            90,
+            45
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "neck": [
+            0,
+            -60,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            90,
+            45
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -20
+          ],
+          "armR": [
+            0,
+            0,
+            160
+          ],
+          "armL": [
+            0,
+            0,
+            15
+          ],
+          "neck": [
+            0,
+            -20,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "extended-side-angle-gentle",
+      "name": "Gentle extended side angle",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "amount": "3 breaths each side",
+      "steps": [
+        "From warrior 2, rest your forearm on your front thigh.",
+        "Reach your other arm on a diagonal over your ear.",
+        "Make one long line from your back foot to your fingertips."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            90,
+            45
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legL": [
+            0,
+            90,
+            45
+          ],
+          "kneeL": [
+            75,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -55
+          ],
+          "armL": [
+            0,
+            0,
+            35
+          ],
+          "elbowL": [
+            -60,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            172
+          ],
+          "hold": 2.5
+        },
+        {
+          "legR": [
+            0,
+            90,
+            45
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legR": [
+            0,
+            90,
+            45
+          ],
+          "kneeR": [
+            75,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            55
+          ],
+          "armR": [
+            0,
+            0,
+            35
+          ],
+          "elbowR": [
+            -60,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            172
+          ],
+          "hold": 2.5
+        }
+      ]
+    },
+    {
+      "id": "triangle-pose",
+      "name": "Triangle pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "3 breaths each side",
+      "steps": [
+        "Stand with your legs wide and straight, front foot turned out to the side.",
+        "Lean over your front leg and rest your hand on your shin.",
+        "Reach your other arm up to the sky.",
+        "!Keep your hand on your shin, not your knee. You don't need to reach the floor."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            90,
+            30
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legL": [
+            0,
+            90,
+            30
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -65
+          ],
+          "armL": [
+            0,
+            0,
+            62
+          ],
+          "armR": [
+            0,
+            0,
+            115
+          ],
+          "hold": 2.5,
+          "elbowL": [
+            0,
+            0,
+            0
+          ],
+          "elbowR": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            0,
+            90,
+            30
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "legR": [
+            0,
+            90,
+            30
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            65
+          ],
+          "armR": [
+            0,
+            0,
+            62
+          ],
+          "armL": [
+            0,
+            0,
+            115
+          ],
+          "hold": 2.5,
+          "elbowR": [
+            0,
+            0,
+            0
+          ],
+          "elbowL": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warrior-3-gentle",
+      "name": "Gentle warrior 3",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "3 each leg",
+      "steps": [
+        "Stand on one leg with a soft knee.",
+        "Tip your body forward and lift your other leg behind you.",
+        "Reach your arms forward, making one line from your hands to your heel.",
+        "!You can hold a wall or a chair for balance."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            60,
+            0,
+            0
+          ],
+          "legR": [
+            55,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 2
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            60,
+            0,
+            0
+          ],
+          "legL": [
+            55,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "pyramid-pose-soft",
+      "name": "Soft pyramid pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "3 breaths each side",
+      "steps": [
+        "Step one leg forward and one leg back, a medium step apart.",
+        "Fold over your front leg with a long back.",
+        "Bring your hands down to your shin and keep your knees soft.",
+        "!Don't lock your front knee."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            17,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            10,
+            0,
+            0
+          ],
+          "spine": [
+            65,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -65,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2.5
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            -25,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "footR": [
+            17,
+            0,
+            0
+          ],
+          "legL": [
+            20,
+            0,
+            0
+          ],
+          "footL": [
+            10,
+            0,
+            0
+          ],
+          "spine": [
+            65,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -65,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2.5
+        }
+      ]
+    },
+    {
+      "id": "goddess-pose-gentle",
+      "name": "Gentle goddess pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "5 times",
+      "steps": [
+        "Stand with your feet wide and toes turned out a little.",
+        "Bend your knees slightly and hold your arms in a W shape.",
+        "Slowly rise up and sink down.",
+        "!Keep your knees in line with your toes and bend only a little."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            90,
+            22
+          ],
+          "foot": [
+            0,
+            -45,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            0,
+            90,
+            40
+          ],
+          "knee": [
+            42,
+            0,
+            0
+          ],
+          "foot": [
+            0,
+            -45,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "tree-pose-hands-heart",
+      "name": "Tree pose, hands at heart",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Stand on one leg.",
+        "Place your other foot on your shin, not on your knee.",
+        "Press your palms together in front of your chest and look at one fixed spot."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            30
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "hold": 3
+        },
+        {},
+        {
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            30
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "yoga-tree-kickstand",
+      "name": "Kickstand tree pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Rest one heel against your other ankle, with your toes on the floor.",
+        "Turn your knee out to the side.",
+        "Raise your arms up like branches."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            90,
+            15
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            20
+          ],
+          "hold": 3
+        },
+        {},
+        {
+          "legR": [
+            0,
+            90,
+            15
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            20
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "standing-forward-fold-soft",
+      "name": "Soft standing forward fold",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "amount": "5 breaths",
+      "steps": [
+        "Bend your knees slightly.",
+        "Fold forward from your hips and let your head and arms hang.",
+        "Roll up slowly, one vertebra at a time.",
+        "!Bent knees protect your lower back."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "foot": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            80,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "sun-salutation-standing",
+      "name": "Sun salutation, standing part",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "4 rounds",
+      "steps": [
+        "Breathe in: arms up.",
+        "Breathe out: fold forward with soft knees.",
+        "Breathe in: lift halfway with a long back. Breathe out: fold again.",
+        "!Keep your knees bent the whole time if your back is sensitive."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "foot": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            80,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "foot": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            45,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "foot": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            80,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun-salutation-floor",
+      "name": "Sun salutation, floor part",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.8,
+      "view": "floor",
+      "amount": "3 rounds",
+      "steps": [
+        "From plank, lower your knees to the floor.",
+        "Lower down to your belly and lift into a baby cobra.",
+        "Push back into child's pose, then into downward dog.",
+        "!You can skip the plank and start on your knees."
+      ],
+      "poses": [
+        {
+          "hips": [
+            62,
+            0,
+            35
+          ],
+          "arm": [
+            -62,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            52,
+            0,
+            50
+          ],
+          "arm": [
+            -52,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -30,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "hold": 0.6,
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        },
+        {
+          "hips": [
+            60,
+            0,
+            50
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -120,
+            0,
+            0
+          ],
+          "knee": [
+            160,
+            0,
+            0
+          ],
+          "arm": [
+            -160,
+            0,
+            5
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "hold": 0.6,
+          "pos": [
+            0.24,
+            0,
+            -0.2
+          ]
+        },
+        {
+          "hips": [
+            129,
+            45,
+            0
+          ],
+          "leg": [
+            -99,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "table-to-downward-dog",
+      "name": "Downward dog from table",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "5 breaths",
+      "steps": [
+        "Start on your hands and knees.",
+        "Lift your hips up and back into an upside-down V.",
+        "Keep your knees soft. Your heels don't have to touch the floor.",
+        "!If your wrists hurt, rest in child's pose."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            50
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        },
+        {
+          "hips": [
+            129,
+            45,
+            0
+          ],
+          "leg": [
+            -99,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "downward-dog-pedal",
+      "name": "Pedaling downward dog",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "8 each leg",
+      "steps": [
+        "Start in downward dog.",
+        "Bend one knee and lower your other heel.",
+        "Switch legs slowly, like walking in place."
+      ],
+      "poses": [
+        {
+          "hips": [
+            129,
+            45,
+            0
+          ],
+          "leg": [
+            -99,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "kneeL": [
+            45,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "legL": [
+            -120,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            129,
+            45,
+            0
+          ],
+          "leg": [
+            -99,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "kneeR": [
+            45,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "legR": [
+            -120,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plank-on-knees",
+      "name": "Plank on knees",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Place your hands under your shoulders and your knees on the floor.",
+        "Make a straight line from your head to your knees.",
+        "Draw your belly in and breathe.",
+        "!Put a cushion under your knees."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            50
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        },
+        {
+          "hips": [
+            52,
+            0,
+            50
+          ],
+          "arm": [
+            -52,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "plank-full",
+      "name": "Plank",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Place your hands under your shoulders and stretch your legs straight back.",
+        "Make one straight line from your head to your heels.",
+        "Don't let your hips sag or pop up.",
+        "!Wrists hurt? Do it on your forearms or your knees."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            50
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        },
+        {
+          "hips": [
+            62,
+            0,
+            35
+          ],
+          "arm": [
+            -62,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "plank-to-down-dog-flow",
+      "name": "Plank to downward dog flow",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "6 times",
+      "steps": [
+        "Start in plank.",
+        "Breathe out and push your hips up into downward dog.",
+        "Breathe in and come back to plank."
+      ],
+      "poses": [
+        {
+          "hips": [
+            62,
+            0,
+            35
+          ],
+          "arm": [
+            -62,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            129,
+            45,
+            0
+          ],
+          "leg": [
+            -99,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "baby-cobra",
+      "name": "Baby cobra",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "6 times",
+      "steps": [
+        "Lie on your belly with your hands next to your chest.",
+        "Lift only your chest and keep your elbows close to your body.",
+        "Keep your shoulders away from your ears.",
+        "!Lift only a little, with no pressure in your lower back."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -25,
+            0,
+            15
+          ],
+          "elbow": [
+            -155,
+            0,
+            0
+          ],
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -30,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "hold": 1.5,
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cobra-to-child-flow",
+      "name": "Cobra to child flow",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.8,
+      "view": "floor",
+      "amount": "5 times",
+      "steps": [
+        "Baby cobra: lift your chest a little.",
+        "Push back into child's pose.",
+        "Breathe, then slowly come back down to your belly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -30,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            10
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        },
+        {
+          "hips": [
+            60,
+            0,
+            50
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -120,
+            0,
+            0
+          ],
+          "knee": [
+            160,
+            0,
+            0
+          ],
+          "arm": [
+            -160,
+            0,
+            5
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0.24,
+            0,
+            -0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locust-gentle",
+      "name": "Gentle locust",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "6 times",
+      "steps": [
+        "Lie on your belly with your arms along your body.",
+        "Lift your chest and legs a little at the same time.",
+        "Look at the floor, hold for two seconds, and lower down.",
+        "!Lifting just an inch or two is enough."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            10,
+            0,
+            8
+          ],
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            20
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            30,
+            0,
+            8
+          ],
+          "spine": [
+            -14,
+            0,
+            0
+          ],
+          "leg": [
+            12,
+            0,
+            0
+          ],
+          "hold": 1.2,
+          "pos": [
+            0.03,
+            0,
+            -0.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-child-pose",
+      "name": "Child's pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Kneel and sit back on your heels.",
+        "Lower your forehead to the floor and reach your arms forward.",
+        "Breathe into your back.",
+        "!Put a cushion between your bottom and your heels if your knees hurt."
+      ],
+      "poses": [
+        {
+          "hips": [
+            70,
+            0,
+            50
+          ],
+          "leg": [
+            -55,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -95,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        },
+        {
+          "hips": [
+            60,
+            0,
+            50
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -120,
+            0,
+            0
+          ],
+          "knee": [
+            160,
+            0,
+            0
+          ],
+          "arm": [
+            -160,
+            0,
+            5
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "hold": 4,
+          "pos": [
+            0.24,
+            0,
+            -0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-cat-cow",
+      "name": "Cat-cow",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "8 times",
+      "steps": [
+        "Get on your hands and knees.",
+        "Breathe out: round your back up and tuck your chin to your chest.",
+        "Breathe in: let your belly drop and look up a little."
+      ],
+      "poses": [
+        {
+          "hips": [
+            55,
+            0,
+            50
+          ],
+          "leg": [
+            -55,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -100,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "neck": [
+            30,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        },
+        {
+          "hips": [
+            70,
+            0,
+            50
+          ],
+          "leg": [
+            -55,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -95,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "pos": [
+            0.08,
+            0,
+            -0.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low-lunge-kneeling",
+      "name": "Kneeling low lunge",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "5 breaths each side",
+      "steps": [
+        "Step one leg forward and rest your back knee on the floor.",
+        "Press your hips forward a little.",
+        "Raise your arms.",
+        "!Put a cushion under your back knee."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "legL": [
+            -75,
+            0,
+            0
+          ],
+          "kneeL": [
+            75,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            0
+          ],
+          "legR": [
+            25,
+            0,
+            0
+          ],
+          "kneeR": [
+            65,
+            0,
+            0
+          ],
+          "footR": [
+            40,
+            0,
+            0
+          ],
+          "hold": 3
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "legR": [
+            -75,
+            0,
+            0
+          ],
+          "kneeR": [
+            75,
+            0,
+            0
+          ],
+          "footR": [
+            0,
+            0,
+            0
+          ],
+          "legL": [
+            25,
+            0,
+            0
+          ],
+          "kneeL": [
+            65,
+            0,
+            0
+          ],
+          "footL": [
+            40,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "gate-pose-kneeling",
+      "name": "Gate pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "amount": "3 each side",
+      "steps": [
+        "Kneel upright on your knees.",
+        "Stretch one leg out to the side.",
+        "Lean toward it and arc your other arm over your head.",
+        "!Put a cushion under your knee."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "footR": [
+            40,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            60
+          ],
+          "spine": [
+            0,
+            0,
+            -25
+          ],
+          "armL": [
+            0,
+            0,
+            30
+          ],
+          "armR": [
+            0,
+            0,
+            150
+          ],
+          "hold": 2
+        },
+        {
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "footL": [
+            40,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            60
+          ],
+          "spine": [
+            0,
+            0,
+            25
+          ],
+          "armR": [
+            0,
+            0,
+            30
+          ],
+          "armL": [
+            0,
+            0,
+            150
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "reclined-pigeon",
+      "name": "Reclined pigeon",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "30 seconds each side",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Cross one ankle over your other knee.",
+        "Draw your legs toward your chest until you feel a stretch in your buttock.",
+        "!A gentle version of pigeon pose, with no pressure on your knees."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -90,
+            40,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -120,
+            40,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "legL": [
+            -100,
+            0,
+            0
+          ],
+          "kneeL": [
+            95,
+            0,
+            0
+          ],
+          "arm": [
+            -70,
+            0,
+            0
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "bridge-pose-hold",
+      "name": "Bridge pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "5 times",
+      "steps": [
+        "Lie on your back with your feet flat on the floor.",
+        "Slowly lift your hips.",
+        "Hold for 3 breaths, then roll down one vertebra at a time.",
+        "!Lift your hips only to a straight line, no higher."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            -50
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "hips": [
+            -118,
+            0,
+            -50
+          ],
+          "leg": [
+            25,
+            0,
+            0
+          ],
+          "knee": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            40,
+            0,
+            6
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "yoga-happy-baby",
+      "name": "Happy baby",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Lie on your back.",
+        "Bring your knees up beside your belly with the soles of your feet facing the ceiling.",
+        "Hold your feet and rock gently."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -130,
+            0,
+            40
+          ],
+          "knee": [
+            50,
+            0,
+            0
+          ],
+          "arm": [
+            -100,
+            0,
+            25
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "hips": [
+            -90,
+            12,
+            40
+          ],
+          "leg": [
+            -130,
+            0,
+            40
+          ],
+          "knee": [
+            50,
+            0,
+            0
+          ],
+          "arm": [
+            -100,
+            0,
+            25
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            -12,
+            40
+          ],
+          "leg": [
+            -130,
+            0,
+            40
+          ],
+          "knee": [
+            50,
+            0,
+            0
+          ],
+          "arm": [
+            -100,
+            0,
+            25
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supine-knee-twist",
+      "name": "Supine knee twist",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "30 seconds each side",
+      "steps": [
+        "Lie on your back with your arms out to the sides.",
+        "Let your bent knees drop to one side.",
+        "Look the other way and keep your shoulders on the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            -60,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            60,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "neck": [
+            0,
+            30,
+            0
+          ],
+          "hold": 3
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            60,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -60,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "neck": [
+            0,
+            -30,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "legs-up-pose",
+      "name": "Legs up pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "1 minute",
+      "steps": [
+        "Lie on your back.",
+        "Raise your legs toward the ceiling with soft knees.",
+        "You can rest your legs against a wall.",
+        "Breathe and relax."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            -50
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            -50
+          ],
+          "leg": [
+            -88,
+            0,
+            0
+          ],
+          "knee": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "hold": 4
+        }
+      ]
+    },
+    {
+      "id": "reclined-butterfly",
+      "name": "Reclined butterfly",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "1 minute",
+      "steps": [
+        "Lie on your back.",
+        "Press the soles of your feet together and let your knees fall open.",
+        "Rest your arms loosely by your sides and breathe.",
+        "!Put a cushion under each knee if the stretch is too much."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            40
+          ],
+          "leg": [
+            -45,
+            80,
+            50
+          ],
+          "knee": [
+            110,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            25
+          ],
+          "hold": 4
+        }
+      ]
+    },
+    {
+      "id": "savasana-rest",
+      "name": "Savasana",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 3,
+      "view": "floor",
+      "amount": "2 minutes",
+      "steps": [
+        "Lie on your back with your arms and legs slightly apart.",
+        "Close your eyes.",
+        "Breathe slowly and relax your whole body."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "leg": [
+            0,
+            0,
+            8
+          ],
+          "foot": [
+            30,
+            0,
+            0
+          ],
+          "pos": [
+            0.16,
+            0,
+            -0.13
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "leg": [
+            0,
+            0,
+            8
+          ],
+          "foot": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            -3,
+            0,
+            0
+          ],
+          "hold": 1,
+          "pos": [
+            0.16,
+            0,
+            -0.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-seated-fold-soft",
+      "name": "Soft seated forward fold",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Sit with your legs out in front and your knees slightly bent.",
+        "Lengthen your back and fold forward from your hips.",
+        "Rest your hands on your shins without pulling.",
+        "!Don't force your back to round. Bent knees are better."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -105,
+            0,
+            0
+          ],
+          "knee": [
+            35,
+            0,
+            0
+          ],
+          "arm": [
+            -150,
+            0,
+            8
+          ]
+        },
+        {
+          "leg": [
+            -105,
+            0,
+            0
+          ],
+          "knee": [
+            35,
+            0,
+            0
+          ],
+          "spine": [
+            36,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            0
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "head-to-knee-soft",
+      "name": "Soft head to knee",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "20 seconds each side",
+      "steps": [
+        "Keep one leg straight and place your other foot against your inner thigh.",
+        "Turn slightly toward the straight leg.",
+        "Fold forward with a long back."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -90,
+            0,
+            0
+          ],
+          "legR": [
+            -60,
+            60,
+            50
+          ],
+          "kneeR": [
+            120,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -90,
+            0,
+            0
+          ],
+          "legR": [
+            -60,
+            60,
+            50
+          ],
+          "kneeR": [
+            120,
+            0,
+            0
+          ],
+          "spine": [
+            36,
+            15,
+            0
+          ],
+          "arm": [
+            -65,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 3
+        },
+        {
+          "legR": [
+            -90,
+            0,
+            0
+          ],
+          "legL": [
+            -60,
+            60,
+            50
+          ],
+          "kneeL": [
+            120,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -90,
+            0,
+            0
+          ],
+          "legL": [
+            -60,
+            60,
+            50
+          ],
+          "kneeL": [
+            120,
+            0,
+            0
+          ],
+          "spine": [
+            36,
+            -15,
+            0
+          ],
+          "arm": [
+            -65,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "butterfly-seated-lean",
+      "name": "Seated butterfly",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Press the soles of your feet together and let your knees open to the sides.",
+        "Sit tall with your hands on your ankles.",
+        "Lean forward a little with a straight back."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -50,
+            75,
+            50
+          ],
+          "knee": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -30,
+            0,
+            -10
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -50,
+            75,
+            50
+          ],
+          "knee": [
+            125,
+            0,
+            0
+          ],
+          "spine": [
+            28,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            -10
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "wide-leg-seated-fold",
+      "name": "Wide-leg seated fold",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Sit with your legs spread wide to the sides.",
+        "Place your hands on the floor in front of you.",
+        "Walk your hands forward a little with a long back.",
+        "!Bend your knees slightly if you feel a pull behind them."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -90,
+            0,
+            40
+          ],
+          "arm": [
+            -20,
+            0,
+            8
+          ],
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -90,
+            0,
+            40
+          ],
+          "spine": [
+            35,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            -60,
+            0,
+            10
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "hold": 3,
+          "hips": [
+            0,
+            40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy-seat-breath-arms",
+      "name": "Easy seat with arm breath",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "6 breaths",
+      "steps": [
+        "Sit cross-legged with a tall back.",
+        "Breathe in: raise your arms up.",
+        "Breathe out: lower your hands to your knees."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -8
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            138
+          ],
+          "hold": 1
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seated-side-bend-cross",
+      "name": "Seated side bend",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "4 each side",
+      "steps": [
+        "Sit cross-legged.",
+        "Raise one arm up and over your head toward the other side.",
+        "Rest your other hand on the floor for support."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            30
+          ],
+          "armL": [
+            0,
+            0,
+            160
+          ],
+          "armR": [
+            0,
+            0,
+            25
+          ],
+          "hold": 2
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -30
+          ],
+          "armR": [
+            0,
+            0,
+            160
+          ],
+          "armL": [
+            0,
+            0,
+            25
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "seated-twist-easy",
+      "name": "Easy seated twist",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "3 each side",
+      "steps": [
+        "Sit cross-legged with a long back.",
+        "Put your right hand on your left knee and your left hand behind you.",
+        "Breathe out as you twist, looking over your shoulder.",
+        "Switch sides."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            45,
+            0
+          ],
+          "neck": [
+            0,
+            25,
+            0
+          ],
+          "armR": [
+            -50,
+            0,
+            -35
+          ],
+          "elbowR": [
+            -30,
+            0,
+            0
+          ],
+          "armL": [
+            45,
+            0,
+            18
+          ],
+          "elbowL": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -80,
+            60,
+            30
+          ],
+          "knee": [
+            145,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -45,
+            0
+          ],
+          "neck": [
+            0,
+            -25,
+            0
+          ],
+          "armL": [
+            -50,
+            0,
+            -35
+          ],
+          "elbowL": [
+            -30,
+            0,
+            0
+          ],
+          "armR": [
+            45,
+            0,
+            18
+          ],
+          "elbowR": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "yoga-easy-boat",
+      "name": "Easy boat pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "15 seconds",
+      "steps": [
+        "Sit with your knees bent.",
+        "Lean back a little and lift your feet.",
+        "Reach your arms forward and keep your back straight.",
+        "!You can keep your toes on the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -30,
+            0,
+            0
+          ],
+          "leg": [
+            -110,
+            0,
+            0
+          ],
+          "knee": [
+            80,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            -12
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -35,
+            0,
+            0
+          ],
+          "leg": [
+            -100,
+            0,
+            0
+          ],
+          "knee": [
+            45,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "staff-pose-yoga",
+      "name": "Staff pose",
+      "category": "yoga",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "5 breaths",
+      "steps": [
+        "Sit with your legs straight out in front.",
+        "Place your hands by your hips and press down lightly.",
+        "Sit tall and pull your toes toward you."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "arm": [
+            5,
+            0,
+            12
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "hold": 3
+        }
+      ]
+    }
+  ]
+}

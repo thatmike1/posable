@@ -1,0 +1,2075 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "neck-shoulders-arms",
+    "name": "Neck, shoulders & arms"
+  },
+  "moves": [
+    {
+      "id": "neck-side-tilt",
+      "name": "Neck side tilt",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "head",
+      "amount": "5 each side",
+      "steps": [
+        "Relax your shoulders and let them drop.",
+        "Bring your ear toward your shoulder. Don't lift the shoulder.",
+        "Hold 3 seconds, come back to center, and switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            0,
+            0,
+            -24
+          ],
+          "hold": 1
+        },
+        {},
+        {
+          "neck": [
+            0,
+            0,
+            24
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "neck-rotation",
+      "name": "Neck rotation",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "head",
+      "amount": "5 each side",
+      "steps": [
+        "Keep your back straight and your chin level with the floor.",
+        "Slowly turn your head to look over your shoulder.",
+        "Come back to center and turn to the other side."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            0,
+            60,
+            0
+          ],
+          "hold": 1
+        },
+        {},
+        {
+          "neck": [
+            0,
+            -60,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "chin-tuck",
+      "name": "Chin tuck",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "head",
+      "amount": "10 reps",
+      "steps": [
+        "Look straight ahead.",
+        "Pull your head straight back, like making a double chin.",
+        "Hold 2 seconds and release."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            6,
+            0,
+            0
+          ],
+          "neck.pos": [
+            0,
+            0,
+            -0.035
+          ],
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "neck-nod",
+      "name": "Neck flexion and extension",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "head",
+      "amount": "8 reps",
+      "steps": [
+        "Slowly lower your chin to your chest.",
+        "Come back up and look slightly upward.",
+        "Don't throw your head back."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            38,
+            0,
+            0
+          ]
+        },
+        {},
+        {
+          "neck": [
+            -25,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neck-half-circle",
+      "name": "Neck half circles",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.1,
+      "view": "head",
+      "amount": "6 reps",
+      "steps": [
+        "Tilt your ear toward your shoulder.",
+        "Roll your chin down across your chest to the other shoulder.",
+        "Only a half circle in front, never behind."
+      ],
+      "poses": [
+        {
+          "neck": [
+            0,
+            0,
+            24
+          ]
+        },
+        {
+          "neck": [
+            34,
+            0,
+            0
+          ]
+        },
+        {
+          "neck": [
+            0,
+            0,
+            -24
+          ]
+        },
+        {
+          "neck": [
+            34,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "levator-stretch",
+      "name": "Levator scapulae stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "head",
+      "amount": "20 seconds each side",
+      "steps": [
+        "Turn your head halfway to one side.",
+        "Lower your nose toward your armpit.",
+        "Feel the stretch at the back of your neck. Switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            32,
+            40,
+            0
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "neck": [
+            32,
+            -40,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "trap-stretch",
+      "name": "Upper trapezius stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Tilt your head to the left.",
+        "Reach your right hand down and out, like pushing the floor away.",
+        "Breathe, then switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "neck": [
+            0,
+            0,
+            -26
+          ],
+          "armR": [
+            0,
+            0,
+            24
+          ],
+          "handR": [
+            0,
+            0,
+            -40
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "neck": [
+            0,
+            0,
+            26
+          ],
+          "armL": [
+            0,
+            0,
+            24
+          ],
+          "handL": [
+            0,
+            0,
+            -40
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "shoulder-shrugs",
+      "name": "Shoulder shrugs",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.8,
+      "view": "upper",
+      "amount": "10 reps",
+      "steps": [
+        "Let your arms hang loose at your sides.",
+        "Lift your shoulders up toward your ears.",
+        "Hold for a second and let them drop."
+      ],
+      "poses": [
+        {},
+        {
+          "arm.pos": [
+            0,
+            0.055,
+            0
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "shoulder-rolls-back",
+      "name": "Shoulder rolls backward",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "view": "upper",
+      "amount": "10 reps",
+      "steps": [
+        "Lift your shoulders up toward your ears.",
+        "Roll them back and squeeze your shoulder blades together.",
+        "Lower them down. Make a big, slow circle."
+      ],
+      "poses": [
+        {
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.041,
+            -0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.02,
+            -0.04
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.001,
+            -0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.01,
+            0
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.001,
+            0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.02,
+            0.04
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.041,
+            0.028
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoulder-rolls-forward",
+      "name": "Shoulder rolls forward",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "view": "upper",
+      "amount": "10 reps",
+      "steps": [
+        "Lift your shoulders up toward your ears.",
+        "Roll them forward and down.",
+        "Keep the circle soft and smooth."
+      ],
+      "poses": [
+        {
+          "arm.pos": [
+            0,
+            0.05,
+            0
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.041,
+            0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.02,
+            0.04
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.001,
+            0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.01,
+            0
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            -0.001,
+            -0.028
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.02,
+            -0.04
+          ]
+        },
+        {
+          "arm.pos": [
+            0,
+            0.041,
+            -0.028
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scapular-squeeze",
+      "name": "Scapular squeeze",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "Bend your elbows and keep them by your sides.",
+        "Squeeze your shoulder blades together and open your chest.",
+        "Hold 3 seconds and release."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            6
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            22,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.035
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "arm-circles-small",
+      "name": "Small arm circles",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.22,
+      "linear": true,
+      "amount": "15 seconds each direction",
+      "steps": [
+        "Stretch your arms out to the sides at shoulder height.",
+        "Draw small circles in the air.",
+        "After 15 seconds, switch direction."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            102
+          ]
+        },
+        {
+          "arm": [
+            -8,
+            0,
+            98
+          ]
+        },
+        {
+          "arm": [
+            -12,
+            0,
+            90
+          ]
+        },
+        {
+          "arm": [
+            -8,
+            0,
+            82
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            78
+          ]
+        },
+        {
+          "arm": [
+            8,
+            0,
+            82
+          ]
+        },
+        {
+          "arm": [
+            12,
+            0,
+            90
+          ]
+        },
+        {
+          "arm": [
+            8,
+            0,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-body-stretch",
+      "name": "Cross-body shoulder stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Bring one straight arm across your chest.",
+        "Use your other hand to pull it closer, just above the elbow.",
+        "Keep your shoulders down. Switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "armL": [
+            -90,
+            0,
+            -48
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            -75,
+            0,
+            -15
+          ],
+          "elbowR": [
+            -95,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "armR": [
+            -90,
+            0,
+            -48
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            -75,
+            0,
+            -15
+          ],
+          "elbowL": [
+            -95,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "overhead-triceps-stretch",
+      "name": "Overhead triceps stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Raise one arm and bend it so your hand drops behind your head.",
+        "Use your other hand to gently press the elbow.",
+        "Keep your head up. Switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "armL": [
+            -165,
+            0,
+            8
+          ],
+          "elbowL": [
+            -145,
+            0,
+            0
+          ],
+          "armR": [
+            -150,
+            0,
+            -28
+          ],
+          "elbowR": [
+            -70,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "armR": [
+            -165,
+            0,
+            8
+          ],
+          "elbowR": [
+            -145,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            -28
+          ],
+          "elbowL": [
+            -70,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "y-raise",
+      "name": "Y raise",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "10 reps",
+      "steps": [
+        "Raise your straight arms up and out, like the letter Y.",
+        "Point your thumbs toward the ceiling.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -150,
+            0,
+            30
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "t-raise",
+      "name": "T raise",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "10 reps",
+      "steps": [
+        "Raise your straight arms out to the sides, up to shoulder height.",
+        "Squeeze your shoulder blades together a little.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "w-squeeze",
+      "name": "W squeeze",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "Lift your elbows to shoulder height, forearms pointing up.",
+        "Pull your elbows down and back, like the letter W.",
+        "Squeeze your shoulder blades and hold for a second."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            90,
+            42
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "goalpost-rotation",
+      "name": "Goalpost rotation",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "Lift your elbows to shoulder height, forearms pointing forward.",
+        "Rotate your forearms up without moving your elbows.",
+        "Slowly bring them back forward."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            90,
+            88
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "standing-snow-angel",
+      "name": "Standing snow angel",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "8 reps",
+      "steps": [
+        "Start in the W position, forearms pointing up.",
+        "Slide your arms up until they are almost straight.",
+        "Bring them back down and squeeze your shoulder blades."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            90,
+            42
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            90,
+            160
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-raise",
+      "name": "Front raise",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "10 reps",
+      "steps": [
+        "Hold your straight arms in front of your thighs.",
+        "Raise them to shoulder height.",
+        "Lower slowly, without swinging."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Lateral raise",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "10 reps",
+      "steps": [
+        "Keep your elbows slightly bent.",
+        "Raise your arms out to the sides, up to shoulder height.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            0,
+            0,
+            85
+          ],
+          "elbow": [
+            -12,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "external-rotation",
+      "name": "Shoulder external rotation",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "12 reps",
+      "steps": [
+        "Keep your elbows tucked to your sides, bent at 90 degrees.",
+        "Open your forearms outward. Your elbows stay still.",
+        "Slowly bring them back in."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            62,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "overhead-reach",
+      "name": "Alternating overhead reach",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "10 each side",
+      "steps": [
+        "Reach one hand up as high as you can.",
+        "Let your body stretch a little to the other side.",
+        "Lower it and switch hands."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -172,
+            0,
+            8
+          ],
+          "spine": [
+            0,
+            0,
+            6
+          ]
+        },
+        {},
+        {
+          "armR": [
+            -172,
+            0,
+            8
+          ],
+          "spine": [
+            0,
+            0,
+            -6
+          ]
+        },
+        {}
+      ]
+    },
+    {
+      "id": "self-hug",
+      "name": "Self hug upper-back stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds",
+      "steps": [
+        "Hug your shoulders with both arms.",
+        "Round your upper back a little and lower your chin.",
+        "Breathe into your back."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -90,
+            0,
+            -40
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            0.03
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chest-opener-clasp",
+      "name": "Clasped-hands chest opener",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds",
+      "steps": [
+        "Clasp your hands behind your back.",
+        "Pull your shoulders back and down.",
+        "Lift your chest and look forward."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            38,
+            0,
+            -14
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.03
+          ],
+          "spine": [
+            -10,
+            0,
+            0
+          ],
+          "neck": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "arms-back-chest-stretch",
+      "name": "Open-arms chest stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds",
+      "steps": [
+        "Open your arms out to the sides, a little above shoulder height.",
+        "Pull them back until you feel a stretch in your chest.",
+        "Breathe and release."
+      ],
+      "poses": [
+        {},
+        {
+          "arm": [
+            -90,
+            0,
+            130
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "pull-aparts",
+      "name": "Pull-aparts",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "12 reps",
+      "steps": [
+        "Hold your straight arms in front of you at shoulder height.",
+        "Open them out to the sides and squeeze your shoulder blades.",
+        "Slowly bring them back to the front."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            88
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "protraction-retraction",
+      "name": "Scapular push-pull",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "12 reps",
+      "steps": [
+        "Hold your straight arms in front of you.",
+        "Push forward, like reaching for something far away.",
+        "Pull back and squeeze your shoulder blades. Keep your arms straight."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            0.045
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            0,
+            -0.035
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alternating-reach-forward",
+      "name": "Alternating forward reach",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "10 each side",
+      "steps": [
+        "Hold both arms out in front of you.",
+        "Reach one hand far forward, letting your shoulder and body turn a little.",
+        "Switch hands."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armL.pos": [
+            0,
+            0,
+            0.05
+          ],
+          "spine": [
+            0,
+            -12,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armR.pos": [
+            0,
+            0,
+            0.05
+          ],
+          "spine": [
+            0,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punches",
+      "name": "Forward punches",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.4,
+      "amount": "30 seconds",
+      "steps": [
+        "Keep your knees soft and your hands near your chin.",
+        "Punch forward with one hand, then the other.",
+        "Keep a comfortable pace. Don't lock your elbow."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowL": [
+            -6,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            12
+          ],
+          "elbowR": [
+            -125,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -12,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowR": [
+            -6,
+            0,
+            0
+          ],
+          "armL": [
+            -30,
+            0,
+            12
+          ],
+          "elbowL": [
+            -125,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overhead-punches",
+      "name": "Overhead punches",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.45,
+      "amount": "30 seconds",
+      "steps": [
+        "Make fists next to your shoulders.",
+        "Push one hand up to the ceiling, then the other.",
+        "Tighten your belly and don't arch your back."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -172,
+            0,
+            6
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "armR": [
+            -25,
+            0,
+            22
+          ],
+          "elbowR": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -172,
+            0,
+            6
+          ],
+          "elbowR": [
+            -5,
+            0,
+            0
+          ],
+          "armL": [
+            -25,
+            0,
+            22
+          ],
+          "elbowL": [
+            -140,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-close-swings",
+      "name": "Open-close arm swings",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "20 reps",
+      "steps": [
+        "Open your arms out to the sides.",
+        "Bring them forward and cross them in front of your chest.",
+        "Open again. Keep it soft and flowing."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            88
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            -22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arm-pendulum",
+      "name": "Arm pendulum swings",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "30 seconds",
+      "steps": [
+        "Keep your knees soft.",
+        "Swing your arms forward and back in opposite directions.",
+        "Keep your shoulders relaxed."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -60,
+            0,
+            5
+          ],
+          "armR": [
+            40,
+            0,
+            5
+          ],
+          "knee": [
+            10,
+            0,
+            0
+          ],
+          "leg": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -60,
+            0,
+            5
+          ],
+          "armL": [
+            40,
+            0,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sword-draw",
+      "name": "Sword draw",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "10 each side",
+      "steps": [
+        "Place your hand by the opposite hip, like holding a sword.",
+        "Draw it up and out on a diagonal, turning your palm outward.",
+        "Slowly return along the same path."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -30,
+            0,
+            -40
+          ],
+          "elbowL": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -10,
+            0
+          ]
+        },
+        {
+          "armL": [
+            -150,
+            0,
+            40
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            10,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biceps-curl",
+      "name": "Elbow curls",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "12 reps",
+      "steps": [
+        "Keep your elbows tucked to your sides.",
+        "Bend your elbows and bring your hands up to your shoulders.",
+        "Lower slowly until your arms are almost straight."
+      ],
+      "poses": [
+        {},
+        {
+          "elbow": [
+            -140,
+            0,
+            0
+          ],
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "triceps-kickback",
+      "name": "Triceps kickback",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "12 reps",
+      "steps": [
+        "Bend your knees slightly and lean forward with a straight back.",
+        "Keep your elbows tucked to your sides and pointing back.",
+        "Straighten your forearms back, then bend them again."
+      ],
+      "poses": [
+        {
+          "spine": [
+            35,
+            0,
+            0
+          ],
+          "leg": [
+            -22,
+            0,
+            0
+          ],
+          "knee": [
+            26,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.04
+          ],
+          "arm": [
+            55,
+            0,
+            4
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ]
+        },
+        {
+          "spine": [
+            35,
+            0,
+            0
+          ],
+          "leg": [
+            -22,
+            0,
+            0
+          ],
+          "knee": [
+            26,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.04
+          ],
+          "arm": [
+            55,
+            0,
+            4
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forearm-rotation",
+      "name": "Forearm rotation",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.7,
+      "view": "upper",
+      "amount": "15 reps",
+      "steps": [
+        "Bend your elbows by your sides, forearms pointing forward.",
+        "Turn your palms up, then down.",
+        "Only your forearms turn. Your elbows stay in place."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            80,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            -80,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrist-circles",
+      "name": "Wrist circles",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.2,
+      "linear": true,
+      "view": "upper",
+      "amount": "10 each direction",
+      "steps": [
+        "Hold your forearms forward with loose fists.",
+        "Turn your wrists in full circles.",
+        "Especially good after a lot of typing."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            25,
+            0,
+            25
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            35
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            -25,
+            0,
+            25
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            -35,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            -25,
+            0,
+            -25
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            0,
+            0,
+            -35
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            4
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hand": [
+            25,
+            0,
+            -25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrist-flexor-stretch",
+      "name": "Wrist flexor stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "upper",
+      "amount": "20 seconds each hand",
+      "steps": [
+        "Hold one straight arm forward, palm facing away from you and fingers up.",
+        "Use your other hand to gently pull the fingers back.",
+        "Switch hands."
+      ],
+      "poses": [
+        {},
+        {
+          "armL": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowL": [
+            -3,
+            0,
+            0
+          ],
+          "handL": [
+            -70,
+            0,
+            0
+          ],
+          "armR": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "armR": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowR": [
+            -3,
+            0,
+            0
+          ],
+          "handR": [
+            -70,
+            0,
+            0
+          ],
+          "armL": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowL": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "wrist-extensor-stretch",
+      "name": "Wrist extensor stretch",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "upper",
+      "amount": "20 seconds each hand",
+      "steps": [
+        "Hold one straight arm forward, fingers pointing down.",
+        "Use your other hand to gently press on the back of your hand.",
+        "Switch hands."
+      ],
+      "poses": [
+        {},
+        {
+          "armL": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowL": [
+            -3,
+            0,
+            0
+          ],
+          "handL": [
+            70,
+            0,
+            0
+          ],
+          "armR": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowR": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {},
+        {
+          "armR": [
+            -90,
+            0,
+            -4
+          ],
+          "elbowR": [
+            -3,
+            0,
+            0
+          ],
+          "handR": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            -75,
+            0,
+            -22
+          ],
+          "elbowL": [
+            -55,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "hands-to-shoulders",
+      "name": "Hands to shoulders and extend",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "12 reps",
+      "steps": [
+        "Open your arms out to the sides at shoulder height.",
+        "Bend your elbows and bring your fingertips to your shoulders.",
+        "Straighten your arms out again."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elbow-circles",
+      "name": "Elbow circles",
+      "category": "neck-shoulders-arms",
+      "source": "desk-break",
+      "beat": 0.35,
+      "linear": true,
+      "amount": "8 each direction",
+      "steps": [
+        "Put your fingertips on your shoulders, elbows pointing forward.",
+        "Draw big circles with your elbows.",
+        "Switch direction."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -110,
+            0,
+            0
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -104,
+            0,
+            14
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            20
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -76,
+            0,
+            14
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -70,
+            0,
+            0
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -76,
+            0,
+            -14
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            -20
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -104,
+            0,
+            -14
+          ],
+          "elbow": [
+            -150,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

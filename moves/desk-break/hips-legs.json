@@ -1,0 +1,3361 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "hips-legs",
+    "name": "Hips & legs"
+  },
+  "moves": [
+    {
+      "id": "standing-hip-circles",
+      "name": "Standing hip circles",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.45,
+      "linear": true,
+      "amount": "8 each direction",
+      "steps": [
+        "Feet shoulder-width apart, hands on your hips.",
+        "Draw a big, slow circle with your hips.",
+        "After 8, switch direction."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            6,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "pos": [
+            0.06,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            6,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            0.05
+          ],
+          "spine": [
+            -12,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            6,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "pos": [
+            -0.06,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -12
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            18,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.05
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip-side-shift",
+      "name": "Side-to-side hip shift",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.8,
+      "amount": "10 each side",
+      "steps": [
+        "Hands on your hips, knees soft.",
+        "Shift your hips to one side. Keep your shoulders still.",
+        "Glide smoothly over to the other side."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            6,
+            0,
+            0
+          ],
+          "pos": [
+            0.07,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "knee": [
+            6,
+            0,
+            0
+          ],
+          "pos": [
+            -0.07,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front-leg-swing",
+      "name": "Front-to-back leg swing",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair or a wall with one hand.",
+        "Swing one straight leg forward and back. Keep the swing small.",
+        "Keep your back tall. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -40,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-side-leg-swing",
+      "name": "Side-to-side leg swing",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair in front of you with both hands.",
+        "Swing one leg out to the side, then back across a little in front of the other leg.",
+        "Keep the swing small and soft. Switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            32
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -14,
+            0,
+            -16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-leg-circles",
+      "name": "Small leg circles",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.3,
+      "linear": true,
+      "amount": "8 each direction",
+      "steps": [
+        "Hold the back of a chair and stand on one leg.",
+        "Keep the other leg straight and a little forward, and draw small circles in the air with it.",
+        "Switch direction, then switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -32,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -28,
+            0,
+            9
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -20,
+            0,
+            12
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -12,
+            0,
+            9
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -8,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -12,
+            0,
+            -9
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -20,
+            0,
+            -12
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -28,
+            0,
+            -9
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip-gate-open",
+      "name": "Hip gate opener",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "8 each leg",
+      "steps": [
+        "Lift one knee in front of you to hip height.",
+        "Swing the knee out to the side, like a gate opening.",
+        "Lower your leg and switch sides."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -60,
+            45,
+            50
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip-gate-close",
+      "name": "Hip gate closer",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "8 each leg",
+      "steps": [
+        "Lift one knee out to the side, like an open gate.",
+        "Swing it around to the front of your body.",
+        "Lower your leg and switch sides."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -60,
+            45,
+            50
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-leg-raise",
+      "name": "Standing side leg raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair with one hand.",
+        "Lift one straight leg out to the side, toes pointing forward.",
+        "Lower it slowly. Keep your body upright."
+      ],
+      "poses": [
+        {
+          "armR": [
+            0,
+            0,
+            45
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            30
+          ],
+          "armR": [
+            0,
+            0,
+            45
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "back-leg-raise",
+      "name": "Standing back leg raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair with both hands and lean forward a little.",
+        "Lift one straight leg behind you and squeeze your glutes.",
+        "!Don't arch your lower back. Keep the lift small."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "legL": [
+            30,
+            0,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "standing-fire-hydrant",
+      "name": "Standing fire hydrant",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair with both hands.",
+        "Keep one knee bent and lift it out to the side.",
+        "Lower it slowly. Don't let your hips turn."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            30,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            42
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "standing-knee-raise",
+      "name": "Standing knee raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "10 each leg",
+      "steps": [
+        "Stand tall with your hands on your hips.",
+        "Slowly lift one knee to hip height.",
+        "Lower it and switch to the other leg."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            -80,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knee-lift-march",
+      "name": "Marching in place",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "March in place, lifting your knees.",
+        "Swing your arms in opposition to your legs.",
+        "Go at a comfortable pace and land softly on your whole foot."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -60,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            5
+          ],
+          "armL": [
+            25,
+            0,
+            5
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -60,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            5
+          ],
+          "armR": [
+            25,
+            0,
+            5
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-hamstring-curl",
+      "name": "Standing hamstring curl",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "10 each leg",
+      "steps": [
+        "Hold the back of a chair with both hands.",
+        "Bend one knee and bring your heel toward your butt.",
+        "Keep your thighs side by side. Lower slowly."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            8,
+            0,
+            0
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "heel-kicks",
+      "name": "Gentle butt kicks",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "March in place and kick each heel back toward your butt.",
+        "Hands on your hips, or let them swing.",
+        "Keep an easy pace and land softly."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "legL": [
+            10,
+            0,
+            0
+          ],
+          "kneeL": [
+            105,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ],
+          "legR": [
+            10,
+            0,
+            0
+          ],
+          "kneeR": [
+            105,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-toe-taps",
+      "name": "Forward toe taps",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "Hands on your hips.",
+        "Reach one foot forward and tap your toes on the floor.",
+        "Bring it back and switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -28,
+            0,
+            0
+          ],
+          "footL": [
+            20,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            -28,
+            0,
+            0
+          ],
+          "footR": [
+            20,
+            0,
+            0
+          ],
+          "kneeL": [
+            12,
+            0,
+            0
+          ],
+          "legL": [
+            -8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back-toe-taps",
+      "name": "Reverse toe taps",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "Hands on your hips.",
+        "Reach one foot back and tap your toes on the floor.",
+        "Stand tall. Bring it back and switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            28,
+            0,
+            0
+          ],
+          "kneeL": [
+            12,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -8,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            28,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "kneeL": [
+            12,
+            0,
+            0
+          ],
+          "legL": [
+            -8,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-step-taps",
+      "name": "Side step taps",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "10 each side",
+      "steps": [
+        "Take a small step to the side and tap your toes.",
+        "Come back to center and repeat on the other side.",
+        "Open your arms out to the sides with each step."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            0,
+            18
+          ],
+          "arm": [
+            0,
+            0,
+            50
+          ]
+        },
+        {},
+        {
+          "legR": [
+            0,
+            0,
+            18
+          ],
+          "arm": [
+            0,
+            0,
+            50
+          ]
+        },
+        {}
+      ]
+    },
+    {
+      "id": "mini-squat",
+      "name": "Mini squat",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "Feet shoulder-width apart, arms forward.",
+        "Lower yourself a little, as if sitting on a tall chair.",
+        "!Keep your knees over your toes, not caving in."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "sit-back-squat",
+      "name": "Sit-back squat",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "8 reps",
+      "steps": [
+        "Push your hips back as if sitting on an imaginary chair.",
+        "Lean forward and reach your arms out in front for balance.",
+        "!Go down only as far as feels good for your knees, and push up through your heels."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -62,
+            0,
+            4
+          ],
+          "knee": [
+            85,
+            0,
+            0
+          ],
+          "foot": [
+            -23,
+            0,
+            0
+          ],
+          "spine": [
+            32,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "pos": [
+            0.11,
+            0,
+            -0.04
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "mini-squat-hold",
+      "name": "Mini squat hold",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "20 seconds",
+      "steps": [
+        "Lower into a small squat with your arms straight out in front.",
+        "Hold and breathe calmly.",
+        "!If your knees hurt, come up a bit higher."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -85,
+            0,
+            -12
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "hold": 3
+        }
+      ]
+    },
+    {
+      "id": "wide-mini-squat",
+      "name": "Wide mini squat",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "Stand with your feet wide, toes turned out a little.",
+        "Lower yourself a little, letting your knees open toward your toes.",
+        "!Keep the dip small and your back straight."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "leg": [
+            0,
+            90,
+            20
+          ],
+          "foot": [
+            0,
+            -45,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "leg": [
+            0,
+            90,
+            40
+          ],
+          "knee": [
+            42,
+            0,
+            0
+          ],
+          "foot": [
+            0,
+            -45,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "squat-to-calf-raise",
+      "name": "Squat to calf raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "8 reps",
+      "steps": [
+        "Lower into a small squat.",
+        "Stand up and keep going onto your toes, arms reaching up.",
+        "Slowly lower back onto your heels."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -35,
+            0,
+            4
+          ],
+          "knee": [
+            55,
+            0,
+            0
+          ],
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "foot": [
+            35,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "hold": 0.3
+        }
+      ]
+    },
+    {
+      "id": "shallow-split-squat",
+      "name": "Shallow split squat",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "8 each leg",
+      "steps": [
+        "Stand with one foot a big step in front of the other. Both feet stay in place.",
+        "Lower down a little, with your back heel lifted.",
+        "!Only a small dip. Keep your front knee from going past your toes."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            17,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            55,
+            0,
+            0
+          ],
+          "footL": [
+            -10,
+            0,
+            0
+          ],
+          "legR": [
+            12,
+            0,
+            0
+          ],
+          "kneeR": [
+            45,
+            0,
+            0
+          ],
+          "footR": [
+            20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hip-hinge",
+      "name": "Hip hinge",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "10 reps",
+      "steps": [
+        "Hands on your hips, knees soft.",
+        "Push your hips back and lean forward with a straight back.",
+        "!Don't round your back. Squeeze your glutes to come up."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            45,
+            0,
+            0
+          ],
+          "leg": [
+            -8,
+            0,
+            0
+          ],
+          "knee": [
+            18,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hinge-reach",
+      "name": "Hinge with reach",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "10 reps",
+      "steps": [
+        "Knees soft, hands on the front of your thighs.",
+        "Lean forward and slide your hands down your thighs to just above your knees.",
+        "!Keep your back straight. Come up slowly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            50,
+            0,
+            0
+          ],
+          "leg": [
+            -8,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -36,
+            0,
+            0
+          ],
+          "neck": [
+            -15,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "12 reps",
+      "steps": [
+        "Hold the back of a chair for balance.",
+        "Slowly rise up onto your toes.",
+        "Lower slowly until your heels touch the floor."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "foot": [
+            35,
+            0,
+            0
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "toe-raise",
+      "name": "Toe raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "12 reps",
+      "steps": [
+        "Hold the back of a chair.",
+        "Lift the front of your feet and stand on your heels.",
+        "Lower slowly."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "foot": [
+            -30,
+            0,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "single-calf-raise-supported",
+      "name": "Supported single-leg calf raise",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "8 each leg",
+      "steps": [
+        "Hold the back of a chair with both hands.",
+        "Lift one foot behind you and rise onto the toes of the other foot.",
+        "Lower slowly and switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            15,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legR": [
+            15,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "footL": [
+            35,
+            0,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ankle-circles",
+      "name": "Ankle circles",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.22,
+      "linear": true,
+      "view": "floor",
+      "amount": "10 each direction",
+      "steps": [
+        "Hold the back of a chair and lift one foot a little off the floor.",
+        "Draw circles with your toes.",
+        "Switch direction, then switch feet."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            35,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            25,
+            0,
+            25
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            32
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            -20,
+            0,
+            25
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            -28,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            -20,
+            0,
+            -25
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            -32
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "footL": [
+            25,
+            0,
+            -25
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ankle-pumps-standing",
+      "name": "Standing ankle pumps",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 0.7,
+      "view": "floor",
+      "amount": "15 each leg",
+      "steps": [
+        "Hold the back of a chair and lift one foot slightly forward.",
+        "Point your toes away, then pull them back toward you.",
+        "Switch legs."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "footL": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-hamstring-stretch",
+      "name": "Standing hamstring stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Place one heel forward on the floor, toes up.",
+        "Bend your back knee and lean forward with a straight back.",
+        "Rest your hands on your thigh. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -30,
+            0,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ],
+          "arm": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -30,
+            0,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ],
+          "legR": [
+            -20,
+            0,
+            0
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "footR": [
+            -20,
+            0,
+            0
+          ],
+          "spine": [
+            35,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            -6
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            -0.02
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "standing-quad-stretch",
+      "name": "Standing quad stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Hold a wall or a chair with one hand.",
+        "Bend one knee and grab your ankle behind you.",
+        "!If it's hard to reach, hold your pants or use a towel. Don't pull hard."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "armR": [
+            -60,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "armR": [
+            -60,
+            0,
+            0
+          ],
+          "legL": [
+            8,
+            0,
+            0
+          ],
+          "kneeL": [
+            118,
+            0,
+            0
+          ],
+          "armL": [
+            36,
+            0,
+            12
+          ],
+          "elbowL": [
+            -5,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "lunge-hip-flexor-stretch",
+      "name": "Lunge hip flexor stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Take a big step forward with your front knee slightly bent.",
+        "Tuck your pelvis under and feel a stretch at the front of your back thigh.",
+        "!Keep your front knee from going past your toes. Keep your back straight."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            17,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            50,
+            0,
+            0
+          ],
+          "footL": [
+            -5,
+            0,
+            0
+          ],
+          "legR": [
+            22,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "footR": [
+            15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "lunge-stretch-reach",
+      "name": "Lunge stretch with overhead reach",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "5 each side",
+      "steps": [
+        "Stand in a big step with your front knee slightly bent.",
+        "Raise the arm on the same side as your back leg up high and lean a little to the side.",
+        "!Don't arch your back. Switch sides."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            17,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            50,
+            0,
+            0
+          ],
+          "footL": [
+            -5,
+            0,
+            0
+          ],
+          "legR": [
+            22,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "footR": [
+            15,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "armR": [
+            -170,
+            0,
+            8
+          ],
+          "spine": [
+            0,
+            0,
+            -10
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "wall-calf-stretch",
+      "name": "Wall calf stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Hands on the wall, one leg back.",
+        "Press your back heel into the floor and keep your back knee straight.",
+        "Lean forward until you feel a stretch in your calf. Switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -75,
+            0,
+            4
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            17,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -35,
+            0,
+            0
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "footL": [
+            -5,
+            0,
+            0
+          ],
+          "legR": [
+            25,
+            0,
+            0
+          ],
+          "footR": [
+            -20,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "arm": [
+            -80,
+            0,
+            4
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "inner-thigh-stretch",
+      "name": "Standing inner thigh stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Stand with your feet wide apart.",
+        "Bend one knee and shift your weight onto it. Keep the other leg straight.",
+        "Feel the stretch along the inside of the straight leg. Switch sides."
+      ],
+      "poses": [
+        {
+          "leg": [
+            0,
+            90,
+            24
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -40,
+            0,
+            -5
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            40
+          ],
+          "kneeL": [
+            42,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            28
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "hold": 2
+        },
+        {
+          "leg": [
+            0,
+            90,
+            24
+          ],
+          "foot": [
+            0,
+            -75,
+            0
+          ],
+          "arm": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -40,
+            0,
+            -5
+          ],
+          "elbow": [
+            -30,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            90,
+            40
+          ],
+          "kneeR": [
+            42,
+            0,
+            0
+          ],
+          "footR": [
+            0,
+            -75,
+            0
+          ],
+          "legL": [
+            0,
+            90,
+            28
+          ],
+          "footL": [
+            0,
+            -75,
+            0
+          ],
+          "spine": [
+            18,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "knee-to-chest-hip-stretch",
+      "name": "Standing knee hug",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "10 seconds each leg",
+      "steps": [
+        "You can stand next to a wall for balance.",
+        "Lift one knee and hug it to your chest.",
+        "!Sore knee? Hold under your thigh, not on the knee."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -70,
+            0
+          ],
+          "legL": [
+            -110,
+            0,
+            0
+          ],
+          "kneeL": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            -50,
+            0,
+            -14
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "cross-leg-side-stretch",
+      "name": "Crossed-leg outer hip stretch",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each side",
+      "steps": [
+        "Cross one leg behind the other.",
+        "Push your hips out toward the side of the back leg and raise one arm overhead.",
+        "Lean a little to the other side. Switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            6,
+            0,
+            -14
+          ],
+          "legR": [
+            0,
+            0,
+            -4
+          ],
+          "hips": [
+            0,
+            0,
+            -6
+          ],
+          "spine": [
+            0,
+            0,
+            16
+          ],
+          "armL": [
+            -165,
+            0,
+            -35
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "single-leg-balance",
+      "name": "Single-leg balance",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Stand next to a wall or a chair.",
+        "Lift one foot a little, arms open to the sides.",
+        "Look ahead at one fixed spot. Switch legs."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            40
+          ],
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -60,
+            0,
+            0
+          ],
+          "kneeL": [
+            75,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            70
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy-tree-pose",
+      "name": "Easy tree pose",
+      "category": "hips-legs",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Stand next to a wall.",
+        "Rest one heel on the other ankle, knee turned out to the side.",
+        "Hands on your hips. Switch legs."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            90,
+            25
+          ],
+          "kneeL": [
+            65,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            -70,
+            0
+          ],
+          "arm": [
+            0,
+            -90,
+            42
+          ],
+          "elbow": [
+            -80,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    }
+  ]
+}

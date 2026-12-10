@@ -1,0 +1,4421 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "floor-lying",
+    "name": "Lying & on all fours"
+  },
+  "moves": [
+    {
+      "id": "pelvic-tilt-lying",
+      "name": "Lying pelvic tilt",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 reps",
+      "steps": [
+        "Lie on your back with your knees bent and your feet flat on the floor.",
+        "Press your lower back into the floor and tilt your pelvis up a little.",
+        "Release slowly. Keep the movement small."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -97,
+            0,
+            0
+          ],
+          "leg": [
+            -38,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute bridge",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "10 reps",
+      "steps": [
+        "Lie on your back with your knees bent and your hands on the floor.",
+        "Push through your heels and lift your hips until your body makes a straight line from your shoulders to your knees.",
+        "Hold for 2 seconds and lower slowly.",
+        "!Don't arch your back. Lower back pain? Lift less."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -118,
+            0,
+            0
+          ],
+          "leg": [
+            25,
+            0,
+            0
+          ],
+          "knee": [
+            120,
+            0,
+            0
+          ],
+          "arm": [
+            40,
+            0,
+            6
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "knee-to-chest-single",
+      "name": "Single knee to chest",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "20 seconds each leg",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Hug one knee and pull it toward your chest.",
+        "Keep your head and shoulders on the floor. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -125,
+            0,
+            0
+          ],
+          "kneeL": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -125,
+            0,
+            0
+          ],
+          "kneeR": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "knees-to-chest-hug",
+      "name": "Double knee hug",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Lie on your back and lift both knees.",
+        "Hug them and pull them toward your chest.",
+        "Rock gently from side to side and breathe."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -125,
+            0,
+            0
+          ],
+          "knee": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "hips": [
+            -90,
+            12,
+            0
+          ],
+          "leg": [
+            -125,
+            0,
+            0
+          ],
+          "knee": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            -12,
+            0
+          ],
+          "leg": [
+            -125,
+            0,
+            0
+          ],
+          "knee": [
+            125,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supine-twist",
+      "name": "Supine knee drop twist",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "20 seconds each side",
+      "steps": [
+        "Lie on your back with your arms out to the sides and your knees bent.",
+        "Slowly let both knees drop to one side.",
+        "Keep your shoulders on the floor. Come back and switch sides.",
+        "!Back pain? Lower your knees only halfway."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            -60,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            60,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "hold": 1.5
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            60,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -60,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "knee-sways",
+      "name": "Knee windshield wipers",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "floor",
+      "amount": "10 each side",
+      "steps": [
+        "Lie on your back with your feet flat on the floor.",
+        "Tip your knees together a little to one side and back.",
+        "Keep it small and soft, like a car's windshield wiper."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            -30,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            30,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -30,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "8 each side",
+      "steps": [
+        "Lie on your back with your arms up to the ceiling and your knees lifted at a right angle.",
+        "Lower one arm overhead and stretch the opposite leg out.",
+        "Come back and switch sides. Keep your lower back pressed to the floor.",
+        "!Hard on your back? Move only the leg, not the arm."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armL": [
+            -165,
+            0,
+            8
+          ],
+          "legR": [
+            -25,
+            0,
+            0
+          ],
+          "kneeR": [
+            5,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armR": [
+            -165,
+            0,
+            8
+          ],
+          "legL": [
+            -25,
+            0,
+            0
+          ],
+          "kneeL": [
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lying-arm-reach",
+      "name": "Lying overhead arm reach",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.1,
+      "view": "floor",
+      "amount": "8 each arm",
+      "steps": [
+        "Lie on your back with your knees bent and your arms up to the ceiling.",
+        "Slowly lower one arm overhead.",
+        "Bring it back and switch arms. Don't arch your back."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armL": [
+            -165,
+            0,
+            8
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "armR": [
+            -165,
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heel-slides",
+      "name": "Heel slides",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.1,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Slide one heel along the floor until your leg is straight.",
+        "Slide it back slowly and switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            0
+          ],
+          "kneeL": [
+            0,
+            0,
+            0
+          ],
+          "footL": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "footR": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "straight-leg-raise",
+      "name": "Straight leg raise",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.1,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your back with one knee bent.",
+        "Keep the other leg straight and lift it to the height of your bent knee.",
+        "Lower it slowly. After 10, switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "footR": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -45,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "footR": [
+            -10,
+            0,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "leg-lowers",
+      "name": "Single leg lowers",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "8 each leg",
+      "steps": [
+        "Lie on your back with one leg bent and your foot on the floor.",
+        "Raise the other leg straight up toward the ceiling.",
+        "Slowly lower it toward the floor and bring it back up.",
+        "!Back lifting off the floor? Don't lower your leg as far."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -90,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -25,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supine-marching",
+      "name": "Supine marching",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Lift one foot until your knee is over your hip, keeping the same bend.",
+        "Lower it quietly and switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -90,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -90,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toe-taps",
+      "name": "Toe taps",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "8 each leg",
+      "steps": [
+        "Lie on your back with both knees lifted at a right angle.",
+        "Lower one leg and tap your toes on the floor.",
+        "Bring it back and switch legs. Keep your lower back pressed to the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            95,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "legR": [
+            -45,
+            0,
+            0
+          ],
+          "kneeR": [
+            95,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slow-bicycle-legs",
+      "name": "Slow bicycle legs",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your back with your knees lifted.",
+        "Straighten one leg out in the air as the other knee comes toward your chest.",
+        "Switch slowly, like pedaling a bike. Keep your head on the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "legL": [
+            -35,
+            0,
+            0
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "legR": [
+            -110,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -90,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "legR": [
+            -35,
+            0,
+            0
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ],
+          "legL": [
+            -110,
+            0,
+            0
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lying-hamstring-stretch",
+      "name": "Lying hamstring stretch",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "30 seconds each leg",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Lift one leg straight and hold it behind your thigh.",
+        "Pull gently until you feel a pleasant stretch. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            5,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            -5
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 2
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            -80,
+            0,
+            0
+          ],
+          "kneeR": [
+            5,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            -5
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "figure-four-stretch",
+      "name": "Figure-four stretch",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "30 seconds each side",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Rest your left ankle on your right knee.",
+        "Lift your right leg and pull it toward your chest. Switch sides."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -90,
+            40,
+            0
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "legL": [
+            -120,
+            40,
+            0
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "legR": [
+            -100,
+            0,
+            0
+          ],
+          "kneeR": [
+            95,
+            0,
+            0
+          ],
+          "arm": [
+            -55,
+            0,
+            -5
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "lying-snow-angel",
+      "name": "Lying snow angel",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "8 reps",
+      "steps": [
+        "Lie on your back with your arms flat on the floor.",
+        "Slide your arms along the floor until they are overhead.",
+        "Bring them back down to your sides. Go slowly, with no shoulder pain."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lying-full-stretch",
+      "name": "Lying full-body stretch",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "5 reps",
+      "steps": [
+        "Lie on your back with your legs straight.",
+        "Reach your arms overhead and point your toes.",
+        "Stretch out as long as you can, breathe, and let go."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "lying-ankle-pumps",
+      "name": "Ankle pumps",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.6,
+      "view": "floor",
+      "amount": "20 reps",
+      "steps": [
+        "Lie on your back with your legs straight.",
+        "Pull your toes toward you, then point them away.",
+        "Good for blood flow."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "foot": [
+            -30,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "foot": [
+            45,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gentle-curl-up",
+      "name": "Gentle curl-up",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.1,
+      "view": "floor",
+      "amount": "8 reps",
+      "steps": [
+        "Lie on your back with your knees bent.",
+        "Tuck your chin and lift your head and shoulders a little, reaching your hands toward your knees.",
+        "Lower slowly.",
+        "!Don't pull on your neck. Neck pain? Keep your head on the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            22,
+            0,
+            0
+          ],
+          "neck": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            0,
+            6
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "happy-baby",
+      "name": "Happy baby",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Lie on your back and bring your knees up toward your armpits.",
+        "Hold your shins or the outside of your feet.",
+        "Rock a little from side to side."
+      ],
+      "poses": [
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            95,
+            0,
+            0
+          ],
+          "foot": [
+            -15,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            0,
+            0
+          ],
+          "leg": [
+            -115,
+            0,
+            35
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -70,
+            0,
+            15
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "hips": [
+            -90,
+            12,
+            0
+          ],
+          "leg": [
+            -115,
+            0,
+            35
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -70,
+            0,
+            15
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            -90,
+            -12,
+            0
+          ],
+          "leg": [
+            -115,
+            0,
+            35
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -70,
+            0,
+            15
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clam-shell",
+      "name": "Clam shell",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "12 each side",
+      "steps": [
+        "Lie on your side with your knees bent and your head on your arm.",
+        "Keep your feet together. Open your top knee like a clam shell.",
+        "Close it slowly. Don't let your hips roll back."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            -45,
+            15,
+            40
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "side-lying-leg-lift",
+      "name": "Side-lying leg lift",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "12 each side",
+      "steps": [
+        "Lie on your side with your bottom leg bent.",
+        "Keep your top leg straight and slowly lift it.",
+        "Lower it with control. Keep your toes pointing forward."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            0,
+            0,
+            35
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "side-lying-inner-thigh",
+      "name": "Side-lying inner thigh lift",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "floor",
+      "amount": "12 each side",
+      "steps": [
+        "Lie on your side. Bend your top leg and rest it in front of you.",
+        "Keep your bottom leg straight and lift it a little off the floor.",
+        "Lower it slowly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legL": [
+            0,
+            0,
+            0
+          ],
+          "kneeL": [
+            0,
+            0,
+            0
+          ],
+          "legR": [
+            -80,
+            0,
+            -10
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legL": [
+            0,
+            0,
+            -25
+          ],
+          "kneeL": [
+            0,
+            0,
+            0
+          ],
+          "legR": [
+            -80,
+            0,
+            -10
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "side-leg-swing",
+      "name": "Side-lying leg swing",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 each side",
+      "steps": [
+        "Lie on your side with your bottom leg bent.",
+        "Swing your top leg forward and back, low to the floor.",
+        "Keep your body still. Only your leg moves."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            -50,
+            0,
+            10
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            20,
+            0,
+            10
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-book",
+      "name": "Open book",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "8 each side",
+      "steps": [
+        "Lie on your side with your knees bent in front of you and your arms straight out in front.",
+        "Open your top arm over to the other side and follow it with your eyes.",
+        "Keep your knees together. Come back slowly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -85,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -10
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -85,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -10
+          ],
+          "spine": [
+            0,
+            -60,
+            0
+          ],
+          "neck": [
+            0,
+            -30,
+            0
+          ],
+          "armR": [
+            -20,
+            0,
+            88
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "side-lying-quad-stretch",
+      "name": "Side-lying quad stretch",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "30 seconds each side",
+      "steps": [
+        "Lie on your side with your head on your arm.",
+        "Hold your top foot and bring your heel toward your seat.",
+        "Keep your knees close together. Switch sides.",
+        "!Knee pain? Hold your pants or a towel instead of your foot."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ]
+        },
+        {
+          "hips": [
+            0,
+            0,
+            -90
+          ],
+          "leg": [
+            -45,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -170,
+            0,
+            -10
+          ],
+          "legR": [
+            15,
+            0,
+            0
+          ],
+          "kneeR": [
+            130,
+            0,
+            0
+          ],
+          "armR": [
+            35,
+            0,
+            0
+          ],
+          "elbowR": [
+            0,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "prone-superman",
+      "name": "Gentle superman",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "8 reps",
+      "steps": [
+        "Lie on your stomach with your arms straight out in front.",
+        "Lift your arms, chest, and legs a little off the floor.",
+        "Hold for 2 seconds and lower. Look down at the floor.",
+        "!Don't strain to lift high. Lower back pain? Lift only your arms."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -182,
+            0,
+            8
+          ],
+          "spine": [
+            -15,
+            0,
+            0
+          ],
+          "leg": [
+            12,
+            0,
+            0
+          ],
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "prone-opposite-lift",
+      "name": "Prone opposite arm and leg lift",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "8 each side",
+      "steps": [
+        "Lie on your stomach with your arms out in front.",
+        "Lift one arm and the opposite leg a little.",
+        "Lower them and switch sides."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "armL": [
+            -180,
+            0,
+            8
+          ],
+          "legR": [
+            14,
+            0,
+            0
+          ],
+          "spine": [
+            -5,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "armR": [
+            -180,
+            0,
+            8
+          ],
+          "legL": [
+            14,
+            0,
+            0
+          ],
+          "spine": [
+            -5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prone-swimmers",
+      "name": "Prone swimmers",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.4,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Lie on your stomach with your arms out in front and your chest lifted a little.",
+        "Flutter opposite arms and legs up and down, taking turns.",
+        "Make small, quick moves, like swimming."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "armL": [
+            -180,
+            0,
+            8
+          ],
+          "legR": [
+            12,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "armR": [
+            -180,
+            0,
+            8
+          ],
+          "legL": [
+            12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prone-y-raise",
+      "name": "Prone Y raise",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 reps",
+      "steps": [
+        "Lie on your stomach with your arms out at an angle, like the letter Y.",
+        "Lift your arms a little, thumbs up.",
+        "Squeeze your shoulder blades together, hold, and lower."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            40
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -180,
+            0,
+            40
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "prone-w-squeeze",
+      "name": "Prone W squeeze",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 reps",
+      "steps": [
+        "Lie on your stomach with your elbows bent out to the sides, like a W.",
+        "Lift your elbows and hands a little and squeeze your shoulder blades together.",
+        "Hold for 2 seconds and lower."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            80
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            15,
+            90,
+            80
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Lie on your stomach and rest your forearms on the floor, elbows under your shoulders.",
+        "Lift your chest and look forward.",
+        "Keep your stomach and hips on the floor and your shoulders away from your ears.",
+        "!Feel pressure in your lower back? Move your elbows farther forward."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -25,
+            0,
+            0
+          ],
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "gentle-cobra",
+      "name": "Gentle cobra",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "6 reps",
+      "steps": [
+        "Lie on your stomach with your hands next to your chest and your elbows close to your body.",
+        "Press lightly and lift your chest, keeping your elbows bent.",
+        "Lower slowly.",
+        "!Go only as high as feels comfortable. Back pain? Stick with the sphinx."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            30,
+            0,
+            15
+          ],
+          "elbow": [
+            -135,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "spine": [
+            -30,
+            0,
+            0
+          ],
+          "arm": [
+            10,
+            0,
+            15
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "prone-leg-lift",
+      "name": "Prone leg lift",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your stomach with your arms by your sides.",
+        "Lift one straight leg a little off the floor.",
+        "Lower it and switch legs. Keep your hips on the floor."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "legL": [
+            18,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "legR": [
+            18,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prone-heel-to-seat",
+      "name": "Prone knee bend",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 0.9,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Lie on your stomach with your arms by your sides.",
+        "Bend one knee and bring your heel toward your seat.",
+        "Lower it slowly and switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat-cow",
+      "name": "Cat-cow on all fours",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.3,
+      "view": "floor",
+      "amount": "8 reps",
+      "steps": [
+        "Get on all fours, hands under your shoulders and knees under your hips.",
+        "Round your back up like a cat and look toward your belly.",
+        "Let your belly drop and look up, like a cow.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            58,
+            0,
+            0
+          ],
+          "leg": [
+            -58,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -88,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            32,
+            0,
+            0
+          ],
+          "neck": [
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            78,
+            0,
+            0
+          ],
+          "leg": [
+            -78,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -58,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            -22,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bird-dog",
+      "name": "Bird-dog",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "8 each side",
+      "steps": [
+        "Get on all fours with your back straight.",
+        "Reach one arm forward and the opposite leg back.",
+        "Hold for 2 seconds, come back, and switch sides.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "hold": 1
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "armR": [
+            -150,
+            0,
+            0
+          ],
+          "legL": [
+            20,
+            0,
+            0
+          ],
+          "kneeL": [
+            0,
+            0,
+            0
+          ],
+          "hold": 1
+        }
+      ]
+    },
+    {
+      "id": "bird-dog-easy",
+      "name": "Easy bird-dog",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "6 each arm and leg",
+      "steps": [
+        "Get on all fours with your back straight.",
+        "Reach one arm forward, then bring it back.",
+        "Slide one leg straight back, then bring it back. No rush.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "armL": [
+            -150,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "legR": [
+            20,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-the-needle",
+      "name": "Thread the needle",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.4,
+      "view": "floor",
+      "amount": "20 seconds each side",
+      "steps": [
+        "Get on all fours.",
+        "Slide one arm under your body to the other side, letting your shoulder drop toward the floor.",
+        "Breathe, come back, and switch sides.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            45,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -10
+          ],
+          "elbowL": [
+            -50,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            35,
+            0
+          ],
+          "hold": 1.5
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            -45,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -10
+          ],
+          "elbowR": [
+            -50,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            -35,
+            0
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "child-pose",
+      "name": "Child's pose",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.6,
+      "view": "floor",
+      "amount": "30 seconds",
+      "steps": [
+        "Kneel on the floor and sit back on your heels.",
+        "Lower your chest to your thighs and stretch your arms forward on the floor.",
+        "Rest your forehead on the floor and breathe into your back.",
+        "!Knee pain? Put a pillow between your seat and your heels."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            60,
+            0,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "leg": [
+            -120,
+            0,
+            0
+          ],
+          "knee": [
+            160,
+            0,
+            0
+          ],
+          "arm": [
+            -150,
+            0,
+            5
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "fours-rock-back",
+      "name": "Quadruped rock back",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.2,
+      "view": "floor",
+      "amount": "10 reps",
+      "steps": [
+        "Get on all fours.",
+        "Shift your seat back toward your heels, keeping your hands in place.",
+        "Come back forward. Keep your back long.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            65,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "leg": [
+            -115,
+            0,
+            0
+          ],
+          "knee": [
+            150,
+            0,
+            0
+          ],
+          "arm": [
+            -140,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire-hydrant",
+      "name": "Fire hydrant",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 each side",
+      "steps": [
+        "Get on all fours.",
+        "Lift one knee out to the side, keeping it bent.",
+        "Lower it slowly. Don't let your hips tilt.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "legL": [
+            -66,
+            0,
+            70
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "donkey-kick",
+      "name": "Donkey kick",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 each leg",
+      "steps": [
+        "Get on all fours.",
+        "Push one heel up toward the ceiling, keeping your knee bent.",
+        "Lower it slowly. Don't arch your back.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "legR": [
+            15,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "hold": 0.4
+        }
+      ]
+    },
+    {
+      "id": "fours-tail-wag",
+      "name": "Tail wag",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1,
+      "view": "floor",
+      "amount": "10 each side",
+      "steps": [
+        "Get on all fours.",
+        "Turn your head and your seat toward the same side, like a dog wagging its tail.",
+        "Switch to the other side. Keep it soft.",
+        "!Sensitive knees? Put a pillow or a folded blanket under them."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            -12
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            30
+          ],
+          "neck": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "hips": [
+            66,
+            0,
+            12
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -30
+          ],
+          "neck": [
+            0,
+            0,
+            -20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knee-plank",
+      "name": "Knee plank",
+      "category": "floor-lying",
+      "source": "desk-break",
+      "beat": 1.5,
+      "view": "floor",
+      "amount": "20 seconds",
+      "steps": [
+        "Rest on your forearms with your elbows under your shoulders.",
+        "Keep your knees on the floor and your body in a straight line from your head to your knees.",
+        "Tighten your belly and breathe.",
+        "!Lower back pain? Lower your hips or stop."
+      ],
+      "poses": [
+        {
+          "hips": [
+            66,
+            0,
+            0
+          ],
+          "leg": [
+            -66,
+            0,
+            0
+          ],
+          "knee": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -76,
+            0,
+            0
+          ],
+          "elbow": [
+            0,
+            0,
+            0
+          ],
+          "foot": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            70,
+            0,
+            0
+          ],
+          "leg": [
+            0,
+            0,
+            0
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -70,
+            0,
+            0
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "foot": [
+            60,
+            0,
+            0
+          ],
+          "hold": 2
+        }
+      ]
+    }
+  ]
+}

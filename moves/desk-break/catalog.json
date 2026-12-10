@@ -1,0 +1,3994 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "totalMoves": 435,
+  "categories": [
+    {
+      "id": "back-spine",
+      "name": "Back & spine",
+      "count": 36,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "count": 26,
+      "file": "balance.json"
+    },
+    {
+      "id": "cardio-low-impact",
+      "name": "Low-impact cardio",
+      "count": 30,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "chair",
+      "name": "Chair exercises",
+      "count": 55,
+      "file": "chair.json"
+    },
+    {
+      "id": "dance",
+      "name": "Dance & hip hop",
+      "count": 35,
+      "file": "dance.json"
+    },
+    {
+      "id": "floor-lying",
+      "name": "Lying & on all fours",
+      "count": 46,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "floor-seated",
+      "name": "Seated on the floor",
+      "count": 40,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "funny",
+      "name": "Funny",
+      "count": 39,
+      "file": "funny.json"
+    },
+    {
+      "id": "hips-legs",
+      "name": "Hips & legs",
+      "count": 40,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "neck-shoulders-arms",
+      "name": "Neck, shoulders & arms",
+      "count": 42,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "yoga",
+      "name": "Yoga",
+      "count": 46,
+      "file": "yoga.json"
+    }
+  ],
+  "moves": [
+    {
+      "id": "standing-cat-cow",
+      "name": "Standing cat-cow",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-side-bend-reach",
+      "name": "Standing side bend with reach",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hands-on-hips-side-bend",
+      "name": "Hands-on-hips side bend",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "overhead-side-stretch-clasped",
+      "name": "Clasped overhead side stretch",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hip-shift-side-stretch",
+      "name": "Hip shift side stretch",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-trunk-twist",
+      "name": "Standing trunk twist",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "t-arms-trunk-rotation",
+      "name": "T-arms trunk rotation",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "loose-twist-arm-swings",
+      "name": "Loose twist arm swings",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "torso-circles",
+      "name": "Torso circles",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "diagonal-wood-chop",
+      "name": "Bodyweight wood chop",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hip-hinge-arms-crossed",
+      "name": "Bodyweight hip hinge",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "good-morning-bodyweight",
+      "name": "Bodyweight good morning",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hinge-reach-forward",
+      "name": "Hip hinge with forward reach",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hinge-y-raise",
+      "name": "Hinged Y raise",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hinge-reverse-fly",
+      "name": "Hinged reverse fly",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hinge-row-no-weight",
+      "name": "Hinged bodyweight row",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "hinge-swimmer",
+      "name": "Hinged swimmer arms",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-windmill-rotation",
+      "name": "Hinged thoracic rotation",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-back-extension",
+      "name": "Standing back extension",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "thoracic-reach-up",
+      "name": "Overhead thoracic extension",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-c-curve",
+      "name": "Standing C-curve",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "round-and-open",
+      "name": "Round and open",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-roll-down",
+      "name": "Standing roll-down",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "half-sun-salute",
+      "name": "Half sun salutation",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 3,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-pelvic-tilt",
+      "name": "Standing pelvic tilt",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "posture-reset",
+      "name": "Posture reset",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-bird-dog",
+      "name": "Standing bird dog",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-knee-hug",
+      "name": "Standing knee hug",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "standing-cross-crunch",
+      "name": "Standing cross crunch",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "tall-reach-tiptoes",
+      "name": "Tiptoe tall reach",
+      "category": "back-spine",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-cat-cow",
+      "name": "Seated cat-cow",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-spinal-twist",
+      "name": "Seated spinal twist",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-side-bend",
+      "name": "Seated side bend",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-forward-fold",
+      "name": "Seated forward fold",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-back-extension",
+      "name": "Seated thoracic extension",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "seated-side-reach-down",
+      "name": "Seated side reach down",
+      "category": "back-spine",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "back-spine.json"
+    },
+    {
+      "id": "balance-single-leg-stand",
+      "name": "Single-leg stand",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-foot-behind-hold",
+      "name": "Single-leg stand, foot behind",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-knee-raise-hold",
+      "name": "Standing knee raise hold",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-slow-march",
+      "name": "Slow march in place",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "tree-pose-kickstand",
+      "name": "Kickstand tree pose",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "tree-pose-calf",
+      "name": "Tree pose, foot on calf",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "tree-pose-arms-up",
+      "name": "Tree pose, arms overhead",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "heel-to-toe-stand",
+      "name": "Heel-to-toe stance",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "heel-to-toe-walk-in-place",
+      "name": "Heel-to-toe walk in place",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 6,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-leg-swing-front-back",
+      "name": "Front-back leg swings",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-leg-swing-side",
+      "name": "Side leg swings",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "clock-reach-foot",
+      "name": "Foot clock taps",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "clock-reach-arm",
+      "name": "Arm clock reach on one leg",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-airplane-mild",
+      "name": "Gentle airplane",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-weight-shift-side",
+      "name": "Side-to-side weight shift",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-toe-heel-rock",
+      "name": "Toe-heel rock",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-heel-raise-hold",
+      "name": "Heel raise hold",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "single-leg-head-turns",
+      "name": "Head turns on one leg",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "single-leg-arms-overhead",
+      "name": "Single-leg arm raise",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-side-leg-raise-hold",
+      "name": "Side leg raise hold",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "balance-back-leg-raise-hold",
+      "name": "Back leg raise hold",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "knee-raise-open-gate",
+      "name": "Knee raise and open the gate",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "side-step-and-hold",
+      "name": "Side step and balance",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "balance.json"
+    },
+    {
+      "id": "single-leg-cross-reach",
+      "name": "Cross reach on one leg",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "balance.json"
+    },
+    {
+      "id": "single-leg-mini-hinge",
+      "name": "Mini hinge on one leg",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "tandem-arm-swings",
+      "name": "Heel-to-toe stance with arm swings",
+      "category": "balance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "balance.json"
+    },
+    {
+      "id": "march-in-place",
+      "name": "March in place",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "high-knee-march",
+      "name": "High-knee march",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "step-jack",
+      "name": "Step jack",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "boxer-shuffle",
+      "name": "Boxer shuffle",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "side-step-arm-swing",
+      "name": "Side step with arm swings",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "butt-kick-walk",
+      "name": "Butt-kick walk",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "skater-step-no-hop",
+      "name": "Skater step without hop",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "standing-bicycle-crunch",
+      "name": "Standing bicycle crunch",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "grapevine",
+      "name": "Grapevine",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "heel-dig-punch",
+      "name": "Heel dig with punch",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "reverse-toe-tap-reach",
+      "name": "Back toe tap with overhead reach",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "knee-lift-pull-down",
+      "name": "Knee lift with pull-down",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "side-leg-raise-arms",
+      "name": "Side leg raise with arms",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "standing-side-crunch",
+      "name": "Standing side crunch",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "low-front-kick",
+      "name": "Low front kick",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "jab-cross-step",
+      "name": "Jab-cross with step",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "standing-uppercuts",
+      "name": "Standing uppercuts",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "hamstring-curl-arm-pull",
+      "name": "Hamstring curl with arm pull",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "step-touch-clap",
+      "name": "Step touch with clap",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "calf-raise-arm-swing",
+      "name": "Calf raise with arm swing",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "lateral-shuffle-low",
+      "name": "Low lateral shuffle",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "march-arm-circles",
+      "name": "March with arm circles",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "skier-swing",
+      "name": "Skier arm swing",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "twist-march",
+      "name": "Twisting march",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "standing-climber",
+      "name": "Standing mountain climber",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "fast-feet-small",
+      "name": "Fast feet",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "cross-knee-tap",
+      "name": "Cross-body knee tap",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "half-jack-arms",
+      "name": "Half jacks with arm press",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "reverse-lunge-knee-drive",
+      "name": "Back step to knee drive",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "power-walk-arms-up",
+      "name": "March with overhead press",
+      "category": "cardio-low-impact",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "cardio-low-impact.json"
+    },
+    {
+      "id": "chair-march",
+      "name": "Seated marching",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-knee-extension",
+      "name": "Seated knee extension",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-straight-leg-raise",
+      "name": "Seated straight leg raise",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-ankle-pumps",
+      "name": "Seated ankle pumps",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-ankle-circles",
+      "name": "Seated ankle circles",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-heel-raises",
+      "name": "Seated heel raises",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-toe-raises",
+      "name": "Seated toe raises",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-heel-toe-rock",
+      "name": "Seated heel-toe rock",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-heel-taps",
+      "name": "Alternating heel taps",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-fast-feet",
+      "name": "Seated fast feet",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-knees-open-close",
+      "name": "Seated knee open and close",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-knee-hug",
+      "name": "Seated knee hug",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-hamstring-stretch",
+      "name": "Seated hamstring stretch",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-figure-four",
+      "name": "Seated figure-4 stretch",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-leg-out-side",
+      "name": "Seated side leg tap",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-knee-drive-twist",
+      "name": "Seated cross knee to elbow",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-jacks",
+      "name": "Seated jumping jacks",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-leg-pedal",
+      "name": "Seated pedaling",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-twist",
+      "name": "Seated twist",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-side-bend",
+      "name": "Seated side bend",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-forward-fold",
+      "name": "Seated forward fold",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-cat-cow",
+      "name": "Seated cat-cow",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-hip-hinge",
+      "name": "Seated hip hinge",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-back-extension",
+      "name": "Seated back extension",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-torso-circles",
+      "name": "Seated torso circles",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-windmill",
+      "name": "Seated windmill",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-lean-back-hold",
+      "name": "Seated lean back",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-reach-across",
+      "name": "Seated cross reach",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-neck-tilt",
+      "name": "Seated neck side tilt",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-neck-turn",
+      "name": "Seated neck rotation",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-chin-tuck",
+      "name": "Seated chin tuck",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-neck-nod",
+      "name": "Seated neck nod",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-shoulder-shrugs",
+      "name": "Seated shoulder shrugs",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-shoulder-rolls",
+      "name": "Seated shoulder rolls",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 8,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-scapular-squeeze",
+      "name": "Seated scapular squeeze",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-w-squeeze",
+      "name": "Seated W squeeze",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-chest-opener",
+      "name": "Seated chest opener",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-upper-back-stretch",
+      "name": "Seated upper back stretch",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-cross-body-stretch",
+      "name": "Seated cross-body stretch",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-punches",
+      "name": "Seated punches",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-overhead-punches",
+      "name": "Seated overhead punches",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-arm-circles",
+      "name": "Seated arm circles",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-overhead-reach",
+      "name": "Seated overhead reach",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-biceps-curl",
+      "name": "Seated elbow curls",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-shoulder-press",
+      "name": "Seated shoulder press",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-front-raise",
+      "name": "Seated front raise",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-lateral-raise",
+      "name": "Seated lateral raise",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-rowing",
+      "name": "Seated rowing",
+      "category": "chair",
+      "view": "floor",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-wrist-circles",
+      "name": "Seated wrist circles",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-wrist-stretch",
+      "name": "Seated wrist flexor stretch",
+      "category": "chair",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-hands-to-shoulders",
+      "name": "Seated hands to shoulders",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-breathing-arms",
+      "name": "Seated breathing with arms",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-reach-up-stretch",
+      "name": "Seated full stretch",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 2,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-knee-lift-arms-up",
+      "name": "Seated knee lift with arm pull",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "chair-star-reach",
+      "name": "Seated diagonal star reach",
+      "category": "chair",
+      "view": "full",
+      "seated": true,
+      "poseCount": 4,
+      "file": "chair.json"
+    },
+    {
+      "id": "dance-bounce-groove",
+      "name": "Bounce groove",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-two-step",
+      "name": "Two-step",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-body-roll",
+      "name": "Body roll",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-shoulder-bounce",
+      "name": "Shoulder bounce",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-arm-wave",
+      "name": "Arm wave",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-dab",
+      "name": "The dab",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-floss-gentle",
+      "name": "Gentle floss",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-running-man-step",
+      "name": "Running man (no jump)",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-cabbage-patch",
+      "name": "Cabbage patch",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-raise-the-roof",
+      "name": "Raise the roof",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-rap-swag-nod",
+      "name": "Rap hands with head nod",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-step-touch-clap",
+      "name": "Side step with clap",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-sprinkler",
+      "name": "The sprinkler",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-disco-point",
+      "name": "Disco point",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-robot-arms",
+      "name": "Robot arms",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-pump-it",
+      "name": "Pump it",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-drop-the-mouse",
+      "name": "Drop the mouse on the beat",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-side-sway",
+      "name": "Side-to-side sway",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-heel-tap",
+      "name": "Heel taps",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-shoulder-shimmy",
+      "name": "Shoulder shimmy",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-chest-pop",
+      "name": "Chest pop",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-head-bob",
+      "name": "Head bob",
+      "category": "dance",
+      "view": "head",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-rolling-hands",
+      "name": "Rolling hands",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-hands-up-sway",
+      "name": "Hands up sway",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-shopping-cart",
+      "name": "Shopping cart",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-twist-gentle",
+      "name": "Gentle twist",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-small-front-kick",
+      "name": "Small front kicks",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-the-swim",
+      "name": "The swim",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-hitchhike",
+      "name": "The hitchhike",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-brush-shoulders",
+      "name": "Brush your shoulders off",
+      "category": "dance",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-bboy-stance-bounce",
+      "name": "B-boy stance bounce",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-carlton",
+      "name": "The Carlton",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-macarena",
+      "name": "Macarena arms",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-ymca",
+      "name": "YMCA",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "dance.json"
+    },
+    {
+      "id": "dance-overhead-clap",
+      "name": "Overhead clap",
+      "category": "dance",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "dance.json"
+    },
+    {
+      "id": "pelvic-tilt-lying",
+      "name": "Lying pelvic tilt",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute bridge",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "knee-to-chest-single",
+      "name": "Single knee to chest",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "knees-to-chest-hug",
+      "name": "Double knee hug",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "supine-twist",
+      "name": "Supine knee drop twist",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "knee-sways",
+      "name": "Knee windshield wipers",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "lying-arm-reach",
+      "name": "Lying overhead arm reach",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "heel-slides",
+      "name": "Heel slides",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "straight-leg-raise",
+      "name": "Straight leg raise",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "leg-lowers",
+      "name": "Single leg lowers",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "supine-marching",
+      "name": "Supine marching",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "toe-taps",
+      "name": "Toe taps",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "slow-bicycle-legs",
+      "name": "Slow bicycle legs",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "lying-hamstring-stretch",
+      "name": "Lying hamstring stretch",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "figure-four-stretch",
+      "name": "Figure-four stretch",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 3,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "lying-snow-angel",
+      "name": "Lying snow angel",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "lying-full-stretch",
+      "name": "Lying full-body stretch",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "lying-ankle-pumps",
+      "name": "Ankle pumps",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "gentle-curl-up",
+      "name": "Gentle curl-up",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "happy-baby",
+      "name": "Happy baby",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "clam-shell",
+      "name": "Clam shell",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "side-lying-leg-lift",
+      "name": "Side-lying leg lift",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "side-lying-inner-thigh",
+      "name": "Side-lying inner thigh lift",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "side-leg-swing",
+      "name": "Side-lying leg swing",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "open-book",
+      "name": "Open book",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "side-lying-quad-stretch",
+      "name": "Side-lying quad stretch",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-superman",
+      "name": "Gentle superman",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-opposite-lift",
+      "name": "Prone opposite arm and leg lift",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-swimmers",
+      "name": "Prone swimmers",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-y-raise",
+      "name": "Prone Y raise",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-w-squeeze",
+      "name": "Prone W squeeze",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "gentle-cobra",
+      "name": "Gentle cobra",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-leg-lift",
+      "name": "Prone leg lift",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "prone-heel-to-seat",
+      "name": "Prone knee bend",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "cat-cow",
+      "name": "Cat-cow on all fours",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "bird-dog",
+      "name": "Bird-dog",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "bird-dog-easy",
+      "name": "Easy bird-dog",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "thread-the-needle",
+      "name": "Thread the needle",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "child-pose",
+      "name": "Child's pose",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "fours-rock-back",
+      "name": "Quadruped rock back",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "fire-hydrant",
+      "name": "Fire hydrant",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "donkey-kick",
+      "name": "Donkey kick",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "fours-tail-wag",
+      "name": "Tail wag",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "knee-plank",
+      "name": "Knee plank",
+      "category": "floor-lying",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-lying.json"
+    },
+    {
+      "id": "floor-butterfly-stretch",
+      "name": "Butterfly stretch",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-butterfly-knee-flaps",
+      "name": "Butterfly knee flaps",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-butterfly-forward-lean",
+      "name": "Butterfly forward lean",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-long-sit-forward-fold",
+      "name": "Seated forward fold",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-soft-knee-forward-fold",
+      "name": "Soft-knee forward fold",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-head-to-knee-easy",
+      "name": "Easy head-to-knee stretch",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-flexed-foot-hamstring",
+      "name": "Seated hamstring with flexed foot",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-straddle-side-reach",
+      "name": "Straddle side reach",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-straddle-forward-lean",
+      "name": "Straddle forward lean",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-straddle-reach-to-foot",
+      "name": "Straddle reach to foot",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-straddle-twist",
+      "name": "Straddle twist",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-twist",
+      "name": "Cross-legged twist",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-side-bend",
+      "name": "Cross-legged side bend",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-forward-walk",
+      "name": "Cross-legged forward walk",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-arm-breath",
+      "name": "Cross-legged arm raise breathing",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-torso-circles",
+      "name": "Cross-legged torso circles",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-cat-cow",
+      "name": "Seated cat-cow",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-cross-legged-knee-folds",
+      "name": "Cross-legged fold over each knee",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-staff-pose",
+      "name": "Staff pose",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-gentle-v-sit",
+      "name": "Gentle V-sit",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-easy-boat-hold",
+      "name": "Easy boat pose",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-boat-one-leg-reach",
+      "name": "Boat with one-leg reach",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-lean-back-leg-lift",
+      "name": "Lean-back straight leg lift",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-lean-back-scissors",
+      "name": "Lean-back scissors",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-lean-back-open-close-scissors",
+      "name": "Lean-back open-close scissors",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-lean-back-marching",
+      "name": "Seated marching",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-knee-windshield-wipers",
+      "name": "Seated knee windshield wipers",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-seated-figure-four",
+      "name": "Seated figure-four stretch",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-ankle-pumps",
+      "name": "Seated ankle pumps",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-ankle-circles",
+      "name": "Seated ankle circles",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-alternate-toe-point-flex",
+      "name": "Alternating toe point and flex",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-leg-roll-in-out",
+      "name": "Seated leg rolls",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-heel-slides",
+      "name": "Seated heel slides",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-knee-hug-to-chest",
+      "name": "Seated knee hug",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-knees-to-chest-rock-back",
+      "name": "Rock back on the spine",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-hug-knees-side-sway",
+      "name": "Hug-knees side sway",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-bent-knee-spinal-twist",
+      "name": "Seated spinal twist, knee bent",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-long-sit-side-bend",
+      "name": "Long-sit side bend",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-butterfly-twist",
+      "name": "Butterfly twist",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "floor-seated-chest-opener",
+      "name": "Seated chest opener",
+      "category": "floor-seated",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "floor-seated.json"
+    },
+    {
+      "id": "funny-stage-dive",
+      "name": "Stage dive",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-mouse-drop",
+      "name": "Drop the mouse",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-backflip",
+      "name": "Backflip",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 6,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-cartwheel",
+      "name": "Cartwheel",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 5,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-dramatic-faint",
+      "name": "Dramatic faint",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-superhero-landing",
+      "name": "Superhero landing",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 3,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-code-works-victory",
+      "name": "Code finally works!",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-facepalm",
+      "name": "Facepalm",
+      "category": "funny",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-slow-motion-run",
+      "name": "Slow-motion running",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-moonwalk",
+      "name": "Moonwalk",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 6,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-chicken-dance",
+      "name": "Chicken dance",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-zombie-walk",
+      "name": "Zombie walk",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-t-rex-arms",
+      "name": "T-rex arms",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-air-guitar",
+      "name": "Air guitar",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-sumo-stomp",
+      "name": "Sumo stomp",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-keyboard-smash",
+      "name": "Frustrated keyboard smash",
+      "category": "funny",
+      "view": "upper",
+      "seated": true,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-it-compiles-fist-pump",
+      "name": "It compiles!",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-sneaky-tiptoe",
+      "name": "Sneaky tiptoe",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-grand-bow",
+      "name": "Bow to the audience",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 3,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-whatever-shrug",
+      "name": "Whatever shrug",
+      "category": "funny",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-dab",
+      "name": "Dab",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-floss",
+      "name": "Floss dance",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-robot-dance",
+      "name": "Robot dance",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-big-sneeze",
+      "name": "Giant sneeze",
+      "category": "funny",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-penguin-waddle",
+      "name": "Penguin waddle",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-disco-point",
+      "name": "Disco point",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-surrender-to-bug",
+      "name": "Surrender to the bug",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-monkey",
+      "name": "Monkey",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-air-swim",
+      "name": "Swimming on dry land",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-floor-tantrum",
+      "name": "Floor tantrum",
+      "category": "funny",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-sleepy-nod-off",
+      "name": "Falling asleep standing up",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-mosquito-clap",
+      "name": "Mosquito hunt",
+      "category": "funny",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 3,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-flamingo",
+      "name": "Flamingo",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-walk-like-egyptian",
+      "name": "Walk like an Egyptian",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-hot-floor",
+      "name": "The floor is lava",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-wet-dog-shake",
+      "name": "Wet dog shake",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-peekaboo",
+      "name": "Peekaboo",
+      "category": "funny",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-muscle-flex",
+      "name": "Bodybuilder flex",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 3,
+      "file": "funny.json"
+    },
+    {
+      "id": "funny-banana-slip",
+      "name": "Banana peel slip",
+      "category": "funny",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "funny.json"
+    },
+    {
+      "id": "standing-hip-circles",
+      "name": "Standing hip circles",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "hip-side-shift",
+      "name": "Side-to-side hip shift",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "front-leg-swing",
+      "name": "Front-to-back leg swing",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-side-leg-swing",
+      "name": "Side-to-side leg swing",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "small-leg-circles",
+      "name": "Small leg circles",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "hip-gate-open",
+      "name": "Hip gate opener",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "hip-gate-close",
+      "name": "Hip gate closer",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "side-leg-raise",
+      "name": "Standing side leg raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "back-leg-raise",
+      "name": "Standing back leg raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-fire-hydrant",
+      "name": "Standing fire hydrant",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-knee-raise",
+      "name": "Standing knee raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "knee-lift-march",
+      "name": "Marching in place",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-hamstring-curl",
+      "name": "Standing hamstring curl",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "heel-kicks",
+      "name": "Gentle butt kicks",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "forward-toe-taps",
+      "name": "Forward toe taps",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "back-toe-taps",
+      "name": "Reverse toe taps",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "side-step-taps",
+      "name": "Side step taps",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "mini-squat",
+      "name": "Mini squat",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "sit-back-squat",
+      "name": "Sit-back squat",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "mini-squat-hold",
+      "name": "Mini squat hold",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "wide-mini-squat",
+      "name": "Wide mini squat",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "squat-to-calf-raise",
+      "name": "Squat to calf raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "shallow-split-squat",
+      "name": "Shallow split squat",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "hip-hinge",
+      "name": "Hip hinge",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "hinge-reach",
+      "name": "Hinge with reach",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "toe-raise",
+      "name": "Toe raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "single-calf-raise-supported",
+      "name": "Supported single-leg calf raise",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "ankle-circles",
+      "name": "Ankle circles",
+      "category": "hips-legs",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 8,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "ankle-pumps-standing",
+      "name": "Standing ankle pumps",
+      "category": "hips-legs",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-hamstring-stretch",
+      "name": "Standing hamstring stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "standing-quad-stretch",
+      "name": "Standing quad stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "lunge-hip-flexor-stretch",
+      "name": "Lunge hip flexor stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "lunge-stretch-reach",
+      "name": "Lunge stretch with overhead reach",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "wall-calf-stretch",
+      "name": "Wall calf stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "inner-thigh-stretch",
+      "name": "Standing inner thigh stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "knee-to-chest-hip-stretch",
+      "name": "Standing knee hug",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "cross-leg-side-stretch",
+      "name": "Crossed-leg outer hip stretch",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "single-leg-balance",
+      "name": "Single-leg balance",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "easy-tree-pose",
+      "name": "Easy tree pose",
+      "category": "hips-legs",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "hips-legs.json"
+    },
+    {
+      "id": "neck-side-tilt",
+      "name": "Neck side tilt",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "neck-rotation",
+      "name": "Neck rotation",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "chin-tuck",
+      "name": "Chin tuck",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "neck-nod",
+      "name": "Neck flexion and extension",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "neck-half-circle",
+      "name": "Neck half circles",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "levator-stretch",
+      "name": "Levator scapulae stretch",
+      "category": "neck-shoulders-arms",
+      "view": "head",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "trap-stretch",
+      "name": "Upper trapezius stretch",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "shoulder-shrugs",
+      "name": "Shoulder shrugs",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "shoulder-rolls-back",
+      "name": "Shoulder rolls backward",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 8,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "shoulder-rolls-forward",
+      "name": "Shoulder rolls forward",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 8,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "scapular-squeeze",
+      "name": "Scapular squeeze",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "arm-circles-small",
+      "name": "Small arm circles",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "cross-body-stretch",
+      "name": "Cross-body shoulder stretch",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "overhead-triceps-stretch",
+      "name": "Overhead triceps stretch",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "y-raise",
+      "name": "Y raise",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "t-raise",
+      "name": "T raise",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "w-squeeze",
+      "name": "W squeeze",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "goalpost-rotation",
+      "name": "Goalpost rotation",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "standing-snow-angel",
+      "name": "Standing snow angel",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "front-raise",
+      "name": "Front raise",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Lateral raise",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "external-rotation",
+      "name": "Shoulder external rotation",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "overhead-reach",
+      "name": "Alternating overhead reach",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "self-hug",
+      "name": "Self hug upper-back stretch",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "chest-opener-clasp",
+      "name": "Clasped-hands chest opener",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "arms-back-chest-stretch",
+      "name": "Open-arms chest stretch",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "pull-aparts",
+      "name": "Pull-aparts",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "protraction-retraction",
+      "name": "Scapular push-pull",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "alternating-reach-forward",
+      "name": "Alternating forward reach",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "punches",
+      "name": "Forward punches",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "overhead-punches",
+      "name": "Overhead punches",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "open-close-swings",
+      "name": "Open-close arm swings",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "arm-pendulum",
+      "name": "Arm pendulum swings",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "sword-draw",
+      "name": "Sword draw",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "biceps-curl",
+      "name": "Elbow curls",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "triceps-kickback",
+      "name": "Triceps kickback",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "forearm-rotation",
+      "name": "Forearm rotation",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "wrist-circles",
+      "name": "Wrist circles",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 8,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "wrist-flexor-stretch",
+      "name": "Wrist flexor stretch",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "wrist-extensor-stretch",
+      "name": "Wrist extensor stretch",
+      "category": "neck-shoulders-arms",
+      "view": "upper",
+      "seated": false,
+      "poseCount": 4,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "hands-to-shoulders",
+      "name": "Hands to shoulders and extend",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "elbow-circles",
+      "name": "Elbow circles",
+      "category": "neck-shoulders-arms",
+      "view": "full",
+      "seated": false,
+      "poseCount": 8,
+      "file": "neck-shoulders-arms.json"
+    },
+    {
+      "id": "mountain-pose-breath",
+      "name": "Mountain pose with breath",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "upward-salute-gentle",
+      "name": "Gentle upward salute",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "standing-crescent-side-bend",
+      "name": "Standing crescent side bend",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "chair-pose-gentle",
+      "name": "Gentle chair pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "chair-pose-prayer-twist",
+      "name": "Chair pose prayer twist",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "warrior-1-gentle",
+      "name": "Warrior 1",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "warrior-2",
+      "name": "Warrior 2",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "reverse-warrior-gentle",
+      "name": "Reverse warrior",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "extended-side-angle-gentle",
+      "name": "Gentle extended side angle",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "triangle-pose",
+      "name": "Triangle pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "warrior-3-gentle",
+      "name": "Gentle warrior 3",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "pyramid-pose-soft",
+      "name": "Soft pyramid pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "goddess-pose-gentle",
+      "name": "Gentle goddess pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "tree-pose-hands-heart",
+      "name": "Tree pose, hands at heart",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-tree-kickstand",
+      "name": "Kickstand tree pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "standing-forward-fold-soft",
+      "name": "Soft standing forward fold",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "sun-salutation-standing",
+      "name": "Sun salutation, standing part",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 6,
+      "file": "yoga.json"
+    },
+    {
+      "id": "sun-salutation-floor",
+      "name": "Sun salutation, floor part",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 5,
+      "file": "yoga.json"
+    },
+    {
+      "id": "table-to-downward-dog",
+      "name": "Downward dog from table",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "downward-dog-pedal",
+      "name": "Pedaling downward dog",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "plank-on-knees",
+      "name": "Plank on knees",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "plank-full",
+      "name": "Plank",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "plank-to-down-dog-flow",
+      "name": "Plank to downward dog flow",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "baby-cobra",
+      "name": "Baby cobra",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "cobra-to-child-flow",
+      "name": "Cobra to child flow",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "locust-gentle",
+      "name": "Gentle locust",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-child-pose",
+      "name": "Child's pose",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-cat-cow",
+      "name": "Cat-cow",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "low-lunge-kneeling",
+      "name": "Kneeling low lunge",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "gate-pose-kneeling",
+      "name": "Gate pose",
+      "category": "yoga",
+      "view": "full",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "reclined-pigeon",
+      "name": "Reclined pigeon",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 3,
+      "file": "yoga.json"
+    },
+    {
+      "id": "bridge-pose-hold",
+      "name": "Bridge pose",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-happy-baby",
+      "name": "Happy baby",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "supine-knee-twist",
+      "name": "Supine knee twist",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "legs-up-pose",
+      "name": "Legs up pose",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "reclined-butterfly",
+      "name": "Reclined butterfly",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "savasana-rest",
+      "name": "Savasana",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-seated-fold-soft",
+      "name": "Soft seated forward fold",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "head-to-knee-soft",
+      "name": "Soft head to knee",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "butterfly-seated-lean",
+      "name": "Seated butterfly",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "wide-leg-seated-fold",
+      "name": "Wide-leg seated fold",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "easy-seat-breath-arms",
+      "name": "Easy seat with arm breath",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "seated-side-bend-cross",
+      "name": "Seated side bend",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "seated-twist-easy",
+      "name": "Easy seated twist",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 4,
+      "file": "yoga.json"
+    },
+    {
+      "id": "yoga-easy-boat",
+      "name": "Easy boat pose",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    },
+    {
+      "id": "staff-pose-yoga",
+      "name": "Staff pose",
+      "category": "yoga",
+      "view": "floor",
+      "seated": false,
+      "poseCount": 2,
+      "file": "yoga.json"
+    }
+  ]
+}

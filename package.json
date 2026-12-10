@@ -1,0 +1,17 @@
+{
+  "name": "figure-player",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable zero-dependency 3D figure player, move library, and agent check loop for physical exercises.",
+  "exports": {
+    ".": "./src/index.js",
+    "./looks": "./src/looks/index.js"
+  },
+  "scripts": {
+    "build": "node cli/build-bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "import:desk-break": "node cli/import-desk-break.mjs",
+    "check": "node cli/check-move.mjs"
+  }
+}

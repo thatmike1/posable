@@ -1,0 +1,330 @@
+// Programmatic move checker for the agent-first authoring loop.
+// Detects schema errors, bone stretching, anatomical ROM violations, floor penetration,
+// planted-contact sliding/lifting, torso/head self-clipping, sudden joint flips, and loop seams.
+
+import {
+  BONE_NAMES,
+  BONE_PARENTS,
+  CONTACT_POINTS,
+  JOINT_LIMITS,
+  SEGMENT_LENGTHS,
+  baseBoneName,
+  isRightBone,
+  lowestContactY,
+} from './figure.js';
+import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist } from './math.js';
+
+const FLOOR_TOLERANCE = -0.018;      // metres below y = 0
+const SLIDE_TOLERANCE = 0.035;       // metres XZ drift while declared planted
+const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared planted
+const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
+const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
+const LOOP_SEAM_DEG = 18;            // max angle difference between first and last frame of a loop
+
+function wrapDeg(a) {
+  let x = ((a + 180) % 360 + 360) % 360 - 180;
+  return x === -180 ? 180 : x;
+}
+
+function boneMinY(fk, boneName) {
+  const pts = CONTACT_POINTS[boneName];
+  if (!pts) return fk.worldPos[boneName][1];
+  const p = fk.worldPos[boneName];
+  const R = fk.worldRot[boneName];
+  let minY = Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const y = p[1] + R[3] * pts[i][0] + R[4] * pts[i][1] + R[5] * pts[i][2];
+    if (y < minY) minY = y;
+  }
+  return minY;
+}
+
+/**
+ * Run all automated physical and structural checks on a solved move.
+ * Returns { ok, errors, warnings, summary, metrics }.
+ */
+export function checkSolvedMove(solved) {
+  const { move, frames } = solved;
+  const errors = [];
+  const warnings = [];
+
+  // 1. Schema errors
+  for (const msg of move.schemaErrors || []) {
+    errors.push({ code: 'schema', message: msg });
+  }
+
+  let maxStretch = 0;
+  let worstFloorY = 0;
+  let worstFloorTime = 0;
+  const romWorst = new Map();
+  let maxStepJump = { deg: 0, bone: null, time: 0 };
+  const selfClipWorst = new Map();
+
+  for (let f = 0; f < frames.length; f++) {
+    const frame = frames[f];
+    const { fk } = frame;
+
+    // 2. Fixed bone length invariant (skip bones with explicit .pos offsets like shoulder shrug)
+    for (const bone of BONE_NAMES) {
+      const parent = BONE_PARENTS[bone];
+      if (!parent) continue;
+      if (frame.posOffsets && frame.posOffsets[bone]) continue;
+      const expected = SEGMENT_LENGTHS[`${parent}->${bone}`];
+      const actual = v3Dist(fk.worldPos[parent], fk.worldPos[bone]);
+      const diff = Math.abs(actual - expected);
+      if (diff > maxStretch) maxStretch = diff;
+    }
+
+    // 3. Floor penetration
+    const minY = lowestContactY(fk, false);
+    if (minY < worstFloorY) {
+      worstFloorY = minY;
+      worstFloorTime = frame.time;
+    }
+
+    // 4. Anatomical ROM limits (check solved local rotation in left-side convention,
+    // evaluating both equivalent Euler-YZX triplets so >90° overhead abduction isn't misread as 180° aliasing)
+    for (const bone of BONE_NAMES) {
+      if (bone === 'hips') continue;
+      const base = baseBoneName(bone);
+      const limits = JOINT_LIMITS[base];
+      if (!limits) continue;
+
+      const euler = m3ToEulerYZX(fk.localRot[bone]);
+      const mirror = isRightBone(bone);
+      const primary = mirror ? [euler[0], -euler[1], -euler[2]] : euler;
+      const altZ = primary[2] >= 0 ? 180 - primary[2] : -180 - primary[2];
+      const alt = [wrapDeg(primary[0] + 180), wrapDeg(primary[1] + 180), altZ];
+      const axes = ['x', 'y', 'z'];
+
+      const scoreTriplet = (trip) => {
+        let total = 0;
+        const violations = [];
+        for (let a = 0; a < 3; a++) {
+          const ax = axes[a];
+          const [lo, hi] = limits[ax];
+          const val = trip[a];
+          if (val < lo || val > hi) {
+            const over = val < lo ? lo - val : val - hi;
+            total += over;
+            violations.push({ ax, val, lo, hi, over });
+          }
+        }
+        return { total, violations };
+      };
+
+      const s1 = scoreTriplet(primary);
+      const s2 = scoreTriplet(alt);
+      const best = s2.total < s1.total ? s2 : s1;
+
+      for (const v of best.violations) {
+        const key = `${bone}.${v.ax}`;
+        const prev = romWorst.get(key);
+        if (!prev || v.over > prev.over) {
+          romWorst.set(key, {
+            bone,
+            axis: v.ax,
+            value: Number(v.val.toFixed(1)),
+            limit: [v.lo, v.hi],
+            over: Number(v.over.toFixed(1)),
+            time: Number(frame.time.toFixed(2)),
+            poseLabel: frame.label,
+          });
+        }
+      }
+    }
+
+    // 5. Sudden angular jump between consecutive frames (catches >170 deg shortest-path flips)
+    if (f > 0) {
+      const prev = frames[f - 1];
+      for (const bone of BONE_NAMES) {
+        const dDeg = quatAngleDeg(prev.quats[bone], frame.quats[bone]);
+        if (dDeg > maxStepJump.deg) {
+          maxStepJump = { deg: dDeg, bone, time: Number(frame.time.toFixed(2)) };
+        }
+      }
+    }
+
+    // 6. Simple self-intersection check: hands/feet clipping deep inside torso core or head sphere
+    const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
+    const headCenter = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.165, 0.01]));
+    for (const endBone of ['handL', 'handR', 'footL', 'footR']) {
+      const tip = v3Add(fk.worldPos[endBone], m3MulVec(fk.worldRot[endBone], [0, -0.07, 0]));
+      const dChest = v3Dist(tip, chestCenter);
+      const dHead = v3Dist(tip, headCenter);
+      if (dChest < 0.085) {
+        const k = `${endBone}->torso`;
+        const prev = selfClipWorst.get(k);
+        if (!prev || dChest < prev.dist) {
+          selfClipWorst.set(k, { endBone, target: 'torso', dist: dChest, time: Number(frame.time.toFixed(2)) });
+        }
+      }
+      if (dHead < 0.08) {
+        const k = `${endBone}->head`;
+        const prev = selfClipWorst.get(k);
+        if (!prev || dHead < prev.dist) {
+          selfClipWorst.set(k, { endBone, target: 'head', dist: dHead, time: Number(frame.time.toFixed(2)) });
+        }
+      }
+    }
+  }
+
+  if (maxStretch > LENGTH_TOLERANCE) {
+    errors.push({
+      code: 'bone-stretch',
+      message: `Skeleton bone stretched by ${(maxStretch * 100).toFixed(2)} cm (limit ${(LENGTH_TOLERANCE * 100).toFixed(2)} cm)`,
+    });
+  }
+
+  if (worstFloorY < FLOOR_TOLERANCE) {
+    errors.push({
+      code: 'floor-penetration',
+      message: `Body penetrates floor by ${(-worstFloorY * 100).toFixed(1)} cm at t=${worstFloorTime.toFixed(2)}s`,
+      time: Number(worstFloorTime.toFixed(2)),
+      depthCm: Number((-worstFloorY * 100).toFixed(1)),
+    });
+  }
+
+  for (const item of romWorst.values()) {
+    // Minor overshoot (< 12 deg) is a warning (flexible stretch); major overshoot is an error
+    const entry = {
+      code: 'joint-limit',
+      bone: item.bone,
+      axis: item.axis,
+      value: item.value,
+      limit: item.limit,
+      time: item.time,
+      message: `${item.bone}.${item.axis} reaches ${item.value}° (limit ${item.limit[0]}°..${item.limit[1]}°) at t=${item.time}s (${item.poseLabel})`,
+    };
+    if (item.over >= 15) {
+      errors.push(entry);
+    } else {
+      warnings.push(entry);
+    }
+  }
+
+  if (maxStepJump.deg > MAX_STEP_DEG) {
+    warnings.push({
+      code: 'sudden-jump',
+      bone: maxStepJump.bone,
+      time: maxStepJump.time,
+      message: `${maxStepJump.bone} jumps ${maxStepJump.deg.toFixed(0)}° in one frame at t=${maxStepJump.time}s (add an intermediate pose if crossing 170°)`,
+    });
+  }
+
+  for (const clip of selfClipWorst.values()) {
+    warnings.push({
+      code: 'self-collision',
+      bone: clip.endBone,
+      time: clip.time,
+      message: `${clip.endBone} passes inside ${clip.target} (${(clip.dist * 100).toFixed(1)} cm from center) at t=${clip.time}s`,
+    });
+  }
+
+  // 7. Declared planted contact drift & lift checks
+  // Track each continuous window where a bone is declared in `contacts`
+  const contactWindows = new Map();
+  const contactMetrics = {};
+
+  for (let f = 0; f < frames.length; f++) {
+    const frame = frames[f];
+    const declared = frame.declaredContacts || move.contacts || [];
+    const declaredSet = new Set(declared);
+
+    for (const bone of ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR']) {
+      const win = contactWindows.get(bone);
+      if (declaredSet.has(bone)) {
+        const pos = frame.fk.worldPos[bone];
+        const minY = boneMinY(frame.fk, bone);
+        if (!win) {
+          contactWindows.set(bone, {
+            startPos: [pos[0], pos[2]],
+            startTime: frame.time,
+            maxSlide: 0,
+            maxSlideTime: frame.time,
+            maxLift: Math.max(0, minY),
+            maxLiftTime: frame.time,
+          });
+        } else {
+          const slide = Math.hypot(pos[0] - win.startPos[0], pos[2] - win.startPos[1]);
+          if (slide > win.maxSlide) {
+            win.maxSlide = slide;
+            win.maxSlideTime = frame.time;
+          }
+          if (minY > win.maxLift) {
+            win.maxLift = minY;
+            win.maxLiftTime = frame.time;
+          }
+        }
+      } else if (win) {
+        recordContactWindow(bone, win, contactMetrics, errors, warnings);
+        contactWindows.delete(bone);
+      }
+    }
+  }
+  for (const [bone, win] of contactWindows) {
+    recordContactWindow(bone, win, contactMetrics, errors, warnings);
+  }
+
+  // 8. Loop seam continuity check
+  let loopSeamDeg = 0;
+  if (move.loop && frames.length > 2) {
+    const first = frames[0];
+    const last = frames[frames.length - 1];
+    for (const bone of BONE_NAMES) {
+      const d = quatAngleDeg(first.quats[bone], last.quats[bone]);
+      if (d > loopSeamDeg) loopSeamDeg = d;
+    }
+    if (loopSeamDeg > LOOP_SEAM_DEG) {
+      warnings.push({
+        code: 'loop-seam',
+        message: `Loop seam differs by ${loopSeamDeg.toFixed(1)}° between start and end`,
+      });
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    moveId: move.id,
+    duration: Number(solved.duration.toFixed(2)),
+    poseCount: move.poses.length,
+    errors,
+    warnings,
+    metrics: {
+      maxBoneStretchCm: Number((maxStretch * 100).toFixed(3)),
+      lowestFloorCm: Number((worstFloorY * 100).toFixed(2)),
+      maxStepJumpDeg: Number(maxStepJump.deg.toFixed(1)),
+      loopSeamDeg: Number(loopSeamDeg.toFixed(1)),
+      contacts: contactMetrics,
+    },
+  };
+}
+
+function recordContactWindow(bone, win, metrics, errors, warnings) {
+  const prev = metrics[bone] || { maxSlideCm: 0, maxLiftCm: 0 };
+  const slideCm = Number((win.maxSlide * 100).toFixed(1));
+  const liftCm = Number((win.maxLift * 100).toFixed(1));
+  metrics[bone] = {
+    maxSlideCm: Math.max(prev.maxSlideCm, slideCm),
+    maxLiftCm: Math.max(prev.maxLiftCm, liftCm),
+  };
+
+  if (win.maxSlide > SLIDE_TOLERANCE) {
+    errors.push({
+      code: 'contact-slide',
+      bone,
+      time: Number(win.maxSlideTime.toFixed(2)),
+      slideCm,
+      message: `Planted ${bone} slides ${slideCm} cm (limit ${(SLIDE_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxSlideTime.toFixed(2)}s`,
+    });
+  }
+  if (win.maxLift > LIFT_TOLERANCE) {
+    errors.push({
+      code: 'contact-lift',
+      bone,
+      time: Number(win.maxLiftTime.toFixed(2)),
+      liftCm,
+      message: `Planted ${bone} hovers ${liftCm} cm off the floor (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+    });
+  }
+}

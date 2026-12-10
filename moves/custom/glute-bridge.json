@@ -1,0 +1,43 @@
+{
+  "id": "glute-bridge",
+  "name": "Glute bridge",
+  "source": "custom",
+  "view": "floor",
+  "beat": 1.2,
+  "loop": true,
+  "definingPose": 1,
+  "contacts": ["footL", "footR"],
+  "steps": [
+    "Lie on your back with knees bent, feet flat and arms relaxed at your sides.",
+    "Gently tighten your belly and buttocks, then lift your hips toward a line between shoulders and knees.",
+    "Pause briefly and lower slowly."
+  ],
+  "poses": [
+    {
+      "label": "Lie on back",
+      "hips": [-90, 0, 0],
+      "spine": [0, 0, 0],
+      "neck": [4, 0, 0],
+      "leg": [-48, 0, 4],
+      "knee": [96, 0, 0],
+      "foot": [-12, 0, 0],
+      "arm": [4, 0, 14],
+      "elbow": [-6, 0, 0],
+      "focus": [],
+      "hold": 0.6
+    },
+    {
+      "label": "Lift hips",
+      "hips": [-115, 0, 0],
+      "spine": [0, 0, 0],
+      "neck": [22, 0, 0],
+      "leg": [16, 0, 4],
+      "knee": [108, 0, 0],
+      "foot": [-8, 0, 0],
+      "arm": [34, 0, 12],
+      "elbow": [-4, 0, 0],
+      "focus": ["hips", "legL", "legR"],
+      "hold": 1.5
+    }
+  ]
+}

@@ -1,0 +1,2057 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "balance",
+    "name": "Balance"
+  },
+  "moves": [
+    {
+      "id": "balance-single-leg-stand",
+      "name": "Single-leg stand",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "!Stand next to a table or wall, with a hand ready to hold on.",
+        "Lift one foot a little off the floor, knee bent.",
+        "Keep your eyes on one spot in front of you. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -45,
+            0,
+            0
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-foot-behind-hold",
+      "name": "Single-leg stand, foot behind",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Bend one knee and lift that foot behind you.",
+        "Keep your knees close together. Switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            4,
+            0,
+            0
+          ],
+          "kneeL": [
+            80,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            4,
+            0,
+            0
+          ],
+          "kneeR": [
+            80,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-knee-raise-hold",
+      "name": "Standing knee raise hold",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Lift one knee to hip height and hold for 3 seconds.",
+        "Lower it slowly and switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -85,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -85,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-slow-march",
+      "name": "Slow march in place",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "10 each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Lift one knee and pause for a second at the top.",
+        "Lower it quietly and lift the other leg."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -70,
+            0,
+            0
+          ],
+          "kneeL": [
+            80,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            5
+          ],
+          "armL": [
+            20,
+            0,
+            5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 1,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -70,
+            0,
+            0
+          ],
+          "kneeR": [
+            80,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            5
+          ],
+          "armR": [
+            20,
+            0,
+            5
+          ],
+          "elbow": [
+            -50,
+            0,
+            0
+          ],
+          "hold": 1,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree-pose-kickstand",
+      "name": "Kickstand tree pose",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Turn one knee out and rest your heel on the other ankle. Keep your toes on the floor.",
+        "Hold your hands in front of your chest. Switch legs."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            90,
+            15
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 2.5
+        },
+        {},
+        {
+          "legR": [
+            0,
+            90,
+            15
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 2.5
+        }
+      ]
+    },
+    {
+      "id": "tree-pose-calf",
+      "name": "Tree pose, foot on calf",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "20 seconds each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Place one foot on the inside of your other calf, not on the knee.",
+        "Hold your hands in front of your chest. Switch legs."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            90,
+            30
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 2.5
+        },
+        {},
+        {
+          "legR": [
+            0,
+            90,
+            30
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            -25
+          ],
+          "elbow": [
+            -120,
+            0,
+            0
+          ],
+          "hold": 2.5
+        }
+      ]
+    },
+    {
+      "id": "tree-pose-arms-up",
+      "name": "Tree pose, arms overhead",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "15 seconds each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Place one foot on your other calf.",
+        "Raise your arms over your head like branches. Switch legs."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            90,
+            30
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            20
+          ],
+          "hold": 2.5
+        },
+        {},
+        {
+          "legR": [
+            0,
+            90,
+            30
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            20
+          ],
+          "hold": 2.5
+        }
+      ]
+    },
+    {
+      "id": "heel-to-toe-stand",
+      "name": "Heel-to-toe stance",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "20 seconds each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Place one foot right in front of the other, heel touching toes.",
+        "Hold your arms a little out to the sides. Switch which foot is in front."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -9,
+            0,
+            -6
+          ],
+          "legR": [
+            8,
+            0,
+            -6
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -9,
+            0,
+            -6
+          ],
+          "legL": [
+            8,
+            0,
+            -6
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heel-to-toe-walk-in-place",
+      "name": "Heel-to-toe walk in place",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.8,
+      "amount": "10 steps",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Take a small step forward so your heel lands right against the toes of your back foot.",
+        "Step back and switch legs. Go slow and stay in control."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -30,
+            0,
+            -3
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -9,
+            0,
+            -6
+          ],
+          "legR": [
+            8,
+            0,
+            -6
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.6,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -30,
+            0,
+            -3
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -9,
+            0,
+            -6
+          ],
+          "legL": [
+            8,
+            0,
+            -6
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.6,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-leg-swing-front-back",
+      "name": "Front-back leg swings",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "!Keep one hand on a table or wall.",
+        "Swing one leg forward and back. Keep it loose.",
+        "Keep the movement small and gentle, and your back straight."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -35,
+            0,
+            0
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            40
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            18,
+            0,
+            0
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            40
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-leg-swing-side",
+      "name": "Side leg swings",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each leg",
+      "steps": [
+        "!Keep one hand on a table or wall.",
+        "Swing one leg out to the side, then back across in front of the other leg.",
+        "Keep your body straight. Only the leg moves."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            0,
+            28
+          ],
+          "armR": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "legL": [
+            -12,
+            0,
+            -14
+          ],
+          "armR": [
+            0,
+            0,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock-reach-foot",
+      "name": "Foot clock taps",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.9,
+      "amount": "5 rounds each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Stand on one leg with the knee slightly bent.",
+        "Tap your toes forward, to the side and back, like the hands of a clock."
+      ],
+      "poses": [
+        {
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -32,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.5,
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            30
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.5,
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "legL": [
+            28,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "legR": [
+            -6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.5,
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clock-reach-arm",
+      "name": "Arm clock reach on one leg",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 rounds each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Stand on one leg.",
+        "Reach one arm up, then out on a diagonal, then out to the side, like a clock hand."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            -165,
+            0,
+            10
+          ],
+          "hold": 0.5
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            135
+          ],
+          "hold": 0.5
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            88
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "balance-airplane-mild",
+      "name": "Gentle airplane",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.3,
+      "amount": "5 each leg",
+      "steps": [
+        "!Keep one hand near a table or wall.",
+        "Lean forward a little and lift one leg behind you, arms out to the sides.",
+        "Only go as far as feels comfortable, with your back straight. Come back up slowly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "legL": [
+            40,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "hold": 1.5
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -30,
+            0
+          ],
+          "spine": [
+            30,
+            0,
+            0
+          ],
+          "legR": [
+            40,
+            0,
+            0
+          ],
+          "neck": [
+            -25,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            80
+          ],
+          "hold": 1.5
+        }
+      ]
+    },
+    {
+      "id": "balance-weight-shift-side",
+      "name": "Side-to-side weight shift",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Stand with your feet shoulder-width apart.",
+        "Slowly shift your weight onto one leg, then onto the other."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            0,
+            8
+          ],
+          "legR": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            17
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "footR": [
+            12,
+            0,
+            0
+          ],
+          "pos": [
+            0.11,
+            0,
+            0
+          ],
+          "hold": 0.8
+        },
+        {
+          "legL": [
+            0,
+            0,
+            8
+          ],
+          "legR": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            17
+          ],
+          "legR": [
+            0,
+            0,
+            0
+          ],
+          "kneeL": [
+            12,
+            0,
+            0
+          ],
+          "footL": [
+            12,
+            0,
+            0
+          ],
+          "pos": [
+            -0.11,
+            0,
+            0
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "balance-toe-heel-rock",
+      "name": "Toe-heel rock",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "10 reps",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Slowly rise up onto your toes.",
+        "Come back down and lift your toes a little, so you stand on your heels."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "foot": [
+            30,
+            0,
+            0
+          ],
+          "hold": 0.6,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "foot": [
+            -20,
+            0,
+            0
+          ],
+          "hold": 0.6,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance-heel-raise-hold",
+      "name": "Heel raise hold",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "5 reps",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Rise up onto your toes and hold for 5 seconds.",
+        "Lower yourself slowly all the way down."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "foot": [
+            32,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            22
+          ],
+          "hold": 2.5,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-leg-head-turns",
+      "name": "Head turns on one leg",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Stand on one leg.",
+        "Slowly turn your head right and left without losing your balance."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -20,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -20,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            55,
+            0
+          ],
+          "hold": 0.5
+        },
+        {
+          "hips": [
+            0,
+            -20,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -20,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "neck": [
+            0,
+            -55,
+            0
+          ],
+          "hold": 0.5
+        }
+      ]
+    },
+    {
+      "id": "single-leg-arms-overhead",
+      "name": "Single-leg arm raise",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.1,
+      "amount": "8 each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Stand on one leg.",
+        "Raise both arms over your head and lower them slowly."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ],
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "hold": 0.6
+        }
+      ]
+    },
+    {
+      "id": "balance-side-leg-raise-hold",
+      "name": "Side leg raise hold",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 each leg",
+      "steps": [
+        "!Keep one hand on a table or wall.",
+        "Lift one straight leg out to the side, a little off the floor.",
+        "Hold for 3 seconds without leaning your body. Switch legs."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            0,
+            26
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2
+        },
+        {},
+        {
+          "legR": [
+            0,
+            0,
+            26
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2
+        }
+      ]
+    },
+    {
+      "id": "balance-back-leg-raise-hold",
+      "name": "Back leg raise hold",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 each leg",
+      "steps": [
+        "!Keep one hand on a table or wall.",
+        "Lift one straight leg a little behind you.",
+        "Don't arch your back. Hold for 3 seconds and switch legs."
+      ],
+      "poses": [
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            28,
+            0,
+            0
+          ],
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legR": [
+            28,
+            0,
+            0
+          ],
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 2,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knee-raise-open-gate",
+      "name": "Knee raise and open the gate",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "5 each leg",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Lift one knee in front of you.",
+        "Slowly open the knee out to the side, then lower it."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "legL": [
+            -75,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "legL": [
+            0,
+            90,
+            70
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.6
+        },
+        {
+          "arm": [
+            0,
+            0,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-step-and-hold",
+      "name": "Side step and balance",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "8 each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Take a small step to the side and lift your other foot off the floor.",
+        "Hold for 2 seconds and come back."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            0,
+            16
+          ],
+          "legR": [
+            0,
+            0,
+            6
+          ],
+          "pos": [
+            0.08,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            1
+          ],
+          "legR": [
+            -25,
+            0,
+            6
+          ],
+          "kneeR": [
+            70,
+            0,
+            0
+          ],
+          "pos": [
+            0.17,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 1.2
+        },
+        {
+          "legL": [
+            0,
+            0,
+            16
+          ],
+          "legR": [
+            0,
+            0,
+            6
+          ],
+          "pos": [
+            0.08,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {},
+        {
+          "legR": [
+            0,
+            0,
+            16
+          ],
+          "legL": [
+            0,
+            0,
+            6
+          ],
+          "pos": [
+            -0.08,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            1
+          ],
+          "legL": [
+            -25,
+            0,
+            6
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "pos": [
+            -0.17,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            30
+          ],
+          "hold": 1.2
+        },
+        {
+          "legR": [
+            0,
+            0,
+            16
+          ],
+          "legL": [
+            0,
+            0,
+            6
+          ],
+          "pos": [
+            -0.08,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-leg-cross-reach",
+      "name": "Cross reach on one leg",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1,
+      "amount": "6 each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Lift your left knee and touch it with your right hand.",
+        "Lower it and switch sides. Move slowly."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            -85,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            -28
+          ],
+          "elbowR": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            20,
+            0
+          ],
+          "neck": [
+            15,
+            0,
+            0
+          ],
+          "armL": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.8
+        },
+        {},
+        {
+          "legR": [
+            -85,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            -28
+          ],
+          "elbowL": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            18,
+            -20,
+            0
+          ],
+          "neck": [
+            15,
+            0,
+            0
+          ],
+          "armR": [
+            0,
+            0,
+            30
+          ],
+          "hold": 0.8
+        }
+      ]
+    },
+    {
+      "id": "single-leg-mini-hinge",
+      "name": "Mini hinge on one leg",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 1.2,
+      "amount": "5 each leg",
+      "steps": [
+        "!Keep one hand on a table or wall.",
+        "Stand on one leg with the knee slightly bent.",
+        "Lean forward a little with a straight back, then stand tall again."
+      ],
+      "poses": [
+        {
+          "legL": [
+            6,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "spine": [
+            28,
+            0,
+            0
+          ],
+          "legR": [
+            -12,
+            0,
+            0
+          ],
+          "kneeR": [
+            14,
+            0,
+            0
+          ],
+          "legL": [
+            10,
+            0,
+            0
+          ],
+          "kneeL": [
+            70,
+            0,
+            0
+          ],
+          "armL": [
+            -60,
+            0,
+            10
+          ],
+          "pos": [
+            0,
+            0,
+            -0.04
+          ],
+          "hold": 0.8,
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tandem-arm-swings",
+      "name": "Heel-to-toe stance with arm swings",
+      "category": "balance",
+      "source": "desk-break",
+      "beat": 0.8,
+      "amount": "20 seconds each side",
+      "steps": [
+        "!Stand next to a table or wall.",
+        "Place one foot right in front of the other.",
+        "Slowly swing your arms forward and back without moving your feet."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -9,
+            0,
+            -6
+          ],
+          "legR": [
+            8,
+            0,
+            -6
+          ],
+          "armL": [
+            -50,
+            0,
+            5
+          ],
+          "armR": [
+            30,
+            0,
+            5
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -9,
+            0,
+            -6
+          ],
+          "legR": [
+            8,
+            0,
+            -6
+          ],
+          "armR": [
+            -50,
+            0,
+            5
+          ],
+          "armL": [
+            30,
+            0,
+            5
+          ],
+          "hips": [
+            0,
+            -55,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

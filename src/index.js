@@ -1,0 +1,21 @@
+// Public library entry point for figure-player.
+
+export {
+  BONE_NAMES,
+  BONE_OFFSETS,
+  BONE_PARENTS,
+  FIGURE_HEIGHT,
+  JOINT_LIMITS,
+  REST_JOINTS,
+  SEAT_HEIGHT,
+  SEGMENT_LENGTHS,
+  evaluateFK,
+  figureBounds,
+} from './figure.js';
+
+export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
+export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';
+export { checkSolvedMove } from './check.js';
+export { VIEW_PRESETS, createCamera, secondaryViewFor } from './camera.js';
+export { chalkLook, facetLook, getLook, inkLook, listLooks, registerLook } from './looks/index.js';
+export { mountPlayer, renderFrameToCanvas } from './player.js';

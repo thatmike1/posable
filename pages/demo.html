@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figure Player — Interactive Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #161b22;
+      --muted: #576273;
+      --line: rgba(22, 27, 34, 0.10);
+      --accent: #1b76ff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px 20px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+    .pill-link:hover { background: #edf2f8; }
+    .pill-link:active { transform: scale(0.98); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: start;
+    }
+    .stage-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-width: 0;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    }
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .move-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .move-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .check-pass { background: #e8f5ee; color: #117a3b; }
+    .check-fail { background: #fdecea; color: #c62828; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .seg {
+      display: inline-flex;
+      background: #e9eef4;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+    }
+    .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+
+    .steps-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .steps-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .steps-list {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metrics-line {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Library sidebar */
+    .lib-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-width: 0;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-input, .cat-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      background: #f9fafb;
+      color: var(--ink);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .search-input:focus, .cat-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .lib-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .move-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .move-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 130ms ease;
+    }
+    .move-item:hover { background: #f1f5fa; }
+    .move-item[aria-current="true"] {
+      background: #e6f0ff;
+      color: #0e4cb0;
+      font-weight: 600;
+    }
+    .move-tag {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .attribution {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .wrap { padding: 14px 12px 48px; }
+      .layout { grid-template-columns: 1fr; }
+      .stage-panel { padding: 12px; }
+      .move-list { max-height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Figure Player</h1>
+        <p class="lead">438 moves (3 custom stretching moves + 435 Desk Break MIT moves) running offline in one 81 KB zero-dependency script.</p>
+      </div>
+      <a class="pill-link" href="looks.html">&larr; Compare candidate looks</a>
+    </header>
+
+    <div class="layout">
+      <section class="stage-panel">
+        <div class="stage-top">
+          <div>
+            <div class="move-title" id="move-title">Standing side stretch</div>
+            <div class="move-sub" id="move-sub">custom · front view</div>
+          </div>
+          <div class="check-pill check-pass" id="check-pill">PASS</div>
+        </div>
+
+        <div id="player-mount"></div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <span class="control-label">Look</span>
+            <div class="seg" id="look-seg" role="group" aria-label="Look selector"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">View</span>
+            <div class="seg" id="view-seg" role="group" aria-label="Camera view selector">
+              <button type="button" data-view="auto" aria-pressed="true">Auto</button>
+              <button type="button" data-view="front" aria-pressed="false">Front</button>
+              <button type="button" data-view="three-quarter" aria-pressed="false">3/4</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="floor" aria-pressed="false">Floor</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Speed</span>
+            <div class="seg" id="speed-seg" role="group" aria-label="Playback speed">
+              <button type="button" data-speed="0.5" aria-pressed="false">0.5&times;</button>
+              <button type="button" data-speed="1" aria-pressed="true">1&times;</button>
+              <button type="button" data-speed="1.5" aria-pressed="false">1.5&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-box">
+          <h3>Movement cues</h3>
+          <ol class="steps-list" id="steps-list"></ol>
+          <div class="metrics-line" id="metrics-line"></div>
+        </div>
+      </section>
+
+      <aside class="lib-panel" aria-label="Move library">
+        <input type="search" class="search-input" id="search-input" placeholder="Search 438 moves (e.g. bird dog, squat, cat-cow)..." autocomplete="off">
+        <select class="cat-select" id="cat-select" aria-label="Filter by category">
+          <option value="all">All categories (438)</option>
+        </select>
+        <div class="lib-count" id="lib-count"></div>
+        <div class="move-list" id="move-list"></div>
+      </aside>
+    </div>
+
+    <p class="attribution">
+      Desk Break animation library &copy; 2026 Shlomy Reshef (parametric.co.il), MIT License.
+      Custom stretching moves authored from Mike’s stretching library cues.
+    </p>
+  </div>
+
+  <script src="../dist/figure-player.js"></script>
+  <script src="../dist/demo-moves.js"></script>
+  <script>
+    const DATA = window.FIGURE_PLAYER_MOVES;
+    const allMoves = DATA.moves;
+    let activeMove = allMoves[0];
+    let currentLook = 'ink';
+    let currentView = 'auto';
+
+    const player = FigurePlayer.mountPlayer(document.getElementById('player-mount'), {
+      move: activeMove,
+      look: currentLook,
+      controls: true,
+    });
+
+    // Populate Look buttons dynamically from the Look registry
+    const lookSeg = document.getElementById('look-seg');
+    for (const look of FigurePlayer.listLooks()) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = look.name;
+      btn.dataset.look = look.id;
+      btn.setAttribute('aria-pressed', String(look.id === currentLook));
+      btn.addEventListener('click', () => {
+        currentLook = look.id;
+        for (const b of lookSeg.querySelectorAll('button')) {
+          b.setAttribute('aria-pressed', String(b.dataset.look === currentLook));
+        }
+        player.setLook(currentLook);
+      });
+      lookSeg.appendChild(btn);
+    }
+
+    // View buttons
+    const viewSeg = document.getElementById('view-seg');
+    for (const btn of viewSeg.querySelectorAll('button')) {
+      btn.addEventListener('click', () => {
+        currentView = btn.dataset.view;
+        for (const b of viewSeg.querySelectorAll('button')) {
+          b.setAttribute('aria-pressed', String(b.dataset.view === currentView));
+        }
+        player.setView(currentView);
+      });
+    }
+
+    // Speed buttons
+    const speedSeg = document.getElementById('speed-seg');
+    for (const btn of speedSeg.querySelectorAll('button')) {
+      btn.addEventListener('click', () => {
+        const s = Number(btn.dataset.speed);
+        for (const b of speedSeg.querySelectorAll('button')) {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === s));
+        }
+        player.setSpeed(s);
+      });
+    }
+
+    // Populate category selector
+    const catSelect = document.getElementById('cat-select');
+    for (const cat of DATA.categories) {
+      const count = allMoves.filter((m) => m.category === cat.id).length;
+      const opt = document.createElement('option');
+      opt.value = cat.id;
+      opt.textContent = `${cat.name} (${count})`;
+      catSelect.appendChild(opt);
+    }
+
+    const titleEl = document.getElementById('move-title');
+    const subEl = document.getElementById('move-sub');
+    const pillEl = document.getElementById('check-pill');
+    const stepsEl = document.getElementById('steps-list');
+    const metricsEl = document.getElementById('metrics-line');
+    const listEl = document.getElementById('move-list');
+    const countEl = document.getElementById('lib-count');
+    const searchEl = document.getElementById('search-input');
+
+    function selectMove(move) {
+      activeMove = move;
+      player.setMove(move);
+      const solved = player.getSolved();
+      const report = FigurePlayer.checkSolvedMove(solved);
+
+      titleEl.textContent = move.name;
+      subEl.textContent = `${move.category} · ${move.view || 'full'} view${move.seated ? ' · seated' : ''} · ${report.duration}s (${report.poseCount} poses)`;
+
+      pillEl.className = `check-pill ${report.ok ? 'check-pass' : 'check-fail'}`;
+      pillEl.textContent = report.ok
+        ? `PASS · ${report.warnings.length} warn`
+        : `CHECK: ${report.errors.length} flag(s)`;
+
+      stepsEl.innerHTML = '';
+      const steps = move.steps && move.steps.length ? move.steps : ['No text cues stored on this move.'];
+      for (const s of steps) {
+        const li = document.createElement('li');
+        li.textContent = s.startsWith('!') ? `Caution: ${s.slice(1)}` : s;
+        stepsEl.appendChild(li);
+      }
+
+      const diag = report.errors.length > 0 ? ` · ${report.errors[0].message}` : '';
+      metricsEl.textContent = `Bone stretch: ${report.metrics.maxBoneStretchCm} cm · Floor min: ${report.metrics.lowestFloorCm} cm · Loop seam: ${report.metrics.loopSeamDeg}°${diag}`;
+
+      for (const item of listEl.querySelectorAll('.move-item')) {
+        item.setAttribute('aria-current', String(item.dataset.id === move.id));
+      }
+    }
+
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catSelect.value;
+      const filtered = allMoves.filter((m) => {
+        if (cat !== 'all' && m.category !== cat) return false;
+        if (q && !m.name.toLowerCase().includes(q) && !m.id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${allMoves.length} moves`;
+      listEl.innerHTML = '';
+      for (const m of filtered) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'move-item';
+        btn.dataset.id = m.id;
+        btn.setAttribute('aria-current', String(m.id === activeMove.id));
+        btn.innerHTML = `<span>${m.name}</span><span class="move-tag">${m.category === 'custom' ? 'custom' : m.view || 'full'}</span>`;
+        btn.addEventListener('click', () => selectMove(m));
+        listEl.appendChild(btn);
+      }
+    }
+
+    searchEl.addEventListener('input', renderList);
+    catSelect.addEventListener('change', renderList);
+
+    renderList();
+    selectMove(activeMove);
+  </script>
+</body>
+</html>

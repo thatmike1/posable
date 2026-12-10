@@ -1,0 +1,2629 @@
+{
+  "attribution": {
+    "source": "desk-break",
+    "upstream": "https://github.com/shlomorsh/desk-break",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Shlomy Reshef (parametric.co.il)"
+  },
+  "category": {
+    "id": "cardio-low-impact",
+    "name": "Low-impact cardio"
+  },
+  "moves": [
+    {
+      "id": "march-in-place",
+      "name": "March in place",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "1 minute",
+      "steps": [
+        "Stand tall and look ahead.",
+        "Lift one knee, then the other, like walking.",
+        "Swing your arms opposite to your legs."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -50,
+            0,
+            0
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            6
+          ],
+          "armL": [
+            30,
+            0,
+            6
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -50,
+            0,
+            0
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            6
+          ],
+          "armR": [
+            30,
+            0,
+            6
+          ],
+          "elbow": [
+            -60,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high-knee-march",
+      "name": "High-knee march",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "30 seconds",
+      "steps": [
+        "Lift one knee up to hip height.",
+        "Lower it quietly and switch legs.",
+        "Bend your arms and pump them forward and back.",
+        "!If your knee or back hurts, lift lower."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -88,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -55,
+            0,
+            6
+          ],
+          "armL": [
+            35,
+            0,
+            6
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -88,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -55,
+            0,
+            6
+          ],
+          "armR": [
+            35,
+            0,
+            6
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-jack",
+      "name": "Step jack",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "20 reps",
+      "steps": [
+        "Like a jumping jack, but with no jumping.",
+        "Step one foot out to the side as you raise your arms.",
+        "Come back to the center and switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            0,
+            22
+          ],
+          "arm": [
+            0,
+            0,
+            150
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ]
+        },
+        {},
+        {
+          "legR": [
+            0,
+            0,
+            22
+          ],
+          "arm": [
+            0,
+            0,
+            150
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxer-shuffle",
+      "name": "Boxer shuffle",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.35,
+      "amount": "30 seconds",
+      "steps": [
+        "Keep your knees soft and your fists by your chin.",
+        "Shift your weight from foot to foot, lifting one heel at a time.",
+        "Take small, light steps with no jumping."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            3
+          ],
+          "knee": [
+            14,
+            0,
+            0
+          ],
+          "kneeR": [
+            32,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            6,
+            0
+          ],
+          "pos": [
+            0.02,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            3
+          ],
+          "knee": [
+            14,
+            0,
+            0
+          ],
+          "kneeL": [
+            32,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            8,
+            -6,
+            0
+          ],
+          "pos": [
+            -0.02,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-step-arm-swing",
+      "name": "Side step with arm swings",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "30 seconds",
+      "steps": [
+        "Take a big step to the side and bring the other foot in.",
+        "Open your arms out to the sides with each step.",
+        "Go back the other way at a steady pace."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -35,
+            0,
+            2
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            90
+          ],
+          "pos": [
+            0.08,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -35,
+            0,
+            2
+          ],
+          "elbow": [
+            -40,
+            0,
+            0
+          ],
+          "pos": [
+            0.16,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            90
+          ],
+          "pos": [
+            0.08,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "butt-kick-walk",
+      "name": "Butt-kick walk",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "Stand tall.",
+        "Bend one knee and bring your heel toward your butt.",
+        "Switch legs in rhythm and swing your arms.",
+        "!If your knee hurts, bend it only halfway."
+      ],
+      "poses": [
+        {
+          "legL": [
+            8,
+            0,
+            0
+          ],
+          "kneeL": [
+            110,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            6
+          ],
+          "armL": [
+            30,
+            0,
+            6
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            8,
+            0,
+            0
+          ],
+          "kneeR": [
+            110,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            6
+          ],
+          "armR": [
+            30,
+            0,
+            6
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skater-step-no-hop",
+      "name": "Skater step without hop",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "10 each side",
+      "steps": [
+        "Like an ice skater, but with no jumping.",
+        "Step to the side and reach the other leg back on a diagonal.",
+        "Lean forward a little and swing your arms.",
+        "!Keep your knee over your foot. Don't let it cave in."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -20,
+            0,
+            4
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "legR": [
+            35,
+            0,
+            -18
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ],
+          "spine": [
+            25,
+            10,
+            0
+          ],
+          "armR": [
+            -70,
+            0,
+            -35
+          ],
+          "armL": [
+            40,
+            0,
+            8
+          ],
+          "pos": [
+            0.12,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -20,
+            0,
+            4
+          ],
+          "kneeR": [
+            30,
+            0,
+            0
+          ],
+          "legL": [
+            35,
+            0,
+            -18
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "spine": [
+            25,
+            -10,
+            0
+          ],
+          "armL": [
+            -70,
+            0,
+            -35
+          ],
+          "armR": [
+            40,
+            0,
+            8
+          ],
+          "pos": [
+            -0.12,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-bicycle-crunch",
+      "name": "Standing bicycle crunch",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "10 each side",
+      "steps": [
+        "Put your hands behind your head, elbows wide.",
+        "Lift one knee and bring the opposite elbow toward it.",
+        "Stand back up and switch sides."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            25,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -80,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            15,
+            -25,
+            0
+          ],
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grapevine",
+      "name": "Grapevine",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "8 times each side",
+      "steps": [
+        "Step to the side.",
+        "Cross the other foot behind it.",
+        "Step to the side again and bring your feet together. Then go back the other way."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            60
+          ],
+          "pos": [
+            0.07,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            22,
+            0,
+            -14
+          ],
+          "kneeR": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "pos": [
+            0.14,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            60
+          ],
+          "pos": [
+            0.24,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            0.3,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            60
+          ],
+          "pos": [
+            0.23,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            22,
+            0,
+            -14
+          ],
+          "kneeL": [
+            15,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            20
+          ],
+          "pos": [
+            0.16,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            20
+          ],
+          "arm": [
+            0,
+            0,
+            60
+          ],
+          "pos": [
+            0.06,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heel-dig-punch",
+      "name": "Heel dig with punch",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "Tap your heel forward with your toes up.",
+        "At the same time, punch forward with the opposite hand.",
+        "Switch sides in rhythm."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -30,
+            0,
+            0
+          ],
+          "footL": [
+            -30,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowR": [
+            -6,
+            0,
+            0
+          ],
+          "armL": [
+            -30,
+            0,
+            12
+          ],
+          "elbowL": [
+            -125,
+            0,
+            0
+          ],
+          "knee": [
+            8,
+            0,
+            0
+          ],
+          "kneeL": [
+            0,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -30,
+            0,
+            0
+          ],
+          "footR": [
+            -30,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowL": [
+            -6,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            12
+          ],
+          "elbowR": [
+            -125,
+            0,
+            0
+          ],
+          "knee": [
+            8,
+            0,
+            0
+          ],
+          "kneeR": [
+            0,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -12,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-toe-tap-reach",
+      "name": "Back toe tap with overhead reach",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "30 seconds",
+      "steps": [
+        "Take a small step back, touching down with just your toes.",
+        "At the same time, raise your arms overhead.",
+        "Come back and switch legs."
+      ],
+      "poses": [
+        {
+          "legL": [
+            28,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            10
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {},
+        {
+          "legR": [
+            28,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "arm": [
+            -165,
+            0,
+            10
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {}
+      ]
+    },
+    {
+      "id": "knee-lift-pull-down",
+      "name": "Knee lift with pull-down",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "10 each side",
+      "steps": [
+        "Reach your arms up overhead.",
+        "Lift one knee and pull your arms down toward it.",
+        "Reach back up. You can switch legs each time."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -165,
+            0,
+            15
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -80,
+            0,
+            0
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            0,
+            8
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            14,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -165,
+            0,
+            15
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -80,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "arm": [
+            -45,
+            0,
+            8
+          ],
+          "elbow": [
+            -15,
+            0,
+            0
+          ],
+          "spine": [
+            14,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-leg-raise-arms",
+      "name": "Side leg raise with arms",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "10 each side",
+      "steps": [
+        "Stand tall. You can hold a wall for support.",
+        "Lift one straight leg out to the side as you raise your arms out to the sides.",
+        "Lower slowly and switch sides."
+      ],
+      "poses": [
+        {},
+        {
+          "legL": [
+            0,
+            0,
+            32
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "spine": [
+            0,
+            0,
+            6
+          ]
+        },
+        {},
+        {
+          "legR": [
+            0,
+            0,
+            32
+          ],
+          "arm": [
+            0,
+            0,
+            88
+          ],
+          "spine": [
+            0,
+            0,
+            -6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-side-crunch",
+      "name": "Standing side crunch",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.6,
+      "amount": "10 each side",
+      "steps": [
+        "Put your hands behind your head.",
+        "Lift one knee out to the side and bring the elbow on that same side toward it.",
+        "Come back and switch sides."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -45,
+            0,
+            45
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            -22
+          ],
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -45,
+            0,
+            45
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            0,
+            22
+          ],
+          "arm": [
+            0,
+            90,
+            120
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low-front-kick",
+      "name": "Low front kick",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "10 each side",
+      "steps": [
+        "Keep your fists by your chin.",
+        "Kick forward low and with control.",
+        "Bring your leg back and switch.",
+        "!Don't lock your knee at the end of the kick."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -55,
+            0,
+            0
+          ],
+          "kneeL": [
+            8,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            12,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -55,
+            0,
+            0
+          ],
+          "kneeR": [
+            8,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "kneeL": [
+            12,
+            0,
+            0
+          ],
+          "arm": [
+            -35,
+            0,
+            14
+          ],
+          "elbow": [
+            -130,
+            0,
+            0
+          ],
+          "spine": [
+            -6,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jab-cross-step",
+      "name": "Jab-cross with step",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.4,
+      "amount": "30 seconds",
+      "steps": [
+        "Put one foot a little forward and keep your knees soft.",
+        "Punch with your front hand, then with your back hand as you turn your body.",
+        "Pivot on the toes of your back foot."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            12,
+            0,
+            0
+          ],
+          "knee": [
+            12,
+            0,
+            0
+          ],
+          "armL": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowL": [
+            -6,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            12
+          ],
+          "elbowR": [
+            -125,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -10,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -15,
+            0,
+            0
+          ],
+          "legR": [
+            12,
+            0,
+            0
+          ],
+          "knee": [
+            12,
+            0,
+            0
+          ],
+          "footR": [
+            25,
+            0,
+            0
+          ],
+          "armR": [
+            -90,
+            0,
+            -5
+          ],
+          "elbowR": [
+            -6,
+            0,
+            0
+          ],
+          "armL": [
+            -30,
+            0,
+            12
+          ],
+          "elbowL": [
+            -125,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            22,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-uppercuts",
+      "name": "Standing uppercuts",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.45,
+      "amount": "30 seconds",
+      "steps": [
+        "Keep your knees soft and your fists by your chin.",
+        "Drive one fist up from below and turn your body a little.",
+        "Switch hands in rhythm."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -120,
+            0,
+            5
+          ],
+          "elbowL": [
+            -80,
+            0,
+            0
+          ],
+          "armR": [
+            -30,
+            0,
+            12
+          ],
+          "elbowR": [
+            -130,
+            0,
+            0
+          ],
+          "knee": [
+            14,
+            0,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            3
+          ],
+          "spine": [
+            0,
+            -15,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -120,
+            0,
+            5
+          ],
+          "elbowR": [
+            -80,
+            0,
+            0
+          ],
+          "armL": [
+            -30,
+            0,
+            12
+          ],
+          "elbowL": [
+            -130,
+            0,
+            0
+          ],
+          "knee": [
+            14,
+            0,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            3
+          ],
+          "spine": [
+            0,
+            15,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hamstring-curl-arm-pull",
+      "name": "Hamstring curl with arm pull",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "10 each side",
+      "steps": [
+        "Reach your arms forward.",
+        "Step to the side and bend the other leg back.",
+        "At the same time, pull your elbows back, like rowing."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            14
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "pos": [
+            0.05,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            10,
+            0,
+            0
+          ],
+          "kneeR": [
+            100,
+            0,
+            0
+          ],
+          "legL": [
+            0,
+            0,
+            6
+          ],
+          "kneeL": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            20,
+            0,
+            10
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "pos": [
+            0.1,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -90,
+            0,
+            0
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            14
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ],
+          "pos": [
+            -0.05,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            10,
+            0,
+            0
+          ],
+          "kneeL": [
+            100,
+            0,
+            0
+          ],
+          "legR": [
+            0,
+            0,
+            6
+          ],
+          "kneeR": [
+            10,
+            0,
+            0
+          ],
+          "arm": [
+            20,
+            0,
+            10
+          ],
+          "elbow": [
+            -100,
+            0,
+            0
+          ],
+          "pos": [
+            -0.1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-touch-clap",
+      "name": "Step touch with clap",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "Step to the side.",
+        "Bring the other foot in, tap it down, and clap.",
+        "Go back the other way."
+      ],
+      "poses": [
+        {
+          "legL": [
+            0,
+            0,
+            18
+          ],
+          "arm": [
+            -60,
+            0,
+            50
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "pos": [
+            0.06,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -80,
+            0,
+            -12
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "kneeR": [
+            20,
+            0,
+            0
+          ],
+          "footR": [
+            30,
+            0,
+            0
+          ],
+          "pos": [
+            0.12,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            0,
+            0,
+            18
+          ],
+          "arm": [
+            -60,
+            0,
+            50
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "pos": [
+            0.06,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": [
+            -80,
+            0,
+            -12
+          ],
+          "elbow": [
+            -20,
+            0,
+            0
+          ],
+          "kneeL": [
+            20,
+            0,
+            0
+          ],
+          "footL": [
+            30,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calf-raise-arm-swing",
+      "name": "Calf raise with arm swing",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "20 reps",
+      "steps": [
+        "Stand with your feet hip-width apart.",
+        "Rise up onto your toes and swing your arms forward and up.",
+        "Lower onto your heels and swing your arms back."
+      ],
+      "poses": [
+        {
+          "arm": [
+            30,
+            0,
+            8
+          ],
+          "knee": [
+            10,
+            0,
+            0
+          ],
+          "leg": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "foot": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            -150,
+            0,
+            10
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lateral-shuffle-low",
+      "name": "Low lateral shuffle",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.4,
+      "amount": "30 seconds",
+      "steps": [
+        "Bend your knees a little and lean forward.",
+        "Take quick steps to the side without crossing your feet.",
+        "Take three steps each way, then come back.",
+        "!Don't go too low if your knees hurt."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -20,
+            0,
+            14
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            14
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.04
+          ]
+        },
+        {
+          "leg": [
+            -20,
+            0,
+            4
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            14
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "pos": [
+            0.12,
+            0,
+            -0.04
+          ]
+        },
+        {
+          "leg": [
+            -20,
+            0,
+            14
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            14
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "pos": [
+            0.24,
+            0,
+            -0.04
+          ]
+        },
+        {
+          "leg": [
+            -20,
+            0,
+            4
+          ],
+          "knee": [
+            30,
+            0,
+            0
+          ],
+          "spine": [
+            20,
+            0,
+            0
+          ],
+          "arm": [
+            -40,
+            0,
+            14
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ],
+          "pos": [
+            0.12,
+            0,
+            -0.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "march-arm-circles",
+      "name": "March with arm circles",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.4,
+      "linear": true,
+      "amount": "30 seconds",
+      "steps": [
+        "March in place.",
+        "Hold your arms out to the sides and draw small circles.",
+        "Halfway through, switch the direction of the circles."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -45,
+            0,
+            0
+          ],
+          "kneeL": [
+            55,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "arm": [
+            -12,
+            0,
+            88
+          ]
+        },
+        {
+          "legR": [
+            -45,
+            0,
+            0
+          ],
+          "kneeR": [
+            55,
+            0,
+            0
+          ],
+          "arm": [
+            0,
+            0,
+            76
+          ]
+        },
+        {
+          "arm": [
+            12,
+            0,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skier-swing",
+      "name": "Skier arm swing",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.7,
+      "amount": "15 reps",
+      "steps": [
+        "Raise your arms overhead.",
+        "Bend your knees a little, lean forward, and swing your arms back.",
+        "Come back up and bring your arms back overhead.",
+        "!Keep your back straight. If your back is sensitive, bend less."
+      ],
+      "poses": [
+        {
+          "arm": [
+            -165,
+            0,
+            12
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ],
+          "foot": [
+            20,
+            0,
+            0
+          ]
+        },
+        {
+          "spine": [
+            35,
+            0,
+            0
+          ],
+          "leg": [
+            -30,
+            0,
+            0
+          ],
+          "knee": [
+            40,
+            0,
+            0
+          ],
+          "arm": [
+            45,
+            0,
+            8
+          ],
+          "elbow": [
+            -6,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0,
+            -0.08
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist-march",
+      "name": "Twisting march",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "30 seconds",
+      "steps": [
+        "Bend your arms in front of your chest.",
+        "Lift one knee and turn your body toward it.",
+        "Switch sides in rhythm."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -70,
+            0,
+            0
+          ],
+          "kneeL": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            30,
+            0
+          ],
+          "arm": [
+            -60,
+            0,
+            10
+          ],
+          "elbow": [
+            -95,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -70,
+            0,
+            0
+          ],
+          "kneeR": [
+            80,
+            0,
+            0
+          ],
+          "spine": [
+            0,
+            -30,
+            0
+          ],
+          "arm": [
+            -60,
+            0,
+            10
+          ],
+          "elbow": [
+            -95,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing-climber",
+      "name": "Standing mountain climber",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.45,
+      "amount": "30 seconds",
+      "steps": [
+        "Pretend you are climbing a ladder.",
+        "Reach one hand up as you lift the opposite knee.",
+        "Pull your hand down and switch."
+      ],
+      "poses": [
+        {
+          "armL": [
+            -165,
+            0,
+            10
+          ],
+          "elbowL": [
+            -6,
+            0,
+            0
+          ],
+          "armR": [
+            -40,
+            0,
+            20
+          ],
+          "elbowR": [
+            -110,
+            0,
+            0
+          ],
+          "legR": [
+            -75,
+            0,
+            0
+          ],
+          "kneeR": [
+            85,
+            0,
+            0
+          ]
+        },
+        {
+          "armR": [
+            -165,
+            0,
+            10
+          ],
+          "elbowR": [
+            -6,
+            0,
+            0
+          ],
+          "armL": [
+            -40,
+            0,
+            20
+          ],
+          "elbowL": [
+            -110,
+            0,
+            0
+          ],
+          "legL": [
+            -75,
+            0,
+            0
+          ],
+          "kneeL": [
+            85,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fast-feet-small",
+      "name": "Fast feet",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.25,
+      "amount": "20 seconds",
+      "steps": [
+        "Keep your knees soft and lean forward a little.",
+        "Take small, quick steps in place on the balls of your feet.",
+        "Bend your arms and move them in rhythm."
+      ],
+      "poses": [
+        {
+          "leg": [
+            -15,
+            0,
+            6
+          ],
+          "legL": [
+            -30,
+            0,
+            6
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "kneeL": [
+            40,
+            0,
+            0
+          ],
+          "foot": [
+            15,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "armR": [
+            -45,
+            0,
+            10
+          ],
+          "armL": [
+            -15,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        },
+        {
+          "leg": [
+            -15,
+            0,
+            6
+          ],
+          "legR": [
+            -30,
+            0,
+            6
+          ],
+          "knee": [
+            20,
+            0,
+            0
+          ],
+          "kneeR": [
+            40,
+            0,
+            0
+          ],
+          "foot": [
+            15,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            0,
+            0
+          ],
+          "armL": [
+            -45,
+            0,
+            10
+          ],
+          "armR": [
+            -15,
+            0,
+            10
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-knee-tap",
+      "name": "Cross-body knee tap",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.55,
+      "amount": "10 each side",
+      "steps": [
+        "Reach one arm up on a diagonal.",
+        "Lift the opposite knee toward the middle of your body and bring your hand down to it.",
+        "Come back and switch sides."
+      ],
+      "poses": [
+        {
+          "armR": [
+            -150,
+            0,
+            40
+          ],
+          "elbowR": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "legL": [
+            -75,
+            0,
+            -15
+          ],
+          "kneeL": [
+            90,
+            0,
+            0
+          ],
+          "armR": [
+            -45,
+            0,
+            -30
+          ],
+          "elbowR": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            18,
+            0
+          ]
+        },
+        {
+          "armL": [
+            -150,
+            0,
+            40
+          ],
+          "elbowL": [
+            -6,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -75,
+            0,
+            -15
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -45,
+            0,
+            -30
+          ],
+          "elbowL": [
+            -10,
+            0,
+            0
+          ],
+          "spine": [
+            12,
+            -18,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "half-jack-arms",
+      "name": "Half jacks with arm press",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.45,
+      "amount": "20 reps",
+      "steps": [
+        "Keep your feet in place and your knees soft.",
+        "Raise your arms out to the sides and up overhead, then lower them.",
+        "Bend your knees a little with each lift."
+      ],
+      "poses": [
+        {
+          "arm": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "arm": [
+            0,
+            0,
+            120
+          ],
+          "elbow": [
+            -10,
+            0,
+            0
+          ],
+          "knee": [
+            18,
+            0,
+            0
+          ],
+          "leg": [
+            -10,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-lunge-knee-drive",
+      "name": "Back step to knee drive",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.65,
+      "amount": "8 each side",
+      "steps": [
+        "Take a small step back and bend your knees a little.",
+        "Push off your back foot and drive that knee up high.",
+        "Swing your arms opposite to your legs.",
+        "!Keep the step short and the dip small, with your front knee over your ankle."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -20,
+            0,
+            0
+          ],
+          "kneeL": [
+            30,
+            0,
+            0
+          ],
+          "legR": [
+            30,
+            0,
+            0
+          ],
+          "kneeR": [
+            25,
+            0,
+            0
+          ],
+          "footR": [
+            35,
+            0,
+            0
+          ],
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "armR": [
+            -50,
+            0,
+            6
+          ],
+          "armL": [
+            30,
+            0,
+            6
+          ],
+          "elbow": [
+            -70,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -88,
+            0,
+            0
+          ],
+          "kneeR": [
+            90,
+            0,
+            0
+          ],
+          "armL": [
+            -55,
+            0,
+            6
+          ],
+          "armR": [
+            35,
+            0,
+            6
+          ],
+          "elbow": [
+            -90,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-walk-arms-up",
+      "name": "March with overhead press",
+      "category": "cardio-low-impact",
+      "source": "desk-break",
+      "beat": 0.5,
+      "amount": "30 seconds",
+      "steps": [
+        "March in place.",
+        "Bring your fists to your shoulders and press both arms up.",
+        "Lower them back down every other step."
+      ],
+      "poses": [
+        {
+          "legL": [
+            -50,
+            0,
+            0
+          ],
+          "kneeL": [
+            60,
+            0,
+            0
+          ],
+          "arm": [
+            -25,
+            0,
+            30
+          ],
+          "elbow": [
+            -140,
+            0,
+            0
+          ]
+        },
+        {
+          "legR": [
+            -50,
+            0,
+            0
+          ],
+          "kneeR": [
+            60,
+            0,
+            0
+          ],
+          "arm": [
+            -170,
+            0,
+            8
+          ],
+          "elbow": [
+            -5,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
