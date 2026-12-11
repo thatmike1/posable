@@ -76,7 +76,7 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 | Standing shoulder-width stance | `leg [0, 0, 9]` |
 | Thigh forward 90° + bent shin | `leg [-90, 0, 0]`, `knee [90, 0, 0]` (positive `X` bends knee) |
 | Seated on chair (`"seated": true`) | `leg [-90, 0, 4]`, `knee [90, 0, 0]` |
-| Lying on back, knees bent, feet flat (`"view": "floor"`) | `hips [-90, 0, 0]`, `leg [-48, 0, 4]`, `knee [96, 0, 0]`, `foot [-12, 0, 0]` |
+| Lying on back, knees bent, feet flat (`"view": "floor"`) | `hips [-90, 0, 0]`, `leg [-48, 0, 4]`, `knee [96, 0, 0]`, `foot [42, 0, 0]` |
 | All fours (`"view": "floor"`) | `hips [70, 0, 0]`, `leg [-70, 0, 0]`, `knee [90, 0, 0]`, `foot [75, 0, 0]`, `arm [-76, 0, 0]`, `elbow [0, 0, 0]`, `hand [-74, 0, 0]` |
 | Feet: toes pointed / toes pulled up | `foot [40, 0, 0]` / `foot [-25, 0, 0]` |
 

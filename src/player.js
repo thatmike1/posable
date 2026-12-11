@@ -118,9 +118,10 @@ export function renderFrameToCanvas(canvas, solved, {
   height = null,
   dpr = null,
 } = {}) {
-  const w = width || canvas.clientWidth || canvas.width || 360;
-  const h = height || canvas.clientHeight || canvas.height || 270;
   const ratio = dpr || (typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1);
+  // backing dimensions are already in device pixels when there is no layout size
+  const w = width || canvas.clientWidth || canvas.width / ratio || 360;
+  const h = height || canvas.clientHeight || canvas.height / ratio || 270;
 
   const pxW = Math.round(w * ratio);
   const pxH = Math.round(h * ratio);
@@ -285,6 +286,10 @@ export function mountPlayer(container, options = {}) {
 
   function draw() {
     if (!solved) return;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+
     const activePal = getPalette(currentPalette) || getLook(currentLook).palette;
     if (activePal && activePal.accentNear) {
       root.style.setProperty('--fp-accent', activePal.accentNear);
@@ -296,6 +301,8 @@ export function mountPlayer(container, options = {}) {
       view: currentView,
       azimuthOffsetDeg,
       elevOffsetDeg,
+      width,
+      height,
     });
     syncUI(frame);
   }
