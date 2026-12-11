@@ -2571,24 +2571,44 @@ const roundLook = {
  const neckBase = camera.project(fk.worldPos.neck);
  const headProj = camera.project(headWorld);
  const headR = Math.max(9, headProj.scale * 0.132);
- const noseProj = camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [0, -0.012, 0.118])));
- const noseR = Math.max(2.5, headR * 0.2);
- const noseInFront = noseProj.depth < headProj.depth;
- const drawNose = (c) => {
- c.beginPath();
- c.arc(noseProj.x, noseProj.y, noseR, 0, Math.PI * 2);
- c.fillStyle = scaleHexColor(headFill, 0.9);
- c.fill();
- c.lineWidth = outlinePx * 0.85;
+ const HEAD_R = 0.132;
+ const onFace = (x, y) => {
+ const z = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - x * x - y * y));
+ return camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [x, y, z])));
+ };
+ const faceDir = m3MulVec(fk.worldRot.neck, [0, 0, 1]);
+ const facing = v3Dot(faceDir, v3Norm(v3Sub(camera.pos, headWorld)));
+ const faceAlpha = Math.max(0, Math.min(1, (facing - 0.05) / 0.3));
+ const eyes = [onFace(-0.042, 0.022), onFace(0.042, 0.022)];
+ const smile = [];
+ for (let i = 0; i <= 8; i++) {
+ const a = Math.PI * (0.18 + 0.64 * (i / 8));
+ smile.push(onFace(-Math.cos(a) * 0.052, -0.012 - Math.sin(a) * 0.03));
+ }
+ const drawFace = (c) => {
+ if (faceAlpha <= 0) return;
+ c.save();
+ c.globalAlpha = faceAlpha;
+ c.fillStyle = P.outline;
  c.strokeStyle = P.outline;
+ for (const e of eyes) {
+ c.beginPath();
+ c.arc(e.x, e.y, Math.max(1.2, headR * 0.085), 0, Math.PI * 2);
+ c.fill();
+ }
+ c.beginPath();
+ smile.forEach((pt, i) => (i ? c.lineTo(pt.x, pt.y) : c.moveTo(pt.x, pt.y)));
+ c.lineWidth = Math.max(1, headR * 0.075);
+ c.lineCap = 'round';
+ c.lineJoin = 'round';
  c.stroke();
+ c.restore();
  };
  drawables.push({
  depth: headProj.depth - 0.015,
  draw(c) {
  roundStrokeSegment(c, neckBase, headProj, headR * 0.58 + outlinePx * 2, P.outline);
  roundStrokeSegment(c, neckBase, headProj, headR * 0.58, P.pelvis);
- if (!noseInFront) drawNose(c);
  c.save();
  const hg = c.createRadialGradient(
  headProj.x - headR * 0.32, headProj.y - headR * 0.34, headR * 0.12,
@@ -2604,7 +2624,7 @@ const roundLook = {
  c.lineWidth = outlinePx;
  c.strokeStyle = P.outline;
  c.stroke();
- if (noseInFront) drawNose(c);
+ drawFace(c);
  c.restore();
  },
  });

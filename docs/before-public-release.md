@@ -20,6 +20,6 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 - **The seated figure cannot lift its hips off the seat.** `seated: true` pins the pelvis to the chair, so a seated hip lift or frog lift cannot be authored; three couch exercises on the page have no figure for this reason. Supporting the body on the hands (leaning back on the couch) needs the same work.
 - **The chair prop always has a backrest.** A couch-edge or stool prop would fit the moves done on the front edge of a seat.
 - **No hands or fingers.** Tendon glides and other hand work cannot be shown.
-- **The default look is still `blocky`** while the first real page chose `round` (cleaner silhouette at phone size, and with the new nose cue it shows where the head faces). Decide the default.
+- **The default look is still `blocky`** while the first real page chose `round` (cleaner silhouette at phone size, and with its smiley face it shows where the head faces). Decide the default.
 - **No DOM tests.** The custom-element fixes (#4 late move autoplays, reconnect keeps the move) and the auto view at mount (#5) were checked in headless Chrome by hand; the test suite runs in Node only.
 - **Phone frame rate and real tab suspension** are still unmeasured on a real phone; headless Chrome with a fake clock was used.
