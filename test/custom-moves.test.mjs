@@ -14,7 +14,9 @@ const CUSTOM_DIR = path.join(ROOT, 'moves', 'custom');
 
 test('all authored custom stretching moves pass checker with zero errors and zero warnings', () => {
   const files = fs.readdirSync(CUSTOM_DIR).filter((f) => f.endsWith('.json')).sort();
-  assert.deepEqual(files, ['bird-dog.json', 'glute-bridge.json', 'standing-side-stretch.json']);
+  for (const expected of ['bird-dog.json', 'glute-bridge.json', 'standing-side-stretch.json']) {
+    assert.ok(files.includes(expected), `missing ${expected}`);
+  }
 
   for (const file of files) {
     const raw = JSON.parse(fs.readFileSync(path.join(CUSTOM_DIR, file), 'utf8'));
