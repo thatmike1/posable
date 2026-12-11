@@ -16,6 +16,6 @@ export {
 export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
 export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';
 export { checkSolvedMove } from './check.js';
-export { VIEW_PRESETS, createCamera, secondaryViewFor } from './camera.js';
-export { DEFAULT_LOOK, blockyLook, getLook, listLooks, registerLook, roundLook } from './looks/index.js';
+export { VIEW_PRESETS, createCamera, defaultViewFor, secondaryViewFor } from './camera.js';
+export { DEFAULT_LOOK, PALETTES, blockyLook, getLook, getPalette, listLooks, listPalettes, registerLook, roundLook } from './looks/index.js';
 export { mountPlayer, renderFrameToCanvas } from './player.js';

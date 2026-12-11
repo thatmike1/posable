@@ -5,12 +5,13 @@ A reusable, zero-dependency tool for playing physical exercises as a clean 3D mo
 - **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player:** one ~87 KB raw (~23.5 KB gzip) classic script (`dist/figure-player.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
-- **Swappable look layer:** two built-in looks — **`blocky`** (default, warm stone & terracotta architectural 3D solids) and **`round`** (sage stone & amber-coral sculpted rounded solids) — plus `registerLook()` for custom looks without touching moves, skeleton, or player code.
+- **Drop-in static player:** one ~93 KB raw (~25.3 KB gzip) classic script (`dist/figure-player.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
+- **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()` and swappable palette data (`warm`, `sage`, `aubergine`, `forest`, `ink`, `graphite`, `linen`, `sandstone`) without touching moves, skeleton, or player code.
 
 ## Pages to open
 
-- [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side-by-side in the same warm palette for shape-only comparison, plus before-and-after sheets.
+- [`pages/palettes.html`](pages/palettes.html) — Compare six distinct non-blue colour palettes (including portfolio aubergine) across both **blocky** and **round** in four poses.
+- [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side-by-side in the same palette for shape-only comparison, plus before-and-after sheets.
 - [`pages/demo.html`](pages/demo.html) — Interactive player covering the 3 custom stretching moves plus all 435 Desk Break moves, with live look, palette, view, and speed controls and checker status.
 
 ## Quick embed on any static page

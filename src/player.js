@@ -4,8 +4,8 @@
 
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
-import { createCamera } from './camera.js';
-import { DEFAULT_LOOK, getLook } from './looks/index.js';
+import { createCamera, defaultViewFor } from './camera.js';
+import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
 
 const STYLES = `
 .fp-root {
@@ -23,7 +23,7 @@ const STYLES = `
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 12px;
-  background: #f2f5fa;
+  background: #f4f3ef;
 }
 .fp-canvas {
   display: block;
@@ -76,13 +76,13 @@ const STYLES = `
   transform: scale(0.97);
 }
 .fp-btn:focus-visible {
-  outline: 2px solid #d45534;
+  outline: 2px solid var(--fp-accent, #d45534);
   outline-offset: 2px;
 }
 .fp-scrubber {
   flex: 1 1 70px;
   min-width: 0;
-  accent-color: #d45534;
+  accent-color: var(--fp-accent, #d45534);
   cursor: pointer;
 }
 .fp-time {
@@ -134,7 +134,7 @@ export function renderFrameToCanvas(canvas, solved, {
   ctx.scale(ratio, ratio);
 
   const frame = solved.sampleAt(time);
-  const activeView = view || solved.move.view || 'full';
+  const activeView = view || defaultViewFor(solved);
   const camera = createCamera({
     view: activeView,
     bounds: solved.overallBounds,
@@ -285,6 +285,10 @@ export function mountPlayer(container, options = {}) {
 
   function draw() {
     if (!solved) return;
+    const activePal = getPalette(currentPalette) || getLook(currentLook).palette;
+    if (activePal && activePal.accentNear) {
+      root.style.setProperty('--fp-accent', activePal.accentNear);
+    }
     const frame = renderFrameToCanvas(canvas, solved, {
       time,
       look: currentLook,
@@ -453,6 +457,9 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
     }
     set look(l) {
       if (this._player) this._player.setLook(l);
+    }
+    set palette(p) {
+      if (this._player) this._player.setPalette(p);
     }
     set view(v) {
       if (this._player) this._player.setView(v);

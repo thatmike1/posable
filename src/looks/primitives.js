@@ -7,9 +7,12 @@ import { SEAT_HEIGHT } from '../figure.js';
 
 export const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
 
-// Shared warm stone & terracotta palette (blocky's default, and available to round for shape-only comparison)
+// Shared warm stone & terracotta palette (blocky's current default until Mike picks from palettes.html)
 export const WARM_PALETTE = {
   id: 'warm',
+  name: 'Warm stone & terracotta',
+  mode: 'light',
+  summary: 'Current blocky default — warm cream ground, stone neutral body, terracotta focus.',
   bgTop: '#faf8f4',
   bgBottom: '#efeae0',
   outline: '#2b2622',
@@ -36,9 +39,12 @@ export const WARM_PALETTE = {
   matBorder: 'rgba(43, 38, 34, 0.16)',
 };
 
-// Round's own calm botanical-mineral studio palette (distinct from Repio's grey/blue/black)
+// Round's current default botanical-mineral studio palette
 export const SAGE_PALETTE = {
   id: 'sage',
+  name: 'Sage & amber-coral',
+  mode: 'light',
+  summary: 'Current round default — warm ivory ground, sage-stone body, amber-coral focus.',
   bgTop: '#f8f6f1',
   bgBottom: '#edeae1',
   outline: '#2b332f',
@@ -64,6 +70,223 @@ export const SAGE_PALETTE = {
   mat: 'rgba(212, 222, 215, 0.56)',
   matBorder: 'rgba(43, 51, 47, 0.15)',
 };
+
+// Portfolio Aubergine — derived from job-stuff/portfolio/src/styles.css :root[data-ground='aubergine']
+// Black-plum ink (--bg / --surface), eggshell body (--ink / --ink-2 / --muted), electric raspberry accent (--rasp)
+export const AUBERGINE_PALETTE = {
+  id: 'aubergine',
+  name: 'Aubergine & raspberry',
+  mode: 'dark',
+  summary: 'Derived from your portfolio aubergine ground — black-plum ink, eggshell body, electric raspberry focus.',
+  bgTop: '#4c1755',
+  bgBottom: '#3a0644',
+  outline: '#1f0224',
+  innerEdge: 'rgba(31, 2, 36, 0.34)',
+  torso: '#bca2c8',
+  pelvis: '#a083ad',
+  waist: '#846692',
+  head: '#d6c4de',
+  nearSide: '#f0e9d9',
+  nearLower: '#fbf8ec',
+  farSide: '#8c6b9c',
+  farLower: '#9c7cad',
+  joint: '#725182',
+  jointFocused: '#b53878',
+  accentNear: '#ff71bb',
+  accentNearLower: '#ff96cd',
+  accentFar: '#c94388',
+  accentFarLower: '#db579b',
+  chair: '#754b84',
+  grid: 'rgba(251, 248, 236, 0.09)',
+  axis: 'rgba(251, 248, 236, 0.17)',
+  shadow: 'rgba(18, 2, 22, 0.44)',
+  mat: 'rgba(100, 57, 114, 0.48)',
+  matBorder: 'rgba(251, 248, 236, 0.22)',
+};
+
+// Pine ink & marigold — calm dark evergreen studio with sunlit marigold focus
+export const FOREST_PALETTE = {
+  id: 'forest',
+  name: 'Pine ink & marigold',
+  mode: 'dark',
+  summary: 'Deep spruce-black ground, warm birch-ivory body, golden marigold focus.',
+  bgTop: '#1d3129',
+  bgBottom: '#12211b',
+  outline: '#0a1410',
+  innerEdge: 'rgba(10, 20, 16, 0.34)',
+  torso: '#9cb3a4',
+  pelvis: '#829a8b',
+  waist: '#698172',
+  head: '#b3c8ba',
+  nearSide: '#ece7da',
+  nearLower: '#f6f2e8',
+  farSide: '#6a8475',
+  farLower: '#7a9485',
+  joint: '#577061',
+  jointFocused: '#ab6b14',
+  accentNear: '#f2a633',
+  accentNearLower: '#ffc159',
+  accentFar: '#bf7b1b',
+  accentFarLower: '#d48f2b',
+  chair: '#426053',
+  grid: 'rgba(246, 242, 232, 0.08)',
+  axis: 'rgba(246, 242, 232, 0.16)',
+  shadow: 'rgba(6, 13, 10, 0.45)',
+  mat: 'rgba(60, 87, 75, 0.48)',
+  matBorder: 'rgba(246, 242, 232, 0.20)',
+};
+
+// Charcoal & coral-rose — neutral gallery-dark studio with vivid coral-rose focus
+export const INK_PALETTE = {
+  id: 'ink',
+  name: 'Charcoal & coral-rose',
+  mode: 'dark',
+  summary: 'Neutral matte-charcoal ground, bone-white near limbs, vivid coral-rose focus.',
+  bgTop: '#29272b',
+  bgBottom: '#1c1b1e',
+  outline: '#100f12',
+  innerEdge: 'rgba(16, 15, 18, 0.34)',
+  torso: '#a8a4ab',
+  pelvis: '#8e8a92',
+  waist: '#757179',
+  head: '#bfbbc2',
+  nearSide: '#ece9e4',
+  nearLower: '#f7f5f0',
+  farSide: '#706c75',
+  farLower: '#807c85',
+  joint: '#5d5962',
+  jointFocused: '#a83b36',
+  accentNear: '#f26b63',
+  accentNearLower: '#ff8b84',
+  accentFar: '#bf453f',
+  accentFarLower: '#d45952',
+  chair: '#504d55',
+  grid: 'rgba(247, 245, 240, 0.08)',
+  axis: 'rgba(247, 245, 240, 0.16)',
+  shadow: 'rgba(8, 7, 10, 0.46)',
+  mat: 'rgba(73, 70, 77, 0.46)',
+  matBorder: 'rgba(247, 245, 240, 0.19)',
+};
+
+// Newsprint & crimson — crisp achromatic drafting manual with surgical crimson focus
+export const GRAPHITE_PALETTE = {
+  id: 'graphite',
+  name: 'Newsprint & crimson',
+  mode: 'light',
+  summary: 'Cool neutral newsprint paper, monochrome chalk & graphite body, signal crimson focus.',
+  bgTop: '#f5f5f3',
+  bgBottom: '#e5e5e1',
+  outline: '#18191a',
+  innerEdge: 'rgba(24, 25, 26, 0.30)',
+  torso: '#939594',
+  pelvis: '#797b7a',
+  waist: '#636564',
+  head: '#a8aaa9',
+  nearSide: '#ededeb',
+  nearLower: '#f6f6f4',
+  farSide: '#595b5a',
+  farLower: '#686a69',
+  joint: '#4d4f4e',
+  jointFocused: '#911932',
+  accentNear: '#d92949',
+  accentNearLower: '#ed4766',
+  accentFar: '#a11c36',
+  accentFarLower: '#b82945',
+  chair: '#cfd1cf',
+  grid: 'rgba(24, 25, 26, 0.075)',
+  axis: 'rgba(24, 25, 26, 0.14)',
+  shadow: 'rgba(22, 24, 26, 0.14)',
+  mat: 'rgba(208, 210, 206, 0.56)',
+  matBorder: 'rgba(24, 25, 26, 0.16)',
+};
+
+// Botanical mist & emerald — soft sage-tinted paper, eucalyptus-stone figure, vivid emerald focus
+export const LINEN_PALETTE = {
+  id: 'linen',
+  name: 'Botanical mist & emerald',
+  mode: 'light',
+  summary: 'Soft sage-mist studio paper, eucalyptus-stone neutral figure, botanical emerald focus.',
+  bgTop: '#eef3eb',
+  bgBottom: '#dce6d8',
+  outline: '#1a271f',
+  innerEdge: 'rgba(26, 39, 31, 0.30)',
+  torso: '#829586',
+  pelvis: '#6c7f70',
+  waist: '#586a5c',
+  head: '#99ab9d',
+  nearSide: '#ebf0e8',
+  nearLower: '#f4f8f1',
+  farSide: '#4d6153',
+  farLower: '#5c7162',
+  joint: '#44574a',
+  jointFocused: '#125c3b',
+  accentNear: '#178f5b',
+  accentNearLower: '#29a870',
+  accentFar: '#106640',
+  accentFarLower: '#1b7a50',
+  chair: '#c2d0bf',
+  grid: 'rgba(26, 39, 31, 0.08)',
+  axis: 'rgba(26, 39, 31, 0.15)',
+  shadow: 'rgba(20, 34, 25, 0.14)',
+  mat: 'rgba(182, 200, 178, 0.52)',
+  matBorder: 'rgba(26, 39, 31, 0.16)',
+};
+
+// Blush chalk & mulberry — pale dusty-lilac studio paper, warm plum-taupe figure, rich mulberry focus
+export const SANDSTONE_PALETTE = {
+  id: 'sandstone',
+  name: 'Blush chalk & mulberry',
+  mode: 'light',
+  summary: 'Pale dusty-lilac studio paper, warm plum-taupe neutral figure, rich mulberry focus.',
+  bgTop: '#f4ecf0',
+  bgBottom: '#e5d7df',
+  outline: '#271724',
+  innerEdge: 'rgba(39, 23, 36, 0.30)',
+  torso: '#978292',
+  pelvis: '#7f6b7a',
+  waist: '#695665',
+  head: '#ac98a7',
+  nearSide: '#f2eaef',
+  nearLower: '#faf4f8',
+  farSide: '#5d4959',
+  farLower: '#6d5869',
+  joint: '#513f4d',
+  jointFocused: '#731850',
+  accentNear: '#a82274',
+  accentNearLower: '#c43b8f',
+  accentFar: '#7d1755',
+  accentFarLower: '#942468',
+  chair: '#d2c0cc',
+  grid: 'rgba(39, 23, 36, 0.08)',
+  axis: 'rgba(39, 23, 36, 0.15)',
+  shadow: 'rgba(36, 20, 32, 0.14)',
+  mat: 'rgba(198, 176, 191, 0.50)',
+  matBorder: 'rgba(39, 23, 36, 0.16)',
+};
+
+export const PALETTES = {
+  warm: WARM_PALETTE,
+  sage: SAGE_PALETTE,
+  aubergine: AUBERGINE_PALETTE,
+  forest: FOREST_PALETTE,
+  ink: INK_PALETTE,
+  graphite: GRAPHITE_PALETTE,
+  linen: LINEN_PALETTE,
+  sandstone: SANDSTONE_PALETTE,
+};
+
+export function getPalette(id) {
+  if (id && typeof id === 'object' && id.bgTop) return id;
+  return PALETTES[id] || null;
+}
+
+export function listPalettes() {
+  return Object.values(PALETTES);
+}
+
+export function resolvePalette(paletteOrId, fallback = WARM_PALETTE) {
+  return getPalette(paletteOrId) || fallback;
+}
 
 export const BOX_CORNERS = [
   [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],

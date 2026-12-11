@@ -66,6 +66,23 @@
     }
     .pill-link:hover { background: #ede8df; }
     .pill-link:active { transform: scale(0.98); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pal-select {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      background: #faf9f6;
+      color: var(--ink);
+      cursor: pointer;
+    }
 
     .layout {
       display: grid;
@@ -275,7 +292,10 @@
         <h1>Figure Player</h1>
         <p class="lead">438 moves (3 custom stretching moves + 435 Desk Break MIT moves) running offline in one zero-dependency script.</p>
       </div>
-      <a class="pill-link" href="looks.html">&larr; Compare blocky &amp; round</a>
+      <div class="nav-links">
+        <a class="pill-link" href="palettes.html">&larr; Palette experiments</a>
+        <a class="pill-link" href="looks.html">Compare blocky &amp; round</a>
+      </div>
     </header>
 
     <div class="layout">
@@ -297,10 +317,9 @@
           </div>
           <div class="control-group">
             <span class="control-label">Palette</span>
-            <div class="seg" id="pal-seg" role="group" aria-label="Palette selector">
-              <button type="button" data-pal="" aria-pressed="true">Own</button>
-              <button type="button" data-pal="warm" aria-pressed="false">Same warm</button>
-            </div>
+            <select id="pal-select" class="pal-select" aria-label="Palette selector">
+              <option value="">Look default</option>
+            </select>
           </div>
           <div class="control-group">
             <span class="control-label">View</span>
@@ -348,16 +367,22 @@
   <script src="../dist/figure-player.js"></script>
   <script src="../dist/demo-moves.js"></script>
   <script>
+    const params = new URLSearchParams(window.location.search);
     const DATA = window.FIGURE_PLAYER_MOVES;
     const allMoves = DATA.moves;
-    let activeMove = allMoves[0];
-    let currentLook = 'blocky';
-    let currentPalette = '';
+    let activeMove = (params.get('move') && allMoves.find((m) => m.id === params.get('move'))) || allMoves[0];
+    let currentLook = (params.get('look') && FigurePlayer.listLooks().some((l) => l.id === params.get('look')))
+      ? params.get('look')
+      : 'blocky';
+    let currentPalette = (params.get('palette') && FigurePlayer.getPalette(params.get('palette')))
+      ? params.get('palette')
+      : '';
     let currentView = 'auto';
 
     const player = FigurePlayer.mountPlayer(document.getElementById('player-mount'), {
       move: activeMove,
       look: currentLook,
+      palette: currentPalette || null,
       controls: true,
     });
 
@@ -378,16 +403,18 @@
       lookSeg.appendChild(btn);
     }
 
-    const palSeg = document.getElementById('pal-seg');
-    for (const btn of palSeg.querySelectorAll('button')) {
-      btn.addEventListener('click', () => {
-        currentPalette = btn.dataset.pal;
-        for (const b of palSeg.querySelectorAll('button')) {
-          b.setAttribute('aria-pressed', String(b.dataset.pal === currentPalette));
-        }
-        player.setPalette(currentPalette || null);
-      });
+    const palSelect = document.getElementById('pal-select');
+    for (const p of FigurePlayer.listPalettes()) {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.mode})`;
+      palSelect.appendChild(opt);
     }
+    palSelect.value = currentPalette;
+    palSelect.addEventListener('change', () => {
+      currentPalette = palSelect.value;
+      player.setPalette(currentPalette || null);
+    });
 
     const viewSeg = document.getElementById('view-seg');
     for (const btn of viewSeg.querySelectorAll('button')) {

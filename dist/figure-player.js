@@ -601,7 +601,8 @@ function normalizeMove(raw) {
  const loop = raw.loop !== undefined ? Boolean(raw.loop) : !Boolean(raw.once);
  const linear = Boolean(raw.linear);
  const seated = Boolean(raw.seated);
- const view = raw.view && VALID_VIEWS.has(raw.view) ? raw.view : 'full';
+ const explicitView = Boolean(raw.view && VALID_VIEWS.has(raw.view));
+ const view = explicitView ? raw.view : 'full';
  const useRestPose = raw.restPose !== 'zero';
  const poses = [];
  const errors = [];
@@ -632,6 +633,7 @@ function normalizeMove(raw) {
  linear,
  seated,
  view,
+ explicitView,
  contacts: Array.isArray(raw.contacts) ? [...raw.contacts] : null,
  focus: Array.isArray(raw.focus) ? [...raw.focus] : null,
  definingPose: typeof raw.definingPose === 'number' ? raw.definingPose : (poses.length > 1 ? 1 : 0),
@@ -1207,10 +1209,18 @@ const VIEW_PRESETS = {
  front:           { azimDeg: 0,  elevDeg: 6,  fovDeg: 33 },
  'three-quarter': { azimDeg: 38, elevDeg: 14, fovDeg: 33 },
  side:            { azimDeg: 82, elevDeg: 9,  fovDeg: 33 },
- floor:           { azimDeg: 58, elevDeg: 26, fovDeg: 34 },
+ floor:           { azimDeg: 75, elevDeg: 15, fovDeg: 34 },
  upper:           { azimDeg: 16, elevDeg: 7,  fovDeg: 31, cropY: [0.85, 1.80] },
  head:            { azimDeg: 16, elevDeg: 5,  fovDeg: 27, cropY: [1.32, 1.82] },
 };
+function defaultViewFor(solved) {
+ const move = solved && solved.move;
+ if (move && move.explicitView && move.view) return move.view;
+ if (move && !move.seated && solved.overallBounds && solved.overallBounds.max[1] < 1.35) {
+ return 'floor';
+ }
+ return (move && move.view) || 'full';
+}
 function createCamera({ view = 'full', bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
  const preset = VIEW_PRESETS[view] || VIEW_PRESETS.full;
  const azim = ((preset.azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
@@ -1582,6 +1592,9 @@ function recordContactWindow(bone, win, metrics, errors, warnings) {
 const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
 const WARM_PALETTE = {
  id: 'warm',
+ name: 'Warm stone & terracotta',
+ mode: 'light',
+ summary: 'Current blocky default — warm cream ground, stone neutral body, terracotta focus.',
  bgTop: '#faf8f4',
  bgBottom: '#efeae0',
  outline: '#2b2622',
@@ -1609,6 +1622,9 @@ const WARM_PALETTE = {
 };
 const SAGE_PALETTE = {
  id: 'sage',
+ name: 'Sage & amber-coral',
+ mode: 'light',
+ summary: 'Current round default — warm ivory ground, sage-stone body, amber-coral focus.',
  bgTop: '#f8f6f1',
  bgBottom: '#edeae1',
  outline: '#2b332f',
@@ -1634,6 +1650,206 @@ const SAGE_PALETTE = {
  mat: 'rgba(212, 222, 215, 0.56)',
  matBorder: 'rgba(43, 51, 47, 0.15)',
 };
+const AUBERGINE_PALETTE = {
+ id: 'aubergine',
+ name: 'Aubergine & raspberry',
+ mode: 'dark',
+ summary: 'Derived from your portfolio aubergine ground — black-plum ink, eggshell body, electric raspberry focus.',
+ bgTop: '#4c1755',
+ bgBottom: '#3a0644',
+ outline: '#1f0224',
+ innerEdge: 'rgba(31, 2, 36, 0.34)',
+ torso: '#bca2c8',
+ pelvis: '#a083ad',
+ waist: '#846692',
+ head: '#d6c4de',
+ nearSide: '#f0e9d9',
+ nearLower: '#fbf8ec',
+ farSide: '#8c6b9c',
+ farLower: '#9c7cad',
+ joint: '#725182',
+ jointFocused: '#b53878',
+ accentNear: '#ff71bb',
+ accentNearLower: '#ff96cd',
+ accentFar: '#c94388',
+ accentFarLower: '#db579b',
+ chair: '#754b84',
+ grid: 'rgba(251, 248, 236, 0.09)',
+ axis: 'rgba(251, 248, 236, 0.17)',
+ shadow: 'rgba(18, 2, 22, 0.44)',
+ mat: 'rgba(100, 57, 114, 0.48)',
+ matBorder: 'rgba(251, 248, 236, 0.22)',
+};
+const FOREST_PALETTE = {
+ id: 'forest',
+ name: 'Pine ink & marigold',
+ mode: 'dark',
+ summary: 'Deep spruce-black ground, warm birch-ivory body, golden marigold focus.',
+ bgTop: '#1d3129',
+ bgBottom: '#12211b',
+ outline: '#0a1410',
+ innerEdge: 'rgba(10, 20, 16, 0.34)',
+ torso: '#9cb3a4',
+ pelvis: '#829a8b',
+ waist: '#698172',
+ head: '#b3c8ba',
+ nearSide: '#ece7da',
+ nearLower: '#f6f2e8',
+ farSide: '#6a8475',
+ farLower: '#7a9485',
+ joint: '#577061',
+ jointFocused: '#ab6b14',
+ accentNear: '#f2a633',
+ accentNearLower: '#ffc159',
+ accentFar: '#bf7b1b',
+ accentFarLower: '#d48f2b',
+ chair: '#426053',
+ grid: 'rgba(246, 242, 232, 0.08)',
+ axis: 'rgba(246, 242, 232, 0.16)',
+ shadow: 'rgba(6, 13, 10, 0.45)',
+ mat: 'rgba(60, 87, 75, 0.48)',
+ matBorder: 'rgba(246, 242, 232, 0.20)',
+};
+const INK_PALETTE = {
+ id: 'ink',
+ name: 'Charcoal & coral-rose',
+ mode: 'dark',
+ summary: 'Neutral matte-charcoal ground, bone-white near limbs, vivid coral-rose focus.',
+ bgTop: '#29272b',
+ bgBottom: '#1c1b1e',
+ outline: '#100f12',
+ innerEdge: 'rgba(16, 15, 18, 0.34)',
+ torso: '#a8a4ab',
+ pelvis: '#8e8a92',
+ waist: '#757179',
+ head: '#bfbbc2',
+ nearSide: '#ece9e4',
+ nearLower: '#f7f5f0',
+ farSide: '#706c75',
+ farLower: '#807c85',
+ joint: '#5d5962',
+ jointFocused: '#a83b36',
+ accentNear: '#f26b63',
+ accentNearLower: '#ff8b84',
+ accentFar: '#bf453f',
+ accentFarLower: '#d45952',
+ chair: '#504d55',
+ grid: 'rgba(247, 245, 240, 0.08)',
+ axis: 'rgba(247, 245, 240, 0.16)',
+ shadow: 'rgba(8, 7, 10, 0.46)',
+ mat: 'rgba(73, 70, 77, 0.46)',
+ matBorder: 'rgba(247, 245, 240, 0.19)',
+};
+const GRAPHITE_PALETTE = {
+ id: 'graphite',
+ name: 'Newsprint & crimson',
+ mode: 'light',
+ summary: 'Cool neutral newsprint paper, monochrome chalk & graphite body, signal crimson focus.',
+ bgTop: '#f5f5f3',
+ bgBottom: '#e5e5e1',
+ outline: '#18191a',
+ innerEdge: 'rgba(24, 25, 26, 0.30)',
+ torso: '#939594',
+ pelvis: '#797b7a',
+ waist: '#636564',
+ head: '#a8aaa9',
+ nearSide: '#ededeb',
+ nearLower: '#f6f6f4',
+ farSide: '#595b5a',
+ farLower: '#686a69',
+ joint: '#4d4f4e',
+ jointFocused: '#911932',
+ accentNear: '#d92949',
+ accentNearLower: '#ed4766',
+ accentFar: '#a11c36',
+ accentFarLower: '#b82945',
+ chair: '#cfd1cf',
+ grid: 'rgba(24, 25, 26, 0.075)',
+ axis: 'rgba(24, 25, 26, 0.14)',
+ shadow: 'rgba(22, 24, 26, 0.14)',
+ mat: 'rgba(208, 210, 206, 0.56)',
+ matBorder: 'rgba(24, 25, 26, 0.16)',
+};
+const LINEN_PALETTE = {
+ id: 'linen',
+ name: 'Botanical mist & emerald',
+ mode: 'light',
+ summary: 'Soft sage-mist studio paper, eucalyptus-stone neutral figure, botanical emerald focus.',
+ bgTop: '#eef3eb',
+ bgBottom: '#dce6d8',
+ outline: '#1a271f',
+ innerEdge: 'rgba(26, 39, 31, 0.30)',
+ torso: '#829586',
+ pelvis: '#6c7f70',
+ waist: '#586a5c',
+ head: '#99ab9d',
+ nearSide: '#ebf0e8',
+ nearLower: '#f4f8f1',
+ farSide: '#4d6153',
+ farLower: '#5c7162',
+ joint: '#44574a',
+ jointFocused: '#125c3b',
+ accentNear: '#178f5b',
+ accentNearLower: '#29a870',
+ accentFar: '#106640',
+ accentFarLower: '#1b7a50',
+ chair: '#c2d0bf',
+ grid: 'rgba(26, 39, 31, 0.08)',
+ axis: 'rgba(26, 39, 31, 0.15)',
+ shadow: 'rgba(20, 34, 25, 0.14)',
+ mat: 'rgba(182, 200, 178, 0.52)',
+ matBorder: 'rgba(26, 39, 31, 0.16)',
+};
+const SANDSTONE_PALETTE = {
+ id: 'sandstone',
+ name: 'Blush chalk & mulberry',
+ mode: 'light',
+ summary: 'Pale dusty-lilac studio paper, warm plum-taupe neutral figure, rich mulberry focus.',
+ bgTop: '#f4ecf0',
+ bgBottom: '#e5d7df',
+ outline: '#271724',
+ innerEdge: 'rgba(39, 23, 36, 0.30)',
+ torso: '#978292',
+ pelvis: '#7f6b7a',
+ waist: '#695665',
+ head: '#ac98a7',
+ nearSide: '#f2eaef',
+ nearLower: '#faf4f8',
+ farSide: '#5d4959',
+ farLower: '#6d5869',
+ joint: '#513f4d',
+ jointFocused: '#731850',
+ accentNear: '#a82274',
+ accentNearLower: '#c43b8f',
+ accentFar: '#7d1755',
+ accentFarLower: '#942468',
+ chair: '#d2c0cc',
+ grid: 'rgba(39, 23, 36, 0.08)',
+ axis: 'rgba(39, 23, 36, 0.15)',
+ shadow: 'rgba(36, 20, 32, 0.14)',
+ mat: 'rgba(198, 176, 191, 0.50)',
+ matBorder: 'rgba(39, 23, 36, 0.16)',
+};
+const PALETTES = {
+ warm: WARM_PALETTE,
+ sage: SAGE_PALETTE,
+ aubergine: AUBERGINE_PALETTE,
+ forest: FOREST_PALETTE,
+ ink: INK_PALETTE,
+ graphite: GRAPHITE_PALETTE,
+ linen: LINEN_PALETTE,
+ sandstone: SANDSTONE_PALETTE,
+};
+function getPalette(id) {
+ if (id && typeof id === 'object' && id.bgTop) return id;
+ return PALETTES[id] || null;
+}
+function listPalettes() {
+ return Object.values(PALETTES);
+}
+function resolvePalette(paletteOrId, fallback = WARM_PALETTE) {
+ return getPalette(paletteOrId) || fallback;
+}
 const BOX_CORNERS = [
  [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
  [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
@@ -2026,24 +2242,20 @@ function blockyPushMesh(list, center, rot, mesh, camera, color, palette, outline
  },
  });
 }
-function blockyPaletteFor(paletteName) {
- if (paletteName === 'sage') return SAGE_PALETTE;
- return WARM_PALETTE;
-}
 const blockyLook = {
  id: 'blocky',
  name: 'Blocky',
- summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and warm stone/terracotta tones.',
+ summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and swappable colour palettes.',
  palette: WARM_PALETTE,
  render(ctx, state) {
  const { fk, camera, width, height, seated, move, palette: paletteName } = state;
- const P = blockyPaletteFor(paletteName);
+ const P = resolvePalette(paletteName, WARM_PALETTE);
  const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
  grad.addColorStop(0, P.bgTop);
  grad.addColorStop(1, P.bgBottom);
  ctx.fillStyle = grad;
  ctx.fillRect(0, 0, width, height);
- const isFloor = move && move.view === 'floor';
+ const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
  drawFloorAndShadows(ctx, fk, camera, {
  gridColor: P.grid,
  axisColor: P.axis,
@@ -2243,24 +2455,20 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
  ctx.fill();
  ctx.restore();
 }
-function roundPaletteFor(paletteName) {
- if (paletteName === 'warm') return WARM_PALETTE;
- return SAGE_PALETTE;
-}
 const roundLook = {
  id: 'round',
  name: 'Round',
- summary: 'Softly shaded sculptural forms with a structured shoulder line, warm ivory/sage studio palette, and clean joint articulation.',
+ summary: 'Softly shaded sculptural forms with a structured shoulder line, clean joint articulation, and swappable colour palettes.',
  palette: SAGE_PALETTE,
  render(ctx, state) {
  const { fk, camera, width, height, seated, move, palette: paletteName } = state;
- const P = roundPaletteFor(paletteName);
+ const P = resolvePalette(paletteName, SAGE_PALETTE);
  const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
  grad.addColorStop(0, P.bgTop);
  grad.addColorStop(1, P.bgBottom);
  ctx.fillStyle = grad;
  ctx.fillRect(0, 0, width, height);
- const isFloor = move && move.view === 'floor';
+ const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
  drawFloorAndShadows(ctx, fk, camera, {
  gridColor: P.grid,
  axisColor: P.axis,
@@ -2432,7 +2640,7 @@ const STYLES = `
  aspect-ratio: 4 / 3;
  overflow: hidden;
  border-radius: 12px;
- background: #f2f5fa;
+ background: #f4f3ef;
 }
 .fp-canvas {
  display: block;
@@ -2485,13 +2693,13 @@ const STYLES = `
  transform: scale(0.97);
 }
 .fp-btn:focus-visible {
- outline: 2px solid #d45534;
+ outline: 2px solid var(--fp-accent, #d45534);
  outline-offset: 2px;
 }
 .fp-scrubber {
  flex: 1 1 70px;
  min-width: 0;
- accent-color: #d45534;
+ accent-color: var(--fp-accent, #d45534);
  cursor: pointer;
 }
 .fp-time {
@@ -2534,7 +2742,7 @@ function renderFrameToCanvas(canvas, solved, {
  ctx.save();
  ctx.scale(ratio, ratio);
  const frame = solved.sampleAt(time);
- const activeView = view || solved.move.view || 'full';
+ const activeView = view || defaultViewFor(solved);
  const camera = createCamera({
  view: activeView,
  bounds: solved.overallBounds,
@@ -2661,6 +2869,10 @@ function mountPlayer(container, options = {}) {
  }
  function draw() {
  if (!solved) return;
+ const activePal = getPalette(currentPalette) || getLook(currentLook).palette;
+ if (activePal && activePal.accentNear) {
+ root.style.setProperty('--fp-accent', activePal.accentNear);
+ }
  const frame = renderFrameToCanvas(canvas, solved, {
  time,
  look: currentLook,
@@ -2813,6 +3025,9 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
  set look(l) {
  if (this._player) this._player.setLook(l);
  }
+ set palette(p) {
+ if (this._player) this._player.setPalette(p);
+ }
  set view(v) {
  if (this._player) this._player.setView(v);
  }
@@ -2844,8 +3059,12 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
     solveTwoBoneIK,
     checkSolvedMove,
     createCamera,
+    defaultViewFor,
     secondaryViewFor,
     DEFAULT_LOOK,
+    PALETTES,
+    getPalette,
+    listPalettes,
     registerLook,
     getLook,
     listLooks,

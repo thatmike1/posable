@@ -116,7 +116,8 @@ export function normalizeMove(raw) {
   const loop = raw.loop !== undefined ? Boolean(raw.loop) : !Boolean(raw.once);
   const linear = Boolean(raw.linear);
   const seated = Boolean(raw.seated);
-  const view = raw.view && VALID_VIEWS.has(raw.view) ? raw.view : 'full';
+  const explicitView = Boolean(raw.view && VALID_VIEWS.has(raw.view));
+  const view = explicitView ? raw.view : 'full';
   const useRestPose = raw.restPose !== 'zero';
 
   const poses = [];
@@ -150,6 +151,7 @@ export function normalizeMove(raw) {
     linear,
     seated,
     view,
+    explicitView,
     contacts: Array.isArray(raw.contacts) ? [...raw.contacts] : null,
     focus: Array.isArray(raw.focus) ? [...raw.focus] : null,
     definingPose: typeof raw.definingPose === 'number' ? raw.definingPose : (poses.length > 1 ? 1 : 0),

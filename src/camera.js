@@ -8,10 +8,24 @@ export const VIEW_PRESETS = {
   front:           { azimDeg: 0,  elevDeg: 6,  fovDeg: 33 },
   'three-quarter': { azimDeg: 38, elevDeg: 14, fovDeg: 33 },
   side:            { azimDeg: 82, elevDeg: 9,  fovDeg: 33 },
-  floor:           { azimDeg: 58, elevDeg: 26, fovDeg: 34 },
+  floor:           { azimDeg: 75, elevDeg: 15, fovDeg: 34 },
   upper:           { azimDeg: 16, elevDeg: 7,  fovDeg: 31, cropY: [0.85, 1.80] },
   head:            { azimDeg: 16, elevDeg: 5,  fovDeg: 27, cropY: [1.32, 1.82] },
 };
+
+/**
+ * Pick the default camera view for a solved move.
+ * Uses the move's declared view when present; if omitted on a low floor move,
+ * automatically selects the side-on `floor` view so thigh, shin, and torso separate.
+ */
+export function defaultViewFor(solved) {
+  const move = solved && solved.move;
+  if (move && move.explicitView && move.view) return move.view;
+  if (move && !move.seated && solved.overallBounds && solved.overallBounds.max[1] < 1.35) {
+    return 'floor';
+  }
+  return (move && move.view) || 'full';
+}
 
 /**
  * Create a perspective camera framed stably around the move's overall bounding box,

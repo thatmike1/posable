@@ -14,16 +14,17 @@ import { fileURLToPath } from 'node:url';
 import { normalizeMove } from '../src/move.js';
 import { solveMove } from '../src/solver.js';
 import { checkSolvedMove } from '../src/check.js';
-import { secondaryViewFor } from '../src/camera.js';
+import { defaultViewFor, secondaryViewFor } from '../src/camera.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const args = { file: null, id: null, look: 'blocky', out: null, json: false, noSheet: false };
+  const args = { file: null, id: null, look: 'blocky', palette: null, out: null, json: false, noSheet: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--id') args.id = argv[++i];
     else if (a === '--look') args.look = argv[++i];
+    else if (a === '--palette') args.palette = argv[++i];
     else if (a === '--out') args.out = argv[++i];
     else if (a === '--json') args.json = true;
     else if (a === '--no-sheet') args.noSheet = true;
@@ -84,14 +85,14 @@ function buildSampleSchedule(solved) {
   return { primary: primaryTrimmed, secondary };
 }
 
-function renderContactSheetPng(moveObj, solved, report, lookId, outPath) {
+function renderContactSheetPng(moveObj, solved, report, lookId, paletteId, outPath) {
   const bundlePath = path.join(ROOT, 'dist', 'figure-player.js');
   if (!fs.existsSync(bundlePath)) {
     execFileSync(process.execPath, [path.join(ROOT, 'cli', 'build-bundle.mjs')], { stdio: 'pipe' });
   }
   const bundleCode = fs.readFileSync(bundlePath, 'utf8');
   const schedule = buildSampleSchedule(solved);
-  const primaryView = solved.move.view || 'full';
+  const primaryView = defaultViewFor(solved);
   const secondaryView = secondaryViewFor(primaryView);
 
   const cols = Math.min(5, Math.max(2, schedule.primary.length));
@@ -184,6 +185,7 @@ function renderContactSheetPng(moveObj, solved, report, lookId, outPath) {
         FigurePlayer.renderFrameToCanvas(c, solved, {
           time: item.time,
           look: ${JSON.stringify(lookId)},
+          palette: ${JSON.stringify(paletteId)},
           view: viewName,
           width: ${cellW},
           height: ${cellH},
@@ -252,7 +254,7 @@ if (!args.noSheet) {
   sheetPath = args.out
     ? path.resolve(args.out)
     : path.join(ROOT, '.check', `${normalized.id}-${args.look}.png`);
-  renderContactSheetPng(rawMove, solved, report, args.look, sheetPath);
+  renderContactSheetPng(rawMove, solved, report, args.look, args.palette, sheetPath);
 }
 
 if (args.json) {

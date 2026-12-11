@@ -7,7 +7,6 @@
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
 import {
   WARM_PALETTE,
-  SAGE_PALETTE,
   boneFocusWeight,
   buildBoxMesh,
   buildChairPrimitives,
@@ -16,6 +15,7 @@ import {
   drawFloorAndShadows,
   lerpHexColor,
   projectMesh,
+  resolvePalette,
   scaleHexColor,
   tracePoly,
   visualHipOffset,
@@ -67,20 +67,15 @@ function blockyPushMesh(list, center, rot, mesh, camera, color, palette, outline
   });
 }
 
-function blockyPaletteFor(paletteName) {
-  if (paletteName === 'sage') return SAGE_PALETTE;
-  return WARM_PALETTE;
-}
-
 export const blockyLook = {
   id: 'blocky',
   name: 'Blocky',
-  summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and warm stone/terracotta tones.',
+  summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and swappable colour palettes.',
   palette: WARM_PALETTE,
 
   render(ctx, state) {
     const { fk, camera, width, height, seated, move, palette: paletteName } = state;
-    const P = blockyPaletteFor(paletteName);
+    const P = resolvePalette(paletteName, WARM_PALETTE);
 
     const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
     grad.addColorStop(0, P.bgTop);
@@ -88,7 +83,7 @@ export const blockyLook = {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    const isFloor = move && move.view === 'floor';
+    const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
     drawFloorAndShadows(ctx, fk, camera, {
       gridColor: P.grid,
       axisColor: P.axis,

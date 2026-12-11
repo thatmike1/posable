@@ -67,6 +67,11 @@
     }
     .pill-link:hover { background: #ede8df; }
     .pill-link:active { transform: scale(0.98); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .toolbar {
       display: flex;
@@ -248,7 +253,10 @@
           Below the two native palettes sits a shape-only comparison where both looks share the exact same warm stone and terracotta colours.
         </p>
       </div>
-      <a class="pill-link" href="demo.html">Open interactive player &rarr;</a>
+      <div class="nav-links">
+        <a class="pill-link" href="palettes.html">Palette experiments</a>
+        <a class="pill-link" href="demo.html">Open interactive player &rarr;</a>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -317,6 +325,18 @@
           <h3>Motion check (8-frame transition strips)</h3>
           <img src="../../../scratch/figure-player-refs/before-after/after-motion.png" alt="Round 2 motion check strips across bird dog, glute bridge, and standing side stretch">
         </div>
+        <div class="ba-card">
+          <h3>Round 3: Single knee to chest — before (vertical floating arms)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/before-knee-to-chest-angles.png" alt="Before fix: single knee to chest from six angles showing vertical arms">
+        </div>
+        <div class="ba-card">
+          <h3>Round 3: Single knee to chest — after (clasped shin &amp; side-on floor view)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/after-knee-to-chest-angles.png" alt="After fix: single knee to chest from six angles with hands clasping the upper shin">
+        </div>
+        <div class="ba-card">
+          <h3>Round 3: Side-on floor camera across 12 floor moves (58°/26° &rarr; 75°/15°)</h3>
+          <img src="../../../scratch/figure-player-refs/before-after/before-after-floor-spread.png" alt="Before and after side-on floor camera across 12 custom and Desk Break floor moves">
+        </div>
       </div>
     </section>
   </div>
@@ -355,10 +375,10 @@
       {
         id: 'knee-to-chest-single',
         title: 'Single knee to chest',
-        subtitle: 'Folded floor overlap · floor',
+        subtitle: 'Clasped shin · side-on floor',
         defaultView: 'floor',
         poseIdx: 1,
-        move: { ...byId('knee-to-chest-single'), focus: ['legL'] },
+        move: byId('knee-to-chest-single'),
       },
       {
         id: 'seated-cat-cow',

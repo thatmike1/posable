@@ -7,13 +7,13 @@
 import { m3MulVec, m3ToEulerYZX, v3Add } from '../math.js';
 import {
   SAGE_PALETTE,
-  WARM_PALETTE,
   boneFocusWeight,
   buildBoxMesh,
   buildChairPrimitives,
   convexHull2D,
   drawFloorAndShadows,
   lerpHexColor,
+  resolvePalette,
   scaleHexColor,
   traceRoundedPoly,
   visualHipOffset,
@@ -155,20 +155,15 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
   ctx.restore();
 }
 
-function roundPaletteFor(paletteName) {
-  if (paletteName === 'warm') return WARM_PALETTE;
-  return SAGE_PALETTE;
-}
-
 export const roundLook = {
   id: 'round',
   name: 'Round',
-  summary: 'Softly shaded sculptural forms with a structured shoulder line, warm ivory/sage studio palette, and clean joint articulation.',
+  summary: 'Softly shaded sculptural forms with a structured shoulder line, clean joint articulation, and swappable colour palettes.',
   palette: SAGE_PALETTE,
 
   render(ctx, state) {
     const { fk, camera, width, height, seated, move, palette: paletteName } = state;
-    const P = roundPaletteFor(paletteName);
+    const P = resolvePalette(paletteName, SAGE_PALETTE);
 
     const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
     grad.addColorStop(0, P.bgTop);
@@ -176,7 +171,7 @@ export const roundLook = {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    const isFloor = move && move.view === 'floor';
+    const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
     drawFloorAndShadows(ctx, fk, camera, {
       gridColor: P.grid,
       axisColor: P.axis,

@@ -4,6 +4,7 @@
 
 import { blockyLook } from './blocky.js';
 import { roundLook } from './round.js';
+import { PALETTES, getPalette, listPalettes } from './primitives.js';
 
 export const DEFAULT_LOOK = 'blocky';
 
@@ -29,4 +30,4 @@ export function listLooks() {
   return [...registry.values()];
 }
 
-export { blockyLook, roundLook };
+export { blockyLook, roundLook, PALETTES, getPalette, listPalettes };
