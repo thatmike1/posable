@@ -152,7 +152,8 @@
             0
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "hip-side-shift",
@@ -521,7 +522,8 @@
             0
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "hip-gate-open",
@@ -2487,7 +2489,8 @@
             0
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "ankle-pumps-standing",

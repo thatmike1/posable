@@ -1,0 +1,404 @@
+{
+  "_about": "Local changes to imported Desk Break moves. cli/import-desk-break.mjs merges each entry over the converted move, so a re-import keeps them. Keys replace the imported field (poses replace all poses).",
+  "knee-to-chest-single": {
+    "poses": [
+      {
+        "label": "Lie with knees bent",
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -45,
+          0,
+          4
+        ],
+        "knee": [
+          95,
+          0,
+          0
+        ],
+        "foot": [
+          -15,
+          0,
+          0
+        ],
+        "arm": [
+          0,
+          0,
+          8
+        ],
+        "elbow": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Hug left knee",
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -45,
+          0,
+          4
+        ],
+        "knee": [
+          95,
+          0,
+          0
+        ],
+        "foot": [
+          -15,
+          0,
+          0
+        ],
+        "legL": [
+          -128,
+          0,
+          -2
+        ],
+        "kneeL": [
+          144,
+          0,
+          0
+        ],
+        "footL": [
+          22,
+          0,
+          0
+        ],
+        "armL": [
+          -20,
+          -50,
+          20
+        ],
+        "elbowL": [
+          -70,
+          0,
+          0
+        ],
+        "armR": [
+          -25,
+          -55,
+          -5
+        ],
+        "elbowR": [
+          -50,
+          0,
+          0
+        ],
+        "focus": [
+          "legL"
+        ],
+        "hold": 1.5
+      },
+      {
+        "label": "Switch legs",
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -45,
+          0,
+          4
+        ],
+        "knee": [
+          95,
+          0,
+          0
+        ],
+        "foot": [
+          -15,
+          0,
+          0
+        ],
+        "arm": [
+          0,
+          0,
+          8
+        ],
+        "elbow": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Hug right knee",
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -45,
+          0,
+          4
+        ],
+        "knee": [
+          95,
+          0,
+          0
+        ],
+        "foot": [
+          -15,
+          0,
+          0
+        ],
+        "legR": [
+          -128,
+          0,
+          -2
+        ],
+        "kneeR": [
+          144,
+          0,
+          0
+        ],
+        "footR": [
+          22,
+          0,
+          0
+        ],
+        "armR": [
+          -20,
+          -50,
+          20
+        ],
+        "elbowR": [
+          -70,
+          0,
+          0
+        ],
+        "armL": [
+          -25,
+          -55,
+          -5
+        ],
+        "elbowL": [
+          -50,
+          0,
+          0
+        ],
+        "focus": [
+          "legR"
+        ],
+        "hold": 1.5
+      }
+    ],
+    "_why": "round three: palms clasp the upper shin, per-side focus"
+  },
+  "knees-to-chest-hug": {
+    "poses": [
+      {
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -45,
+          0,
+          4
+        ],
+        "knee": [
+          95,
+          0,
+          0
+        ],
+        "foot": [
+          -15,
+          0,
+          0
+        ],
+        "arm": [
+          0,
+          0,
+          8
+        ],
+        "elbow": [
+          -8,
+          0,
+          0
+        ]
+      },
+      {
+        "hips": [
+          -90,
+          0,
+          0
+        ],
+        "leg": [
+          -126,
+          0,
+          4
+        ],
+        "knee": [
+          142,
+          0,
+          0
+        ],
+        "foot": [
+          22,
+          0,
+          0
+        ],
+        "arm": [
+          -28,
+          -65,
+          25
+        ],
+        "elbow": [
+          -65,
+          0,
+          0
+        ],
+        "hold": 1
+      },
+      {
+        "hips": [
+          -90,
+          12,
+          0
+        ],
+        "leg": [
+          -126,
+          0,
+          4
+        ],
+        "knee": [
+          142,
+          0,
+          0
+        ],
+        "foot": [
+          22,
+          0,
+          0
+        ],
+        "arm": [
+          -28,
+          -65,
+          25
+        ],
+        "elbow": [
+          -65,
+          0,
+          0
+        ]
+      },
+      {
+        "hips": [
+          -90,
+          -12,
+          0
+        ],
+        "leg": [
+          -126,
+          0,
+          4
+        ],
+        "knee": [
+          142,
+          0,
+          0
+        ],
+        "foot": [
+          22,
+          0,
+          0
+        ],
+        "arm": [
+          -28,
+          -65,
+          25
+        ],
+        "elbow": [
+          -65,
+          0,
+          0
+        ]
+      }
+    ],
+    "_why": "round three: palms clasp the upper shins"
+  },
+  "torso-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "chair-ankle-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "chair-torso-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "chair-shoulder-rolls": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "chair-arm-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "chair-wrist-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "dance-rolling-hands": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "floor-cross-legged-torso-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "floor-ankle-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "standing-hip-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "small-leg-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "ankle-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "neck-half-circle": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "shoulder-rolls-back": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "shoulder-rolls-forward": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "arm-circles-small": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "wrist-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "elbow-circles": {
+    "curve": "smooth",
+    "_why": "a circle, so the path curves through its points instead of a polygon"
+  }
+}

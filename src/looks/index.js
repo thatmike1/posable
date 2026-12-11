@@ -30,4 +30,5 @@ export function listLooks() {
   return [...registry.values()];
 }
 
+export { DEFAULT_FACE, getFace, listFaces, registerFace } from './faces.js';
 export { blockyLook, roundLook, PALETTES, PALETTE_KEYS, getPalette, listPalettes, registerPalette };

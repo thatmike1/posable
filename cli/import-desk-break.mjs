@@ -43,6 +43,15 @@ if (files.length === 0) {
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+// local changes that survive a re-import (review #9): merged over each converted move by id
+const OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'moves', 'desk-break-overrides.json'), 'utf8'));
+const applyOverrides = (move) => {
+  for (const [k, v] of Object.entries(OVERRIDES[move.id] || {})) {
+    if (!k.startsWith('_')) move[k] = v;
+  }
+  return move;
+};
+
 const catalogCategories = [];
 const catalogMoves = [];
 const seenIds = new Set();
@@ -75,6 +84,7 @@ for (const file of files) {
       ...(ex.steps_en ? { steps: ex.steps_en } : {}),
       poses: ex.keys,
     };
+    applyOverrides(move);
 
     // Validate through normalizeMove
     const norm = normalizeMove(move);

@@ -2516,7 +2516,8 @@
             0
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "dance-hands-up-sway",

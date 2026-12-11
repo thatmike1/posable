@@ -500,7 +500,8 @@
             -28
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "chair-heel-raises",
@@ -2564,7 +2565,8 @@
             -18
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "chair-windmill",
@@ -3658,7 +3660,8 @@
             0.028
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "chair-scapular-squeeze",
@@ -4483,7 +4486,8 @@
             90
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "chair-overhead-reach",
@@ -5177,7 +5181,8 @@
             -30
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "chair-wrist-stretch",

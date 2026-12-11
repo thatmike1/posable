@@ -111,6 +111,7 @@ export function renderFrameToCanvas(canvas, solved, {
   time = 0,
   look = DEFAULT_LOOK,
   palette = null,
+  face = null,
   view = null,
   azimuthOffsetDeg = 0,
   elevOffsetDeg = 0,
@@ -158,6 +159,7 @@ export function renderFrameToCanvas(canvas, solved, {
     seated: solved.move.seated,
     planted: frame.planted,
     palette,
+    face,
   });
 
   ctx.restore();
@@ -177,6 +179,7 @@ export function mountPlayer(container, options = {}) {
 
   let currentLook = options.look || DEFAULT_LOOK;
   let currentPalette = options.palette || null;
+  let currentFace = options.face || null;
   // 'auto' (or nothing) means: let the move pick its camera, the same rule setView('auto') uses
   let currentView = options.view && options.view !== 'auto' ? options.view : null;
   let speed = typeof options.speed === 'number' ? options.speed : 1;
@@ -303,6 +306,7 @@ export function mountPlayer(container, options = {}) {
       time,
       look: currentLook,
       palette: currentPalette,
+      face: currentFace,
       view: currentView,
       azimuthOffsetDeg,
       elevOffsetDeg,
@@ -395,6 +399,11 @@ export function mountPlayer(container, options = {}) {
     draw();
   }
 
+  function setFace(f) {
+    currentFace = f || null;
+    draw();
+  }
+
   function setView(viewName) {
     currentView = viewName === 'auto' ? null : viewName;
     draw();
@@ -434,6 +443,7 @@ export function mountPlayer(container, options = {}) {
     setMove,
     setLook,
     setPalette,
+    setFace,
     setView,
     setTime,
     setSpeed,
@@ -450,11 +460,12 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
       if (this._player) return;
       const look = this.getAttribute('look') || DEFAULT_LOOK;
       const palette = this.getAttribute('palette') || null;
+      const face = this.getAttribute('face') || null;
       const view = this.getAttribute('view') || null;
       const controls = this.getAttribute('controls') !== 'false';
       const autoplay = this.hasAttribute('paused') ? false : undefined;
       const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
-      this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
+      this._player = mountPlayer(this, { look, palette, face, view, controls, autoplay, aspectRatio });
       // the move survives a disconnect, so a re-attached element plays it again
       if (this._move) this._player.setMove(this._move);
     }
@@ -476,6 +487,9 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
     }
     set palette(p) {
       if (this._player) this._player.setPalette(p);
+    }
+    set face(f) {
+      if (this._player) this._player.setFace(f);
     }
     set view(v) {
       if (this._player) this._player.setView(v);

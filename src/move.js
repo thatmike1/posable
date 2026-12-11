@@ -10,8 +10,13 @@ export const DEFAULT_REST_POSE = {
 
 const KNOWN_BONES = new Set(BONE_NAMES);
 const VALID_VIEWS = new Set(['full', 'front', 'side', 'three-quarter', 'floor', 'upper', 'head']);
+// how a segment travels from one pose to the next: 'ease' (default, eases in and out on a straight
+// path), 'linear' (straight, constant speed) or 'smooth' (alias 'arc': a curve through the neighbouring
+// poses at an even speed, for circles and arcs, stopping only at holds and at the ends of a one-shot)
+export const CURVES = new Set(['ease', 'linear', 'smooth', 'arc']);
+
 const RESERVED_POSE_KEYS = new Set([
-  'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot',
+  'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
 ]);
 
 /**
@@ -110,18 +115,26 @@ export function normalizeMove(raw) {
     throw new Error(`Move "${raw.id || 'unnamed'}" must have a non-empty "poses" or "keys" array`);
   }
 
+  const errors = [];
   const id = String(raw.id || 'untitled-move');
   const name = String(raw.name || raw.en || raw.id || 'Untitled Move');
   const beat = typeof raw.beat === 'number' && raw.beat > 0 ? raw.beat : 1.2;
   const loop = raw.loop !== undefined ? Boolean(raw.loop) : !Boolean(raw.once);
   const linear = Boolean(raw.linear);
+  const curveOf = (c, where) => {
+    if (c === undefined || c === null) return null;
+    if (!CURVES.has(c)) {
+      errors.push(`${where}: curve must be one of ${[...CURVES].join(', ')}, got "${c}"`);
+      return null;
+    }
+    return c === 'arc' ? 'smooth' : c;
+  };
   const seated = Boolean(raw.seated);
   const explicitView = Boolean(raw.view && VALID_VIEWS.has(raw.view));
   const view = explicitView ? raw.view : 'full';
   const useRestPose = raw.restPose !== 'zero';
 
   const poses = [];
-  const errors = [];
 
   for (let i = 0; i < rawPoses.length; i++) {
     const expanded = expandPose(rawPoses[i] || {}, { useRestPose });
@@ -137,8 +150,10 @@ export function normalizeMove(raw) {
       focus: expanded.focus,
       rotDeg: expanded.rotDeg,
       posOffsets: expanded.posOffsets,
+      curve: curveOf((rawPoses[i] || {}).curve, `pose[${i}]`),
     });
   }
+  const curve = curveOf(raw.curve, 'move') || (linear ? 'linear' : 'ease');
 
   return {
     id,
@@ -149,6 +164,7 @@ export function normalizeMove(raw) {
     beat,
     loop,
     linear,
+    curve,
     seated,
     view,
     explicitView,

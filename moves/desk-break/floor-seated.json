@@ -1423,7 +1423,8 @@
             -16
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "floor-cross-legged-cat-cow",
@@ -2920,7 +2921,8 @@
             -30
           ]
         }
-      ]
+      ],
+      "curve": "smooth"
     },
     {
       "id": "floor-alternate-toe-point-flex",

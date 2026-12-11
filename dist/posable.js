@@ -520,8 +520,9 @@ const DEFAULT_REST_POSE = {
 };
 const KNOWN_BONES = new Set(BONE_NAMES);
 const VALID_VIEWS = new Set(['full', 'front', 'side', 'three-quarter', 'floor', 'upper', 'head']);
+const CURVES = new Set(['ease', 'linear', 'smooth', 'arc']);
 const RESERVED_POSE_KEYS = new Set([
- 'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot',
+ 'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
 ]);
 function expandPose(rawPose, { useRestPose = true } = {}) {
  const rotDeg = {};
@@ -595,17 +596,25 @@ function normalizeMove(raw) {
  if (!rawPoses || rawPoses.length === 0) {
  throw new Error(`Move "${raw.id || 'unnamed'}" must have a non-empty "poses" or "keys" array`);
  }
+ const errors = [];
  const id = String(raw.id || 'untitled-move');
  const name = String(raw.name || raw.en || raw.id || 'Untitled Move');
  const beat = typeof raw.beat === 'number' && raw.beat > 0 ? raw.beat : 1.2;
  const loop = raw.loop !== undefined ? Boolean(raw.loop) : !Boolean(raw.once);
  const linear = Boolean(raw.linear);
+ const curveOf = (c, where) => {
+ if (c === undefined || c === null) return null;
+ if (!CURVES.has(c)) {
+ errors.push(`${where}: curve must be one of ${[...CURVES].join(', ')}, got "${c}"`);
+ return null;
+ }
+ return c === 'arc' ? 'smooth' : c;
+ };
  const seated = Boolean(raw.seated);
  const explicitView = Boolean(raw.view && VALID_VIEWS.has(raw.view));
  const view = explicitView ? raw.view : 'full';
  const useRestPose = raw.restPose !== 'zero';
  const poses = [];
- const errors = [];
  for (let i = 0; i < rawPoses.length; i++) {
  const expanded = expandPose(rawPoses[i] || {}, { useRestPose });
  for (const err of expanded.errors) {
@@ -620,8 +629,10 @@ function normalizeMove(raw) {
  focus: expanded.focus,
  rotDeg: expanded.rotDeg,
  posOffsets: expanded.posOffsets,
+ curve: curveOf((rawPoses[i] || {}).curve, `pose[${i}]`),
  });
  }
+ const curve = curveOf(raw.curve, 'move') || (linear ? 'linear' : 'ease');
  return {
  id,
  name,
@@ -631,6 +642,7 @@ function normalizeMove(raw) {
  beat,
  loop,
  linear,
+ curve,
  seated,
  view,
  explicitView,
@@ -764,6 +776,8 @@ function buildTimeline(move) {
  lift: pose.lift || 0,
  contacts: activeContacts,
  focus: activeFocus,
+ curve: pose.curve || move.curve || 'ease',
+ held: false,
  });
  if (pose.hold > 0) {
  t += pose.hold;
@@ -777,14 +791,17 @@ function buildTimeline(move) {
  lift: pose.lift || 0,
  contacts: activeContacts,
  focus: activeFocus,
+ curve: pose.curve || move.curve || 'ease',
+ held: true,
  });
+ keyframes[keyframes.length - 2].holdStart = true;
  }
  if (i < poseList.length - 1) {
  t += move.beat;
  }
  }
  const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;
- return { keyframes, poseTimes, duration };
+ return { keyframes, poseTimes, duration, loop: move.loop };
 }
 function focusListToWeights(list) {
  const w = {};
@@ -855,9 +872,29 @@ function sampleRawAt(timeline, t, linear) {
  const b = keyframes[idx + 1];
  const span = Math.max(1e-6, b.time - a.time);
  const rawU = clamp((t - a.time) / span, 0, 1);
- const u = linear ? rawU : smoothstep(rawU);
+ const curve = linear && a.curve === 'ease' ? 'linear' : a.curve;
+ const u = curve === 'ease' ? smoothstep(rawU) : rawU;
  const quats = {};
  const posOffsets = {};
+ if (curve === 'smooth') {
+ const n = keyframes.length;
+ let p0 = keyframes[idx - 1];
+ let p3 = keyframes[idx + 2];
+ if (!p0) p0 = timeline.loop && n > 2 ? keyframes[n - 2] : a;
+ if (!p3) p3 = timeline.loop && n > 2 ? keyframes[1] : b;
+ if (a.held || p0.holdStart) p0 = a;
+ if (b.holdStart) p3 = b;
+ for (const bone of BONE_NAMES) {
+ quats[bone] = quatCatmullRom(p0.quats[bone], a.quats[bone], b.quats[bone], p3.quats[bone], u);
+ const pa = a.posOffsets[bone];
+ const pb = b.posOffsets[bone];
+ if (pa || pb) {
+ const z = [0, 0, 0];
+ posOffsets[bone] = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+ }
+ }
+ return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
+ }
  for (const bone of BONE_NAMES) {
  quats[bone] = quatSlerp(a.quats[bone], b.quats[bone], u);
  const pa = a.posOffsets[bone];
@@ -866,6 +903,27 @@ function sampleRawAt(timeline, t, linear) {
  posOffsets[bone] = v3Lerp(pa || [0, 0, 0], pb || [0, 0, 0], u);
  }
  }
+ return finishRaw(a, b, rawU, u, quats, posOffsets, v3Lerp(a.rootOffset, b.rootOffset, u));
+}
+function catmullRom(p0, p1, p2, p3, u) {
+ const u2 = u * u;
+ const u3 = u2 * u;
+ return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3);
+}
+function v3CatmullRom(p0, p1, p2, p3, u) {
+ return [0, 1, 2].map((i) => catmullRom(p0[i], p1[i], p2[i], p3[i], u));
+}
+function quatCatmullRom(q0, q1, q2, q3, u) {
+ const align = (q, ref) => (quatDot(q, ref) < 0 ? quatNeg(q) : q);
+ const b1 = q1;
+ const b2 = align(q2, b1);
+ const b0 = align(q0, b1);
+ const b3 = align(q3, b2);
+ const out = [0, 1, 2, 3].map((i) => catmullRom(b0[i], b1[i], b2[i], b3[i], u));
+ const len = Math.hypot(out[0], out[1], out[2], out[3]) || 1;
+ return out.map((x) => x / len);
+}
+function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
  let contacts = null;
  if (a.contacts && b.contacts) {
  const setB = new Set(b.contacts);
@@ -876,7 +934,7 @@ function sampleRawAt(timeline, t, linear) {
  return {
  quats,
  posOffsets,
- rootOffset: v3Lerp(a.rootOffset, b.rootOffset, u),
+ rootOffset,
  lift: a.lift + (b.lift - a.lift) * u,
  poseIndex: rawU < 0.5 ? a.poseIndex : b.poseIndex,
  label: rawU < 0.5 ? a.label : b.label,
@@ -2255,6 +2313,57 @@ function visualShoulderOffset(fk, side) {
  return m3MulVec(fk.worldRot.spine, [sx, 0, 0]);
 }
 
+// --- src/looks/faces.js ---
+const DEFAULT_FACE = 'smiley';
+function smiley(c, { onFace, headR, palette }) {
+ c.fillStyle = palette.outline;
+ c.strokeStyle = palette.outline;
+ for (const e of [onFace(-0.042, 0.022), onFace(0.042, 0.022)]) {
+ c.beginPath();
+ c.arc(e.x, e.y, Math.max(1.2, headR * 0.085), 0, Math.PI * 2);
+ c.fill();
+ }
+ c.beginPath();
+ for (let i = 0; i <= 8; i++) {
+ const a = Math.PI * (0.18 + 0.64 * (i / 8));
+ const pt = onFace(-Math.cos(a) * 0.052, -0.012 - Math.sin(a) * 0.03);
+ if (i) c.lineTo(pt.x, pt.y);
+ else c.moveTo(pt.x, pt.y);
+ }
+ c.lineWidth = Math.max(1, headR * 0.075);
+ c.lineCap = 'round';
+ c.lineJoin = 'round';
+ c.stroke();
+}
+function dot(c, { onFace, headR, palette, outlinePx }) {
+ const p = onFace(0, -0.012);
+ c.beginPath();
+ c.arc(p.x, p.y, Math.max(2.5, headR * 0.2), 0, Math.PI * 2);
+ c.fillStyle = palette.head;
+ c.fill();
+ c.lineWidth = outlinePx * 0.85;
+ c.strokeStyle = palette.outline;
+ c.stroke();
+}
+const FACE_REGISTRY = new Map([
+ ['smiley', smiley],
+ ['dot', dot],
+ ['none', null],
+]);
+function registerFace(id, draw) {
+ if (!id || (draw !== null && typeof draw !== 'function')) throw new Error('Face must be registerFace(id, fn) or registerFace(id, null)');
+ FACE_REGISTRY.set(id, draw);
+ return draw;
+}
+function getFace(idOrFn) {
+ if (typeof idOrFn === 'function') return idOrFn;
+ if (idOrFn === null || idOrFn === undefined) return FACE_REGISTRY.get(DEFAULT_FACE);
+ return FACE_REGISTRY.has(idOrFn) ? FACE_REGISTRY.get(idOrFn) : FACE_REGISTRY.get(DEFAULT_FACE);
+}
+function listFaces() {
+ return [...FACE_REGISTRY.keys()];
+}
+
 // --- src/looks/blocky.js ---
 const BLOCKY_HEAD_MESH = buildSculptedHeadMesh(0.124, 0.138, 0.128);
 const BLOCKY_ELBOW_DRUM = buildOctagonPrismMesh(0.050, 0.050, 0.051, 'x');
@@ -2576,32 +2685,14 @@ const roundLook = {
  const z = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - x * x - y * y));
  return camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [x, y, z])));
  };
- const faceDir = m3MulVec(fk.worldRot.neck, [0, 0, 1]);
- const facing = v3Dot(faceDir, v3Norm(v3Sub(camera.pos, headWorld)));
+ const facing = v3Dot(m3MulVec(fk.worldRot.neck, [0, 0, 1]), v3Norm(v3Sub(camera.pos, headWorld)));
  const faceAlpha = Math.max(0, Math.min(1, (facing - 0.05) / 0.3));
- const eyes = [onFace(-0.042, 0.022), onFace(0.042, 0.022)];
- const smile = [];
- for (let i = 0; i <= 8; i++) {
- const a = Math.PI * (0.18 + 0.64 * (i / 8));
- smile.push(onFace(-Math.cos(a) * 0.052, -0.012 - Math.sin(a) * 0.03));
- }
+ const faceFn = getFace(state.face);
  const drawFace = (c) => {
- if (faceAlpha <= 0) return;
+ if (!faceFn || faceAlpha <= 0) return;
  c.save();
  c.globalAlpha = faceAlpha;
- c.fillStyle = P.outline;
- c.strokeStyle = P.outline;
- for (const e of eyes) {
- c.beginPath();
- c.arc(e.x, e.y, Math.max(1.2, headR * 0.085), 0, Math.PI * 2);
- c.fill();
- }
- c.beginPath();
- smile.forEach((pt, i) => (i ? c.lineTo(pt.x, pt.y) : c.moveTo(pt.x, pt.y)));
- c.lineWidth = Math.max(1, headR * 0.075);
- c.lineCap = 'round';
- c.lineJoin = 'round';
- c.stroke();
+ faceFn(c, { onFace, headR, alpha: faceAlpha, palette: { ...P, head: headFill }, outlinePx });
  c.restore();
  };
  drawables.push({
@@ -2809,6 +2900,7 @@ function renderFrameToCanvas(canvas, solved, {
  time = 0,
  look = DEFAULT_LOOK,
  palette = null,
+ face = null,
  view = null,
  azimuthOffsetDeg = 0,
  elevOffsetDeg = 0,
@@ -2851,6 +2943,7 @@ function renderFrameToCanvas(canvas, solved, {
  seated: solved.move.seated,
  planted: frame.planted,
  palette,
+ face,
  });
  ctx.restore();
  return frame;
@@ -2863,6 +2956,7 @@ function mountPlayer(container, options = {}) {
  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let currentLook = options.look || DEFAULT_LOOK;
  let currentPalette = options.palette || null;
+ let currentFace = options.face || null;
  let currentView = options.view && options.view !== 'auto' ? options.view : null;
  let speed = typeof options.speed === 'number' ? options.speed : 1;
  let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
@@ -2969,6 +3063,7 @@ function mountPlayer(container, options = {}) {
  time,
  look: currentLook,
  palette: currentPalette,
+ face: currentFace,
  view: currentView,
  azimuthOffsetDeg,
  elevOffsetDeg,
@@ -3053,6 +3148,10 @@ function mountPlayer(container, options = {}) {
  currentPalette = p || null;
  draw();
  }
+ function setFace(f) {
+ currentFace = f || null;
+ draw();
+ }
  function setView(viewName) {
  currentView = viewName === 'auto' ? null : viewName;
  draw();
@@ -3085,6 +3184,7 @@ function mountPlayer(container, options = {}) {
  setMove,
  setLook,
  setPalette,
+ setFace,
  setView,
  setTime,
  setSpeed,
@@ -3099,11 +3199,12 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
  if (this._player) return;
  const look = this.getAttribute('look') || DEFAULT_LOOK;
  const palette = this.getAttribute('palette') || null;
+ const face = this.getAttribute('face') || null;
  const view = this.getAttribute('view') || null;
  const controls = this.getAttribute('controls') !== 'false';
  const autoplay = this.hasAttribute('paused') ? false : undefined;
  const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
- this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
+ this._player = mountPlayer(this, { look, palette, face, view, controls, autoplay, aspectRatio });
  if (this._move) this._player.setMove(this._move);
  }
  disconnectedCallback() {
@@ -3124,6 +3225,9 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
  }
  set palette(p) {
  if (this._player) this._player.setPalette(p);
+ }
+ set face(f) {
+ if (this._player) this._player.setFace(f);
  }
  set view(v) {
  if (this._player) this._player.setView(v);
@@ -3164,6 +3268,10 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
     getPalette,
     listPalettes,
     registerPalette,
+    DEFAULT_FACE,
+    getFace,
+    listFaces,
+    registerFace,
     registerLook,
     getLook,
     listLooks,

@@ -5,6 +5,7 @@
 // and clean subtle bend creases when elbows or knees flex.
 
 import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
+import { getFace } from './faces.js';
 import {
   SAGE_PALETTE,
   boneFocusWeight,
@@ -232,39 +233,21 @@ export const roundLook = {
     const neckBase = camera.project(fk.worldPos.neck);
     const headProj = camera.project(headWorld);
     const headR = Math.max(9, headProj.scale * 0.132);
-    // a small smiley on the face side, so a sphere head still shows where it faces: it slides across
+    // the face (smiley by default, see faces.js) shows where a sphere head faces: it slides across
     // the head as it turns or nods, and fades out as the face turns away from the camera
     const HEAD_R = 0.132;
     const onFace = (x, y) => {
       const z = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - x * x - y * y));
       return camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [x, y, z])));
     };
-    const faceDir = m3MulVec(fk.worldRot.neck, [0, 0, 1]);
-    const facing = v3Dot(faceDir, v3Norm(v3Sub(camera.pos, headWorld)));
+    const facing = v3Dot(m3MulVec(fk.worldRot.neck, [0, 0, 1]), v3Norm(v3Sub(camera.pos, headWorld)));
     const faceAlpha = Math.max(0, Math.min(1, (facing - 0.05) / 0.3));
-    const eyes = [onFace(-0.042, 0.022), onFace(0.042, 0.022)];
-    const smile = [];
-    for (let i = 0; i <= 8; i++) {
-      const a = Math.PI * (0.18 + 0.64 * (i / 8));
-      smile.push(onFace(-Math.cos(a) * 0.052, -0.012 - Math.sin(a) * 0.03));
-    }
+    const faceFn = getFace(state.face);
     const drawFace = (c) => {
-      if (faceAlpha <= 0) return;
+      if (!faceFn || faceAlpha <= 0) return;
       c.save();
       c.globalAlpha = faceAlpha;
-      c.fillStyle = P.outline;
-      c.strokeStyle = P.outline;
-      for (const e of eyes) {
-        c.beginPath();
-        c.arc(e.x, e.y, Math.max(1.2, headR * 0.085), 0, Math.PI * 2);
-        c.fill();
-      }
-      c.beginPath();
-      smile.forEach((pt, i) => (i ? c.lineTo(pt.x, pt.y) : c.moveTo(pt.x, pt.y)));
-      c.lineWidth = Math.max(1, headR * 0.075);
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
-      c.stroke();
+      faceFn(c, { onFace, headR, alpha: faceAlpha, palette: { ...P, head: headFill }, outlinePx });
       c.restore();
     };
 

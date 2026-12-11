@@ -195,6 +195,8 @@ function buildTimeline(move) {
       lift: pose.lift || 0,
       contacts: activeContacts,
       focus: activeFocus,
+      curve: pose.curve || move.curve || 'ease',
+      held: false,
     });
 
     if (pose.hold > 0) {
@@ -209,7 +211,11 @@ function buildTimeline(move) {
         lift: pose.lift || 0,
         contacts: activeContacts,
         focus: activeFocus,
+        curve: pose.curve || move.curve || 'ease',
+        held: true,
       });
+      // the keyframe that starts a hold ends a still segment: the curve must arrive at rest
+      keyframes[keyframes.length - 2].holdStart = true;
     }
 
     if (i < poseList.length - 1) {
@@ -218,7 +224,7 @@ function buildTimeline(move) {
   }
 
   const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;
-  return { keyframes, poseTimes, duration };
+  return { keyframes, poseTimes, duration, loop: move.loop };
 }
 
 function focusListToWeights(list) {
@@ -296,10 +302,32 @@ function sampleRawAt(timeline, t, linear) {
   const b = keyframes[idx + 1];
   const span = Math.max(1e-6, b.time - a.time);
   const rawU = clamp((t - a.time) / span, 0, 1);
-  const u = linear ? rawU : smoothstep(rawU);
+  const curve = linear && a.curve === 'ease' ? 'linear' : a.curve;
+  const u = curve === 'ease' ? smoothstep(rawU) : rawU;
 
   const quats = {};
   const posOffsets = {};
+  if (curve === 'smooth') {
+    // Catmull-Rom through the neighbouring keyframes; a neighbour across a hold (or past the end of
+    // a one-shot) is the keyframe itself, which gives that end a zero tangent so it arrives at rest
+    const n = keyframes.length;
+    let p0 = keyframes[idx - 1];
+    let p3 = keyframes[idx + 2];
+    if (!p0) p0 = timeline.loop && n > 2 ? keyframes[n - 2] : a;
+    if (!p3) p3 = timeline.loop && n > 2 ? keyframes[1] : b;
+    if (a.held || p0.holdStart) p0 = a;
+    if (b.holdStart) p3 = b;
+    for (const bone of BONE_NAMES) {
+      quats[bone] = quatCatmullRom(p0.quats[bone], a.quats[bone], b.quats[bone], p3.quats[bone], u);
+      const pa = a.posOffsets[bone];
+      const pb = b.posOffsets[bone];
+      if (pa || pb) {
+        const z = [0, 0, 0];
+        posOffsets[bone] = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+      }
+    }
+    return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
+  }
   for (const bone of BONE_NAMES) {
     quats[bone] = quatSlerp(a.quats[bone], b.quats[bone], u);
     const pa = a.posOffsets[bone];
@@ -308,6 +336,33 @@ function sampleRawAt(timeline, t, linear) {
       posOffsets[bone] = v3Lerp(pa || [0, 0, 0], pb || [0, 0, 0], u);
     }
   }
+  return finishRaw(a, b, rawU, u, quats, posOffsets, v3Lerp(a.rootOffset, b.rootOffset, u));
+}
+
+function catmullRom(p0, p1, p2, p3, u) {
+  const u2 = u * u;
+  const u3 = u2 * u;
+  return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3);
+}
+
+function v3CatmullRom(p0, p1, p2, p3, u) {
+  return [0, 1, 2].map((i) => catmullRom(p0[i], p1[i], p2[i], p3[i], u));
+}
+
+// componentwise Catmull-Rom on sign-aligned unit quaternions, renormalised: close to a spherical
+// spline for the joint ranges a body has, and it passes exactly through every keyframe
+function quatCatmullRom(q0, q1, q2, q3, u) {
+  const align = (q, ref) => (quatDot(q, ref) < 0 ? quatNeg(q) : q);
+  const b1 = q1;
+  const b2 = align(q2, b1);
+  const b0 = align(q0, b1);
+  const b3 = align(q3, b2);
+  const out = [0, 1, 2, 3].map((i) => catmullRom(b0[i], b1[i], b2[i], b3[i], u));
+  const len = Math.hypot(out[0], out[1], out[2], out[3]) || 1;
+  return out.map((x) => x / len);
+}
+
+function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
 
   let contacts = null;
   if (a.contacts && b.contacts) {
@@ -320,7 +375,7 @@ function sampleRawAt(timeline, t, linear) {
   return {
     quats,
     posOffsets,
-    rootOffset: v3Lerp(a.rootOffset, b.rootOffset, u),
+    rootOffset,
     lift: a.lift + (b.lift - a.lift) * u,
     poseIndex: rawU < 0.5 ? a.poseIndex : b.poseIndex,
     label: rawU < 0.5 ? a.label : b.label,
