@@ -177,7 +177,8 @@ export function mountPlayer(container, options = {}) {
 
   let currentLook = options.look || DEFAULT_LOOK;
   let currentPalette = options.palette || null;
-  let currentView = options.view || null;
+  // 'auto' (or nothing) means: let the move pick its camera, the same rule setView('auto') uses
+  let currentView = options.view && options.view !== 'auto' ? options.view : null;
   let speed = typeof options.speed === 'number' ? options.speed : 1;
   let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
   let elevOffsetDeg = options.elevOffsetDeg || 0;
@@ -186,6 +187,8 @@ export function mountPlayer(container, options = {}) {
     ? options.time
     : (prefersReduced && solved ? getDefiningTime(solved) : 0);
   let playing = options.autoplay !== undefined ? Boolean(options.autoplay) : !prefersReduced;
+  // remembers that playback should start once a move arrives, for players mounted without one
+  let wantPlay = playing;
   let showControls = options.controls !== false;
   let showLabel = options.showLabel !== false;
   let rafId = null;
@@ -294,6 +297,8 @@ export function mountPlayer(container, options = {}) {
     if (activePal && activePal.accentNear) {
       root.style.setProperty('--fp-accent', activePal.accentNear);
     }
+    // the stage behind the canvas matches the palette, so corners and resizes never flash another colour
+    if (activePal && activePal.bgBottom) stage.style.background = activePal.bgBottom;
     const frame = renderFrameToCanvas(canvas, solved, {
       time,
       look: currentLook,
@@ -332,6 +337,7 @@ export function mountPlayer(container, options = {}) {
   }
 
   function play() {
+    wantPlay = true;
     if (!solved) return;
     if (!solved.move.loop && time >= solved.duration - 0.01) time = 0;
     playing = true;
@@ -344,6 +350,7 @@ export function mountPlayer(container, options = {}) {
 
   function pause() {
     playing = false;
+    wantPlay = false;
     if (rafId && typeof cancelAnimationFrame !== 'undefined') {
       cancelAnimationFrame(rafId);
       rafId = null;
@@ -375,6 +382,7 @@ export function mountPlayer(container, options = {}) {
       time = prefersReduced ? getDefiningTime(solved) : 0;
     }
     draw();
+    if (wantPlay) play();
   }
 
   function setLook(lookId) {
@@ -447,10 +455,8 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
       const autoplay = this.hasAttribute('paused') ? false : undefined;
       const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
       this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
-      if (this._pendingMove) {
-        this._player.setMove(this._pendingMove);
-        this._pendingMove = null;
-      }
+      // the move survives a disconnect, so a re-attached element plays it again
+      if (this._move) this._player.setMove(this._move);
     }
     disconnectedCallback() {
       if (this._player) {
@@ -459,8 +465,11 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
       }
     }
     set move(m) {
+      this._move = m;
       if (this._player) this._player.setMove(m);
-      else this._pendingMove = m;
+    }
+    get move() {
+      return this._move || null;
     }
     set look(l) {
       if (this._player) this._player.setLook(l);

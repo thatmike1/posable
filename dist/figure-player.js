@@ -885,6 +885,14 @@ function sampleRawAt(timeline, t, linear) {
  focusWeights: lerpFocusWeights(focusListToWeights(a.focus), focusListToWeights(b.focus), u),
  };
 }
+function framesMatch(a, b) {
+ for (const name of BONE_NAMES) {
+ const p = a.fk.worldPos[name];
+ const q = b.fk.worldPos[name];
+ if (Math.abs(p[0] - q[0]) > 5e-4 || Math.abs(p[1] - q[1]) > 5e-4 || Math.abs(p[2] - q[2]) > 5e-4) return false;
+ }
+ return true;
+}
 function solveMove(move, { fps = BAKE_FPS } = {}) {
  const timeline = buildTimeline(move);
  const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
@@ -969,10 +977,13 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  );
  const limbState = LIMBS.map(() => ({ mode: 'free' }));
  let bakedFrames = [];
- const passes = move.loop ? 2 : 1;
- for (let pass = 0; pass < passes; pass++) {
+ const cyclic = move.loop && numFrames > 2;
+ const cycleFrames = cyclic ? numFrames - 1 : numFrames;
+ const maxPasses = cyclic ? 6 : 1;
+ let prevFirst = null;
+ for (let pass = 0; pass < maxPasses; pass++) {
  bakedFrames = [];
- for (let f = 0; f < numFrames; f++) {
+ for (let f = 0; f < cycleFrames; f++) {
  const sample = rawSamples[f];
  const shift = shifts[f];
  const baseRoot = v3Add(sample.raw.rootOffset, shift);
@@ -1135,6 +1146,14 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  focusWeights: sample.raw.focusWeights,
  });
  }
+ if (!cyclic) break;
+ const first = bakedFrames[0];
+ if (prevFirst && pass >= 1 && framesMatch(prevFirst, first)) break;
+ prevFirst = first;
+ }
+ if (cyclic) {
+ const last = rawSamples[numFrames - 1];
+ bakedFrames.push({ ...bakedFrames[0], time: last.t });
  }
  const overallBounds = {
  min: [Infinity, Infinity, Infinity],
@@ -1321,6 +1340,7 @@ const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared plan
 const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
 const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
 const LOOP_SEAM_DEG = 18;            // max angle difference between first and last frame of a loop
+const LOOP_SEAM_WORLD = 0.02;        // max joint displacement in metres where playback wraps a loop
 function wrapDeg(a) {
  let x = ((a + 180) % 360 + 360) % 360 - 180;
  return x === -180 ? 180 : x;
@@ -1530,6 +1550,7 @@ function checkSolvedMove(solved) {
  recordContactWindow(bone, win, contactMetrics, errors, warnings);
  }
  let loopSeamDeg = 0;
+ let loopSeamWorld = 0;
  if (move.loop && frames.length > 2) {
  const first = frames[0];
  const last = frames[frames.length - 1];
@@ -1541,6 +1562,21 @@ function checkSolvedMove(solved) {
  warnings.push({
  code: 'loop-seam',
  message: `Loop seam differs by ${loopSeamDeg.toFixed(1)}° between start and end`,
+ });
+ }
+ let worstBone = null;
+ for (const bone of BONE_NAMES) {
+ const d = v3Dist(first.fk.worldPos[bone], last.fk.worldPos[bone]);
+ if (d > loopSeamWorld) {
+ loopSeamWorld = d;
+ worstBone = bone;
+ }
+ }
+ if (loopSeamWorld > LOOP_SEAM_WORLD) {
+ warnings.push({
+ code: 'loop-seam-world',
+ bone: worstBone,
+ message: `${worstBone} jumps ${(loopSeamWorld * 100).toFixed(1)} cm where the loop wraps (limit ${(LOOP_SEAM_WORLD * 100).toFixed(0)} cm)`,
  });
  }
  }
@@ -1556,6 +1592,7 @@ function checkSolvedMove(solved) {
  lowestFloorCm: Number((worstFloorY * 100).toFixed(2)),
  maxStepJumpDeg: Number(maxStepJump.deg.toFixed(1)),
  loopSeamDeg: Number(loopSeamDeg.toFixed(1)),
+ loopSeamCm: Number((loopSeamWorld * 100).toFixed(1)),
  contacts: contactMetrics,
  },
  };
@@ -1840,9 +1877,25 @@ const PALETTES = {
  linen: LINEN_PALETTE,
  sandstone: SANDSTONE_PALETTE,
 };
+const PALETTE_KEYS = Object.keys(WARM_PALETTE).filter((k) => !['id', 'name', 'mode', 'summary'].includes(k));
+const resolvedCache = new WeakMap();
 function getPalette(id) {
- if (id && typeof id === 'object' && id.bgTop) return id;
+ if (id && typeof id === 'object') {
+ if (resolvedCache.has(id)) return resolvedCache.get(id);
+ const base = PALETTES[id.base] || WARM_PALETTE;
+ const full = { ...base, id: id.id || `${base.id}-custom`, name: id.name || id.id || `${base.name} (custom)`, summary: '', ...id };
+ resolvedCache.set(id, full);
+ return full;
+ }
  return PALETTES[id] || null;
+}
+function registerPalette(palette) {
+ if (!palette || typeof palette !== 'object' || !palette.id) {
+ throw new Error('Palette must be an object with an id');
+ }
+ const full = getPalette({ ...palette });
+ PALETTES[palette.id] = full;
+ return full;
 }
 function listPalettes() {
  return Object.values(PALETTES);
@@ -2776,7 +2829,7 @@ function mountPlayer(container, options = {}) {
  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let currentLook = options.look || DEFAULT_LOOK;
  let currentPalette = options.palette || null;
- let currentView = options.view || null;
+ let currentView = options.view && options.view !== 'auto' ? options.view : null;
  let speed = typeof options.speed === 'number' ? options.speed : 1;
  let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
  let elevOffsetDeg = options.elevOffsetDeg || 0;
@@ -2785,6 +2838,7 @@ function mountPlayer(container, options = {}) {
  ? options.time
  : (prefersReduced && solved ? getDefiningTime(solved) : 0);
  let playing = options.autoplay !== undefined ? Boolean(options.autoplay) : !prefersReduced;
+ let wantPlay = playing;
  let showControls = options.controls !== false;
  let showLabel = options.showLabel !== false;
  let rafId = null;
@@ -2876,6 +2930,7 @@ function mountPlayer(container, options = {}) {
  if (activePal && activePal.accentNear) {
  root.style.setProperty('--fp-accent', activePal.accentNear);
  }
+ if (activePal && activePal.bgBottom) stage.style.background = activePal.bgBottom;
  const frame = renderFrameToCanvas(canvas, solved, {
  time,
  look: currentLook,
@@ -2912,6 +2967,7 @@ function mountPlayer(container, options = {}) {
  }
  }
  function play() {
+ wantPlay = true;
  if (!solved) return;
  if (!solved.move.loop && time >= solved.duration - 0.01) time = 0;
  playing = true;
@@ -2923,6 +2979,7 @@ function mountPlayer(container, options = {}) {
  }
  function pause() {
  playing = false;
+ wantPlay = false;
  if (rafId && typeof cancelAnimationFrame !== 'undefined') {
  cancelAnimationFrame(rafId);
  rafId = null;
@@ -2952,6 +3009,7 @@ function mountPlayer(container, options = {}) {
  time = prefersReduced ? getDefiningTime(solved) : 0;
  }
  draw();
+ if (wantPlay) play();
  }
  function setLook(lookId) {
  currentLook = lookId;
@@ -3012,10 +3070,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
  const autoplay = this.hasAttribute('paused') ? false : undefined;
  const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
  this._player = mountPlayer(this, { look, palette, view, controls, autoplay, aspectRatio });
- if (this._pendingMove) {
- this._player.setMove(this._pendingMove);
- this._pendingMove = null;
- }
+ if (this._move) this._player.setMove(this._move);
  }
  disconnectedCallback() {
  if (this._player) {
@@ -3024,8 +3079,11 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
  }
  }
  set move(m) {
+ this._move = m;
  if (this._player) this._player.setMove(m);
- else this._pendingMove = m;
+ }
+ get move() {
+ return this._move || null;
  }
  set look(l) {
  if (this._player) this._player.setLook(l);
@@ -3068,8 +3126,10 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
     secondaryViewFor,
     DEFAULT_LOOK,
     PALETTES,
+    PALETTE_KEYS,
     getPalette,
     listPalettes,
+    registerPalette,
     registerLook,
     getLook,
     listLooks,

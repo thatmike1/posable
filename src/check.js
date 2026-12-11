@@ -20,6 +20,7 @@ const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared plan
 const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
 const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
 const LOOP_SEAM_DEG = 18;            // max angle difference between first and last frame of a loop
+const LOOP_SEAM_WORLD = 0.02;        // max joint displacement in metres where playback wraps a loop
 
 function wrapDeg(a) {
   let x = ((a + 180) % 360 + 360) % 360 - 180;
@@ -268,6 +269,7 @@ export function checkSolvedMove(solved) {
 
   // 8. Loop seam continuity check
   let loopSeamDeg = 0;
+  let loopSeamWorld = 0;
   if (move.loop && frames.length > 2) {
     const first = frames[0];
     const last = frames[frames.length - 1];
@@ -279,6 +281,23 @@ export function checkSolvedMove(solved) {
       warnings.push({
         code: 'loop-seam',
         message: `Loop seam differs by ${loopSeamDeg.toFixed(1)}° between start and end`,
+      });
+    }
+    // local angles can agree while planted-contact IK puts a foot somewhere else: compare where
+    // every joint actually is on both sides of the wrap
+    let worstBone = null;
+    for (const bone of BONE_NAMES) {
+      const d = v3Dist(first.fk.worldPos[bone], last.fk.worldPos[bone]);
+      if (d > loopSeamWorld) {
+        loopSeamWorld = d;
+        worstBone = bone;
+      }
+    }
+    if (loopSeamWorld > LOOP_SEAM_WORLD) {
+      warnings.push({
+        code: 'loop-seam-world',
+        bone: worstBone,
+        message: `${worstBone} jumps ${(loopSeamWorld * 100).toFixed(1)} cm where the loop wraps (limit ${(LOOP_SEAM_WORLD * 100).toFixed(0)} cm)`,
       });
     }
   }
@@ -295,6 +314,7 @@ export function checkSolvedMove(solved) {
       lowestFloorCm: Number((worstFloorY * 100).toFixed(2)),
       maxStepJumpDeg: Number(maxStepJump.deg.toFixed(1)),
       loopSeamDeg: Number(loopSeamDeg.toFixed(1)),
+      loopSeamCm: Number((loopSeamWorld * 100).toFixed(1)),
       contacts: contactMetrics,
     },
   };

@@ -334,6 +334,16 @@ function sampleRawAt(timeline, t, linear) {
  * Compile and settle a Move into a ready-to-play BakedMove (30 Hz frames).
  * Applies re-grounding, resting-body anti-skid, and 2-bone IK contact holding.
  */
+// two baked frames show the same body to within half a millimetre at every joint
+function framesMatch(a, b) {
+  for (const name of BONE_NAMES) {
+    const p = a.fk.worldPos[name];
+    const q = b.fk.worldPos[name];
+    if (Math.abs(p[0] - q[0]) > 5e-4 || Math.abs(p[1] - q[1]) > 5e-4 || Math.abs(p[2] - q[2]) > 5e-4) return false;
+  }
+  return true;
+}
+
 export function solveMove(move, { fps = BAKE_FPS } = {}) {
   const timeline = buildTimeline(move);
   const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
@@ -433,14 +443,21 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
   );
 
   // Pass 2: contact-holding 2-bone IK (run twice for seamless loop continuity)
+  // A loop's last sample is the same instant as its first, so the cycle is frames 0..N-2 and the
+  // last frame is a copy of the first: playback then wraps exactly onto the frame it left. The
+  // contact state is carried round the cycle until it repeats (it is periodic), so planted feet
+  // sit in the same place on both sides of the wrap instead of snapping back to the first pass.
   const limbState = LIMBS.map(() => ({ mode: 'free' }));
   let bakedFrames = [];
-  const passes = move.loop ? 2 : 1;
+  const cyclic = move.loop && numFrames > 2;
+  const cycleFrames = cyclic ? numFrames - 1 : numFrames;
+  const maxPasses = cyclic ? 6 : 1;
+  let prevFirst = null;
 
-  for (let pass = 0; pass < passes; pass++) {
+  for (let pass = 0; pass < maxPasses; pass++) {
     bakedFrames = [];
 
-    for (let f = 0; f < numFrames; f++) {
+    for (let f = 0; f < cycleFrames; f++) {
       const sample = rawSamples[f];
       const shift = shifts[f];
       const baseRoot = v3Add(sample.raw.rootOffset, shift);
@@ -635,6 +652,16 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         focusWeights: sample.raw.focusWeights,
       });
     }
+
+    if (!cyclic) break;
+    const first = bakedFrames[0];
+    if (prevFirst && pass >= 1 && framesMatch(prevFirst, first)) break;
+    prevFirst = first;
+  }
+
+  if (cyclic) {
+    const last = rawSamples[numFrames - 1];
+    bakedFrames.push({ ...bakedFrames[0], time: last.t });
   }
 
   // Compute overall bounding box across the whole move so the camera stays rock-still (no jitter!)

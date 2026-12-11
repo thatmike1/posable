@@ -275,9 +275,39 @@ export const PALETTES = {
   sandstone: SANDSTONE_PALETTE,
 };
 
+// every colour a look reads from a palette; a custom palette may give any subset and
+// inherits the rest from its `base` palette (default: warm)
+export const PALETTE_KEYS = Object.keys(WARM_PALETTE).filter((k) => !['id', 'name', 'mode', 'summary'].includes(k));
+
+const resolvedCache = new WeakMap();
+
+/**
+ * Resolve a palette id or palette object to a complete palette.
+ * Objects are filled from `PALETTES[obj.base]` (or warm) for any key they leave out,
+ * so `{ base: 'sandstone', accentNear: '#c2410c' }` is a valid palette.
+ */
 export function getPalette(id) {
-  if (id && typeof id === 'object' && id.bgTop) return id;
+  if (id && typeof id === 'object') {
+    if (resolvedCache.has(id)) return resolvedCache.get(id);
+    const base = PALETTES[id.base] || WARM_PALETTE;
+    const full = { ...base, id: id.id || `${base.id}-custom`, name: id.name || id.id || `${base.name} (custom)`, summary: '', ...id };
+    resolvedCache.set(id, full);
+    return full;
+  }
   return PALETTES[id] || null;
+}
+
+/**
+ * Add a palette to the registry so looks, players and `<figure-player palette="...">` can use it by id.
+ * Missing colours come from `palette.base` (or warm). Returns the completed palette.
+ */
+export function registerPalette(palette) {
+  if (!palette || typeof palette !== 'object' || !palette.id) {
+    throw new Error('Palette must be an object with an id');
+  }
+  const full = getPalette({ ...palette });
+  PALETTES[palette.id] = full;
+  return full;
 }
 
 export function listPalettes() {
