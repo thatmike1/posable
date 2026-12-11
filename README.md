@@ -6,13 +6,14 @@ A reusable, zero-dependency tool for playing physical exercises as a clean 3D mo
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
 - **Drop-in static player:** one ~93 KB raw (~25.3 KB gzip) classic script (`dist/figure-player.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
-- **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()` and swappable palette data (`warm`, `sage`, `aubergine`, `forest`, `ink`, `graphite`, `linen`, `sandstone`) without touching moves, skeleton, or player code.
+- **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
+- **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/figure-player.js` and the moves it uses through its own `figure/vendor.mjs`.
 
 ## Pages to open
 
 - [`pages/palettes.html`](pages/palettes.html) — Compare six distinct non-blue colour palettes (including portfolio aubergine) across both **blocky** and **round** in four poses.
 - [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side-by-side in the same palette for shape-only comparison, plus before-and-after sheets.
-- [`pages/demo.html`](pages/demo.html) — Interactive player covering the 3 custom stretching moves plus all 435 Desk Break moves, with live look, palette, view, and speed controls and checker status.
+- [`pages/demo.html`](pages/demo.html) — Interactive player covering the custom stretching moves plus all 435 Desk Break moves, with live look, palette, view, and speed controls and checker status.
 
 ## Quick embed on any static page
 
@@ -34,6 +35,35 @@ const player = FigurePlayer.mountPlayer(containerEl, {
   controls: true,
 });
 ```
+
+## Colours
+
+A palette is plain data: pass its id (`aubergine`, `sandstone`, `ink`, `graphite`, `linen`, `forest`, `warm`, `sage`) or a palette object anywhere a palette goes (`mountPlayer` options, `player.setPalette()`, `renderFrameToCanvas`, `<figure-player palette="...">` by id). An object only needs the colours it changes; the rest come from its `base` palette (warm when there is none):
+
+```js
+// a one-off palette object
+player.setPalette({ base: 'sandstone', accentNear: '#c2410c', accentNearLower: '#ea580c' });
+
+// or register it once and use it by id everywhere, including the custom element's attribute
+FigurePlayer.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', accentNear: '#b4532a' });
+```
+
+`FigurePlayer.PALETTE_KEYS` lists every colour a look reads. The ones that matter most:
+
+| key | paints |
+|---|---|
+| `bgTop`, `bgBottom` | the background gradient (the stage behind the canvas uses `bgBottom`) |
+| `outline`, `innerEdge` | the ink outline and the faint inner edges |
+| `torso`, `pelvis`, `waist`, `head` | the body |
+| `nearSide`, `nearLower`, `farSide`, `farLower` | limbs on the camera's side and the far side (upper and lower segments) |
+| `accentNear`, `accentNearLower`, `accentFar`, `accentFarLower`, `jointFocused` | the limbs a move puts in focus |
+| `joint`, `chair`, `grid`, `axis`, `shadow`, `mat`, `matBorder` | joints, the chair prop and the floor |
+
+`mode: 'light' | 'dark'` is informational: pick a light palette for a light page.
+
+## Driving the figure from your own clock
+
+A page with its own timer (an interval timer, a workout) should not let the player keep its own time. Mount with `autoplay: false` and call `player.setTime(seconds)` from the page's frame loop with a time worked out from the page's clock; the figure then stays in step after a pause or a hidden tab. `player.getSolved().poseTimes` gives each pose's start (`time`) and the end of its hold (`holdEnd`), which is enough to map "ease into pose 1 and hold it" or "one rep per 5 seconds" onto the move. Call `destroy()` before removing the mount.
 
 ## CLI commands
 
