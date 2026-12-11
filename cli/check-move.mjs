@@ -86,10 +86,9 @@ function buildSampleSchedule(solved) {
 }
 
 function renderContactSheetPng(moveObj, solved, report, lookId, paletteId, outPath) {
+  // always rebuild: a sheet drawn from a stale dist shows the old look, not the source being checked
   const bundlePath = path.join(ROOT, 'dist', 'figure-player.js');
-  if (!fs.existsSync(bundlePath)) {
-    execFileSync(process.execPath, [path.join(ROOT, 'cli', 'build-bundle.mjs')], { stdio: 'pipe' });
-  }
+  execFileSync(process.execPath, [path.join(ROOT, 'cli', 'build-bundle.mjs')], { stdio: 'pipe' });
   const bundleCode = fs.readFileSync(bundlePath, 'utf8');
   const schedule = buildSampleSchedule(solved);
   const primaryView = defaultViewFor(solved);

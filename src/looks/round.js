@@ -227,17 +227,32 @@ export const roundLook = {
       },
     });
 
-    // --- Neck & generous faceless head sphere ---
+    // --- Neck & generous head sphere ---
     const headWorld = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.186, 0.01]));
     const neckBase = camera.project(fk.worldPos.neck);
     const headProj = camera.project(headWorld);
     const headR = Math.max(9, headProj.scale * 0.132);
+    // a small nose on the face side, so a sphere head still shows where it faces: it slides across
+    // the face as the head turns or nods, and sticks out of the outline in profile
+    const noseProj = camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [0, -0.012, 0.118])));
+    const noseR = Math.max(2.5, headR * 0.2);
+    const noseInFront = noseProj.depth < headProj.depth;
+    const drawNose = (c) => {
+      c.beginPath();
+      c.arc(noseProj.x, noseProj.y, noseR, 0, Math.PI * 2);
+      c.fillStyle = scaleHexColor(headFill, 0.9);
+      c.fill();
+      c.lineWidth = outlinePx * 0.85;
+      c.strokeStyle = P.outline;
+      c.stroke();
+    };
 
     drawables.push({
       depth: headProj.depth - 0.015,
       draw(c) {
         roundStrokeSegment(c, neckBase, headProj, headR * 0.58 + outlinePx * 2, P.outline);
         roundStrokeSegment(c, neckBase, headProj, headR * 0.58, P.pelvis);
+        if (!noseInFront) drawNose(c);
         c.save();
         const hg = c.createRadialGradient(
           headProj.x - headR * 0.32, headProj.y - headR * 0.34, headR * 0.12,
@@ -253,6 +268,7 @@ export const roundLook = {
         c.lineWidth = outlinePx;
         c.strokeStyle = P.outline;
         c.stroke();
+        if (noseInFront) drawNose(c);
         c.restore();
       },
     });

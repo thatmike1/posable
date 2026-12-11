@@ -1,0 +1,21 @@
+{
+  "id": "knee-rolls",
+  "name": "Knee rolls",
+  "source": "Mike's stretching page: lying, knees bent together, both knees drift to one side and back through the middle",
+  "view": "three-quarter",
+  "beat": 1.3,
+  "loop": true,
+  "definingPose": 1,
+  "contacts": ["footL", "footR"],
+  "steps": [
+    "Lie on your back with knees bent together and feet on the floor.",
+    "Let both knees drift to one side, then bring them back through the middle.",
+    "Repeat toward the other side, alternating slowly."
+  ],
+  "poses": [
+    { "label": "Knees up, together", "hips": [-90, 0, 0], "leg": [-48, 0, 2], "knee": [96, 0, 0], "foot": [42, 0, 0], "arm": [0, 0, 60], "focus": [] },
+    { "label": "Knees to the left", "hips": [-90, -40, 0], "spine": [0, 40, 0], "leg": [-48, 0, 2], "knee": [96, 0, 0], "foot": [42, 0, 0], "arm": [0, 0, 60], "focus": ["hips", "legs"], "hold": 0.6 },
+    { "label": "Knees up, together", "hips": [-90, 0, 0], "leg": [-48, 0, 2], "knee": [96, 0, 0], "foot": [42, 0, 0], "arm": [0, 0, 60], "focus": [] },
+    { "label": "Knees to the right", "hips": [-90, 40, 0], "spine": [0, -40, 0], "leg": [-48, 0, 2], "knee": [96, 0, 0], "foot": [42, 0, 0], "arm": [0, 0, 60], "focus": ["hips", "legs"], "hold": 0.6 }
+  ]
+}

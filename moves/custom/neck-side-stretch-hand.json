@@ -1,0 +1,17 @@
+{
+  "id": "neck-side-stretch-hand",
+  "name": "Side neck stretch, hand over the head",
+  "source": "Mike's stretching page: ear to shoulder, the same-side hand rests lightly on the far side of the head",
+  "view": "upper",
+  "beat": 1.4,
+  "loop": true,
+  "definingPose": 1,
+  "contacts": ["footL", "footR"],
+  "focus": ["neck"],
+  "poses": [
+    { "label": "Stand tall", "leg": [0, 0, 6] },
+    { "label": "Left ear down, hand on head", "leg": [0, 0, 6], "neck": [0, 0, -32], "armL": [0, 90, 170], "elbowL": [-90, 0, 0], "hold": 1.6 },
+    { "label": "Stand tall", "leg": [0, 0, 6] },
+    { "label": "Right ear down, hand on head", "leg": [0, 0, 6], "neck": [0, 0, 32], "armR": [0, 90, 170], "elbowR": [-90, 0, 0], "hold": 1.6 }
+  ]
+}

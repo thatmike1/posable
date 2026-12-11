@@ -1,0 +1,154 @@
+{
+  "id": "couch-hip-rotations",
+  "name": "Seated alternating hip rotations",
+  "source": "Mike's stretching page (couch hips): feet apart, hands down on the couch, one knee drops inward as its foot pivots, back to centre, then the other",
+  "seated": true,
+  "view": "front",
+  "beat": 0.5,
+  "loop": true,
+  "definingPose": 1,
+  "contacts": [
+    "footL",
+    "footR"
+  ],
+  "poses": [
+    {
+      "label": "Feet apart",
+      "leg": [
+        -90,
+        0,
+        16
+      ],
+      "knee": [
+        90,
+        0,
+        0
+      ],
+      "foot": [
+        0,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "Left knee in",
+      "leg": [
+        -90,
+        0,
+        16
+      ],
+      "knee": [
+        90,
+        0,
+        0
+      ],
+      "foot": [
+        0,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "legL": [
+        -86,
+        -30,
+        -14
+      ],
+      "footL": [
+        0,
+        26,
+        0
+      ],
+      "focus": [
+        "legL"
+      ]
+    },
+    {
+      "label": "Feet apart",
+      "leg": [
+        -90,
+        0,
+        16
+      ],
+      "knee": [
+        90,
+        0,
+        0
+      ],
+      "foot": [
+        0,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "Right knee in",
+      "leg": [
+        -90,
+        0,
+        16
+      ],
+      "knee": [
+        90,
+        0,
+        0
+      ],
+      "foot": [
+        0,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "legR": [
+        -86,
+        -30,
+        -14
+      ],
+      "footR": [
+        0,
+        26,
+        0
+      ],
+      "focus": [
+        "legR"
+      ]
+    }
+  ]
+}

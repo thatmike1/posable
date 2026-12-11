@@ -1,0 +1,358 @@
+{
+  "id": "couch-figure-four",
+  "name": "Figure-four hip hinge on the couch edge",
+  "source": "Mike's stretching page (couch hips): one ankle crossed over the other thigh, hands braced on the cushion, rock forward into a lean and back towards a recline",
+  "seated": true,
+  "view": "three-quarter",
+  "beat": 0.7,
+  "loop": true,
+  "definingPose": 1,
+  "contacts": [
+    "footL",
+    "footR"
+  ],
+  "poses": [
+    {
+      "label": "Left ankle over right knee",
+      "legL": [
+        -100,
+        55,
+        25
+      ],
+      "kneeL": [
+        110,
+        0,
+        0
+      ],
+      "legR": [
+        -90,
+        0,
+        6
+      ],
+      "kneeR": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "contacts": [
+        "footR"
+      ],
+      "focus": [
+        "legL"
+      ]
+    },
+    {
+      "label": "Rock forward",
+      "legL": [
+        -100,
+        55,
+        25
+      ],
+      "kneeL": [
+        110,
+        0,
+        0
+      ],
+      "legR": [
+        -90,
+        0,
+        6
+      ],
+      "kneeR": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "spine": [
+        34,
+        0,
+        0
+      ],
+      "neck": [
+        -6,
+        0,
+        0
+      ],
+      "contacts": [
+        "footR"
+      ],
+      "focus": [
+        "legL"
+      ]
+    },
+    {
+      "label": "Rock back",
+      "legL": [
+        -100,
+        55,
+        25
+      ],
+      "kneeL": [
+        110,
+        0,
+        0
+      ],
+      "legR": [
+        -90,
+        0,
+        6
+      ],
+      "kneeR": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        30,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "spine": [
+        -12,
+        0,
+        0
+      ],
+      "contacts": [
+        "footR"
+      ],
+      "focus": [
+        "legL"
+      ]
+    },
+    {
+      "label": "Left ankle over right knee",
+      "legL": [
+        -100,
+        55,
+        25
+      ],
+      "kneeL": [
+        110,
+        0,
+        0
+      ],
+      "legR": [
+        -90,
+        0,
+        6
+      ],
+      "kneeR": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "contacts": [
+        "footR"
+      ],
+      "focus": [
+        "legL"
+      ]
+    },
+    {
+      "label": "Right ankle over left knee",
+      "legR": [
+        -100,
+        55,
+        25
+      ],
+      "kneeR": [
+        110,
+        0,
+        0
+      ],
+      "legL": [
+        -90,
+        0,
+        6
+      ],
+      "kneeL": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "contacts": [
+        "footL"
+      ],
+      "focus": [
+        "legR"
+      ]
+    },
+    {
+      "label": "Rock forward",
+      "legR": [
+        -100,
+        55,
+        25
+      ],
+      "kneeR": [
+        110,
+        0,
+        0
+      ],
+      "legL": [
+        -90,
+        0,
+        6
+      ],
+      "kneeL": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "spine": [
+        34,
+        0,
+        0
+      ],
+      "neck": [
+        -6,
+        0,
+        0
+      ],
+      "contacts": [
+        "footL"
+      ],
+      "focus": [
+        "legR"
+      ]
+    },
+    {
+      "label": "Rock back",
+      "legR": [
+        -100,
+        55,
+        25
+      ],
+      "kneeR": [
+        110,
+        0,
+        0
+      ],
+      "legL": [
+        -90,
+        0,
+        6
+      ],
+      "kneeL": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        30,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "spine": [
+        -12,
+        0,
+        0
+      ],
+      "contacts": [
+        "footL"
+      ],
+      "focus": [
+        "legR"
+      ]
+    },
+    {
+      "label": "Right ankle over left knee",
+      "legR": [
+        -100,
+        55,
+        25
+      ],
+      "kneeR": [
+        110,
+        0,
+        0
+      ],
+      "legL": [
+        -90,
+        0,
+        6
+      ],
+      "kneeL": [
+        90,
+        0,
+        0
+      ],
+      "arm": [
+        18,
+        0,
+        16
+      ],
+      "elbow": [
+        -4,
+        0,
+        0
+      ],
+      "contacts": [
+        "footL"
+      ],
+      "focus": [
+        "legR"
+      ]
+    }
+  ]
+}
