@@ -1,4 +1,4 @@
-# Authoring moves for Figure Player
+# Authoring moves for Posable
 
 Use this guide when turning a written exercise description into a verified `move` JSON file.
 

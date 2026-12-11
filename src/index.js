@@ -1,4 +1,4 @@
-// Public library entry point for figure-player.
+// Public library entry point for posable.
 
 export {
   BONE_NAMES,

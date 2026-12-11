@@ -11,7 +11,7 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 
 ## Licence
 
-- `figure-player` has no `LICENSE` file, while the bundle header says MIT. Pick a licence and make the header match.
+- `posable` has no `LICENSE` file, while the bundle header says MIT. Pick a licence and make the header match.
 - `dist/demo-moves.js` carries Desk Break's copyright line but not its permission notice. Ship `THIRD_PARTY_NOTICES.md` with any redistributed catalog, or put the full notice in the generated data script, as the stretching page's `figure/moves.js` now does.
 
 ## Found while dogfooding

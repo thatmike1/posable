@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Figure Player — Palette Experiments</title>
+  <title>Posable — Palette Experiments</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -331,10 +331,10 @@
     <div class="palette-list" id="palette-list"></div>
   </div>
 
-  <script src="../dist/figure-player.js"></script>
+  <script src="../dist/posable.js"></script>
   <script src="../dist/demo-moves.js"></script>
   <script>
-    const allMoves = window.FIGURE_PLAYER_MOVES.moves;
+    const allMoves = window.POSABLE_MOVES.moves;
     const byId = (id) => allMoves.find((m) => m.id === id);
 
     const POSES = [
@@ -367,7 +367,7 @@
     const listEl = document.getElementById('palette-list');
 
     for (const item of CANDIDATES) {
-      const P = FigurePlayer.getPalette(item.id);
+      const P = Posable.getPalette(item.id);
       if (!P) continue;
 
       const row = document.createElement('section');
@@ -446,7 +446,7 @@
               focus: null,
               poses: pose.move.poses.map((ps) => ({ ...ps, focus: null })),
             };
-        cache.set(key, FigurePlayer.solveMove(FigurePlayer.normalizeMove(m)));
+        cache.set(key, Posable.solveMove(Posable.normalizeMove(m)));
       }
       return cache.get(key);
     }
@@ -460,7 +460,7 @@
         const rect = s.canvas.getBoundingClientRect();
         const w = Math.max(150, Math.round(rect.width || 220));
         const h = Math.round(w * 0.75);
-        FigurePlayer.renderFrameToCanvas(s.canvas, solved, {
+        Posable.renderFrameToCanvas(s.canvas, solved, {
           time,
           look: s.lookId,
           palette: s.paletteId,

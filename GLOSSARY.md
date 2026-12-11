@@ -1,4 +1,4 @@
-# Figure Player
+# Posable
 
 A reusable exercise-animation system that plays pure-data moves on a fixed-proportion articulated figure, with swappable visual looks and an automated check loop for agents.
 

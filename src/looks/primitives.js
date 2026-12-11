@@ -298,7 +298,7 @@ export function getPalette(id) {
 }
 
 /**
- * Add a palette to the registry so looks, players and `<figure-player palette="...">` can use it by id.
+ * Add a palette to the registry so looks, players and `<posable-player palette="...">` can use it by id.
  * Missing colours come from `palette.base` (or warm). Returns the completed palette.
  */
 export function registerPalette(palette) {

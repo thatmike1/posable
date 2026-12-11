@@ -87,7 +87,7 @@ function buildSampleSchedule(solved) {
 
 function renderContactSheetPng(moveObj, solved, report, lookId, paletteId, outPath) {
   // always rebuild: a sheet drawn from a stale dist shows the old look, not the source being checked
-  const bundlePath = path.join(ROOT, 'dist', 'figure-player.js');
+  const bundlePath = path.join(ROOT, 'dist', 'posable.js');
   execFileSync(process.execPath, [path.join(ROOT, 'cli', 'build-bundle.mjs')], { stdio: 'pipe' });
   const bundleCode = fs.readFileSync(bundlePath, 'utf8');
   const schedule = buildSampleSchedule(solved);
@@ -174,14 +174,14 @@ function renderContactSheetPng(moveObj, solved, report, lookId, paletteId, outPa
   <script>
     const rawMove = ${JSON.stringify(moveObj)};
     const schedule = ${JSON.stringify(schedule)};
-    const solved = FigurePlayer.solveMove(FigurePlayer.normalizeMove(rawMove));
+    const solved = Posable.solveMove(Posable.normalizeMove(rawMove));
     function fill(containerId, items, viewName) {
       const el = document.getElementById(containerId);
       for (const item of items) {
         const tile = document.createElement('div');
         tile.className = 'tile';
         const c = document.createElement('canvas');
-        FigurePlayer.renderFrameToCanvas(c, solved, {
+        Posable.renderFrameToCanvas(c, solved, {
           time: item.time,
           look: ${JSON.stringify(lookId)},
           palette: ${JSON.stringify(paletteId)},

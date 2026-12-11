@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Zero-dependency deterministic bundler: compiles src/*.js into a single-file
-// classic script `dist/figure-player.js` that works from file:// with no server.
+// classic script `dist/posable.js` that works from file:// with no server.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,7 +81,7 @@ const exportedApi = `
   };
 `;
 
-const bundle = `/* figure-player v0.1.0 — zero-dependency static browser bundle (MIT) */
+const bundle = `/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */
 (function (global) {
   'use strict';
 
@@ -91,18 +91,18 @@ ${exportedApi}
 })(typeof window !== 'undefined' ? window : globalThis);
 `;
 
-// Attach cleanly to global.FigurePlayer
+// Attach cleanly to global.Posable
 const finalCode = bundle.replace(
-  '/* figure-player v0.1.0 — zero-dependency static browser bundle (MIT) */\n(function (global) {',
-  '/* figure-player v0.1.0 — zero-dependency static browser bundle (MIT) */\nvar FigurePlayer = (function (global) {'
+  '/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */\n(function (global) {',
+  '/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */\nvar Posable = (function (global) {'
 ).replace(
   '})(typeof window !== \'undefined\' ? window : globalThis);',
-  '})(typeof window !== \'undefined\' ? window : globalThis);\nif (typeof window !== \'undefined\') window.FigurePlayer = FigurePlayer;\nif (typeof globalThis !== \'undefined\') globalThis.FigurePlayer = FigurePlayer;'
+  '})(typeof window !== \'undefined\' ? window : globalThis);\nif (typeof window !== \'undefined\') window.Posable = Posable;\nif (typeof globalThis !== \'undefined\') globalThis.Posable = Posable;'
 );
 
 const distDir = path.join(ROOT, 'dist');
 fs.mkdirSync(distDir, { recursive: true });
-const outFile = path.join(distDir, 'figure-player.js');
+const outFile = path.join(distDir, 'posable.js');
 fs.writeFileSync(outFile, finalCode, 'utf8');
 
 const rawBytes = Buffer.byteLength(finalCode, 'utf8');
@@ -131,7 +131,7 @@ if (fs.existsSync(customDir) && fs.existsSync(path.join(dbDir, 'catalog.json')))
     categories: [{ id: 'custom', name: 'Custom (Mike’s stretching)' }, ...catalog.categories.map((c) => ({ id: c.id, name: c.name }))],
     moves: [...customMoves.map((m) => ({ ...m, category: 'custom' })), ...deskBreakMoves],
   };
-  const dataJs = `/* Generated move library bundle for static file:// demo pages */\nwindow.FIGURE_PLAYER_MOVES = ${JSON.stringify(payload)};\n`;
+  const dataJs = `/* Generated move library bundle for static file:// demo pages */\nwindow.POSABLE_MOVES = ${JSON.stringify(payload)};\n`;
   const dataOut = path.join(distDir, 'demo-moves.js');
   fs.writeFileSync(dataOut, dataJs, 'utf8');
   const dRaw = Buffer.byteLength(dataJs, 'utf8');

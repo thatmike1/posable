@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Figure Player — Interactive Explorer</title>
+  <title>Posable — Interactive Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -289,7 +289,7 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>Figure Player</h1>
+        <h1>Posable</h1>
         <p class="lead">438 moves (3 custom stretching moves + 435 Desk Break MIT moves) running offline in one zero-dependency script.</p>
       </div>
       <div class="nav-links">
@@ -364,22 +364,22 @@
     </p>
   </div>
 
-  <script src="../dist/figure-player.js"></script>
+  <script src="../dist/posable.js"></script>
   <script src="../dist/demo-moves.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const DATA = window.FIGURE_PLAYER_MOVES;
+    const DATA = window.POSABLE_MOVES;
     const allMoves = DATA.moves;
     let activeMove = (params.get('move') && allMoves.find((m) => m.id === params.get('move'))) || allMoves[0];
-    let currentLook = (params.get('look') && FigurePlayer.listLooks().some((l) => l.id === params.get('look')))
+    let currentLook = (params.get('look') && Posable.listLooks().some((l) => l.id === params.get('look')))
       ? params.get('look')
       : 'blocky';
-    let currentPalette = (params.get('palette') && FigurePlayer.getPalette(params.get('palette')))
+    let currentPalette = (params.get('palette') && Posable.getPalette(params.get('palette')))
       ? params.get('palette')
       : '';
     let currentView = 'auto';
 
-    const player = FigurePlayer.mountPlayer(document.getElementById('player-mount'), {
+    const player = Posable.mountPlayer(document.getElementById('player-mount'), {
       move: activeMove,
       look: currentLook,
       palette: currentPalette || null,
@@ -387,7 +387,7 @@
     });
 
     const lookSeg = document.getElementById('look-seg');
-    for (const look of FigurePlayer.listLooks()) {
+    for (const look of Posable.listLooks()) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = look.name;
@@ -404,7 +404,7 @@
     }
 
     const palSelect = document.getElementById('pal-select');
-    for (const p of FigurePlayer.listPalettes()) {
+    for (const p of Posable.listPalettes()) {
       const opt = document.createElement('option');
       opt.value = p.id;
       opt.textContent = `${p.name} (${p.mode})`;
@@ -460,7 +460,7 @@
       activeMove = move;
       player.setMove(move);
       const solved = player.getSolved();
-      const report = FigurePlayer.checkSolvedMove(solved);
+      const report = Posable.checkSolvedMove(solved);
 
       titleEl.textContent = move.name;
       subEl.textContent = `${move.category} · ${move.view || 'full'} view${move.seated ? ' · seated' : ''} · ${report.duration}s (${report.poseCount} poses)`;

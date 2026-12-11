@@ -1,13 +1,15 @@
-# Figure Player
+# Posable
 
-A reusable, zero-dependency tool for playing physical exercises as a clean 3D moving **figure** on any static web page, built to be authored and verified by agents.
+A zero-dependency library for posing and animating a clean 3D **figure** on any static web page: moves as pure data, a solver, a move checker, swappable looks, and a player (one of its exports) that embeds the figure in a page. Built for physical exercises, authored and verified by agents.
+
+Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element and moves payload were renamed with it (`dist/posable.js`, `Posable`, `<posable-player>`, `POSABLE_MOVES`).
 
 - **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player:** one ~93 KB raw (~25.3 KB gzip) classic script (`dist/figure-player.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
+- **Drop-in static player:** one ~93 KB raw (~25.3 KB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
 - **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
-- **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/figure-player.js` and the moves it uses through its own `figure/vendor.mjs`.
+- **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/posable.js` and the moves it uses through its own `figure/vendor.mjs`.
 
 ## Pages to open
 
@@ -18,8 +20,8 @@ A reusable, zero-dependency tool for playing physical exercises as a clean 3D mo
 ## Quick embed on any static page
 
 ```html
-<script src="dist/figure-player.js"></script>
-<figure-player id="fp" look="blocky" controls></figure-player>
+<script src="dist/posable.js"></script>
+<posable-player id="fp" look="blocky" controls></posable-player>
 <script>
   document.getElementById('fp').move = myMoveJson;
 </script>
@@ -28,7 +30,7 @@ A reusable, zero-dependency tool for playing physical exercises as a clean 3D mo
 Or mount programmatically:
 
 ```js
-const player = FigurePlayer.mountPlayer(containerEl, {
+const player = Posable.mountPlayer(containerEl, {
   move: myMoveJson,
   look: 'blocky',   // 'blocky' | 'round'
   view: 'auto',     // or 'front' | 'three-quarter' | 'side' | 'floor' | 'upper' | 'head'
@@ -38,17 +40,17 @@ const player = FigurePlayer.mountPlayer(containerEl, {
 
 ## Colours
 
-A palette is plain data: pass its id (`aubergine`, `sandstone`, `ink`, `graphite`, `linen`, `forest`, `warm`, `sage`) or a palette object anywhere a palette goes (`mountPlayer` options, `player.setPalette()`, `renderFrameToCanvas`, `<figure-player palette="...">` by id). An object only needs the colours it changes; the rest come from its `base` palette (warm when there is none):
+A palette is plain data: pass its id (`aubergine`, `sandstone`, `ink`, `graphite`, `linen`, `forest`, `warm`, `sage`) or a palette object anywhere a palette goes (`mountPlayer` options, `player.setPalette()`, `renderFrameToCanvas`, `<posable-player palette="...">` by id). An object only needs the colours it changes; the rest come from its `base` palette (warm when there is none):
 
 ```js
 // a one-off palette object
 player.setPalette({ base: 'sandstone', accentNear: '#c2410c', accentNearLower: '#ea580c' });
 
 // or register it once and use it by id everywhere, including the custom element's attribute
-FigurePlayer.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', accentNear: '#b4532a' });
+Posable.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', accentNear: '#b4532a' });
 ```
 
-`FigurePlayer.PALETTE_KEYS` lists every colour a look reads. The ones that matter most:
+`Posable.PALETTE_KEYS` lists every colour a look reads. The ones that matter most:
 
 | key | paints |
 |---|---|
@@ -71,7 +73,7 @@ A page with its own timer (an interval timer, a workout) should not let the play
 # Run unit tests + 435-move Desk Break corpus verification + custom move checks
 npm test
 
-# Rebuild static drop-in bundle (dist/figure-player.js) and demo move catalog
+# Rebuild static drop-in bundle (dist/posable.js) and demo move catalog
 npm run build
 
 # Check any move JSON and generate a multi-angle contact sheet PNG

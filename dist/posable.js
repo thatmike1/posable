@@ -1,5 +1,5 @@
-/* figure-player v0.1.0 — zero-dependency static browser bundle (MIT) */
-var FigurePlayer = (function (global) {
+/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */
+var Posable = (function (global) {
   'use strict';
 
 // --- src/math.js ---
@@ -3093,8 +3093,8 @@ function mountPlayer(container, options = {}) {
  destroy,
  };
 }
-if (typeof customElements !== 'undefined' && !customElements.get('figure-player')) {
- class FigurePlayerElement extends HTMLElement {
+if (typeof customElements !== 'undefined' && !customElements.get('posable-player')) {
+ class PosablePlayerElement extends HTMLElement {
  connectedCallback() {
  if (this._player) return;
  const look = this.getAttribute('look') || DEFAULT_LOOK;
@@ -3132,7 +3132,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
  return this._player;
  }
  }
- customElements.define('figure-player', FigurePlayerElement);
+ customElements.define('posable-player', PosablePlayerElement);
 }
 
 
@@ -3172,5 +3172,5 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
   };
 
 })(typeof window !== 'undefined' ? window : globalThis);
-if (typeof window !== 'undefined') window.FigurePlayer = FigurePlayer;
-if (typeof globalThis !== 'undefined') globalThis.FigurePlayer = FigurePlayer;
+if (typeof window !== 'undefined') window.Posable = Posable;
+if (typeof globalThis !== 'undefined') globalThis.Posable = Posable;

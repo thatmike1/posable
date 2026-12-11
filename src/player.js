@@ -1,4 +1,4 @@
-// The Player: embeddable widget and <figure-player> custom element.
+// The Player: embeddable widget and <posable-player> custom element.
 // Zero dependencies, works offline from file://, crisp at 360px and desktop widths,
 // honours prefers-reduced-motion, and exposes deterministic time/pose stepping.
 
@@ -443,9 +443,9 @@ export function mountPlayer(container, options = {}) {
   };
 }
 
-// Register <figure-player> custom element when running in a browser
-if (typeof customElements !== 'undefined' && !customElements.get('figure-player')) {
-  class FigurePlayerElement extends HTMLElement {
+// Register <posable-player> custom element when running in a browser
+if (typeof customElements !== 'undefined' && !customElements.get('posable-player')) {
+  class PosablePlayerElement extends HTMLElement {
     connectedCallback() {
       if (this._player) return;
       const look = this.getAttribute('look') || DEFAULT_LOOK;
@@ -484,5 +484,5 @@ if (typeof customElements !== 'undefined' && !customElements.get('figure-player'
       return this._player;
     }
   }
-  customElements.define('figure-player', FigurePlayerElement);
+  customElements.define('posable-player', PosablePlayerElement);
 }

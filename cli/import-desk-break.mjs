@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Imports Desk Break's exercise JSON library (MIT License, Shlomy Reshef)
-// into normalized figure-player move files under moves/desk-break/.
+// into normalized posable move files under moves/desk-break/.
 //
 // Usage:
 //   node cli/import-desk-break.mjs <path-to-desk-break-repo-or-exercises-dir>
@@ -59,7 +59,7 @@ for (const file of files) {
     }
     seenIds.add(ex.id);
 
-    // Keep original compact key format wrapped cleanly in figure-player move shape
+    // Keep original compact key format wrapped cleanly in posable move shape
     const move = {
       id: ex.id,
       name: ex.en || ex.id,

@@ -1,5 +1,5 @@
 // Move normalization & validation.
-// Accepts both native figure-player moves and raw Desk Break exercise JSONs.
+// Accepts both native posable moves and raw Desk Break exercise JSONs.
 
 import { BONE_NAMES, SIDED_BASES } from './figure.js';
 
@@ -97,7 +97,7 @@ export function expandPose(rawPose, { useRestPose = true } = {}) {
 }
 
 /**
- * Normalize either a native figure-player move or a raw Desk Break exercise JSON
+ * Normalize either a native posable move or a raw Desk Break exercise JSON
  * into a canonical Move object.
  */
 export function normalizeMove(raw) {
