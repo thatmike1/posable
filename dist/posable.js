@@ -513,6 +513,134 @@ function figureBounds(fk) {
  };
 }
 
+// --- src/body.js ---
+const HEAD_RADIUS = 0.132;
+const HEAD_OFFSET = [0, 0.186, 0.01];
+const CHEST_OFFSET = [0, 0.215, 0];
+const CHEST_HALF = [0.196, 0.2, 0.09];
+const CHEST_TAPER = [0.8, 1.06];   // width scale at the bottom and top of the chest, as drawn
+const PELVIS_OFFSET = [0, 0.015, 0];
+const PELVIS_HALF = [0.15, 0.09, 0.085];
+const THIGH_R = 0.06;
+const SHIN_R = 0.054;
+const UPPER_ARM_R = 0.05;
+const FOREARM_R = 0.045;
+const HAND_R = 0.04;
+const HAND_OFFSET = [0, -0.058, 0.012];
+function bodyVolumes(fk) {
+ const vols = [
+ { id: 'head', type: 'sphere', c: v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, HEAD_OFFSET)), r: HEAD_RADIUS },
+ { id: 'chest', type: 'box', c: v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, CHEST_OFFSET)), R: fk.worldRot.spine, half: CHEST_HALF, taper: CHEST_TAPER },
+ { id: 'pelvis', type: 'box', c: v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, PELVIS_OFFSET)), R: fk.worldRot.hips, half: PELVIS_HALF },
+ ];
+ for (const s of ['L', 'R']) {
+ vols.push({ id: `thigh${s}`, type: 'capsule', a: fk.worldPos[`leg${s}`], b: fk.worldPos[`knee${s}`], r: THIGH_R });
+ vols.push({ id: `shin${s}`, type: 'capsule', a: fk.worldPos[`knee${s}`], b: fk.worldPos[`foot${s}`], r: SHIN_R });
+ }
+ return vols;
+}
+function armSpheres(fk, side) {
+ const S = fk.worldPos[`arm${side}`];
+ const E = fk.worldPos[`elbow${side}`];
+ const H = fk.worldPos[`hand${side}`];
+ const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+ return [
+ { part: 'upperArm', p: lerp(S, E, 0.6), r: UPPER_ARM_R },
+ { part: 'elbow', p: E, r: UPPER_ARM_R },
+ { part: 'forearm', p: lerp(E, H, 0.35), r: FOREARM_R },
+ { part: 'forearm', p: lerp(E, H, 0.7), r: FOREARM_R },
+ { part: 'hand', p: v3Add(H, m3MulVec(fk.worldRot[`hand${side}`], HAND_OFFSET)), r: HAND_R },
+ ];
+}
+function closestOnSegment(p, a, b) {
+ const ab = v3Sub(b, a);
+ const len2 = v3Dot(ab, ab);
+ const t = len2 > 1e-12 ? Math.max(0, Math.min(1, v3Dot(v3Sub(p, a), ab) / len2)) : 0;
+ return v3Add(a, v3Scale(ab, t));
+}
+function volumeDistance(p, vol) {
+ if (vol.type === 'sphere' || vol.type === 'capsule') {
+ const core = vol.type === 'sphere' ? vol.c : closestOnSegment(p, vol.a, vol.b);
+ const d = v3Sub(p, core);
+ const len = v3Len(d);
+ return { dist: len - vol.r, normal: len > 1e-9 ? v3Scale(d, 1 / len) : [0, 0, 1], core };
+ }
+ const local = m3MulVec(m3Transpose(vol.R), v3Sub(p, vol.c));
+ const half = vol.half.slice();
+ if (vol.taper) {
+ const u = Math.max(0, Math.min(1, (local[1] + half[1]) / (2 * half[1])));
+ half[0] *= vol.taper[0] + (vol.taper[1] - vol.taper[0]) * u;
+ }
+ const q = local.map((v, i) => Math.abs(v) - half[i]);
+ const outside = q.map((v) => Math.max(v, 0));
+ const outLen = v3Len(outside);
+ let nLocal;
+ let dist;
+ if (outLen > 0) {
+ dist = outLen;
+ nLocal = outside.map((v, i) => (v / outLen) * Math.sign(local[i] || 1));
+ } else {
+ let axis = 0;
+ if (q[1] > q[axis]) axis = 1;
+ if (q[2] > q[axis]) axis = 2;
+ dist = q[axis];
+ nLocal = [0, 0, 0];
+ nLocal[axis] = Math.sign(local[axis] || 1);
+ }
+ return { dist, normal: m3MulVec(vol.R, nLocal), core: vol.c };
+}
+function exitDistance(p, r, vol, n, depth) {
+ if (vol.type === 'box') {
+ let t = depth;
+ for (let i = 0; i < 12 && volumeDistance(v3Add(p, v3Scale(n, t)), vol).dist < r; i++) t += 0.01;
+ return t;
+ }
+ const core = vol.type === 'sphere' ? vol.c : closestOnSegment(p, vol.a, vol.b);
+ const d = v3Sub(p, core);
+ const R = vol.r + r;
+ const b = v3Dot(d, n);
+ const c = v3Dot(d, d) - R * R;
+ return Math.max(depth, -b + Math.sqrt(Math.max(0, b * b - c)));
+}
+function armPenetration(fk, side, { vols = bodyVolumes(fk), prevSpheres = null } = {}) {
+ const spheres = armSpheres(fk, side);
+ let worst = null;
+ for (let i = 0; i < spheres.length; i++) {
+ const s = spheres[i];
+ for (const vol of vols) {
+ const { dist, normal } = volumeDistance(s.p, vol);
+ const depth = s.r - dist;
+ if (depth <= 0) continue;
+ let n = normal;
+ let exit = depth; // distance along n that clears it
+ if (prevSpheres) {
+ const prev = volumeDistance(prevSpheres[i].p, vol);
+ if (prev.dist > -s.r * 0.5 && v3Dot(prev.normal, normal) < 0.2) {
+ n = prev.normal;
+ exit = exitDistance(s.p, s.r, vol, n, depth);
+ }
+ }
+ if (!worst || depth > worst.depth) worst = { depth, exit, part: s.part, against: vol.id, point: s.p, normal: n, index: i };
+ }
+ }
+ return worst;
+}
+function swingAbout(pivot, point, dir, dist) {
+ const arm = v3Sub(point, pivot);
+ const len = v3Len(arm);
+ if (len < 1e-6) return null;
+ const across = v3Sub(dir, v3Scale(arm, v3Dot(dir, arm) / (len * len)));
+ const acrossLen = v3Len(across);
+ if (acrossLen < 1e-6) return null;
+ const axis = v3Norm(v3Cross(arm, across));
+ return { axis, angle: Math.min(0.35, dist / (len * Math.max(acrossLen, 0.35))) };
+}
+function quatAxisAngle(axis, angle) {
+ const h = angle / 2;
+ const s = Math.sin(h);
+ return [Math.cos(h), axis[0] * s, axis[1] * s, axis[2] * s];
+}
+
 // --- src/move.js ---
 const DEFAULT_REST_POSE = {
  arm: [0, 0, 6],
@@ -655,6 +783,9 @@ function normalizeMove(raw) {
 }
 
 // --- src/solver.js ---
+const ARM_SKIN = 0.012;    // metres an arm may sink into the body before it is pushed out (a hand resting on it)
+const ARM_PUSH_ITERS = 8;
+const ARM_MAX_BEND_STEP = 20; // degrees the push-out may change the elbow bend by in one frame
 const BAKE_FPS = 30;
 const TOUCH_Y = 0.02;
 const LIFT_LO = 0.018;
@@ -990,20 +1121,24 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  }
  }
  if (prevAnchorPts && restingPts.size > 0) {
- let sumDx = 0;
- let sumDz = 0;
- let count = 0;
+ const perBone = new Map();
  for (const [key, curXZ] of restingPts) {
  const prevXZ = prevAnchorPts.get(key);
- if (prevXZ) {
- sumDx += prevXZ[0] - curXZ[0];
- sumDz += prevXZ[1] - curXZ[1];
- count++;
+ if (!prevXZ) continue;
+ const bName = key.slice(0, key.indexOf(':'));
+ const acc = perBone.get(bName) || [0, 0, 0];
+ acc[0] += prevXZ[0] - curXZ[0];
+ acc[1] += prevXZ[1] - curXZ[1];
+ acc[2]++;
+ perBone.set(bName, acc);
  }
+ let best = null;
+ for (const acc of perBone.values()) {
+ const d = [acc[0] / acc[2], acc[1] / acc[2]];
+ const step = Math.hypot(d[0] - accumXZ[0], d[1] - accumXZ[1]);
+ if (!best || step < best.step) best = { d, step };
  }
- if (count > 0) {
- accumXZ = [sumDx / count, sumDz / count];
- }
+ if (best) accumXZ = best.d;
  }
  const shiftedPts = new Map();
  for (const [key, xz] of restingPts) {
@@ -1034,6 +1169,7 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  row.map((pos, li) => (f === 0 ? 0 : v3Dist(pos, fkEnds[f - 1][li]) * fps))
  );
  const limbState = LIMBS.map(() => ({ mode: 'free' }));
+ const armPrev = { L: null, R: null };
  let bakedFrames = [];
  const cyclic = move.loop && numFrames > 2;
  const cycleFrames = cyclic ? numFrames - 1 : numFrames;
@@ -1178,6 +1314,52 @@ function solveMove(move, { fps = BAKE_FPS } = {}) {
  rootOffset: finalRoot,
  });
  }
+ }
+ for (const side of ['L', 'R']) {
+ const li = LIMBS.findIndex((l) => l.kind === 'arm' && l.side === side);
+ if (goals.has(li)) {
+ armPrev[side] = null;
+ continue;
+ }
+ const upper = `arm${side}`;
+ const vols = bodyVolumes(finalFk);
+ const limb = LIMBS[li];
+ for (let it = 0; it < ARM_PUSH_ITERS; it++) {
+ const hit = armPenetration(finalFk, side, { vols, prevSpheres: armPrev[side] });
+ if (!hit || hit.depth <= ARM_SKIN) break;
+ const push = hit.exit - ARM_SKIN * 0.5;
+ const S = finalFk.worldPos[upper];
+ const H = finalFk.worldPos[limb.end];
+ const before = { u: quats[upper], m: quats[limb.mid], e: quats[limb.end] };
+ let solved = null;
+ let gentle = false;
+ if (hit.part === 'hand' || hit.part === 'forearm') {
+ solved = solveTwoBoneIK(finalFk, limb, v3Add(H, v3Scale(hit.normal, push)));
+ const bendBefore = m3ToEulerYZX(finalFk.localRot[limb.mid])[0];
+ const bendAfter = m3ToEulerYZX(solved.midLocal)[0];
+ gentle = Math.abs(bendAfter - bendBefore) <= ARM_MAX_BEND_STEP && v3Dist(solved.endPos, H) > 0.5 * push;
+ }
+ const swing = gentle ? null : swingAbout(S, hit.point, hit.normal, push);
+ if (!gentle && !swing && !solved) break;
+ if (gentle || !swing) {
+ quats[upper] = quatFromM3(solved.upperLocal);
+ quats[limb.mid] = quatFromM3(solved.midLocal);
+ quats[limb.end] = quatFromM3(m3Mul(m3Transpose(solved.midWorld), finalFk.worldRot[limb.end]));
+ } else {
+ const parentRot = finalFk.worldRot[BONE_PARENTS[upper]];
+ const newWorld = m3Mul(m3FromQuat(quatAxisAngle(swing.axis, swing.angle)), finalFk.worldRot[upper]);
+ quats[upper] = quatFromM3(m3Mul(m3Transpose(parentRot), newWorld));
+ }
+ const pushed = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
+ if (Math.min(boneLowestY(pushed, `hand${side}`), boneLowestY(pushed, `elbow${side}`)) < -0.004) {
+ quats[upper] = before.u;
+ quats[limb.mid] = before.m;
+ quats[limb.end] = before.e;
+ break;
+ }
+ finalFk = pushed;
+ }
+ armPrev[side] = armSpheres(finalFk, side);
  }
  for (let li = 0; li < LIMBS.length; li++) {
  if (!goals.has(li)) {
@@ -1394,11 +1576,19 @@ function secondaryViewFor(primaryView) {
 // --- src/check.js ---
 const FLOOR_TOLERANCE = -0.018;      // metres below y = 0
 const SLIDE_TOLERANCE = 0.035;       // metres XZ drift while declared planted
+const SELF_CLIP_DEPTH = 0.025;      // metres an arm may sit inside a body volume (solver skin is 1.2 cm)
 const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared planted
 const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
 const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
 const LOOP_SEAM_DEG = 18;            // max angle difference between first and last frame of a loop
 const LOOP_SEAM_WORLD = 0.02;        // max joint displacement in metres where playback wraps a loop
+const HOVER_LO = 0.015;              // hand or knee this far above the floor counts as not touching
+const HOVER_HI = 0.13;               // ...and below this, on a supporting limb, it reads as meant to touch
+const HOVER_SHOULDER_LOW = 0.8;      // shoulders below this with the forearm pointing down: hands bear weight
+const HOVER_SHOULDER_LYING = 0.15;   // shoulders this low: the body lies and its arms rest beside it
+const HOVER_PARKED_SPEED = 0.12;     // metres per second; faster than this the limb is travelling
+const HOVER_MIN_S = 0.4;             // parked that long, not passing through
+const FRAME_DT = 1 / 30;
 function wrapDeg(a) {
  let x = ((a + 180) % 360 + 360) % 360 - 180;
  return x === -180 ? 180 : x;
@@ -1499,24 +1689,28 @@ function checkSolvedMove(solved) {
  }
  }
  }
+ const vols = bodyVolumes(fk);
+ for (const side of ['L', 'R']) {
+ const hit = armPenetration(fk, side, { vols });
+ if (hit && hit.depth > SELF_CLIP_DEPTH) {
+ const k = `arm${side}->${hit.against}`;
+ const prev = selfClipWorst.get(k);
+ if (!prev || hit.depth > prev.depth) {
+ selfClipWorst.set(k, { endBone: `arm${side}`, part: hit.part, target: hit.against, depth: hit.depth, time: Number(frame.time.toFixed(2)) });
+ }
+ }
+ }
  const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
  const headCenter = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.165, 0.01]));
- for (const endBone of ['handL', 'handR', 'footL', 'footR']) {
+ for (const endBone of ['footL', 'footR']) {
  const tip = v3Add(fk.worldPos[endBone], m3MulVec(fk.worldRot[endBone], [0, -0.07, 0]));
- const dChest = v3Dist(tip, chestCenter);
- const dHead = v3Dist(tip, headCenter);
- if (dChest < 0.085) {
- const k = `${endBone}->torso`;
+ for (const [target, center, limit] of [['torso', chestCenter, 0.085], ['head', headCenter, 0.08]]) {
+ const d = v3Dist(tip, center);
+ if (d >= limit) continue;
+ const k = `${endBone}->${target}`;
  const prev = selfClipWorst.get(k);
- if (!prev || dChest < prev.dist) {
- selfClipWorst.set(k, { endBone, target: 'torso', dist: dChest, time: Number(frame.time.toFixed(2)) });
- }
- }
- if (dHead < 0.08) {
- const k = `${endBone}->head`;
- const prev = selfClipWorst.get(k);
- if (!prev || dHead < prev.dist) {
- selfClipWorst.set(k, { endBone, target: 'head', dist: dHead, time: Number(frame.time.toFixed(2)) });
+ if (!prev || limit - d > prev.depth) {
+ selfClipWorst.set(k, { endBone, part: 'foot', target, depth: limit - d, time: Number(frame.time.toFixed(2)) });
  }
  }
  }
@@ -1564,7 +1758,7 @@ function checkSolvedMove(solved) {
  code: 'self-collision',
  bone: clip.endBone,
  time: clip.time,
- message: `${clip.endBone} passes inside ${clip.target} (${(clip.dist * 100).toFixed(1)} cm from center) at t=${clip.time}s`,
+ message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
  });
  }
  const contactWindows = new Map();
@@ -1606,6 +1800,56 @@ function checkSolvedMove(solved) {
  }
  for (const [bone, win] of contactWindows) {
  recordContactWindow(bone, win, contactMetrics, errors, warnings);
+ }
+ const hoverRuns = new Map();
+ const hoverWorst = new Map();
+ const closeHover = (bone, run) => {
+ if (run.end - run.start + FRAME_DT / 2 < HOVER_MIN_S) return;
+ const prev = hoverWorst.get(bone);
+ if (!prev || run.maxY > prev.maxY) hoverWorst.set(bone, run);
+ };
+ const dirY = (fk, a, b) => {
+ const pa = fk.worldPos[a];
+ const pb = fk.worldPos[b];
+ const d = v3Dist(pa, pb);
+ return d > 1e-6 ? (pb[1] - pa[1]) / d : 0;
+ };
+ const supporting = (fk, bone) => {
+ const side = bone.endsWith('L') ? 'L' : 'R';
+ if (bone.startsWith('knee')) return dirY(fk, `leg${side}`, `knee${side}`) < -0.7;
+ const shoulderY = fk.worldPos[`arm${side}`][1];
+ if (shoulderY < HOVER_SHOULDER_LYING) return dirY(fk, `arm${side}`, `hand${side}`) < 0.15;
+ return shoulderY < HOVER_SHOULDER_LOW && dirY(fk, `elbow${side}`, `hand${side}`) < -0.8;
+ };
+ for (let f = 0; f < frames.length; f++) {
+ const frame = frames[f];
+ const prevFrame = frames[Math.max(0, f - 1)];
+ const declared = new Set(frame.declaredContacts || move.contacts || []);
+ for (const bone of ['handL', 'handR', 'kneeL', 'kneeR']) {
+ const y = boneMinY(frame.fk, bone);
+ const run = hoverRuns.get(bone);
+ const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / FRAME_DT < HOVER_PARKED_SPEED;
+ if (parked && y > HOVER_LO && y < HOVER_HI && !declared.has(bone) && supporting(frame.fk, bone)) {
+ if (run) {
+ run.end = frame.time;
+ if (y > run.maxY) { run.maxY = y; run.maxTime = frame.time; }
+ } else {
+ hoverRuns.set(bone, { start: frame.time, end: frame.time, maxY: y, maxTime: frame.time });
+ }
+ } else if (run) {
+ closeHover(bone, run);
+ hoverRuns.delete(bone);
+ }
+ }
+ }
+ for (const [bone, run] of hoverRuns) closeHover(bone, run);
+ for (const [bone, run] of hoverWorst) {
+ warnings.push({
+ code: 'contact-hover',
+ bone,
+ time: Number(run.maxTime.toFixed(2)),
+ message: `${bone} hovers ${(run.maxY * 100).toFixed(1)} cm above the floor for ${(run.end - run.start).toFixed(1)}s from t=${run.start.toFixed(2)}s while placed to bear weight (put it down and declare it in contacts, or lift it clearly)`,
+ });
  }
  let loopSeamDeg = 0;
  let loopSeamWorld = 0;

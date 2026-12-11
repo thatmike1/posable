@@ -20,4 +20,11 @@ test('the built classic bundle loads and exposes the public API', () => {
     assert.equal(typeof api[name], 'function', name);
   }
   assert.deepEqual([...api.listFaces()], ['smiley', 'dot', 'none']);
+  // a module missing from the build list only fails once code reaches it, so solve and check a
+  // move with arms near the body and contacts on the floor inside the bundle too
+  for (const file of ['moves/custom/neck-side-stretch-hand.json', 'moves/custom/bird-dog.json']) {
+    const move = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    const report = api.checkSolvedMove(api.solveMove(api.normalizeMove(move)));
+    assert.equal(report.ok, true, `${file}: ${JSON.stringify(report.errors)}`);
+  }
 });

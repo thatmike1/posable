@@ -6,7 +6,7 @@
   "beat": 1.2,
   "loop": true,
   "definingPose": 1,
-  "contacts": ["footL", "footR"],
+  "contacts": ["footL", "footR", "handL", "handR"],
   "steps": [
     "Lie on your back with knees bent, feet flat and arms relaxed at your sides.",
     "Gently tighten your belly and buttocks, then lift your hips toward a line between shoulders and knees.",
@@ -21,7 +21,7 @@
       "leg": [-48, 0, 4],
       "knee": [96, 0, 0],
       "foot": [42, 0, 0],
-      "arm": [4, 0, 14],
+      "arm": [10, 0, 14],
       "elbow": [-6, 0, 0],
       "focus": [],
       "hold": 0.6
@@ -34,7 +34,7 @@
       "leg": [16, 0, 4],
       "knee": [108, 0, 0],
       "foot": [-8, 0, 0],
-      "arm": [34, 0, 12],
+      "arm": [43.5, 0, 12],
       "elbow": [-4, 0, 0],
       "focus": ["hips", "legL", "legR"],
       "hold": 1.5

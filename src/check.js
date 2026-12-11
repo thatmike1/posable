@@ -1,6 +1,6 @@
 // Programmatic move checker for the agent-first authoring loop.
 // Detects schema errors, bone stretching, anatomical ROM violations, floor penetration,
-// planted-contact sliding/lifting, torso/head self-clipping, sudden joint flips, and loop seams.
+// planted-contact sliding/lifting, hands and knees hovering on floor poses, torso/head self-clipping, sudden joint flips, and loop seams.
 
 import {
   BONE_NAMES,
@@ -12,15 +12,24 @@ import {
   isRightBone,
   lowestContactY,
 } from './figure.js';
+import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist } from './math.js';
 
 const FLOOR_TOLERANCE = -0.018;      // metres below y = 0
 const SLIDE_TOLERANCE = 0.035;       // metres XZ drift while declared planted
+const SELF_CLIP_DEPTH = 0.025;      // metres an arm may sit inside a body volume (solver skin is 1.2 cm)
 const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared planted
 const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
 const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
 const LOOP_SEAM_DEG = 18;            // max angle difference between first and last frame of a loop
 const LOOP_SEAM_WORLD = 0.02;        // max joint displacement in metres where playback wraps a loop
+const HOVER_LO = 0.015;              // hand or knee this far above the floor counts as not touching
+const HOVER_HI = 0.13;               // ...and below this, on a supporting limb, it reads as meant to touch
+const HOVER_SHOULDER_LOW = 0.8;      // shoulders below this with the forearm pointing down: hands bear weight
+const HOVER_SHOULDER_LYING = 0.15;   // shoulders this low: the body lies and its arms rest beside it
+const HOVER_PARKED_SPEED = 0.12;     // metres per second; faster than this the limb is travelling
+const HOVER_MIN_S = 0.4;             // parked that long, not passing through
+const FRAME_DT = 1 / 30;
 
 function wrapDeg(a) {
   let x = ((a + 180) % 360 + 360) % 360 - 180;
@@ -146,25 +155,31 @@ export function checkSolvedMove(solved) {
       }
     }
 
-    // 6. Simple self-intersection check: hands/feet clipping deep inside torso core or head sphere
-    const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
-    const headCenter = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.165, 0.01]));
-    for (const endBone of ['handL', 'handR', 'footL', 'footR']) {
-      const tip = v3Add(fk.worldPos[endBone], m3MulVec(fk.worldRot[endBone], [0, -0.07, 0]));
-      const dChest = v3Dist(tip, chestCenter);
-      const dHead = v3Dist(tip, headCenter);
-      if (dChest < 0.085) {
-        const k = `${endBone}->torso`;
+    // 6. Self-intersection. Arms: elbow, forearm and hand against the head, torso and legs, with
+    // the body volumes the solver pushes them out of (src/body.js), so anything left inside is a
+    // pose the solver could not fix. Feet: tip against the chest and head centres.
+    const vols = bodyVolumes(fk);
+    for (const side of ['L', 'R']) {
+      const hit = armPenetration(fk, side, { vols });
+      if (hit && hit.depth > SELF_CLIP_DEPTH) {
+        const k = `arm${side}->${hit.against}`;
         const prev = selfClipWorst.get(k);
-        if (!prev || dChest < prev.dist) {
-          selfClipWorst.set(k, { endBone, target: 'torso', dist: dChest, time: Number(frame.time.toFixed(2)) });
+        if (!prev || hit.depth > prev.depth) {
+          selfClipWorst.set(k, { endBone: `arm${side}`, part: hit.part, target: hit.against, depth: hit.depth, time: Number(frame.time.toFixed(2)) });
         }
       }
-      if (dHead < 0.08) {
-        const k = `${endBone}->head`;
+    }
+    const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
+    const headCenter = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.165, 0.01]));
+    for (const endBone of ['footL', 'footR']) {
+      const tip = v3Add(fk.worldPos[endBone], m3MulVec(fk.worldRot[endBone], [0, -0.07, 0]));
+      for (const [target, center, limit] of [['torso', chestCenter, 0.085], ['head', headCenter, 0.08]]) {
+        const d = v3Dist(tip, center);
+        if (d >= limit) continue;
+        const k = `${endBone}->${target}`;
         const prev = selfClipWorst.get(k);
-        if (!prev || dHead < prev.dist) {
-          selfClipWorst.set(k, { endBone, target: 'head', dist: dHead, time: Number(frame.time.toFixed(2)) });
+        if (!prev || limit - d > prev.depth) {
+          selfClipWorst.set(k, { endBone, part: 'foot', target, depth: limit - d, time: Number(frame.time.toFixed(2)) });
         }
       }
     }
@@ -218,7 +233,7 @@ export function checkSolvedMove(solved) {
       code: 'self-collision',
       bone: clip.endBone,
       time: clip.time,
-      message: `${clip.endBone} passes inside ${clip.target} (${(clip.dist * 100).toFixed(1)} cm from center) at t=${clip.time}s`,
+      message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
     });
   }
 
@@ -265,6 +280,64 @@ export function checkSolvedMove(solved) {
   }
   for (const [bone, win] of contactWindows) {
     recordContactWindow(bone, win, contactMetrics, errors, warnings);
+  }
+
+  // 7b. Hands and knees that hover just above the floor while placed to bear weight. Grounding
+  // drops the whole body until its lowest point touches, so a move always "touches" somewhere and
+  // the floor check alone passes an all-fours pose whose knees float. Only limbs placed as supports
+  // count: a knee under a hanging thigh (kneeling, all fours), a hand at the end of an arm that
+  // points at the floor from low shoulders, or an arm lying along the floor beside a body that lies
+  // down. A deliberate lift is higher than HOVER_HI or the limb points elsewhere.
+  const hoverRuns = new Map();
+  const hoverWorst = new Map();
+  const closeHover = (bone, run) => {
+    if (run.end - run.start + FRAME_DT / 2 < HOVER_MIN_S) return;
+    const prev = hoverWorst.get(bone);
+    if (!prev || run.maxY > prev.maxY) hoverWorst.set(bone, run);
+  };
+  const dirY = (fk, a, b) => {
+    const pa = fk.worldPos[a];
+    const pb = fk.worldPos[b];
+    const d = v3Dist(pa, pb);
+    return d > 1e-6 ? (pb[1] - pa[1]) / d : 0;
+  };
+  const supporting = (fk, bone) => {
+    const side = bone.endsWith('L') ? 'L' : 'R';
+    if (bone.startsWith('knee')) return dirY(fk, `leg${side}`, `knee${side}`) < -0.7;
+    const shoulderY = fk.worldPos[`arm${side}`][1];
+    if (shoulderY < HOVER_SHOULDER_LYING) return dirY(fk, `arm${side}`, `hand${side}`) < 0.15;
+    return shoulderY < HOVER_SHOULDER_LOW && dirY(fk, `elbow${side}`, `hand${side}`) < -0.8;
+  };
+  for (let f = 0; f < frames.length; f++) {
+    const frame = frames[f];
+    const prevFrame = frames[Math.max(0, f - 1)];
+    const declared = new Set(frame.declaredContacts || move.contacts || []);
+    for (const bone of ['handL', 'handR', 'kneeL', 'kneeR']) {
+      const y = boneMinY(frame.fk, bone);
+      const run = hoverRuns.get(bone);
+      // parked, not on its way somewhere: a hand reaching for a knee passes through the band
+      const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / FRAME_DT < HOVER_PARKED_SPEED;
+      if (parked && y > HOVER_LO && y < HOVER_HI && !declared.has(bone) && supporting(frame.fk, bone)) {
+        if (run) {
+          run.end = frame.time;
+          if (y > run.maxY) { run.maxY = y; run.maxTime = frame.time; }
+        } else {
+          hoverRuns.set(bone, { start: frame.time, end: frame.time, maxY: y, maxTime: frame.time });
+        }
+      } else if (run) {
+        closeHover(bone, run);
+        hoverRuns.delete(bone);
+      }
+    }
+  }
+  for (const [bone, run] of hoverRuns) closeHover(bone, run);
+  for (const [bone, run] of hoverWorst) {
+    warnings.push({
+      code: 'contact-hover',
+      bone,
+      time: Number(run.maxTime.toFixed(2)),
+      message: `${bone} hovers ${(run.maxY * 100).toFixed(1)} cm above the floor for ${(run.end - run.start).toFixed(1)}s from t=${run.start.toFixed(2)}s while placed to bear weight (put it down and declare it in contacts, or lift it clearly)`,
+    });
   }
 
   // 8. Loop seam continuity check

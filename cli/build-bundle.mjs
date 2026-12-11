@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODULE_FILES = [
   'src/math.js',
   'src/figure.js',
+  'src/body.js',
   'src/move.js',
   'src/solver.js',
   'src/camera.js',

@@ -63,6 +63,22 @@ Posable.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', ac
 
 `mode: 'light' | 'dark'` is informational: pick a light palette for a light page.
 
+## Faces
+
+The round look draws a face on the head so you can tell which way it points. It is set like a palette: an id (`smiley`, the default, `dot` for the old nose dot, or `none`) or a function, in `mountPlayer` options, `player.setFace()`, `renderFrameToCanvas` or `<posable-player face="dot">`. Register your own once and use it by id:
+
+```js
+// onFace(x, y) projects a point on the front of the head (metres from its centre) to the canvas
+Posable.registerFace('wink', (ctx, { onFace, headR, palette, outlinePx }) => {
+  const eye = onFace(-0.045, 0.03);
+  ctx.fillStyle = palette.outline;
+  ctx.beginPath(); ctx.arc(eye.x, eye.y, headR * 0.08, 0, Math.PI * 2); ctx.fill();
+});
+player.setFace('wink');
+```
+
+The face fades out as the head turns away from the camera. `Posable.listFaces()` lists the registered ids. The blocky look has no face.
+
 ## Driving the figure from your own clock
 
 A page with its own timer (an interval timer, a workout) should not let the player keep its own time. Mount with `autoplay: false` and call `player.setTime(seconds)` from the page's frame loop with a time worked out from the page's clock; the figure then stays in step after a pause or a hidden tab. `player.getSolved().poseTimes` gives each pose's start (`time`) and the end of its hold (`holdEnd`), which is enough to map "ease into pose 1 and hold it" or "one rep per 5 seconds" onto the move. Call `destroy()` before removing the mount.

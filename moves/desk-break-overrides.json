@@ -400,5 +400,219 @@
   "elbow-circles": {
     "curve": "smooth",
     "_why": "a circle, so the path curves through its points instead of a polygon"
+  },
+  "cat-cow": {
+    "_why": "hands and knees on the floor together (was: knees 12 cm up in cat, hands 3 cm up in cow); hips tilt solved numerically with thighs and arms vertical",
+    "contacts": [
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR"
+    ],
+    "poses": [
+      {
+        "label": "Cat",
+        "hips": [
+          56,
+          0,
+          0
+        ],
+        "leg": [
+          -56,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "arm": [
+          -88,
+          0,
+          0
+        ],
+        "elbow": [
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          -78,
+          0,
+          0
+        ],
+        "foot": [
+          80,
+          0,
+          0
+        ],
+        "spine": [
+          32,
+          0,
+          0
+        ],
+        "neck": [
+          35,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Cow",
+        "hips": [
+          93.7,
+          0,
+          0
+        ],
+        "leg": [
+          -93.7,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "arm": [
+          -71.7,
+          0,
+          0
+        ],
+        "elbow": [
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          -78,
+          0,
+          0
+        ],
+        "foot": [
+          80,
+          0,
+          0
+        ],
+        "spine": [
+          -22,
+          0,
+          0
+        ],
+        "neck": [
+          -25,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "yoga-cat-cow": {
+    "_why": "same fix as cat-cow; the imported hips roll of 50 deg lifted one side off the floor",
+    "contacts": [
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR"
+    ],
+    "poses": [
+      {
+        "label": "Cat",
+        "hips": [
+          64.6,
+          0,
+          0
+        ],
+        "leg": [
+          -64.6,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "arm": [
+          -84.6,
+          0,
+          0
+        ],
+        "elbow": [
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          -78,
+          0,
+          0
+        ],
+        "foot": [
+          80,
+          0,
+          0
+        ],
+        "spine": [
+          20,
+          0,
+          0
+        ],
+        "neck": [
+          30,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Cow",
+        "hips": [
+          89,
+          0,
+          0
+        ],
+        "leg": [
+          -89,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "arm": [
+          -74,
+          0,
+          0
+        ],
+        "elbow": [
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          -78,
+          0,
+          0
+        ],
+        "foot": [
+          80,
+          0,
+          0
+        ],
+        "spine": [
+          -15,
+          0,
+          0
+        ],
+        "neck": [
+          -25,
+          0,
+          0
+        ]
+      }
+    ]
   }
 }

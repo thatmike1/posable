@@ -13,6 +13,7 @@ import {
   figureBounds,
   lowestContactY,
 } from './figure.js';
+import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
 import {
   clamp,
   m3FromEulerYZX,
@@ -34,10 +35,14 @@ import {
   v3Dist,
   v3Len,
   v3Lerp,
+  v3Scale,
   v3Sub,
 } from './math.js';
 
-export const BAKE_FPS = 30;
+export const ARM_SKIN = 0.012;    // metres an arm may sink into the body before it is pushed out (a hand resting on it)
+const ARM_PUSH_ITERS = 8;
+const ARM_MAX_BEND_STEP = 20; // degrees the push-out may change the elbow bend by in one frame
+const BAKE_FPS = 30;
 
 const TOUCH_Y = 0.02;
 const LIFT_LO = 0.018;
@@ -446,20 +451,26 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     }
 
     if (prevAnchorPts && restingPts.size > 0) {
-      let sumDx = 0;
-      let sumDz = 0;
-      let count = 0;
+      // follow the resting bone that moved least: a knee lifting off or a leg swinging pivots its
+      // contact points round the hip, and averaging it in would drag the whole body along
+      const perBone = new Map();
       for (const [key, curXZ] of restingPts) {
         const prevXZ = prevAnchorPts.get(key);
-        if (prevXZ) {
-          sumDx += prevXZ[0] - curXZ[0];
-          sumDz += prevXZ[1] - curXZ[1];
-          count++;
-        }
+        if (!prevXZ) continue;
+        const bName = key.slice(0, key.indexOf(':'));
+        const acc = perBone.get(bName) || [0, 0, 0];
+        acc[0] += prevXZ[0] - curXZ[0];
+        acc[1] += prevXZ[1] - curXZ[1];
+        acc[2]++;
+        perBone.set(bName, acc);
       }
-      if (count > 0) {
-        accumXZ = [sumDx / count, sumDz / count];
+      let best = null;
+      for (const acc of perBone.values()) {
+        const d = [acc[0] / acc[2], acc[1] / acc[2]];
+        const step = Math.hypot(d[0] - accumXZ[0], d[1] - accumXZ[1]);
+        if (!best || step < best.step) best = { d, step };
       }
+      if (best) accumXZ = best.d;
     }
 
     const shiftedPts = new Map();
@@ -503,6 +514,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
   // contact state is carried round the cycle until it repeats (it is periodic), so planted feet
   // sit in the same place on both sides of the wrap instead of snapping back to the first pass.
   const limbState = LIMBS.map(() => ({ mode: 'free' }));
+  const armPrev = { L: null, R: null };
   let bakedFrames = [];
   const cyclic = move.loop && numFrames > 2;
   const cycleFrames = cyclic ? numFrames - 1 : numFrames;
@@ -676,6 +688,60 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
             rootOffset: finalRoot,
           });
         }
+      }
+
+      // Keep free arms out of the body: swing the arm about the shoulder until its elbow, forearm
+      // and hand clear the head, torso and legs, pushing back out on the side it was on a frame ago
+      for (const side of ['L', 'R']) {
+        const li = LIMBS.findIndex((l) => l.kind === 'arm' && l.side === side);
+        if (goals.has(li)) {
+          armPrev[side] = null;
+          continue;
+        }
+        const upper = `arm${side}`;
+        const vols = bodyVolumes(finalFk);
+        const limb = LIMBS[li];
+        for (let it = 0; it < ARM_PUSH_ITERS; it++) {
+          const hit = armPenetration(finalFk, side, { vols, prevSpheres: armPrev[side] });
+          if (!hit || hit.depth <= ARM_SKIN) break;
+          const push = hit.exit - ARM_SKIN * 0.5;
+          const S = finalFk.worldPos[upper];
+          const H = finalFk.worldPos[limb.end];
+          const before = { u: quats[upper], m: quats[limb.mid], e: quats[limb.end] };
+          // hand or forearm inside: move the hand out by the overlap and let the elbow follow
+          // (2-bone IK, hand angle kept), unless that folds the elbow in one go
+          let solved = null;
+          let gentle = false;
+          if (hit.part === 'hand' || hit.part === 'forearm') {
+            solved = solveTwoBoneIK(finalFk, limb, v3Add(H, v3Scale(hit.normal, push)));
+            const bendBefore = m3ToEulerYZX(finalFk.localRot[limb.mid])[0];
+            const bendAfter = m3ToEulerYZX(solved.midLocal)[0];
+            // out of reach (arm already straight) the hand barely moves: swing instead
+            gentle = Math.abs(bendAfter - bendBefore) <= ARM_MAX_BEND_STEP && v3Dist(solved.endPos, H) > 0.5 * push;
+          }
+          const swing = gentle ? null : swingAbout(S, hit.point, hit.normal, push);
+          if (!gentle && !swing && !solved) break;
+          if (gentle || !swing) {
+            quats[upper] = quatFromM3(solved.upperLocal);
+            quats[limb.mid] = quatFromM3(solved.midLocal);
+            quats[limb.end] = quatFromM3(m3Mul(m3Transpose(solved.midWorld), finalFk.worldRot[limb.end]));
+          } else {
+            // otherwise swing the whole arm about the shoulder
+            const parentRot = finalFk.worldRot[BONE_PARENTS[upper]];
+            const newWorld = m3Mul(m3FromQuat(quatAxisAngle(swing.axis, swing.angle)), finalFk.worldRot[upper]);
+            quats[upper] = quatFromM3(m3Mul(m3Transpose(parentRot), newWorld));
+          }
+          const pushed = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
+          // the floor wins over the body: never push a hand or elbow through it
+          if (Math.min(boneLowestY(pushed, `hand${side}`), boneLowestY(pushed, `elbow${side}`)) < -0.004) {
+            quats[upper] = before.u;
+            quats[limb.mid] = before.m;
+            quats[limb.end] = before.e;
+            break;
+          }
+          finalFk = pushed;
+        }
+        armPrev[side] = armSpheres(finalFk, side);
       }
 
       // Update free limb tracking

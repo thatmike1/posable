@@ -44,8 +44,9 @@ Use this guide when turning a written exercise description into a verified `move
 - `view`: `"full"` (default slight 3/4), `"front"`, `"three-quarter"`, `"side"`, `"floor"`, `"upper"`, `"head"`.
 - `beat`: seconds between neighbouring poses. Add `"hold": s` on any pose that pauses.
 - `loop`: `true` by default (solver returns smoothly to pose 0). Set `"loop": false` for one-shot motions.
+- `curve`: how the figure travels between poses. `"ease"` (default) eases in and out of every pose, so a path through several poses turns sharp corners; `"smooth"` (alias `"arc"`) runs one curve through all the poses, so a circle drawn as four poses comes out round instead of as a diamond of V shapes. Use `"smooth"` for every circling move (neck, shoulder, arm, wrist, ankle, hip, torso circles). `"linear"` is constant speed. Can be set per pose for the segment leaving that pose. Holds still come to a stop.
 - `seated`: `true` places the pelvis on the 0.45 m chair and draws the chair prop.
-- `contacts`: array of bones pinned to the floor (`"footL"`, `"footR"`, `"handL"`, `"handR"`, `"kneeL"`, `"kneeR"`). Can be set at move level or overridden per pose (e.g., changing planted hand/knee across sides in bird dog).
+- `contacts`: array of bones pinned to the floor (`"footL"`, `"footR"`, `"handL"`, `"handR"`, `"kneeL"`, `"kneeR"`). Can be set at move level or overridden per pose (e.g., changing planted hand/knee across sides in bird dog). Hands and feet are held by IK; knees are not, so the pose itself has to bring them down. The solver only grounds the body by its lowest point, so on all fours make the hips tilt put hands and knees at the same height (the all-fours row below does), and declare every hand and knee that bears weight: the checker then measures them.
 - `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
 - `definingPose`: 0-based index shown when paused under `prefers-reduced-motion`.
 
@@ -58,6 +59,7 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - **Bones (15):** `hips` (root), `spine`, `neck`, `armL/R`, `elbowL/R`, `handL/R`, `legL/R`, `kneeL/R`, `footL/R`.
 - **Mirroring:** write `"arm"`, `"elbow"`, `"hand"`, `"leg"`, `"knee"`, `"foot"` (without `L`/`R`) to set both sides symmetrically. Write `armR`/`legR` using the **same left-side sign convention** — the solver mirrors `Y` and `Z` automatically for right-side bones, and a specific `L`/`R` entry overrides the paired entry.
 - **Rest defaults:** unset arms default to `arm [0, 0, 6]`, `elbow [-6, 0, 0]`. Set `"restPose": "zero"` to disable defaults.
+- **Arms stay out of the body:** a free arm (not in `contacts`) whose elbow, forearm or hand ends up inside the head, torso, pelvis or legs is pushed back out on the side it came from, so a hand can rest on the head or hold a knee without passing through. Poses still read better when they place the hand on the near surface themselves.
 - **Grounding:** the solver shifts the whole body vertically onto `y = 0` (or chair seat `0.45 m` when `seated: true`) and applies 2-bone IK to hold planted contacts without stretching bones. Use `"lift": m` only for jumps. Use `"pos": [x, 0, z]` for deliberate horizontal weight shifts (e.g., hip shift in a side stretch).
 
 ### Verified starting angles (left-side convention)
@@ -77,13 +79,16 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 | Thigh forward 90° + bent shin | `leg [-90, 0, 0]`, `knee [90, 0, 0]` (positive `X` bends knee) |
 | Seated on chair (`"seated": true`) | `leg [-90, 0, 4]`, `knee [90, 0, 0]` |
 | Lying on back, knees bent, feet flat (`"view": "floor"`) | `hips [-90, 0, 0]`, `leg [-48, 0, 4]`, `knee [96, 0, 0]`, `foot [42, 0, 0]` |
-| All fours (`"view": "floor"`) | `hips [70, 0, 0]`, `leg [-70, 0, 0]`, `knee [90, 0, 0]`, `foot [75, 0, 0]`, `arm [-76, 0, 0]`, `elbow [0, 0, 0]`, `hand [-74, 0, 0]` |
+| All fours, hands and knees both down (`"view": "floor"`) | `hips [73.4, 0, 0]`, `spine [8, 0, 0]`, `leg [-73.4, 0, 0]`, `knee [90, 0, 0]`, `foot [75, 0, 0]`, `arm [-81.4, 0, 0]`, `elbow [-4, 0, 0]`, `hand [-76, 0, 0]`. With another spine angle keep thighs and arms vertical (`leg = -hips`, `arm = -(hips + spine)`) and retune `hips` until hands and knees touch together |
+| Lying on back, arms on the floor beside the body / out to the sides | `arm [10, 0, 14]` / `arm [27, 0, 60]`, `elbow [-15, 0, 0]` |
 | Feet: toes pointed / toes pulled up | `foot [40, 0, 0]` / `foot [-25, 0, 0]` |
 
 ## Fixing checker diagnostics
 
 - **`joint-limit`**: keep elbow `x` in `[-155, 12]` and knee `x` in `[-12, 160]` (elbows bend negative, knees bend positive). Check left/right mirroring when a side bends the wrong way.
 - **`contact-slide` / `contact-lift`**: verify the bone listed in `contacts` actually reaches `y = 0` in that pose, and remove a limb from a pose's `contacts` array before lifting it.
+- **`contact-hover`**: a hand or knee placed to bear weight (knee under a hanging thigh, hand under low shoulders on a straight-down forearm, arm lying beside a body that lies down) is parked 1.5 to 13 cm above the floor. Retune the pose so it touches and add it to `contacts`, or lift it clearly.
+- **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
 - **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
 - **Depth illusion on contact sheet**: always read the second row (secondary view). If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.
