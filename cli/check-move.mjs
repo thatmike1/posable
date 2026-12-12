@@ -3,11 +3,12 @@
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { ROOT, frameRate, loadMove, sampleTime } from './library.mjs';
+import { ROOT, frameRate, loadMove, sampleTime, stepCount } from './library.mjs';
 
 const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index | --time seconds]
   [--fps 30] [--look blocky|round] [--palette id] [--out file.png] [--no-sheet] [--json]
   --strict         fail on warnings too
+  --substeps n     split each baked interval into n steps to check playback between frames
   --footwork       measure each shoe's lift and travel on the floor
   --track point    measure a point over the full move, e.g. toeL
   --track p,q      measure p relative to q, e.g. palmL,kneeL
@@ -17,7 +18,7 @@ const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--
 async function main() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { positionals, values: args } = parseArgs({
-    options: { id: string, pose: string, time: string, fps: string, look: string, palette: string, out: string,
+    options: { id: string, pose: string, time: string, fps: string, substeps: string, look: string, palette: string, out: string,
       track: { type: 'string', multiple: true }, footwork: flag, strict: flag, json: flag, 'no-sheet': flag, help: flag },
     allowPositionals: true,
   });
@@ -25,6 +26,7 @@ async function main() {
   if (positionals.length !== 1) throw new Error(usage);
   if (args.out && args['no-sheet']) throw new Error('Choose --out or --no-sheet');
   const fps = frameRate(args.fps);
+  const substeps = stepCount(args.substeps);
   const raw = loadMove(positionals[0], args.id);
   if (!args['no-sheet']) {
     execFileSync(process.execPath, [join(ROOT, 'cli/build-bundle.mjs')], { stdio: 'pipe' });
@@ -35,17 +37,18 @@ async function main() {
   if (!api.listLooks().some((l) => l.id === look)) throw new Error('Unknown look: ' + look);
   if (args.palette && !api.getPalette(args.palette)) throw new Error('Unknown palette: ' + args.palette);
   const solved = api.solveMove(move, { fps });
-  const report = api.checkSolvedMove(solved);
+  const { measure, playbackFrames, trackPoint, trackGap, trackFeet } = await import('../dist/esm/author.js');
+  const frames = playbackFrames(solved, { substeps });
+  const report = api.checkSolvedMove({ ...solved, frames });
   if (args.strict && report.warnings.length) report.ok = false;
   const time = sampleTime(args, solved);
-  const { measure, trackPoint, trackGap, trackFeet } = await import('../dist/esm/author.js');
-  const footwork = args.footwork ? trackFeet(solved.frames) : undefined;
+  const footwork = args.footwork ? trackFeet(frames) : undefined;
   const sample = time === undefined ? undefined : measure(solved.sampleAt(time));
   const tracks = args.track?.map(spec => {
     const names = spec.split(',').map(p => p.trim());
     if (names.some(p => !p) || names.length > 4) throw new Error('--track needs one to four point names');
-    if (names.length === 4) return trackGap(solved.frames, names.slice(0, 2), names.slice(2));
-    return trackPoint(solved.frames, names[0], names.length === 3 ? names.slice(1) : names[1]);
+    if (names.length === 4) return trackGap(frames, names.slice(0, 2), names.slice(2));
+    return trackPoint(frames, names[0], names.length === 3 ? names.slice(1) : names[1]);
   });
   let contactSheet = null;
   let schedule;
@@ -60,12 +63,13 @@ async function main() {
     });
   }
   if (args.json) {
-    console.log(JSON.stringify({ ...report, fps: solved.fps, poseTimes: solved.poseTimes, contactSheet, schedule, sample, tracks, footwork }, null, 2));
+    console.log(JSON.stringify({ ...report, fps: solved.fps, substeps, checkedFrames: frames.length, poseTimes: solved.poseTimes, contactSheet, schedule, sample, tracks, footwork }, null, 2));
   } else {
     const m = report.metrics;
     console.log(`[${report.ok ? 'PASS' : 'FAIL'}] ${move.name} (${move.id}) — ${report.duration}s, ${report.poseCount} poses`);
     console.log(`  metrics: stretch=${m.maxBoneStretchCm}cm, floorMin=${m.lowestFloorCm}cm, maxJump=${m.maxStepJumpDeg}°, loopSeam=${m.loopSeamDeg}°/${m.loopSeamCm}cm`);
-    console.log(`  path at ${solved.fps} Hz: largest step ${m.maxStepCm}cm, velocity change ${m.maxVelocityChange}m/s, wrist correction ${m.maxArmCorrectionCm}cm`);
+    const detail = substeps > 1 ? `, ${substeps} substeps, ${frames.length} samples` : '';
+    console.log(`  path at ${solved.fps} Hz${detail}: largest step ${m.maxStepCm}cm, velocity change ${m.maxVelocityChange}m/s, wrist correction ${m.maxArmCorrectionCm}cm`);
     for (const [bone, { maxSlideCm, maxLiftCm }] of Object.entries(m.contacts)) {
       console.log(`  contact ${bone}: maxSlide=${maxSlideCm}cm, maxLift=${maxLiftCm}cm`);
     }

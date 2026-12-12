@@ -10,6 +10,28 @@ export { aimLimb } from './reach.js';
 export { placeFeet } from './stance.js';
 export { aimPalm } from './palm.js';
 export { trackFeet } from './footwork.js';
+export function playbackFrames(solved, { substeps = 4, maxFrames = 18001 } = {}) {
+    if (!Number.isSafeInteger(substeps) || substeps < 1)
+        throw new RangeError('substeps must be a positive integer');
+    if (!Number.isSafeInteger(maxFrames) || maxFrames < 2)
+        throw new RangeError('maxFrames must be an integer of at least 2');
+    const { frames } = solved;
+    if ((frames.length - 1) * substeps + 1 > maxFrames) {
+        throw new RangeError(`Playback exceeds ${maxFrames} frames. Reduce substeps or split the move`);
+    }
+    if (substeps === 1)
+        return frames;
+    const samples = [frames[0]];
+    for (let i = 1; i < frames.length; i++) {
+        const start = frames[i - 1].time;
+        const end = frames[i];
+        for (let j = 1; j < substeps; j++) {
+            samples.push(solved.sampleAt(start + (end.time - start) * j / substeps));
+        }
+        samples.push(end);
+    }
+    return samples;
+}
 function swap(source, left, right) {
     const l = source[left], r = source[right];
     if (l === undefined)

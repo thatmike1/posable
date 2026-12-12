@@ -19,7 +19,7 @@ export function checkEquipment(surface: Surface | null) {
       function note(code: EquipmentIssue['code'], d: number, what: string) {
         const distanceCm = Number((d * 100).toFixed(1));
         if ((issues.get(code)?.distanceCm ?? 0) >= distanceCm) return;
-        issues.set(code, { code, time: Number(time.toFixed(3)), distanceCm,
+        issues.set(code, { code, time, distanceCm,
           message: `${what} by ${distanceCm} cm at t=${time.toFixed(2)}s` });
       }
       for (const prop of props) {

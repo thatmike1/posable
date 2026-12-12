@@ -67,6 +67,13 @@ export function sampleTime({ pose, time }, { poseTimes, duration }) {
   return Math.min(+time, duration);
 }
 
+export function stepCount(value) {
+  if (value === undefined) return 1;
+  const n = Number(value);
+  if (!Number.isSafeInteger(n) || n < 1) throw new Error('--substeps must be a positive integer');
+  return n;
+}
+
 export function frameRate(value) {
   if (value === undefined) return undefined;
   const fps = Number(value);

@@ -1,5 +1,5 @@
 // authoring helpers. return ordinary pose data and stay out of the browser player.
-import type { Frame } from './solver.js';
+import type { Frame, SolvedMove } from './solver.js';
 import { PALM } from './support.js';
 import { closestOnSegment, HEAD_OFFSET, segmentDistance } from './body.js';
 import { balancePoint } from './flight.js';
@@ -13,6 +13,29 @@ export { aimLimb, type ReachGoal, type LimbAngles, type Reach } from './reach.js
 export { placeFeet, type FootTarget, type Stance, type StancePose } from './stance.js';
 export { aimPalm, type PalmGoal, type PalmReach } from './palm.js';
 export { trackFeet } from './footwork.js';
+
+// insert samples from the actual player path. a fresh solve with a higher
+// bake rate may make different decisions about planting hands and feet.
+export function playbackFrames(solved: SolvedMove, { substeps = 4, maxFrames = 18001 } = {}): Frame[] {
+  if (!Number.isSafeInteger(substeps) || substeps < 1) throw new RangeError('substeps must be a positive integer');
+  if (!Number.isSafeInteger(maxFrames) || maxFrames < 2) throw new RangeError('maxFrames must be an integer of at least 2');
+  const { frames } = solved;
+  if ((frames.length - 1) * substeps + 1 > maxFrames) {
+    throw new RangeError(`Playback exceeds ${maxFrames} frames. Reduce substeps or split the move`);
+  }
+  if (substeps === 1) return frames;
+  const samples = [frames[0]];
+  for (let i = 1; i < frames.length; i++) {
+    const start = frames[i - 1].time;
+    const end = frames[i];
+    for (let j = 1; j < substeps; j++) {
+      samples.push(solved.sampleAt(start + (end.time - start) * j / substeps));
+    }
+    // sampleAt(duration) wraps a loop. keep its actual last frame for seam checks.
+    samples.push(end);
+  }
+  return samples;
+}
 
 function swap<T, K extends keyof T>(source: T, left: K, right: K) {
   const l = source[left], r = source[right];

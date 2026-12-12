@@ -1,9 +1,12 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
-import { placeFeet, aimLimb, aimPalm, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
+import { playbackFrames, placeFeet, aimLimb, aimPalm, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
-const frame = solveMove(normalizeMove(move)).frames[0];
+const solved = solveMove(normalizeMove(move));
+const frames = playbackFrames(solved, { substeps: 4 });
+checkSolvedMove({ ...solved, frames });
+const frame = frames[0];
 const goal: ReachGoal = {
   end: 'handR', target: measure(frame).points.palmR,
   rotation: [-90, 0, 0], marker: [0, -0.06, -0.025], bendToward: [-0.4, 1, 0],

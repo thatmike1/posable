@@ -103,7 +103,7 @@ export function checkSolvedMove(solved) {
     function checkSpeed(bone, deg, time, dt) {
         maxStepJump = Math.max(maxStepJump, deg);
         if (deg / dt > fastest.speed)
-            fastest = { deg, speed: deg / dt, bone, time: Number(time.toFixed(2)) };
+            fastest = { deg, speed: deg / dt, bone, time };
     }
     let maxStep = 0;
     let maxChange = 0;
@@ -173,7 +173,7 @@ export function checkSolvedMove(solved) {
                         value: Number(v.val.toFixed(v.over < 0.1 ? 5 : 1)),
                         limit: [v.lo, v.hi],
                         over: v.over,
-                        time: Number(frame.time.toFixed(2)),
+                        time: frame.time,
                         poseLabel: frame.label,
                     });
                 }
@@ -214,7 +214,7 @@ export function checkSolvedMove(solved) {
                 const k = `arm${side}->${hit.against}`;
                 const prev = selfClipWorst.get(k);
                 if (!prev || hit.depth > prev.depth) {
-                    selfClipWorst.set(k, { endBone: `arm${side}`, part: hit.part, target: hit.against, depth: hit.depth, time: Number(frame.time.toFixed(2)) });
+                    selfClipWorst.set(k, { endBone: `arm${side}`, part: hit.part, target: hit.against, depth: hit.depth, time: frame.time });
                 }
             }
         }
@@ -229,7 +229,7 @@ export function checkSolvedMove(solved) {
                 const k = `${endBone}->${target}`;
                 const prev = selfClipWorst.get(k);
                 if (!prev || limit - d > prev.depth) {
-                    selfClipWorst.set(k, { endBone, part: 'foot', target, depth: limit - d, time: Number(frame.time.toFixed(2)) });
+                    selfClipWorst.set(k, { endBone, part: 'foot', target, depth: limit - d, time: frame.time });
                 }
             }
         }
@@ -248,23 +248,23 @@ export function checkSolvedMove(solved) {
         errors.push({
             code: 'floor-penetration',
             message: `Flight crosses the floor by ${(-flying.y * 100).toFixed(1)} cm at t=${flying.time.toFixed(2)}s (adjust the airborne poses or flight time)`,
-            time: Number(flying.time.toFixed(3)), depthCm: Number((-flying.y * 100).toFixed(1)),
+            time: flying.time, depthCm: Number((-flying.y * 100).toFixed(1)),
         });
     }
     if (grounded.y < FLOOR_TOLERANCE) {
         errors.push({
             code: 'floor-penetration',
             message: `Body penetrates floor by ${(-grounded.y * 100).toFixed(1)} cm at t=${grounded.time.toFixed(2)}s`,
-            time: Number(grounded.time.toFixed(2)),
+            time: grounded.time,
             depthCm: Number((-grounded.y * 100).toFixed(1)),
         });
     }
     if (wallHit.depth > -FLOOR_TOLERANCE) {
-        const depthCm = Number((wallHit.depth * 100).toFixed(1)), time = Number(wallHit.time.toFixed(2));
+        const depthCm = Number((wallHit.depth * 100).toFixed(1)), time = wallHit.time;
         const part = wallHit.bone === 'neck' ? 'Head' : wallHit.bone;
         errors.push({
             code: 'wall-penetration', bone: wallHit.bone, depthCm, time,
-            message: `${part} extends ${depthCm} cm through the wall at t=${time}s`,
+            message: `${part} extends ${depthCm} cm through the wall at t=${Number(time.toFixed(3))}s`,
         });
     }
     for (const item of romWorst.values()) {
@@ -275,7 +275,7 @@ export function checkSolvedMove(solved) {
             value: item.value,
             limit: item.limit,
             time: item.time,
-            message: `${item.bone}.${item.axis} reaches ${item.value}° (limit ${item.limit[0]}°..${item.limit[1]}°) at t=${item.time}s (${item.poseLabel})`,
+            message: `${item.bone}.${item.axis} reaches ${item.value}° (limit ${item.limit[0]}°..${item.limit[1]}°) at t=${Number(item.time.toFixed(6))}s (${item.poseLabel})`,
         };
         if (item.over >= 15 - ROUND_OFF) {
             errors.push(entry);
@@ -289,14 +289,14 @@ export function checkSolvedMove(solved) {
             code: 'sudden-jump',
             bone: fastest.bone,
             time: fastest.time,
-            message: `${fastest.bone} jumps ${fastest.deg.toFixed(0)}° in one frame at t=${fastest.time}s (add an intermediate pose if crossing 170°)`,
+            message: `${fastest.bone} jumps ${fastest.deg.toFixed(0)}° in one frame at t=${Number(fastest.time.toFixed(3))}s (add an intermediate pose if crossing 170°)`,
         });
     }
     if (maxChange > MAX_SPEED_CHANGE) {
         warnings.push({
             code: 'path-jump',
             bone: changeBone,
-            time: Number(changeTime.toFixed(3)),
+            time: changeTime,
             speedChange: Number(maxChange.toFixed(2)),
             message: `${changeBone} changes velocity by ${maxChange.toFixed(1)} m/s at t=${changeTime.toFixed(3)}s (check the contact change or add a via pose)`,
         });
@@ -306,7 +306,7 @@ export function checkSolvedMove(solved) {
         warnings.push({
             code: 'arm-detour',
             bone: correction.bone,
-            time: Number(correction.time.toFixed(3)),
+            time: correction.time,
             distanceCm: Number((100 * correction.distance).toFixed(1)),
             message: `Avoiding the body moves ${correction.bone} by ${(correction.distance * 100).toFixed(1)} cm at t=${correction.time.toFixed(3)}s (check the elbow and guide the reach with a via pose)`,
         });
@@ -316,17 +316,17 @@ export function checkSolvedMove(solved) {
             code: 'self-collision',
             bone: clip.endBone,
             time: clip.time,
-            message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
+            message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${Number(clip.time.toFixed(3))}s`,
         });
     }
     for (const hit of [arms, legs]) {
         if (!hit)
             continue;
         const { left, right } = hit;
-        const time = Number(hit.time.toFixed(3)), gapCm = Number((hit.gap * 100).toFixed(2));
+        const time = hit.time, gapCm = Number((hit.gap * 100).toFixed(2));
         warnings.push({
             code: 'limb-crossing', bone: left.bone, otherBone: right.bone, time, gapCm,
-            message: `Left ${left.name} and right ${right.name} overlap at t=${time}s (centre lines ${gapCm} cm apart). Separate them in depth or add a via pose.`,
+            message: `Left ${left.name} and right ${right.name} overlap at t=${Number(time.toFixed(3))}s (centre lines ${gapCm} cm apart). Separate them in depth or add a via pose.`,
         });
     }
     const missed = new Map();
@@ -449,7 +449,7 @@ export function checkSolvedMove(solved) {
         warnings.push({
             code: 'contact-hover',
             bone,
-            time: Number(run.maxTime.toFixed(2)),
+            time: run.maxTime,
             message: `${bone} hovers ${(run.maxY * 100).toFixed(1)} cm above the floor for ${(run.end - run.start).toFixed(1)}s from t=${run.start.toFixed(2)}s while placed to bear weight (put it down and declare it in contacts, or lift it clearly)`,
         });
     }
@@ -517,7 +517,7 @@ function recordContactWindow(bone, win, metrics, errors) {
         errors.push({
             code: 'contact-slide',
             bone,
-            time: Number(win.maxSlideTime.toFixed(2)),
+            time: win.maxSlideTime,
             slideCm,
             message: `Planted ${bone} slides ${slideCm} cm (limit ${(SLIDE_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxSlideTime.toFixed(2)}s`,
         });
@@ -527,7 +527,7 @@ function recordContactWindow(bone, win, metrics, errors) {
         errors.push({
             code: 'contact-lift',
             bone,
-            time: Number(win.maxLiftTime.toFixed(2)),
+            time: win.maxLiftTime,
             liftCm,
             message: `Planted ${bone} hovers ${liftCm} cm ${direction} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
         });

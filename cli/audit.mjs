@@ -3,29 +3,34 @@
 import { parseArgs } from 'node:util';
 import { normalizeMove } from '../dist/esm/move.js';
 import { BAKE_FPS, solveMove } from '../dist/esm/solver.js';
-import { trackFeet } from '../dist/esm/author.js';
+import { playbackFrames, trackFeet } from '../dist/esm/author.js';
 import { checkSolvedMove } from '../dist/esm/check.js';
-import { frameRate, loadLibrary } from './library.mjs';
+import { frameRate, loadLibrary, stepCount } from './library.mjs';
 
 const flag = { type: 'boolean' };
-const { values } = parseArgs({ options: { json: flag, details: flag, footwork: flag, strict: flag, fps: { type: 'string' }, help: flag } });
+const { values } = parseArgs({ options: { json: flag, details: flag, footwork: flag, strict: flag, fps: { type: 'string' }, substeps: { type: 'string' }, help: flag } });
 if (values.help) {
-  console.log('node cli/audit.mjs [--fps 30] [--strict] [--footwork] [--json | --details]');
+  console.log('node cli/audit.mjs [--fps 30] [--substeps n] [--strict] [--footwork] [--json | --details]');
   process.exit(0);
 }
-let fps;
+let fps, substeps;
+const reports = [];
+let checkedFrames = 0;
 try {
   fps = frameRate(values.fps) ?? BAKE_FPS;
+  substeps = stepCount(values.substeps);
+  for (const move of loadLibrary().moves) {
+    const solved = solveMove(normalizeMove(move), { fps });
+    const frames = playbackFrames(solved, { substeps });
+    const result = { category: move.category, checkedFrames: frames.length, ...checkSolvedMove({ ...solved, frames }) };
+    if (values.footwork) result.footwork = trackFeet(frames);
+    checkedFrames += frames.length;
+    reports.push(result);
+  }
 } catch (error) {
   console.error(error.message);
   process.exit(2);
 }
-const reports = loadLibrary().moves.map(move => {
-  const solved = solveMove(normalizeMove(move), { fps });
-  const result = { category: move.category, ...checkSolvedMove(solved) };
-  if (values.footwork) result.footwork = trackFeet(solved.frames);
-  return result;
-});
 
 const summary = { moves: reports.length, failed: 0, warned: 0, errors: 0, warnings: 0, clean: 0 };
 const byCode = {};
@@ -46,9 +51,10 @@ for (const report of reports) {
   }
 }
 
-if (values.json) console.log(JSON.stringify({ summary, fps, byCode, reports }, null, 2));
+if (values.json) console.log(JSON.stringify({ summary, fps, substeps, checkedFrames, byCode, reports }, null, 2));
 else {
   console.log(`${summary.moves} moves, ${summary.clean} clean. ${summary.errors} errors on ${summary.failed} moves, ${summary.warnings} warnings on ${summary.warned} moves.`);
+  if (substeps > 1) console.log(`Checked ${checkedFrames} samples at ${fps} Hz with ${substeps} substeps per interval.`);
   if (values.footwork) {
     // one row per move. a large number on a moonwalk is a good sign.
     const rows = reports.map(({ category, moveId, footwork }) => {

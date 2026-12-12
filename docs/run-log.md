@@ -1335,3 +1335,11 @@ The upward salute, standing sun salutation and mountain breath now all pass thro
 All 13 hinge and importer tests passed. The four moves passed at 15, 30, 60 and 120 Hz. A separate sweep of all 456 moves at those rates, with 128 subdivisions in each changing near-horizontal interval, found no remaining arm or leg limit violations there.
 
 Next make sampling the actual playback path available in both checker commands. A new bake at higher frequency can plant a foot differently. Preserve the existing frames, bound the memory cost and retain the exact time of a reported issue. Rounding the upward salute's time to 0.71 seconds made it impossible to see the fault at the reported time.
+
+## 12 December · Check what the player draws between poses
+
+The checker and audit now accept `--substeps`. Four steps check the original samples plus the quarter, halfway and three-quarter points in each interval. The same samples drive measurements and footwork. The typed `playbackFrames` helper stays in the authoring module. It keeps exact contacts and the actual final frame, even when sampling the duration would wrap to the start. The default budget limits each move to 18,001 samples. Timed findings keep full precision in the data.
+
+A regression test reintroduced the 89° sweep and reproduced a shoulder violation at 0.70875 s that passed the ordinary check. `node cli/audit.mjs --strict --substeps 4` checked 281,444 samples across 456 current moves, all clean. `npm run typecheck` passed and `npm test` passed 419/419. The classic script is 110,954 bytes, 45,156 gzip.
+
+Next fix the repeated waypoint labels. I counted 1,760 unnamed waypoints across 225 moves and 270 explicitly named waypoints. The player should show a useful cue instead of flashing “Via 1”. The sheet, demo, checker and renderer should agree on how to locate a waypoint. Changing cues risks losing an author’s own label or changing numbering on the timer. Keep the underlying labels, times and pose indices intact and test supplied cues, including one that looks like a generated name.

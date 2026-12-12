@@ -211,6 +211,8 @@ Add [`--footwork`](AUTHORING.md#check-what-stays-on-the-floor) to see how far ea
 
 Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
 
+For a closer look at the motion the player actually draws, use `node cli/check-move.mjs upward-salute-gentle --substeps 4 --strict --no-sheet`. This checks three extra moments in each interval without changing how contacts were solved. `node cli/audit.mjs --strict --substeps 4` does the same for the library.
+
 ## CLI commands
 
 ```bash

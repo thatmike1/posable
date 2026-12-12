@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ROOT, frameRate, loadMove, sampleTime } from '../cli/library.mjs';
 import { normalizeMove, solveMove } from 'posable';
-import { measure } from 'posable/author';
+import { measure, playbackFrames, trackFeet, trackPoint } from 'posable/author';
 
 function check(cwd, status, ...args) {
   const cmd = join(ROOT, 'cli/check-move.mjs');
@@ -93,4 +93,55 @@ test('optional footwork reports a deliberate glide without failing the strict ch
   assert.equal(glide.footwork.offFloor, 0);
   assert.ok(glide.footwork.maxGap.time > 0);
   assert.equal(check(tmpdir(), 0, 'funny-moonwalk').footwork, undefined);
+});
+
+test('playback substeps preserve key times, held frames and the actual last frame', () => {
+  const solved = solveMove(normalizeMove({
+    poses: [
+      { transition: 0.43, via: [{ arm: [0, 0, 30] }, { arm: [0, 0, 40] }] },
+      { arm: [0, 0, 60], hold: 0.02, transition: 0.52 },
+    ],
+  }), { fps: 12 });
+  const samples = playbackFrames(solved);
+  assert.equal(samples.length, 4 * (solved.frames.length - 1) + 1);
+  for (const [i, f] of solved.frames.entries()) {
+    assert.equal(samples[4 * i], f);
+    if (!i) continue;
+    const prev = solved.frames[i - 1];
+    assert.deepEqual(samples[4 * i - 2], solved.sampleAt(prev.time + (f.time - prev.time) / 2));
+  }
+  assert.equal(samples.at(-1).time, solved.duration);
+  assert.equal(playbackFrames(solved, { substeps: 1 }), solved.frames);
+  for (const n of [0, 1.1, NaN, Infinity, -2]) {
+    assert.throws(() => playbackFrames(solved, { substeps: n }), /substeps/);
+  }
+  assert.throws(() => playbackFrames(solved, { maxFrames: 1 }), /maxFrames/);
+  assert.throws(() => playbackFrames(solved, { maxFrames: samples.length - 1 }), /exceeds/);
+  assert.equal(playbackFrames(solved, { maxFrames: samples.length }).length, samples.length);
+});
+
+test('the checker can reproduce a brief shoulder limit between clean stored frames', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'posable-substeps-'));
+  t.after(() => rmSync(dir, { force: true, recursive: true }));
+  const move = loadMove('upward-salute-gentle');
+  for (const pose of move.poses) pose.via[1].arm[2] = 89;
+  writeFileSync(join(dir, 'sweep.json'), JSON.stringify(move));
+  const baseline = check(dir, 0, 'sweep.json', '--strict');
+  const data = check(dir, 1, 'sweep.json', '--substeps', '4', '--track', 'palmL', '--footwork');
+  const solved = solveMove(normalizeMove(move));
+  assert.equal(data.fps, baseline.fps);
+  assert.equal(data.substeps, 4);
+  assert.equal(data.checkedFrames, (baseline.checkedFrames - 1) * 4 + 1);
+  const frames = playbackFrames(solved);
+  const issue = data.errors.find(e => e.code === 'joint-limit' && e.bone === 'armL');
+  assert.ok(issue && issue.time > 0.708 && issue.time < 0.709);
+  assert.equal(frames.some(f => f.time === issue.time), true);
+  assert.equal(solved.frames.some(f => f.time === issue.time), false);
+  assert.match(issue.message, /0\.70875s/);
+  assert.ok(data.tracks && data.footwork);
+  assert.deepEqual(data.tracks[0], JSON.parse(JSON.stringify(trackPoint(frames, 'palmL'))));
+  assert.deepEqual(data.footwork, JSON.parse(JSON.stringify(trackFeet(frames))));
+  assert.match(check(dir, 2, 'sweep.json', '--substeps', '0').error, /substeps/);
+  assert.match(check(dir, 2, 'sweep.json', '--substeps', '3.2').error, /substeps/);
+  assert.match(check(dir, 2, 'sweep.json', '--substeps', '1000000').error, /exceeds/);
 });

@@ -141,9 +141,26 @@ With one name, the checker prints world coordinates and drift from the first fra
 
 Four names measure the shortest distance between two moving segments. The example uses the two forearms from elbow to wrist. Their closest points can be partway along both bones. Use `trackGap(solved.frames, ['elbowL', 'handL'], ['elbowR', 'handR']).distance.min` from `posable/author` to find the tightest crossing and its time. This measures the gap between centre lines, including any thickness of the two limbs.
 
-The text uses centimetres. Add `--json` for `tracks` in metres with the time of each extreme in seconds. Use `--time` to see that frame, or `--fps 60` for closer sampling. The default check fails on errors. Add `--strict` to fail on warnings too. Taking measurements adds no automatic limits.
+The text uses centimetres. Add `--json` for `tracks` in metres with the time of each extreme in seconds. Use `--time` to see that frame. The default check fails on errors. Add `--strict` to fail on warnings too. Taking measurements adds no automatic limits.
 
 In an ES module, `import { trackPoint } from 'posable/author'`. Use `trackPoint(solved.frames, 'palmL', ['legL', 'kneeL']).distance.max` for the farthest separation and when it occurs. Pass a slice of the frames to check a single hold. Any point listed by `--pose 0 --json` under `sample.points` works, including fingertips on a detailed hand.
+
+### Check the motion between stored frames
+
+`node cli/check-move.mjs upward-salute-gentle --substeps 4 --track palmL --no-sheet --strict --json` also examines the quarter, half and three-quarter points of each interval. This is useful for a fast turn or a narrow gap. The checker, tracks and foot measurements use the same samples. Each timed diagnostic includes the unrounded time in seconds. Reuse it with `--time` to see what the checker saw.
+
+`--fps 60` asks the solver to bake at a different rate, which can change how a foot plants. `--substeps` keeps the bake and samples the player’s path. The default CLI check uses one step per interval. Finer checks cost time and memory, and a sampled check can still miss a very short overlap. The step sizes in the report refer to the samples you chose.
+
+```js
+import { checkSolvedMove } from 'posable';
+import { playbackFrames, trackPoint } from 'posable/author';
+
+const frames = playbackFrames(solved, { substeps: 4 });
+const report = checkSolvedMove({ ...solved, frames });
+const height = trackPoint(frames, 'palmL').y.max;
+```
+
+`playbackFrames(solved)` defaults to four steps and shares the original stored frames. Treat the results as read-only. The frame budget is 18,001 samples per move unless you supply a different `maxFrames` in code.
 
 ### Check what stays on the floor
 
