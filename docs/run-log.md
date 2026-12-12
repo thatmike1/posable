@@ -789,3 +789,11 @@ Two twists, two hip hinges and a seated lean now keep the palms on opposite uppe
 I watched all seven against main in both looks. The first folded pose looked too high in profile, so I lowered both elbows and watched again. The first chop draft pushed one hand away from the torso. I changed the reach and knee bend, then measured less than 1 mm between the palms over the entire cycle. The new trajectories were clean at 15, 30 and 60 Hz. `npm test` passed 246/246. The other 428 imports stayed unchanged.
 
 Next separate the legs in the seated figure four, the side stretch and the standing pelvic tilt. Check the path over the other leg, the support foot and the direction of the tilt.
+
+## 12 December · A path around the standing leg
+
+The seated figure four sets the foot down before switching legs. The ankle lifts above the other thigh before it crosses. Both palms brace on the seat and the supporting foot stays flat. The standing side stretch shifts weight, steps behind and reaches over on each side. The pelvic tilt now has two separate footprints and a 29° pelvic rotation under steady shoulders, with the palms staying on the hips.
+
+I watched all three against main in both looks. I also compared five angles. With both legs highlighted, the side change was hard to follow, so I moved the colour to the active leg and watched again. The minimum measured distance from the middle of the moving shoe to the other thigh in the seated move went from about 4 cm on my first path to just over 10 cm. All three passed at 15, 30 and 60 Hz. `npm test` passed 249/249. The pelvic tilt remains subtle at thumbnail size.
+
+Next check the four remaining overlapping pairs of hands, including the two dance poses that should have different arm heights. The two one-shot mouse drops use an old prop field that the player ignores. Keep it available for a later pass on handheld objects.

@@ -271,3 +271,43 @@ test('the prayer twist keeps both knees still as the joined palms swing across',
     assert.ok(trackPoint(frames, point).distance.max.metres < 0.001);
   }
 });
+
+test('standing pelvic tilt tips the waist under still shoulders with both hands on the hips', () => {
+  const s = solve('standing-pelvic-tilt');
+  const start = key(s, 0), end = key(s, 1);
+  assert.ok(start.spine[2] > start.hips[2] + 0.025 && end.spine[2] < end.hips[2] - 0.02);
+  assert.ok(trackPoint(s.frames, 'head').distance.max.metres < 0.012);
+  for (const side of ['L', 'R']) {
+    assert.ok(trackPoint(s.frames, 'toe' + side).distance.max.metres < 0.001);
+    assert.ok(trackPoint(s.frames, 'heel' + side).distance.max.metres < 0.001);
+    for (const frame of s.frames) {
+      const { points: p } = measure(frame);
+      const hand = v3Sub(p['palm' + side], p.hips);
+      const local = m3MulVec(m3Transpose(frame.fk.worldRot.hips), hand);
+      assert.ok(v3Dist(local, [side === 'L' ? 0.166 : -0.166, 0.036, 0.012]) < 0.006);
+      assert.ok(p.footL[0] - p.footR[0] > 0.29);
+    }
+  }
+});
+
+test('the side stretch steps behind before the hips push out and the arm reaches across', () => {
+  const s = solve('cross-leg-side-stretch');
+  for (const [i, side, opposite, sign] of [[1, 'L', 'R', 1], [3, 'R', 'L', -1]]) {
+    const start = key(s, i - 1), end = key(s, i);
+    const step = s.poseTimes[i - 1].via.find(p => p.label?.endsWith('leg behind'));
+    const landed = measure(s.sampleAt(step.time)).points;
+    const back = 'foot' + side, front = 'foot' + opposite;
+    assert.ok(sign * (start[back][0] - start[front][0]) > 0.16);
+    assert.ok(sign * (landed[front][0] - landed[back][0]) > 0.09);
+    assert.ok(landed[front][2] - landed[back][2] > 0.22);
+    assert.ok(sign * (end.hips[0] - landed.hips[0]) > 0.07);
+    assert.ok(sign * (end.hips[0] - end['palm' + side][0]) > 0.22);
+    assert.ok(end['palm' + side][1] > end.head[1] + 0.2);
+    for (const f of s.frames) {
+      if (f.time < s.poseTimes[i - 1].time || f.time > s.poseTimes[i].holdEnd) continue;
+      const p = f.fk.worldPos;
+      assert.ok(v3Dist(start[front], p[front]) < 0.008);
+      if (f.time >= step.time) assert.ok(v3Dist(landed[back], p[back]) < 0.008);
+    }
+  }
+});

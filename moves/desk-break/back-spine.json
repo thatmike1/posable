@@ -3647,7 +3647,7 @@
       "name": "Standing pelvic tilt",
       "category": "back-spine",
       "source": "desk-break",
-      "beat": 1,
+      "beat": 1.22,
       "amount": "10 reps",
       "steps": [
         "Keep your knees soft and put your hands on your hips.",
@@ -3656,70 +3656,117 @@
       ],
       "poses": [
         {
-          "arm": [
+          "pos": [
             0,
-            -90,
-            40
-          ],
-          "elbow": [
-            -90,
             0,
-            0
+            -0.027563735581699916
           ],
           "hips": [
             16,
-            -50,
+            0,
             0
+          ],
+          "leg": [
+            -30.19,
+            3.85,
+            5.1
+          ],
+          "knee": [
+            21,
+            0,
+            0
+          ],
+          "foot": [
+            -6.46,
+            1,
+            -3.99
           ],
           "spine": [
             -16,
             0,
             0
           ],
-          "leg": [
-            -16,
-            0,
-            0
-          ],
-          "knee": [
-            15,
-            0,
-            0
-          ]
-        },
-        {
           "arm": [
-            0,
-            -90,
-            40
+            33.1,
+            -43.8,
+            28.7
           ],
           "elbow": [
-            -90,
-            0,
+            -90.7,
+            105,
             0
+          ],
+          "hand": [
+            -32.5,
+            18.5,
+            22.7
+          ],
+          "label": "Tip forward",
+          "hold": 0.22
+        },
+        {
+          "pos": [
+            0,
+            0,
+            0.0224951054343865
           ],
           "hips": [
-            -12,
-            -50,
-            0
-          ],
-          "spine": [
-            12,
+            -13,
             0,
             0
           ],
           "leg": [
-            12,
+            4.16,
+            4.24,
+            5.17
+          ],
+          "knee": [
+            21,
             0,
             0
           ],
-          "knee": [
-            15,
+          "foot": [
+            -11.78,
+            1,
+            -4.45
+          ],
+          "spine": [
+            13,
             0,
             0
-          ]
+          ],
+          "arm": [
+            23.7,
+            -55.8,
+            32
+          ],
+          "elbow": [
+            -86.9,
+            105,
+            0
+          ],
+          "hand": [
+            -48.3,
+            25.1,
+            -0.9
+          ],
+          "label": "Tuck under",
+          "hold": 0.22
         }
-      ]
+      ],
+      "view": "full",
+      "focus": [
+        "hips"
+      ],
+      "contacts": [
+        "footL",
+        "footR"
+      ],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 65,
+        "elevDeg": 7
+      }
     },
     {
       "id": "posture-reset",

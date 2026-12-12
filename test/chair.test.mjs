@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, checkSolvedMove, contactOrigin } from 'posable';
 import { trackPoint } from 'posable/author';
-import { bodyVolumes } from '../dist/esm/body.js';
+import { bodyVolumes, volumeDistance } from '../dist/esm/body.js';
 import { boneLowestY, getWorldContactPoints } from '../dist/esm/figure.js';
 import { v3Add, v3Dist, m3MulVec } from '../dist/esm/math.js';
 import { loadLibrary } from '../cli/library.mjs';
@@ -97,6 +97,39 @@ test('standing cat-cow rolls the pelvis under the spine with the palms just abov
       assert.ok(grip.distance.min.metres > 0.074 && grip.distance.max.metres < 0.08);
       assert.ok(knee.y.min.metres > 0.12 && knee.distance.max.metres < 0.13);
       assert.ok(trackPoint(s.frames, 'foot' + side).distance.max.metres < 0.001);
+    }
+  }
+});
+
+test('the seated figure four lifts clear, rests the ankle above the thigh and sets it down to switch', () => {
+  const s = solveMove(normalizeMove(moves.find(m => m.id === 'chair-figure-four')));
+  const start = at(s, 0).worldPos;
+  for (const side of ['L', 'R']) {
+    assert.ok(trackPoint(s.frames, 'palm' + side).distance.max.metres < 0.001);
+  }
+  for (const [i, side, other] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+    const foot = 'foot' + side, base = 'foot' + other;
+    const end = at(s, i).worldPos;
+    const crossing = s.poseTimes[i - 1].via.at(-1);
+    const rest = s.sampleAt(crossing.time).fk.worldPos;
+    assert.ok(end.neck[2] > rest.neck[2] + 0.14);
+    assert.ok(v3Dist(end[foot], rest[foot]) < 0.005);
+    assert.ok(end[foot][1] - end['knee' + other][1] > 0.10);
+    assert.ok(v3Dist(end[foot], end['knee' + other]) < 0.14);
+    const from = s.poseTimes[i - 1].time, to = s.poseTimes[i + 1]?.time ?? s.duration;
+    const half = s.frames.filter(f => f.time >= from && f.time <= to);
+    assert.ok(trackPoint(half, foot).y.max.metres > 0.62);
+    for (const f of half) {
+      assert.ok(v3Dist(start[base], f.fk.worldPos[base]) < 0.001);
+      assert.ok(Math.abs(boneLowestY(f.fk, 'hips') - 0.45) < 0.001);
+      for (const z of [-0.022, 0.05, 0.13]) {
+        const middle = v3Add(f.fk.worldPos[foot], m3MulVec(f.fk.worldRot[foot], [0, -0.037, z]));
+        for (const v of bodyVolumes(f.fk)) {
+          if (v.id === 'thigh' + other || v.id === 'shin' + other) {
+            assert.ok(volumeDistance(middle, v).dist > 0.035);
+          }
+        }
+      }
     }
   }
 });
