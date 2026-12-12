@@ -12,6 +12,7 @@ import {
 } from './math.js';
 import type { Pose } from './move.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
+import { handGeometry, type Digit } from './hands.js';
 
 function swap<T, K extends keyof T>(source: T, left: K, right: K) {
   const l = source[left], r = source[right];
@@ -25,7 +26,7 @@ function mirrorAngle([x, y, z]: Vec3): Vec3 { return [x, -y || 0, -z || 0]; }
 function opposite(value: string) { return value.replace(/[LR]$/, s => s === 'L' ? 'R' : 'L'); }
 
 // after swapping sides an author can edit a vector or list independently.
-// the only nested pose data, bones and via, are handled separately below.
+// nested bones, individual finger bends and waypoints are handled below.
 function copyFields<T extends object>(value: T): T {
   const entries = Object.entries(value).map(([k, v]) => [k, Array.isArray(v) ? v.slice() : v]);
   return Object.fromEntries(entries) as T;
@@ -44,6 +45,10 @@ export function mirrorPose(pose: Pose): Pose {
   }
   for (const key of ['hips.pos', 'neck.pos'] as const) {
     if (bones[key]) bones[key] = reflect(bones[key]);
+  }
+  for (const key of ['fingers', 'fingersL', 'fingersR'] as const) {
+    const shape = out[key];
+    if (typeof shape === 'object' && !Array.isArray(shape)) out[key] = copyFields(shape);
   }
   swap(out, 'fingersL', 'fingersR');
   if (out.pos) out.pos = reflect(out.pos);
@@ -148,8 +153,19 @@ export function measure(frame: Frame) {
     joints[bone] = [...fk.worldPos[bone]];
     lowestY[bone] = boneLowestY(fk, bone);
   }
+  const tips: Partial<Record<`${Digit['name']}${'L' | 'R'}`, Vec3>> = {};
+  for (const side of ['L', 'R'] as const) {
+    const angles = frame.fingers?.[side];
+    if (!angles) continue;
+    const hand = `hand${side}` as const;
+    for (const { name, joints, radius } of handGeometry(fk, side, angles).digits) {
+      tips[`${name}${side}`] = joints[joints.length - 1];
+      for (const p of joints) lowestY[hand] = Math.min(lowestY[hand], p[1] - radius);
+    }
+  }
   const points = {
     ...joints,
+    ...tips,
     head: pointOn(fk, 'neck', HEAD_OFFSET),
     palmL: pointOn(fk, 'handL', PALM), palmR: pointOn(fk, 'handR', PALM),
     heelL: contactOrigin(fk, 'heelL'), heelR: contactOrigin(fk, 'heelR'),

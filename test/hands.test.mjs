@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
   HAND_SHAPES, boundsForView, checkSolvedMove, createCamera, handGeometry, normalizeMove, solveMove,
 } from 'posable';
-import { byId, loadLibrary } from '../cli/library.mjs';
+import { measure, mirrorPose } from 'posable/author';
+import { byId, loadLibrary, readMove } from '../cli/library.mjs';
 import { v3Dist, v3Lerp } from '../dist/esm/math.js';
 
 const glides = solveMove(normalizeMove(byId(loadLibrary().moves, 'tendon-glides')));
@@ -95,4 +96,68 @@ test('detailed fingertips below the floor are reported even when the ordinary pa
   const check = (extra) => checkSolvedMove(solveMove(normalizeMove({ poses: [{ ...pose, ...extra }] })));
   assert.equal(check({}).ok, true);
   assert.ok(check({ fingers: 'open' }).errors.some((e) => e.code === 'floor-penetration' && e.depthCm > 4));
+});
+
+test('one finger or the thumb can move on either side while the other fingertips stay put', () => {
+  for (const side of ['L', 'R']) {
+    const ids = ['index', 'middle', 'ring', 'little', 'thumb'];
+    for (const moving of ids) {
+      const pose = { ['fingers' + side]: { [moving]: moving === 'thumb' ? 1 : 'fist' } };
+      const s = solveMove(normalizeMove({ beat: 1, poses: [{}, pose] }));
+      const start = measure(s.frames[0]).points, end = measure(s.sampleAt(1)).points;
+      assert.deepEqual(checkSolvedMove(s).warnings, []);
+      assert.ok(v3Dist(start[moving + side], end[moving + side]) > 0.035);
+      for (const frame of s.frames) {
+        const { points } = measure(frame);
+        for (const id of ids) if (id !== moving) assert.ok(v3Dist(points[id + side], start[id + side]) < 1e-8);
+      }
+    }
+  }
+});
+
+test('the roll opens the index independently, closes the thumb last and mirrors without sharing data', () => {
+  const raw = readMove(new URL('../examples/finger-roll.json', import.meta.url));
+  const s = solveMove(normalizeMove(raw));
+  const { errors, warnings } = checkSolvedMove(s);
+  assert.deepEqual([...errors, ...warnings], []);
+  const at = i => measure(s.sampleAt(s.poseTimes[i].time)).points;
+  const point = at(3), loose = at(4), closed = at(5);
+  for (const finger of ['middleL', 'ringL', 'littleL']) {
+    assert.ok(point.indexL[1] > point[finger][1] + 0.1);
+    assert.ok(v3Dist(point[finger], closed[finger]) < 0.001);
+  }
+  assert.ok(v3Dist(point.thumbL, loose.thumbL) < 0.001);
+  assert.ok(v3Dist(loose.thumbL, closed.thumbL) > 0.035);
+  const a = { fingers: { all: [20, 40, 50] }, via: [{ fingersL: { index: [40, 50, 60] } }] };
+  const b = mirrorPose(a);
+  b.fingers.all[0]++;
+  b.via[0].fingersR.index[1]++;
+  assert.equal(a.fingers.all[0], 20);
+  assert.equal(a.via[0].fingersL.index[1], 50);
+});
+
+test('finger overrides are checked individually, including between poses', () => {
+  for (const [invalid, word] of [
+    [{}, 'finger'], [{ pinky: 'open' }, 'pinky'], [{ all: [200, 0, 0] }, 'all'],
+    [{ middle: 'fistt' }, 'middle'], [{ ring: [0, -1, 0] }, 'ring'], [{ thumb: -1 }, 'thumb'],
+    [{ thumb: NaN }, 'thumb'], [{ thumb: 'open' }, 'thumb'], [{ index: { all: 'open' } }, 'index'],
+  ]) {
+    const m = normalizeMove({ poses: [{ via: [{ fingersR: invalid }] }, {}] });
+    assert.match(m.schemaErrors[0], new RegExp('pose\\[0\\].via\\[0\\].*fingersR.*' + word));
+  }
+  const motion = { beat: 1 / 30, poses: [{}, { fingersR: { little: 'hook' } }] };
+  const report = checkSolvedMove(solveMove(normalizeMove(motion)));
+  assert.ok(report.warnings.some(w => w.bone === 'handR' && w.code === 'sudden-jump'));
+});
+
+test('a whole hand and the same shape given as the default bend have identical geometry through transitions', () => {
+  const play = useObject => solveMove(normalizeMove({
+    beat: 0.75,
+    poses: ['open', 'hook', 'fist', 'tabletop', 'straight-fist'].map(all => ({ fingersL: useObject ? { all } : all })),
+  }));
+  const common = play(false), individual = play(true);
+  for (let i = 0; i < common.frames.length; i++) {
+    const digits = f => handGeometry(f.fk, 'L', f.fingers.L).digits;
+    assert.deepEqual(digits(common.frames[i]), digits(individual.frames[i]));
+  }
 });

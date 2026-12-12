@@ -2,7 +2,7 @@ import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldCon
 import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
-import { handGeometry } from './hands.js';
+import { curlChange, handGeometry } from './hands.js';
 import { supportContact, supportSurface } from './support.js';
 import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
@@ -55,12 +55,6 @@ function violations(x, y, z, limits) {
         }
     }
     return best.issues;
-}
-function curlChange(a, b, side) {
-    const x = a?.[side], y = b?.[side];
-    if (!x || !y)
-        return 0;
-    return Math.max(Math.abs(x[0] - y[0]), Math.abs(x[1] - y[1]), Math.abs(x[2] - y[2]));
 }
 function motionLocked({ move, frames }) {
     const first = move.poses[0];

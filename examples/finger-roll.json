@@ -1,0 +1,110 @@
+{
+  "id": "finger-roll",
+  "name": "Finger roll",
+  "beat": 0.36,
+  "view": "hands",
+  "camera": {
+    "azimDeg": 24,
+    "elevDeg": 12
+  },
+  "contacts": ["footL", "footR"],
+  "focus": ["handL"],
+  "poses": [
+    {
+      "label": "Open",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": "open",
+      "hold": 0.4
+    },
+    {
+      "label": "Little finger",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "little": "fist"
+      }
+    },
+    {
+      "label": "Ring finger",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "little": "fist",
+        "ring": "fist"
+      }
+    },
+    {
+      "label": "Middle finger",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "all": "fist",
+        "index": "open",
+        "thumb": 0
+      }
+    },
+    {
+      "label": "Index finger",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "all": "fist",
+        "thumb": 0
+      }
+    },
+    {
+      "label": "Thumb",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": "fist",
+      "hold": 0.45
+    },
+    {
+      "label": "Open the thumb",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "all": "fist",
+        "thumb": 0
+      }
+    },
+    {
+      "label": "Free the index finger",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "all": "fist",
+        "thumb": 0,
+        "index": "open"
+      }
+    },
+    {
+      "label": "Middle finger straight",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "little": "fist",
+        "ring": "fist"
+      }
+    },
+    {
+      "label": "Ring finger straight",
+      "armL": [-48, 0, 0],
+      "elbowL": [-132, 0, 0],
+      "leg": [0, 0, 6],
+      "fingersL": {
+        "little": "fist"
+      }
+    }
+  ]
+}

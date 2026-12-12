@@ -236,8 +236,8 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
   for (const key of ['fingers', 'fingersL', 'fingersR'] as const) {
     if (raw[key] === undefined) continue;
     const angles = fingerAngles(raw[key]);
-    if (!angles) {
-      errors.push(`${key}: expected a hand shape or three bends in [0..100, 0..115, 0..90] degrees`);
+    if (typeof angles === 'string') {
+      errors.push(`${key}: ${angles}`);
       continue;
     }
     fingers ??= {};

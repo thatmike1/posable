@@ -7,17 +7,30 @@ export declare const HAND_SHAPES: {
     'straight-fist': [number, number, number];
     fist: [number, number, number];
 };
-export type FingerShape = keyof typeof HAND_SHAPES | Vec3;
-export type Fingers = Partial<Record<Side, Vec3>>;
+declare const names: readonly ['index', 'middle', 'ring', 'little'];
+export type Finger = typeof names[number];
+export type FingerBend = keyof typeof HAND_SHAPES | Vec3;
+export type FingerShape = FingerBend | (Partial<Record<'all' | Finger, FingerBend>> & {
+    thumb?: number;
+});
+type Thumb = [opposition: number, curl: number];
+type Individual = Record<Finger, Vec3> & {
+    all: Vec3;
+    thumb?: Thumb;
+};
+export type HandAngles = Vec3 | Individual;
+export type Fingers = Partial<Record<Side, HandAngles>>;
 export type Digit = {
-    name: string;
+    name: Finger | 'thumb';
     radius: number;
     joints: Vec3[];
 };
-export declare function fingerAngles(value: unknown): Vec3 | null;
-export declare function interpolateFingers(a: Fingers | undefined, b: Fingers | undefined, u: number): Partial<Record<"L" | "R", Vec3>> | undefined;
-export declare function handGeometry(fk: FK, side: Side, angles?: Vec3): {
+export declare function fingerAngles(value: unknown): HandAngles | string;
+export declare function interpolateFingers(a: Fingers | undefined, b: Fingers | undefined, u: number): Partial<Record<"L" | "R", HandAngles>> | undefined;
+export declare function curlChange(a: Fingers | undefined, b: Fingers | undefined, side: Side): number;
+export declare function handGeometry(fk: FK, side: Side, pose?: HandAngles): {
     wrist: Vec3;
     rotation: import("./math.js").Mat3;
     digits: Digit[];
 };
+export {};

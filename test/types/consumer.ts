@@ -58,3 +58,14 @@ const smallCircle: Move = { poses: [{
 }] };
 // @ts-expect-error a waypoint has no outgoing transition of its own
 smallCircle.poses[0].via = [{ transition: 0.4 }];
+
+const gesture: Move = { poses: [
+  { fingers: { all: 'fist', index: 'open', thumb: 0.5 } },
+  { fingersL: { ring: [20, 40, 10] } },
+] };
+const hand = solveMove(normalizeMove(gesture)).frames[0];
+Posable.handGeometry(hand.fk, 'L', hand.fingers?.L);
+// @ts-expect-error each finger has three bends
+gesture.poses[0].fingersR = { little: [50, 20] };
+// @ts-expect-error the thumb follows a single opposition path
+gesture.poses[0].fingersL = { thumb: 'hook' };

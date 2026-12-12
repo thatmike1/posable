@@ -3,6 +3,7 @@ import { HEAD_OFFSET } from './body.js';
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
 import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
+import { handGeometry } from './hands.js';
 function swap(source, left, right) {
     const l = source[left], r = source[right];
     if (l === undefined)
@@ -36,6 +37,11 @@ export function mirrorPose(pose) {
     for (const key of ['hips.pos', 'neck.pos']) {
         if (bones[key])
             bones[key] = reflect(bones[key]);
+    }
+    for (const key of ['fingers', 'fingersL', 'fingersR']) {
+        const shape = out[key];
+        if (typeof shape === 'object' && !Array.isArray(shape))
+            out[key] = copyFields(shape);
     }
     swap(out, 'fingersL', 'fingersR');
     if (out.pos)
@@ -133,8 +139,21 @@ export function measure(frame) {
         joints[bone] = [...fk.worldPos[bone]];
         lowestY[bone] = boneLowestY(fk, bone);
     }
+    const tips = {};
+    for (const side of ['L', 'R']) {
+        const angles = frame.fingers?.[side];
+        if (!angles)
+            continue;
+        const hand = `hand${side}`;
+        for (const { name, joints, radius } of handGeometry(fk, side, angles).digits) {
+            tips[`${name}${side}`] = joints[joints.length - 1];
+            for (const p of joints)
+                lowestY[hand] = Math.min(lowestY[hand], p[1] - radius);
+        }
+    }
     const points = {
         ...joints,
+        ...tips,
         head: pointOn(fk, 'neck', HEAD_OFFSET),
         palmL: pointOn(fk, 'handL', PALM), palmR: pointOn(fk, 'handR', PALM),
         heelL: contactOrigin(fk, 'heelL'), heelR: contactOrigin(fk, 'heelR'),

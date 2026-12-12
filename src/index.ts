@@ -14,7 +14,7 @@ export {
 } from './figure.js';
 
 export { SUPPORTS, supportContact, supportSurface, type Support, type Surface } from './support.js';
-export { HAND_SHAPES, handGeometry, type Digit, type Fingers, type FingerShape } from './hands.js';
+export { HAND_SHAPES, handGeometry, type Digit, type Finger, type FingerBend, type Fingers, type FingerShape, type HandAngles } from './hands.js';
 export { CONTACTS, contactBone, contactOrigin } from './contacts.js';
 export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
 export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';

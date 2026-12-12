@@ -115,7 +115,7 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     focus: Focus[] | null;
     rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
     posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;
-    fingers: Partial<Record<"L" | "R", Vec3>> | undefined;
+    fingers: Partial<Record<"L" | "R", import("./hands.js").HandAngles>> | undefined;
     errors: string[];
 };
 export declare function normalizeMove(raw: unknown): NormalizedMove;

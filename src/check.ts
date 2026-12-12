@@ -20,7 +20,7 @@ import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3
 
 import type { Bone, FK } from './figure.js';
 import { offsetLimit } from './move.js';
-import { handGeometry, type Fingers } from './hands.js';
+import { curlChange, handGeometry } from './hands.js';
 import { supportContact, supportSurface } from './support.js';
 import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand, type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
@@ -104,12 +104,6 @@ function violations(x: number, y: number, z: number, limits: Limits) {
     }
   }
   return best.issues;
-}
-
-function curlChange(a: Fingers | undefined, b: Fingers | undefined, side: 'L' | 'R') {
-  const x = a?.[side], y = b?.[side];
-  if (!x || !y) return 0;
-  return Math.max(Math.abs(x[0] - y[0]), Math.abs(x[1] - y[1]), Math.abs(x[2] - y[2]));
 }
 
 // a planted foot can erase the entire motion of an otherwise valid toe raise.

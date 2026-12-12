@@ -553,3 +553,11 @@ I measured eight height peaks from one fingertip to the other. The wrist rises, 
 All four check cleanly at 15, 30 and 60 Hz. `npm test` passed 187/187. At 30 Hz 438 of 451 are clean with two errors and 18 warnings on the remaining 13.
 
 Next the disco point calls for a single finger. The five hand shapes couple all four fingers. Add an optional way to override individual fingers and turn the thumb, useful for hand exercises too. The risks are changing existing glides, moving a finger that should stay still or missing a one-finger jump in the checker. Compare the old geometry and rendered pixels first, then test the new motion from both sides.
+
+## 12 December · One finger at a time
+
+A hand shape can now set individual fingers on top of a shared bend. The thumb has a separate control. `measure` reports each detailed fingertip in world coordinates and the checker catches abrupt changes of a single digit. The new finger roll example closes one finger at a time, closes the thumb last and then opens in reverse. I watched it in both looks and checked the pointing pose with the CLI.
+
+All 451 earlier motions and reports matched. In Chromium every pixel matched the prior build on all 385 frames of the tendon glides in each look. `npm test` passed 191/191 and `npm run test:browser` passed 19/19. The script is 94,192 bytes, 37,943 gzip.
+
+The close-up exposed an earlier mistake. When an upright palm faces the viewer the thumb belongs towards the centre of the body. The earlier geometry put both on the outside. Correct the handedness next. There is a risk of opposite thumbs meeting or overlapping once they face inwards. Check the entire glide, the full figure and the small ordinary hands.
