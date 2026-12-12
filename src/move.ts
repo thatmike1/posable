@@ -33,10 +33,19 @@ type PoseOptions = {
 export type Waypoint = PoseOptions & (BoneInput | { bones: BoneInput });
 export type Pose = Waypoint & { hold?: number; transition?: number; via?: Waypoint[] };
 
+export interface Attribution {
+  source: string;
+  upstream: string;
+  license: string;
+  copyright: string;
+  notice: string;
+}
+
 type MoveOptions = {
   id?: string;
   name?: string;
   source?: string;
+  attribution?: Attribution;
   category?: string;
   beat?: number;
   bpm?: number;

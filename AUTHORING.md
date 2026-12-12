@@ -24,6 +24,8 @@ Use this guide when turning a written exercise description into a verified `move
 
 5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs moves/custom/<id>.json --look both --out .check/<id>.mp4`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png` and try a second `--view`. A checker pass alone misses a planted foot that never rises during a heel raise.
 
+For a closer look, drop one JSON file on [the move library](pages/demo.html) or use **Open JSON**. The page reads the file locally. Choose **Poses and timing** to jump to a pose or a point along the path. A checker message with a time pauses the player there. Drag the figure or use **Turn the figure** to see a hidden hand. Opening invalid data keeps the last working preview. **Move data** saves a copy, including the Desk Break notice for an imported exercise.
+
 ## Move schema
 
 ```json

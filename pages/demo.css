@@ -1,0 +1,115 @@
+nav { margin-inline-start: auto; display: flex; gap: clamp(14px, 2vw, 32px); align-items: center }
+main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(306px, 25vw, 382px); align-items: start; gap: clamp(30px, 4vw, 68px); margin-block: 34px }
+.exercise { grid-column: 1; grid-row: 1; min-width: 0 }
+aside { grid-column: 2; grid-row: 1; min-width: 0 }
+h1 { font-size: clamp(26px, 2.45vw, 36px); overflow-wrap: anywhere }
+h2 { font-size: 22px }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; min-height: 77px; overflow-wrap: anywhere }
+.heading > div { min-width: 0 }
+#move-sub { font-size: 1rem; color: var(--muted); line-height: 1.25; margin-top: 6px }
+#open, #browse, #clear { flex: none; background-color: var(--soft); color: var(--accent) }
+#open:hover, #browse:hover, #clear:hover { background-color: var(--active) }
+#browse { display: none }
+#download { display: inline-flex; min-height: 44px; align-items: center }
+#watch { color: var(--accent-dark); font-weight: 650; margin-bottom: 12px }
+#watch, #findings { overflow-wrap: anywhere }
+#findings[hidden] { display: none }
+#findings { color: var(--accent-dark); margin-bottom: 12px; background: var(--active) }
+#findings:hover { background: #f5d2e0 }
+#problem { color: #962044; margin-bottom: 1em; overflow-wrap: anywhere; white-space: pre-line }
+#player-mount .fp-root { font: 565 15px/1.35 Figtree, Ubuntu, system-ui, sans-serif }
+#player-mount .fp-stage { aspect-ratio: auto; height: clamp(302px, min(52svh, 42vw), 590px); border-radius: 22px }
+#player-mount .fp-time { font: inherit; font-variant-numeric: tabular-nums }
+#player-mount .fp-scrubber { accent-color: var(--accent) }
+#player-mount .fp-pose-tag { font-size: 0.95rem }
+#player-mount .fp-controls { gap: 8px; padding-top: 11px }
+#player-mount .fp-btn:first-child { width: 82px; background-color: var(--accent); color: #fff }
+#player-mount .fp-btn:first-child:hover { background-color: var(--accent-dark) }
+#player-mount .fp-btn:focus-visible { outline-offset: -4px }
+#player-mount .fp-btn:enabled:hover:not(:first-child) { background-color: var(--soft); color: var(--accent) }
+#player-mount .fp-canvas { cursor: grab; touch-action: pan-y }
+#player-mount .fp-canvas:active { cursor: grabbing }
+.settings, .angle { display: flex; align-items: center; gap: 12px; color: var(--muted) }
+.settings { align-items: end; flex-wrap: wrap; margin-top: 16px }
+.settings label, .settings .figure { min-width: 0; font-size: 0.92rem; font-weight: 535 }
+.settings label { flex: 1 1 112px }
+.settings label:first-of-type { flex: 2 1 248px }
+.settings .choice { color: var(--ink); margin-top: 3px; font-size: 1rem }
+.settings select, #library select, #search-input { display: block; width: 100%; color: var(--ink); background: var(--soft); font-size: 1rem; font-weight: 565; min-height: 50px; border-inline-end: 10px solid transparent; margin-top: 3px; text-overflow: ellipsis }
+.settings select:hover, #library select:hover, #search-input:hover { background-color: #f0e2e8 }
+.angle { margin-block: 12px 22px; font-size: 0.98rem }
+.angle label { color: var(--prose); font-weight: 565 }
+#turn { flex: 1; width: 60px; min-width: 0; height: 44px; accent-color: var(--accent) }
+#turn:hover { opacity: 0.82 }
+#degrees { width: 44px; font-variant-numeric: tabular-nums; text-align: right }
+#reset { color: var(--accent) }
+.notes { padding: 20px 0; border-top: 1px solid var(--line) }
+#steps-list { padding-inline-start: 1.3em; margin: 12px 0 0; font-size: 1.07rem; color: var(--prose); overflow-wrap: anywhere }
+#steps-list li { padding-left: 5px; margin-bottom: 6px }
+#steps-list li::marker { color: var(--accent); font-weight: 635 }
+#steps-list .hint { margin-top: 1em; list-style-type: none; padding-left: 0; margin-left: -1.3em }
+#steps-list .hint strong { color: var(--accent-dark); padding-right: 0.3em }
+details { border-top: 1px solid var(--line); padding-block: 3px }
+summary { min-height: 44px; line-height: 44px; font-weight: 640; cursor: pointer; transition: color var(--ease), outline-color var(--ease) }
+summary:hover { color: var(--accent) }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#moments { margin-block: 10px 16px }
+#moments button { display: grid; width: 100%; gap: 8px; grid-template-columns: 2.2em minmax(0, 1fr) max-content; text-align: left; padding-inline: 8px; overflow-wrap: anywhere }
+#moments span { font-size: .94rem; font-weight: 530; color: var(--muted); font-variant-numeric: tabular-nums }
+#diagnostics > * { display: block; text-align: left; font-weight: 535; margin-block: 5px; overflow-wrap: anywhere }
+#diagnostics button { color: var(--accent); padding-inline: 8px }
+#metrics-line { margin-bottom: 1em }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 1em; font-size: 14px }
+#library h2 { margin-block: 0 20px }
+#search-input { padding: 8px 14px; cursor: text; border: 0; background-color: var(--soft) }
+#search-input::placeholder { opacity: 1; color: var(--muted) }
+#library select { margin-block: 10px 6px }
+.pager { display: flex; align-items: center }
+.pager button { font-size: 1.24rem; color: var(--accent) }
+.pager button:disabled { opacity: .4; color: var(--prose); background: transparent; transform: none; cursor: default }
+#lib-count { font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--muted); margin-right: auto }
+.move-item { display: flex; width: 100%; gap: 12px; justify-content: space-between; text-align: left; font-weight: 545; min-height: 54px; padding: 10px 12px; line-height: 1.25; overflow-wrap: anywhere }
+.move-item[aria-current="true"] { color: var(--accent-dark); background: var(--active); font-weight: 690 }
+.move-item[aria-current="true"]:hover { background-color: #f5d2e0 }
+.move-tag { font-size: 0.86rem; flex: none; color: var(--muted); font-weight: 445 }
+#empty p { margin-block: 12px }
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(0, 1fr) 274px; gap: 22px }
+  .settings { display: grid; grid-template-columns: 1fr 1fr }
+  .settings .choice button { flex: 1 }
+}
+@media (max-width: 800px) {
+  main { display: flex; flex-direction: column; gap: 14px; margin-top: 18px }
+  .exercise, aside, #browse { width: 100% }
+  #browse { display: flex; justify-content: space-between }
+  #browse::after { content: '↓' }
+  #browse[aria-expanded=true]::after { content: '↑' }
+  #library h2, #browse[aria-expanded=false] + #library { display: none }
+  #search-input { margin-top: 10px }
+  #player-mount .fp-stage { height: auto; aspect-ratio: 4/3 }
+  .heading { margin-bottom: 12px }
+  .heading #open { font-size: 0.92rem; padding-inline: 10px }
+  .move-item { min-height: 48px }
+  .section-name { display: none }
+}
+@media (max-width: 510px) {
+  .masthead { flex-wrap: wrap; gap: 5px; padding-top: 8px }
+  .masthead nav { margin-left: 0; width: 100%; justify-content: space-between }
+  .masthead nav a { min-height: 44px }
+  .heading { align-items: start }
+  .angle { gap: 5px }
+  #reset { padding-inline: 8px }
+  #player-mount .fp-root { font-size: 13px }
+  #player-mount .fp-controls { gap: 4px }
+  #player-mount .fp-btn:first-child { width: 65px }
+  .settings { gap: 10px 8px }
+  .settings .choice button { min-width: 0; padding-inline: 6px; font-size: 0.94rem }
+  .settings select { font-size: 1rem }
+  #moments button { grid-template-columns: 2em minmax(0, 1fr); row-gap: 0 }
+  #moments span:last-child { grid-column: 2 }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal { from { opacity: .4; transform: translateY(-2px) } }
+  #browse[aria-expanded=true] + #library, details[open] > :not(summary) { animation: reveal var(--ease) }
+}

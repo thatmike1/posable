@@ -42,11 +42,13 @@ const data = loadLibrary();
 const notices = readFileSync(join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8');
 const notice = notices.match(/\x60{3}text\n([\s\S]*?)\x60{3}/)?.[1];
 if (!notice) throw new Error('Missing Desk Break permission notice');
+// a move saved on its own can take the same notice with it.
+data.attribution.notice = notice.trimEnd();
 emit('demo-moves.js', `/* generated demo catalog. Desk Break data from ${data.attribution.upstream}\n\n${notice}*/\nwindow.POSABLE_MOVES = ${JSON.stringify(data)};\n`);
-emit('demo-moves.d.ts', `import type { Move } from './esm/index.js';
+emit('demo-moves.d.ts', `import type { Attribution, Move } from './esm/index.js';
 declare global {
   var POSABLE_MOVES: {
-    attribution: { source: string; upstream: string; license: string; copyright: string };
+    attribution: Attribution;
     categories: { id: string; name: string }[];
     moves: (Move & { id: string; name: string; category: string })[];
   };

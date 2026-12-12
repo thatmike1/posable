@@ -15,6 +15,8 @@ registerLook({ id: 'custom', render(ctx, state) { roundLook.render(ctx, { ...sta
 const element = document.createElement('posable-player');
 element.move = move;
 element.player?.setMove(window.POSABLE_MOVES.moves[0]);
+const saved: Move = { ...move, attribution: window.POSABLE_MOVES.attribution };
+saved.attribution?.notice.includes('Copyright');
 const player = Posable.mountPlayer(document.body, { move, view: 'auto', palette });
 player.setTime(sample.time);
 const check = checkSolvedMove(solved);

@@ -35,10 +35,18 @@ export type Pose = Waypoint & {
     transition?: number;
     via?: Waypoint[];
 };
+export interface Attribution {
+    source: string;
+    upstream: string;
+    license: string;
+    copyright: string;
+    notice: string;
+}
 type MoveOptions = {
     id?: string;
     name?: string;
     source?: string;
+    attribution?: Attribution;
     category?: string;
     beat?: number;
     bpm?: number;
