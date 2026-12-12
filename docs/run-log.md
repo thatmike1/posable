@@ -773,3 +773,11 @@ The seated and standing shoulder-blade squeezes now hold for the cued three seco
 I watched all six against main in both looks. The first clasp draft started with the hands already together. I added the approach and tested for a gap under 5 mm from joining to release. `npm test` passed 240/240, and the other 429 imported moves are unchanged.
 
 Next check the opposite shoulder and elbow stretches. An arm crossing the chest can intersect the other arm even while both clear the torso. Test both sides and inspect the whole approach.
+
+## 12 December · Reaching the other shoulder
+
+The standing self-hug originally stopped about 45 cm from the opposite shoulder and the seated one 17 cm short. Both hands now get within 8 cm of the opposite shoulder joint before the spine rounds. The forearms cross at different heights. The other two cross-body stretches show the supporting palm pressing the upper arm just above the elbow on both sides.
+
+I watched the four changes against main in both looks, including the approach, adjusted the camera and checked again. The new tests measure the grip, elbow heights and angle of the straight arm. `npm test` passed 242/242. The other 431 imported moves were unchanged.
+
+A trial check for limbs passing through each other also found a cluster of crossed-arm hinges, twists and swings, plus three leg exercises. Next check those paths, then turn the measurement into a warning. A tight, deliberate grip can look like a collision to a coarse test, so keep the threshold well inside the surfaces and verify it against the full library.

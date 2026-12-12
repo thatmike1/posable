@@ -74,3 +74,37 @@ test('the hands meet behind the back before the chest opens and clear the seat',
     }
   }
 });
+
+test('the self-hug grips the opposite shoulders before rounding and tucking the chin', () => {
+  for (const id of ['self-hug', 'chair-upper-back-stretch']) {
+    const s = solve(id);
+    stableBase(s);
+    assert.equal(s.armCorrection, undefined);
+    const start = key(s, 0), end = key(s, 1);
+    assert.ok(end.head[1] < start.head[1] - 0.05 && end.head[2] > start.head[2] + 0.18);
+    const hugged = s.frames.filter(f => f.time >= s.poseTimes[0].via[0].time && f.time <= s.poseTimes[1].via[0].time);
+    assert.ok(hugged.length > 100);
+    for (const f of hugged) {
+      const { points: p } = measure(f);
+      assert.ok(v3Dist(p.palmL, p.armR) < 0.082 && v3Dist(p.palmR, p.armL) < 0.082);
+      assert.ok(p.elbowR[1] - p.elbowL[1] > 0.17);
+    }
+  }
+});
+
+test('each cross-body stretch supports a straight arm just above the elbow', () => {
+  for (const id of ['cross-body-stretch', 'chair-cross-body-stretch']) {
+    const s = solve(id);
+    stableBase(s);
+    assert.equal(s.armCorrection, undefined);
+    for (const [i, side, other] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+      const [arm, elbow, hand, palm] = ['arm' + side, 'elbow' + side, 'hand' + side, 'palm' + other];
+      const p = key(s, i);
+      assert.ok(v3Dist(p[arm], p[hand]) > 0.539);
+      assert.ok(p[arm][0] * p[hand][0] < 0 && Math.abs(p[hand][1] - p[arm][1]) < 0.02);
+      assert.ok(v3Dist(p[elbow], p[palm]) < 0.085 && v3Dist(p[arm], p[palm]) < 0.25);
+      const grip = trackPoint([s.sampleAt(s.poseTimes[i].time)], palm, [arm, elbow]);
+      assert.ok(grip.distance.min.metres > 0.05 && grip.distance.max.metres < 0.06);
+    }
+  }
+});

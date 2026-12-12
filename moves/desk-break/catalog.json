@@ -3310,7 +3310,7 @@
       "id": "cross-body-stretch",
       "name": "Cross-body shoulder stretch",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "neck-shoulders-arms.json"
@@ -3409,7 +3409,7 @@
       "id": "self-hug",
       "name": "Self hug upper-back stretch",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
