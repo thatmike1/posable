@@ -52,3 +52,47 @@ test('the mat stays put during a bridge and a lifted heel casts less shadow than
     }
   });
 });
+
+test('a sideways or diagonal trunk orients the mat even when the arms span a wider axis', async () => {
+  const { moves } = loadLibrary();
+  const raw = ['open-book', 'floor-straddle-side-reach'].map(id => byId(moves, id));
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(([book, straddle]) => {
+      const canvas = document.createElement('canvas'), cases = [];
+      const diagonal = { view: 'floor', poses: [{ hips: [90, 0, 45], arm: [0, 0, 12] }] };
+      for (const [move, dx, dz] of [[book, 1, 0], [straddle, 1, 0], [diagonal, -Math.SQRT1_2, Math.SQRT1_2]]) {
+        const s = Posable.solveMove(Posable.normalizeMove(move));
+        for (const style of ['round', 'blocky']) {
+          const look = {
+            id: 'measure-mat',
+            render(ctx, state) {
+              const [x, , z] = state.worldBounds.center;
+              const inside = (a, b) => {
+                const p = state.camera.project([x + a * 0.82, 0, z + b * 0.82]);
+                return ctx.isPointInPath(p.x, p.y);
+              };
+              const fill = ctx.fill;
+              ctx.fill = function (...args) {
+                if (ctx.fillStyle === '#ff0000') cases.push([inside(dx, dz), inside(-dz, dx)]);
+                fill.apply(ctx, args);
+              };
+              try {
+                Posable.getLook(style).render(ctx, state);
+              } finally {
+                ctx.fill = fill;
+              }
+            },
+          };
+          for (const { time } of s.poseTimes) {
+            Posable.renderFrameToCanvas(canvas, s, {
+              width: 380, height: 300, dpr: 1, view: 'overhead', palette: { mat: '#ff0000' }, time, look,
+            });
+          }
+        }
+      }
+      return cases;
+    }, raw);
+    assert.equal(samples.length, 2 * (raw[0].poses.length + raw[1].poses.length + 1));
+    for (const axes of samples) assert.deepEqual(axes, [true, false]);
+  });
+});

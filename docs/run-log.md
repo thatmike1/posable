@@ -305,3 +305,9 @@ I watched all six side-lying moves against main in both looks. The old clamshell
 The new angles show which leg moves and the grip behind the body. All six held the lower hand and pelvis within 2 mm of the floor. All six passed at 15, 30 and 60 Hz. The importer changed exactly six records. Node passed 131/131 and the full 30 Hz audit gave 51 errors on 20 moves and 45 warnings on 31.
 
 In open book the mat sometimes runs across the body because the spread arms set the longest dimension. Before moving on to all fours I will check how the mat is placed in other floor moves. A risk is rotating it under a seated straddle or moving it as a pose changes. Check static placement in both looks.
+
+## 12 December · Keep the mat under a turned body
+
+The mat follows the average direction of a horizontal pelvis over the numbered poses. Seated straddles still use the extent of the movement. I compared eight poses side by side and checked the painted path in both looks for the open book, seated straddle and a 45° diagonal. The long edge now runs from the feet toward the head in open book, and the mat stays still during the reach. Node passed 131/131 and Chromium 15/15. The script is 89,253 bytes raw and 35,929 gzip.
+
+The hands-and-knees moves are next. The existing page version of bird dog has the right sequence, while the separate Desk Break version has hovering hand warnings. Mixing the two would change the page's timing. Keep the two records distinct, verify the number and order of each one's poses and check support points throughout the reaches.

@@ -1,16 +1,37 @@
 import type { Camera } from '../camera.js';
 import { SEAT_HEIGHT, SIDES, type Bone, type Bounds } from '../figure.js';
-import { m3MulVec, v3Add, v3Lerp, type Vec3 } from '../math.js';
+import { m3FromEulerYZX, m3MulVec, v3Add, v3Lerp, type Vec3 } from '../math.js';
+import type { NormalizedMove } from '../move.js';
 import { PALM, supportSurface } from '../support.js';
 import { drawHandView } from './hands.js';
 import { buildBoxMesh, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly, type Palette } from './primitives.js';
 import type { Context, Drawable, RenderState } from './types.js';
 
+// a spread arm can make the pose wider than it is long. for lying poses
+// align the mat to the body, even when it lies diagonally to the grid.
+const orientations = new WeakMap<NormalizedMove, [number, number]>();
+function matAxis(move: NormalizedMove, bounds: Bounds): [number, number] {
+  const cached = orientations.get(move);
+  if (cached) return cached;
+  let x = 0, z = 0;
+  for (const pose of move.poses) {
+    if (!pose.rotDeg.hips) continue;
+    const r = m3FromEulerYZX(...pose.rotDeg.hips);
+    x += r[1];
+    z += r[7];
+  }
+  const length = Math.hypot(x, z);
+  const wide = bounds.max[0] - bounds.min[0] > Math.max(1.3, (bounds.max[2] - bounds.min[2]) * 1.25);
+  const axis: [number, number] = length > 0.8 * move.poses.length
+    ? [x / length, z / length] : wide ? [1, 0] : [0, 1];
+  orientations.set(move, axis);
+  return axis;
+}
+
 // one fixed reference plane per motion. a sliding foot or a travelling pelvis
 // should move over the mat, never drag the mat or shift the grid by a cell.
-function floor(ctx: Context, camera: Camera, P: Palette, bounds: Bounds, mat: boolean) {
+function floor(ctx: Context, camera: Camera, P: Palette, bounds: Bounds, mat: NormalizedMove | null) {
   const [x, , z] = bounds.center;
-  const alongX = bounds.max[0] - bounds.min[0] > Math.max(1.3, (bounds.max[2] - bounds.min[2]) * 1.25);
   const point = (dx: number, dz: number) => camera.project([x + dx, 0, z + dz]);
   const span = 1.28;
   ctx.save();
@@ -35,8 +56,9 @@ function floor(ctx: Context, camera: Camera, P: Palette, bounds: Bounds, mat: bo
   }
 
   if (mat) {
-    const w = alongX ? 1.05 : 0.49, h = alongX ? 0.49 : 1.05;
-    const corners = [point(-w, -h), point(w, -h), point(w, h), point(-w, h)];
+    const [dx, dz] = matAxis(mat, bounds);
+    const at = (u: number, v: number) => point(u * dz + v * dx, v * dz - u * dx);
+    const corners = [at(-0.49, -1.05), at(0.49, -1.05), at(0.49, 1.05), at(-0.49, 1.05)];
     if (corners.every(p => p.depth > 0.15)) {
       ctx.globalAlpha = 1;
       traceRoundedPoly(ctx, corners, point(0, 0).scale * 0.082);
@@ -176,7 +198,7 @@ export function drawStudio(ctx: Context, state: RenderState, P: Palette, round: 
 
   if (camera.pos[1] > 0) {
     const mat = !seated && (move.view === 'floor' || (worldBounds?.max[1] ?? Infinity) < 1.35);
-    if (worldBounds) floor(ctx, camera, P, worldBounds, mat);
+    if (worldBounds) floor(ctx, camera, P, worldBounds, mat ? move : null);
     return buildSupport(state, P, shadows(ctx, state, P));
   }
   return buildSupport(state, P);

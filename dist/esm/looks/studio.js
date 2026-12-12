@@ -1,11 +1,30 @@
 import { SEAT_HEIGHT, SIDES } from '../figure.js';
-import { m3MulVec, v3Add, v3Lerp } from '../math.js';
+import { m3FromEulerYZX, m3MulVec, v3Add, v3Lerp } from '../math.js';
 import { PALM, supportSurface } from '../support.js';
 import { drawHandView } from './hands.js';
 import { buildBoxMesh, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly } from './primitives.js';
+const orientations = new WeakMap();
+function matAxis(move, bounds) {
+    const cached = orientations.get(move);
+    if (cached)
+        return cached;
+    let x = 0, z = 0;
+    for (const pose of move.poses) {
+        if (!pose.rotDeg.hips)
+            continue;
+        const r = m3FromEulerYZX(...pose.rotDeg.hips);
+        x += r[1];
+        z += r[7];
+    }
+    const length = Math.hypot(x, z);
+    const wide = bounds.max[0] - bounds.min[0] > Math.max(1.3, (bounds.max[2] - bounds.min[2]) * 1.25);
+    const axis = length > 0.8 * move.poses.length
+        ? [x / length, z / length] : wide ? [1, 0] : [0, 1];
+    orientations.set(move, axis);
+    return axis;
+}
 function floor(ctx, camera, P, bounds, mat) {
     const [x, , z] = bounds.center;
-    const alongX = bounds.max[0] - bounds.min[0] > Math.max(1.3, (bounds.max[2] - bounds.min[2]) * 1.25);
     const point = (dx, dz) => camera.project([x + dx, 0, z + dz]);
     const span = 1.28;
     ctx.save();
@@ -30,8 +49,9 @@ function floor(ctx, camera, P, bounds, mat) {
         }
     }
     if (mat) {
-        const w = alongX ? 1.05 : 0.49, h = alongX ? 0.49 : 1.05;
-        const corners = [point(-w, -h), point(w, -h), point(w, h), point(-w, h)];
+        const [dx, dz] = matAxis(mat, bounds);
+        const at = (u, v) => point(u * dz + v * dx, v * dz - u * dx);
+        const corners = [at(-0.49, -1.05), at(0.49, -1.05), at(0.49, 1.05), at(-0.49, 1.05)];
         if (corners.every(p => p.depth > 0.15)) {
             ctx.globalAlpha = 1;
             traceRoundedPoly(ctx, corners, point(0, 0).scale * 0.082);
@@ -172,7 +192,7 @@ export function drawStudio(ctx, state, P, round) {
     if (camera.pos[1] > 0) {
         const mat = !seated && (move.view === 'floor' || (worldBounds?.max[1] ?? Infinity) < 1.35);
         if (worldBounds)
-            floor(ctx, camera, P, worldBounds, mat);
+            floor(ctx, camera, P, worldBounds, mat ? move : null);
         return buildSupport(state, P, shadows(ctx, state, P));
     }
     return buildSupport(state, P);
