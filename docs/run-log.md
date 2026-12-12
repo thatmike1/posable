@@ -643,3 +643,11 @@ A prototype moved by 1.8 cm at the end of a 125 ms hold at 15 Hz. Moves using th
 All 451 earlier move hashes and complete checker results matched the previous build. `npm test` passed 214/214, `npm run test:browser` passed 20/20. The script is 97,488 bytes, 39,264 gzip.
 
 Next apply this to the two staged falls and the flip. The first prototypes landed too abruptly or let a heel hit before the hips. Inspect the flight and ground phases separately, including the lowest limb and joint speeds around impact.
+
+## 12 December · The staged falls
+
+The first landing let the heel hit early and lift the hips 6.6 cm off the floor. The stage dive now tips over fixed heels and travels backwards. The slip takes a full step before one leg flies forward. Each fall follows one arc, then rolls onto the back with both palms and shoes finishing within 1 mm of the floor. The original watch-only cautions stay on both.
+
+I watched both looks against main, then replayed the contact changes more slowly. Tests cover each flight, the order of the landing and the final hand and foot positions at 15, 30 and 60 Hz. `npm test` passed 215/215. The full 30 Hz audit found no errors and a single warning on the backflip. 433 of 435 imported moves were unchanged in this step.
+
+Next the full rotation. The first flip prototype put all the speed change into the moment the feet hit the floor. Check the rotation rate and how far the knees give on both sides of that contact.

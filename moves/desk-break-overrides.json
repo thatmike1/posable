@@ -19203,5 +19203,336 @@
       "elevDeg": 15
     },
     "beat": 0.8
+  },
+  "funny-stage-dive": {
+    "view": "full",
+    "focus": ["arms"],
+    "contacts": ["heelL", "heelR"],
+    "poses": [
+      {
+        "leg": [-10.18, 4.26, 4.5],
+        "knee": [19, 0, 0],
+        "foot": [-8.49, 1, -3.66],
+        "arm": [7, 0, 12],
+        "elbow": [-16, 0, 0],
+        "transition": 0.58,
+        "label": "Ready"
+      },
+      {
+        "leg": [-10.18, 4.26, 4.5],
+        "knee": [19, 0, 0],
+        "foot": [-8.49, 1, -3.66],
+        "label": "Spread the arms",
+        "spine": [-6, 0, 0],
+        "neck": [-4, 0, 0],
+        "arm": [-24, 0, 109],
+        "elbow": [-6, 0, 0],
+        "hold": 0.65,
+        "transition": 0.39
+      },
+      {
+        "hips": [-6, 0, 0],
+        "pos": [0, 0, -0.109],
+        "leg": [-38.15, 2.31, 7.02],
+        "knee": [70, 0, 0],
+        "foot": [-25.51, -0.56, -3.41],
+        "neck": [4, 0, 0],
+        "spine": [4, 0, 0],
+        "arm": [-15, 0, 78],
+        "elbow": [-5, 0, 0],
+        "label": "Ready",
+        "transition": 0.25
+      },
+      {
+        "hips": [-24, 0, 0],
+        "pos": [0, 0, -0.218],
+        "leg": [-27.04, 2.1, 6.73],
+        "knee": [71, 0, 0],
+        "foot": [-34.7, 0.13, -2.64],
+        "neck": [4, 0, 0],
+        "spine": [-5, 0, 0],
+        "arm": [-65, 0, 82],
+        "elbow": [-5, 0, 0],
+        "label": "Lean back",
+        "transition": 0.23
+      },
+      {
+        "hips": [-54, 0, 0],
+        "airborne": true,
+        "leg": [-16, 0, 9],
+        "knee": [26, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [-37, 0, 83],
+        "elbow": [-11, 0, 0],
+        "neck": [6, 0, 0],
+        "spine": [3, 0, 0],
+        "transition": 0.23,
+        "label": "Fall back",
+        "via": [
+          {
+            "hips": [-74, 0, 0],
+            "airborne": true,
+            "leg": [-23, 0, 9],
+            "knee": [16, 0, 0],
+            "foot": [4, 0, 0],
+            "arm": [-22, 0, 77],
+            "elbow": [-11, 0, 0],
+            "neck": [13, 0, 0],
+            "spine": [13, 0, 0]
+          }
+        ]
+      },
+      {
+        "hips": [-83, 0, 0],
+        "pos": [0, 0, -0.635],
+        "contacts": ["hips"],
+        "leg": [-37, 0, 9],
+        "knee": [22, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [-12, 0, 70],
+        "elbow": [-11, 0, 0],
+        "neck": [29, 0, 0],
+        "spine": [14, 0, 0],
+        "transition": 0.13,
+        "label": "Hips touch down"
+      },
+      {
+        "hips": [-90, 0, 0],
+        "pos": [0, 0, -0.635],
+        "contacts": ["hips"],
+        "leg": [-18, 0, 9],
+        "knee": [14, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [2, 0, 66],
+        "elbow": [-11, 0, 0],
+        "neck": [19, 0, 0],
+        "spine": [3, 0, 0],
+        "transition": 0.23,
+        "label": "Roll back"
+      },
+      {
+        "hips": [-90, 0, 0],
+        "pos": [0, 0, -0.635],
+        "neck": [11, 0, 0],
+        "leg": [-2.7, 0, 8],
+        "knee": [10, 0, 0],
+        "foot": [3, 0, 0],
+        "arm": [16.496, 0, 65],
+        "elbow": [0, 0, 0],
+        "hand": [-6.89, 14.91, 0.9],
+        "contacts": ["hips", "handL", "handR"],
+        "label": "Down flat",
+        "hold": 1.55
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 57,
+      "elevDeg": 17
+    },
+    "beat": 0.4,
+    "definingPose": 4
+  },
+  "funny-banana-slip": {
+    "view": "full",
+    "focus": ["legL", "arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.477],
+        "legL": [-19.16, 4.22, 3.07],
+        "kneeL": [16, 0, 0],
+        "footL": [3.34, -1, -1.51],
+        "legR": [0.71, 5.03, 3.34],
+        "kneeR": [19.22, 0, 0],
+        "footR": [-19.63, -1, -3.39],
+        "contacts": ["footL", "footR"],
+        "armL": [18, 0, 10],
+        "armR": [-22, 0, 13],
+        "elbow": [-19, 0, 0],
+        "neck": [-8, 0, 0],
+        "label": "Confident stride",
+        "transition": 0.48,
+        "via": [
+          {
+            "pos": [0.078, 0, -0.299],
+            "legR": [-20.19, 3.21, 11.32],
+            "kneeR": [52.38, 0, 0],
+            "footR": [-12.13, -5.94, -7.98],
+            "contacts": ["footL"],
+            "legL": [-6.04, 4.28, -2.51],
+            "kneeL": [15, 0, 0],
+            "footL": [-9.16, 0, 2.94],
+            "arm": [7, 0, 10],
+            "elbow": [-16, 0, 0],
+            "neck": [-5, 0, 0]
+          }
+        ]
+      },
+      {
+        "pos": [0.015, 0, -0.098],
+        "legL": [7.56, 5.33, 2.19],
+        "kneeL": [16.68, 0, 0],
+        "footL": [-24.02, -1, -2.86],
+        "legR": [-21.91, 3.82, 3.89],
+        "kneeR": [11, 0, 0],
+        "footR": [11.13, -1, -2.17],
+        "contacts": ["footL", "footR"],
+        "armR": [20, 0, 10],
+        "armL": [-22, 0, 11],
+        "elbow": [-22, 0, 0],
+        "neck": [-6, 0, 0],
+        "transition": 0.43,
+        "via": [
+          {
+            "pos": [-0.071, 0, 0.063],
+            "legR": [-13.79, 4.57, -1.87],
+            "kneeR": [18, 0, 0],
+            "footR": [-4.38, 0, 2.9],
+            "contacts": ["footR"],
+            "legL": [-25.56, 2.73, 10.39],
+            "kneeL": [51.49, 0, 0],
+            "footL": [-5.08, -5.62, -6.64],
+            "arm": [9, 0, 8],
+            "elbow": [-22, 0, 0]
+          }
+        ],
+        "label": "Step through"
+      },
+      {
+        "pos": [-0.048, 0, 0.171],
+        "legL": [-24.14, 2.64, 6.3],
+        "kneeL": [20, 0, 0],
+        "footL": [-13.57, 0.49, -4.74],
+        "legR": [-12.58, 5.03, 0.4],
+        "kneeR": [31.43, 0, 0],
+        "footR": [-18.87, -1, 0.71],
+        "contacts": ["footR", "heelL"],
+        "armL": [19, 0, 12],
+        "armR": [-20, 0, 10],
+        "elbow": [-24, 0, 0],
+        "neck": [5, 0, 0],
+        "transition": 0.37,
+        "label": "Heel forward",
+        "via": [
+          {
+            "pos": [-0.062, 0, 0.102],
+            "legR": [-19.45, 4.55, -0.34],
+            "kneeR": [46, 0, 0],
+            "footR": [-21.64, 0, 2.19],
+            "contacts": ["footR"],
+            "hips": [-5, 0, 0],
+            "legL": [-46, 0, 10],
+            "kneeL": [12, 0, 0],
+            "footL": [-6, 0, 0],
+            "armL": [-19, 0, 39],
+            "armR": [-65, 0, 42],
+            "elbow": [-33, 0, 0],
+            "neck": [-3, 0, 0]
+          }
+        ]
+      },
+      {
+        "pos": [-0.055, 0, -0.015],
+        "legR": [-30.72, 4.63, 1.26],
+        "kneeR": [76, 0, 0],
+        "footR": [-27.32, 0, 2.65],
+        "contacts": ["footR"],
+        "hips": [-18, 0, 0],
+        "legL": [-78, 0, 8],
+        "kneeL": [11, 0, 0],
+        "footL": [-12, 0, 0],
+        "armL": [-89, 0, 57],
+        "armR": [-117, 0, 38],
+        "elbow": [-23, 0, 0],
+        "neck": [-7, 0, 0],
+        "spine": [-6, 0, 0],
+        "transition": 0.24,
+        "label": "Slip"
+      },
+      {
+        "hips": [-55, 0, 0],
+        "airborne": true,
+        "leg": [-25, 0, 9],
+        "knee": [54, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [-137, 0, 43],
+        "elbow": [-11, 0, 0],
+        "neck": [11, 0, 0],
+        "label": "Kick up",
+        "legL": [-78, 0, 8],
+        "kneeL": [21, 0, 0],
+        "spine": [3, 0, 0],
+        "transition": 0.24,
+        "via": [
+          {
+            "hips": [-73, 0, 0],
+            "airborne": true,
+            "leg": [-31, 0, 9],
+            "knee": [39, 0, 0],
+            "foot": [4, 0, 0],
+            "arm": [-79, 0, 70],
+            "elbow": [-11, 0, 0],
+            "neck": [28, 0, 0],
+            "legL": [-61, 0, 8],
+            "kneeL": [23, 0, 0],
+            "spine": [12, 0, 0]
+          }
+        ]
+      },
+      {
+        "hips": [-83, 0, 0],
+        "pos": [0, 0, -0.348],
+        "contacts": ["hips"],
+        "leg": [-40, 0, 9],
+        "knee": [27, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [-22, 0, 70],
+        "elbow": [-11, 0, 0],
+        "neck": [29, 0, 0],
+        "spine": [13, 0, 0],
+        "transition": 0.128,
+        "legL": [-48, 0, 10],
+        "kneeL": [24, 0, 0],
+        "label": "Hips touch down"
+      },
+      {
+        "hips": [-90, 0, 0],
+        "pos": [0, 0, -0.348],
+        "contacts": ["hips"],
+        "leg": [-18, 0, 9],
+        "knee": [14, 0, 0],
+        "foot": [4, 0, 0],
+        "arm": [2, 0, 66],
+        "elbow": [-11, 0, 0],
+        "neck": [19, 0, 0],
+        "spine": [3, 0, 0],
+        "transition": 0.23,
+        "legL": [-22, 0, 6],
+        "kneeL": [14, 0, 0],
+        "label": "Roll back"
+      },
+      {
+        "hips": [-90, 0, 0],
+        "pos": [0, 0, -0.348],
+        "neck": [14, 26, 0],
+        "leg": [-2.7, 0, 8],
+        "knee": [10, 0, 0],
+        "foot": [3, 0, 0],
+        "arm": [16.496, 0, 65],
+        "elbow": [0, 0, 0],
+        "hand": [-6.89, 14.91, 0.9],
+        "contacts": ["hips", "handL", "handR"],
+        "label": "Down flat",
+        "hold": 1.55
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 58,
+      "elevDeg": 18
+    },
+    "beat": 0.4,
+    "definingPose": 4
   }
 }

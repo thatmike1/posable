@@ -171,3 +171,39 @@ test('the faint keeps a hand on the brow, then settles on the other arm', () => 
     for (const b of ['armL', 'handL', 'hips', 'footL']) assert.ok(Math.abs(end.lowestY[b]) < 0.002);
   }
 });
+
+test('the watch-only falls leave the ground and land hips first, then palms and heels', () => {
+  for (const id of ['stage-dive', 'banana-slip']) {
+    for (const fps of [15, 30, 60]) {
+      const s = solve(id, fps);
+      assert.ok(s.move.steps.some(step => step.includes('Watch only')));
+      assert.equal(s.move.loop, false);
+      const start = points(s.frames[0]);
+      const flying = s.frames.filter(f => f.airborne);
+      assert.ok(flying.length >= 5);
+      assert.ok(flying.every(f => !f.planted.length && Math.min(...Object.values(measure(f).lowestY)) > 0));
+      const peak = points(at(s, s.move.definingPose));
+      if (id === 'stage-dive') {
+        assert.ok(peak.palmL[0] - peak.palmR[0] > 1.5);
+        for (const f of s.frames) {
+          if (f.airborne) break;
+          for (const heel of ['heelL', 'heelR']) assert.ok(v3Dist(points(f)[heel], start[heel]) < 0.001);
+        }
+      } else {
+        const step = points(at(s, 1));
+        assert.ok(step.footR[2] - start.footR[2] > 0.7);
+        assert.ok(peak.palmL[1] > peak.head[1] && peak.palmR[1] > peak.head[1]);
+        assert.ok(peak.footL[1] > 1 && peak.footR[1] < 0.4);
+      }
+      const touch = measure(at(s, 5));
+      const rest = measure(s.frames.at(-1));
+      for (const bone of ['handL', 'handR', 'footL', 'footR']) {
+        assert.ok(touch.lowestY[bone] > 0.1);
+        assert.ok(Math.abs(rest.lowestY[bone]) < 0.001);
+      }
+      assert.ok(Math.abs(touch.lowestY.hips) < 0.001);
+      assert.ok(Math.abs(rest.lowestY.hips) < 0.001);
+      assert.ok(rest.points.head[1] < touch.points.head[1] - 0.2);
+    }
+  }
+});
