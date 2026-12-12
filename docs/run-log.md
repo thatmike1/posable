@@ -765,3 +765,11 @@ The library now saves a self-contained HTML page, a 1600 × 1200 PNG of the curr
 I checked the saved script byte for byte in Chromium and Firefox, including the third-party notice. In Firefox I reopened a 104,690-byte HTML file offline, checked custom bird dog in round, sandstone and a 22° turn and started playback. In Chromium the decoded PNG was pixel-identical to the selected frame at export size. Offline tests cover denied clipboard access and pasted HTML inside labels. Seven widths and heights, from 320 × 640 to 2560 × 1440, had no shifts, overflow or external requests. `npm test` passed 237/237 and `npm run test:browser` passed 33/33.
 
 Next compare paired seated and standing upper-body moves against their written cues. Several passes were already mechanically clean on main but missed the instructed holds or grip. Check where both hands land and avoid the furniture when reaching behind the back.
+
+## 12 December · Shoulder holds and a visible clasp
+
+The seated and standing shoulder-blade squeezes now hold for the cued three seconds, up from 1.5. The forearms stay level. Both W squeezes begin with the elbows at shoulder height, then pull down and back for a one-second hold. I turned the camera for the chest openers. First the hands meet, then they travel another 13 cm back together. The seated version has a backless support and clears the seat throughout.
+
+I watched all six against main in both looks. The first clasp draft started with the hands already together. I added the approach and tested for a gap under 5 mm from joining to release. `npm test` passed 240/240, and the other 429 imported moves are unchanged.
+
+Next check the opposite shoulder and elbow stretches. An arm crossing the chest can intersect the other arm even while both clear the torso. Test both sides and inspect the whole approach.

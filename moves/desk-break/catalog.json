@@ -1213,7 +1213,7 @@
       "id": "chair-scapular-squeeze",
       "name": "Seated scapular squeeze",
       "category": "chair",
-      "view": "floor",
+      "view": "upper",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -1231,7 +1231,7 @@
       "id": "chair-chest-opener",
       "name": "Seated chest opener",
       "category": "chair",
-      "view": "floor",
+      "view": "upper",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -3292,7 +3292,7 @@
       "id": "scapular-squeeze",
       "name": "Scapular squeeze",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3346,7 +3346,7 @@
       "id": "w-squeeze",
       "name": "W squeeze",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3418,7 +3418,7 @@
       "id": "chest-opener-clasp",
       "name": "Clasped-hands chest opener",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"

@@ -1119,41 +1119,96 @@
       ],
       "poses": [
         {
-          "arm": [
-            0,
+          "leg": [
+            -6,
             0,
             6
           ],
-          "elbow": [
-            -90,
+          "knee": [
+            11,
             0,
             0
-          ]
-        },
-        {
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "label": "Elbows in",
           "arm": [
-            22,
+            -5,
             0,
-            10
+            5
           ],
           "elbow": [
-            -90,
+            -85,
             0,
             0
           ],
           "arm.pos": [
+            0.005,
             0,
+            0.022
+          ]
+        },
+        {
+          "leg": [
+            -6,
             0,
-            -0.035
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "label": "Squeeze",
+          "arm": [
+            25,
+            2,
+            12
+          ],
+          "elbow": [
+            -109,
+            0,
+            0
           ],
           "spine": [
             -6,
             0,
             0
           ],
-          "hold": 1.5
+          "neck": [
+            6,
+            0,
+            0
+          ],
+          "arm.pos": [
+            -0.022,
+            -0.008,
+            -0.049
+          ],
+          "hold": 3
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": [
+        "arms"
+      ],
+      "contacts": [
+        "footL",
+        "footR"
+      ],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 70,
+        "elevDeg": 16
+      }
     },
     {
       "id": "arm-circles-small",
@@ -1589,22 +1644,26 @@
       ],
       "poses": [
         {
-          "arm": [
+          "leg": [
+            -6,
             0,
-            90,
-            88
+            6
           ],
-          "elbow": [
-            -90,
+          "knee": [
+            11,
             0,
             0
-          ]
-        },
-        {
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "label": "Elbows level",
           "arm": [
             0,
             90,
-            42
+            90
           ],
           "elbow": [
             -90,
@@ -1613,12 +1672,68 @@
           ],
           "arm.pos": [
             0,
+            0.016,
+            0.018
+          ]
+        },
+        {
+          "leg": [
+            -6,
             0,
-            -0.03
+            6
           ],
-          "hold": 0.6
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "label": "Pull down and back",
+          "arm": [
+            18,
+            86,
+            42
+          ],
+          "elbow": [
+            -109,
+            0,
+            0
+          ],
+          "arm.pos": [
+            -0.023,
+            -0.01,
+            -0.038
+          ],
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "neck": [
+            4,
+            0,
+            0
+          ],
+          "hold": 1
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": [
+        "arms"
+      ],
+      "contacts": [
+        "footL",
+        "footR"
+      ],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 18,
+        "elevDeg": 7
+      }
     },
     {
       "id": "goalpost-rotation",
@@ -1882,7 +1997,7 @@
       "name": "Clasped-hands chest opener",
       "category": "neck-shoulders-arms",
       "source": "desk-break",
-      "beat": 1.2,
+      "beat": 1.6,
       "amount": "20 seconds",
       "steps": [
         "Clasp your hands behind your back.",
@@ -1890,31 +2005,217 @@
         "Lift your chest and look forward."
       ],
       "poses": [
-        {},
         {
-          "arm": [
-            38,
+          "leg": [
+            -6,
             0,
-            -14
+            6
           ],
-          "arm.pos": [
+          "knee": [
+            11,
             0,
-            0,
-            -0.03
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
           ],
           "spine": [
-            -10,
+            0,
             0,
             0
           ],
           "neck": [
-            -6,
+            0,
             0,
             0
           ],
-          "hold": 1.5
+          "arm.pos": [
+            -0.01,
+            -0.007,
+            -0.014
+          ],
+          "arm": [
+            55.8,
+            -15.8,
+            17.6
+          ],
+          "elbow": [
+            -81,
+            105,
+            0
+          ],
+          "hand": [
+            -2.4,
+            7,
+            32.8
+          ],
+          "label": "Reach back",
+          "via": [
+            {
+              "leg": [
+                -6,
+                0,
+                6
+              ],
+              "knee": [
+                11,
+                0,
+                0
+              ],
+              "foot": [
+                -4.97,
+                4.37,
+                -5.97
+              ],
+              "spine": [
+                0,
+                0,
+                0
+              ],
+              "neck": [
+                0,
+                0,
+                0
+              ],
+              "arm.pos": [
+                -0.01,
+                -0.007,
+                -0.014
+              ],
+              "arm": [
+                43.8,
+                -37.7,
+                -4.7
+              ],
+              "elbow": [
+                -58.1,
+                105,
+                0
+              ],
+              "hand": [
+                -27.3,
+                2.2,
+                23.6
+              ],
+              "label": "Hands together"
+            }
+          ]
+        },
+        {
+          "leg": [
+            -6,
+            0,
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "spine": [
+            -7,
+            0,
+            0
+          ],
+          "neck": [
+            5.95,
+            0,
+            0
+          ],
+          "arm.pos": [
+            -0.027,
+            -0.03,
+            -0.05
+          ],
+          "arm": [
+            53.1,
+            -37.4,
+            -3.4
+          ],
+          "elbow": [
+            -53.9,
+            105,
+            0
+          ],
+          "hand": [
+            -22.2,
+            5.7,
+            39.4
+          ],
+          "label": "Open the chest",
+          "hold": 1.5,
+          "via": [
+            {
+              "leg": [
+                -6,
+                0,
+                6
+              ],
+              "knee": [
+                11,
+                0,
+                0
+              ],
+              "foot": [
+                -4.97,
+                4.37,
+                -5.97
+              ],
+              "spine": [
+                0,
+                0,
+                0
+              ],
+              "neck": [
+                0,
+                0,
+                0
+              ],
+              "arm.pos": [
+                -0.01,
+                -0.007,
+                -0.014
+              ],
+              "arm": [
+                43.8,
+                -37.7,
+                -4.7
+              ],
+              "elbow": [
+                -58.1,
+                105,
+                0
+              ],
+              "hand": [
+                -27.3,
+                2.2,
+                23.6
+              ],
+              "label": "Hands together"
+            }
+          ]
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": [
+        "arms"
+      ],
+      "contacts": [
+        "footL",
+        "footR"
+      ],
+      "curve": "ease",
+      "camera": {
+        "azimDeg": 126,
+        "elevDeg": 13
+      }
     },
     {
       "id": "arms-back-chest-stretch",
