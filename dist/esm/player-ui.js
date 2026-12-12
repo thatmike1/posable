@@ -1,3 +1,21 @@
+function caption(solved, sample) {
+    const pose = solved.poseTimes[sample.poseIndex];
+    if (!pose?.via?.some(p => p.autoLabel))
+        return sample.label;
+    const next = solved.poseTimes[pose.index + 1];
+    let label = pose.label, distance = sample.time - pose.holdEnd;
+    for (const point of pose.via) {
+        if (point.autoLabel)
+            continue;
+        const d = Math.abs(sample.time - point.time);
+        if (d <= distance) {
+            label = point.label;
+            distance = d;
+        }
+    }
+    return (next?.time ?? solved.duration) - sample.time <= distance
+        ? (next ?? solved.poseTimes[0]).label : label;
+}
 const styles = `
 :where(posable-player){display:block}
 .fp-root{position:relative;width:100%;font:500 13px/1.35 system-ui,sans-serif;color:#352b33;user-select:none;container-type:inline-size}
@@ -100,7 +118,7 @@ export function createPlayerUI(container, actions) {
             canvas.setAttribute('aria-label', solved?.move.name || 'Exercise preview');
     }
     function frame(solved, sample, seconds) {
-        const label = sample.label || '';
+        const label = caption(solved, sample) || '';
         if (tag.textContent !== label)
             tag.textContent = label;
         const description = label ? solved.move.name + ', ' + label : solved.move.name;

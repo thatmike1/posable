@@ -14,7 +14,7 @@ import { interpolateFingers, type Fingers } from './hands.js';
 
 export type PoseTime = {
   index: number; label: string; time: number; holdEnd: number;
-  via?: { label: string; time: number }[];
+  via?: { label: string; time: number; autoLabel?: true }[];
 };
 export type Sample = {
   poseIndex: number;
@@ -97,6 +97,7 @@ export function buildTimeline(move: NormalizedMove): Timeline {
         time: Number(t.toPrecision(14)),
         holdEnd: Number((t + (pose.hold || 0)).toPrecision(14)),
         ...(pose.via?.length ? { via: pose.via.map((point, i) => ({
+          ...(point.autoLabel ? { autoLabel: point.autoLabel } : {}),
           label: point.label, time: Number((t + pose.hold + step * (i + 1)).toPrecision(14)),
         })) } : {}),
       });

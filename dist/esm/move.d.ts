@@ -81,6 +81,7 @@ export type MoveInput = Move | DeskBreakMove;
 export interface NormalizedWaypoint {
     index: number;
     label: string;
+    autoLabel?: true;
     airborne?: boolean;
     hold: number;
     lift: number;

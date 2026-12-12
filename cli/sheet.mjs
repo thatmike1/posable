@@ -17,9 +17,11 @@ export function sampleSchedule(solved, inspectTime) {
     if ((!pose.via && poseTimes.length === 1) || (!next && !move.loop)) continue;
     const end = next ? poseTimes[next].time : duration;
     let start = pose.holdEnd;
-    for (const { label, time } of pose.via ?? []) {
-      const via = { time, label: `Via · ${label}`, from: i, to: next };
-      primary.push({ ...via, time: (start + time) / 2, label: `Into · ${label}` }, via);
+    for (const [j, point] of (pose.via ?? []).entries()) {
+      const { time } = point;
+      const label = `[${i}] via [${j}]` + (point.autoLabel ? '' : ' · ' + point.label);
+      const via = { time, label, from: i, via: j, to: next };
+      primary.push({ time: (start + time) / 2, label: 'Into · ' + label, from: i, to: next }, via);
       secondary.push(via);
       start = time;
     }

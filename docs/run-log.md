@@ -1343,3 +1343,11 @@ The checker and audit now accept `--substeps`. Four steps check the original sam
 A regression test reintroduced the 89° sweep and reproduced a shoulder violation at 0.70875 s that passed the ordinary check. `node cli/audit.mjs --strict --substeps 4` checked 281,444 samples across 456 current moves, all clean. `npm run typecheck` passed and `npm test` passed 419/419. The classic script is 110,954 bytes, 45,156 gzip.
 
 Next fix the repeated waypoint labels. I counted 1,760 unnamed waypoints across 225 moves and 270 explicitly named waypoints. The player should show a useful cue instead of flashing “Via 1”. The sheet, demo, checker and renderer should agree on how to locate a waypoint. Changing cues risks losing an author’s own label or changing numbering on the timer. Keep the underlying labels, times and pose indices intact and test supplied cues, including one that looks like a generated name.
+
+## 12 December · A waypoint can be a cue or just a turn
+
+The player keeps the nearest meaningful cue through unnamed waypoints. The move library and sheet show a waypoint's position in the data. Use `--pose 0 --via 1` on a check or a PNG render for the second waypoint after the first pose. The underlying frame label, pose number and time still match the old values. An explicitly supplied “Via 1” stays visible.
+
+I reproduced the placeholder in the player before the change. The 27 CLI, sheet and solver tests and three focused browser tests passed. I compared the PNG with a render at the same time and inspected the upward salute sheet, where both views mark 0.70 s. I also visited 951 numbered poses and all 2,030 waypoints in the 264 relevant moves in Chromium. No wrong names, changed indices or unnamed cues on the canvas. All 270 explicit waypoint names survived. Build size is 111,356 bytes, 45,317 gzip.
+
+Next check successive images in both looks for sudden changes and watch suspect points before changing anything. A fast but deliberate movement and an object popping through a limb can look alike to a pixel count. For the final checks use a clean archive in scratch so that an install or rebuilding from nothing never deletes files here. Test the timer both with only the script replaced and with the timer’s own vendor command, in two other scratch copies. Recheck all 20 moves beside the original.

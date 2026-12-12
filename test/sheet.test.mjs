@@ -47,5 +47,18 @@ test('each waypoint gets two views and its neighbouring midpoints, even in a one
   const schedule = sampleSchedule(solved);
   assert.deepEqual(schedule.primary.map((p) => p.time), [0, 0.5, 1, 1.5]);
   assert.deepEqual(schedule.secondary.map((p) => p.time), [0, 1]);
-  assert.equal(schedule.secondary[1].label, 'Via · Up');
+  assert.equal(schedule.secondary[1].label, '[0] via [0] · Up');
+});
+
+test('unnamed waypoints have an unambiguous address on the way out and back', () => {
+  const solved = solveMove(normalizeMove({ poses: [{ via: [{}] }, { via: [{}, {}] }] }));
+  const time = solved.poseTimes[1].via[1].time;
+  const schedule = sampleSchedule(solved, time);
+  for (const row of [schedule.primary, schedule.secondary]) {
+    const points = row.filter(x => x.via !== undefined);
+    assert.deepEqual(points.map(p => [p.from, p.via, p.to]), [[0, 0, 1], [1, 0, 0], [1, 1, 0]]);
+    assert.equal(points.at(-1).label, '[1] via [1]');
+    assert.equal(points.at(-1).inspect, true);
+    assert.ok(!row.some(x => /Via · Via/.test(x.label)));
+  }
 });

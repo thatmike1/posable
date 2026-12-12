@@ -1,6 +1,22 @@
 import type { Palette } from './looks/index.js';
 import type { Frame, SolvedMove } from './solver.js';
 
+// the checker needs waypoint names, but a generated number is no help
+// during playback. show the closest cue, counting a hold up to its end.
+function caption(solved: SolvedMove, sample: Frame) {
+  const pose = solved.poseTimes[sample.poseIndex];
+  if (!pose?.via?.some(p => p.autoLabel)) return sample.label;
+  const next = solved.poseTimes[pose.index + 1];
+  let label = pose.label, distance = sample.time - pose.holdEnd;
+  for (const point of pose.via) {
+    if (point.autoLabel) continue;
+    const d = Math.abs(sample.time - point.time);
+    if (d <= distance) { label = point.label; distance = d; }
+  }
+  return (next?.time ?? solved.duration) - sample.time <= distance
+    ? (next ?? solved.poseTimes[0]).label : label;
+}
+
 // keep the selectors scoped so an embed leaves its host page alone.
 const styles = `
 :where(posable-player){display:block}
@@ -108,7 +124,7 @@ export function createPlayerUI(container: HTMLElement, actions: {
     if (!solved || !tag.textContent) canvas.setAttribute('aria-label', solved?.move.name || 'Exercise preview');
   }
   function frame(solved: SolvedMove, sample: Frame, seconds: number) {
-    const label = sample.label || '';
+    const label = caption(solved, sample) || '';
     if (tag.textContent !== label) tag.textContent = label;
     const description = label ? solved.move.name + ', ' + label : solved.move.name;
     if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description);

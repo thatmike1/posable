@@ -52,13 +52,21 @@ export function loadMove(key, id) {
 }
 
 // the renderer and checker agree on the time of a pose, even for custom beats.
-export function sampleTime({ pose, time }, { poseTimes, duration }) {
+export function sampleTime({ pose, via, time }, { poseTimes, duration }) {
+  if (via !== undefined && pose === undefined) throw new Error('--via needs --pose to select a transition');
   if (pose !== undefined && time !== undefined) throw new Error('Choose --time or --pose');
   if (pose !== undefined) {
     if (!/^\d+$/.test(pose) || !poseTimes[Number(pose)]) {
       throw new Error('--pose must be a zero-based index from 0 to ' + (poseTimes.length - 1));
     }
-    return Math.min(poseTimes[Number(pose)].time, duration);
+    const selected = poseTimes[Number(pose)];
+    if (via === undefined) return Math.min(selected.time, duration);
+    const points = selected.via;
+    if (!points?.length) throw new Error('Pose ' + pose + ' has no waypoints');
+    if (!/^\d+$/.test(via) || !points[Number(via)]) {
+      throw new Error('--via must be a zero-based index from 0 to ' + (points.length - 1));
+    }
+    return Math.min(points[Number(via)].time, duration);
   }
   if (time === undefined) return undefined;
   if (!time.trim() || !Number.isFinite(+time) || +time < 0 || +time > duration + 1e-4) {

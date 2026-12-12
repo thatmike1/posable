@@ -11,6 +11,7 @@ export type PoseTime = {
     via?: {
         label: string;
         time: number;
+        autoLabel?: true;
     }[];
 };
 export type Sample = {

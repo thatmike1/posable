@@ -138,3 +138,29 @@ test('the close-up of the standing tilt can be shared and switched back to the f
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }, phone);
 });
+
+test('the player keeps meaningful cues while the pose list indexes unnamed waypoints', async () => {
+  await inStaticPage('demo.html?move=upward-salute-gentle', async page => {
+    await page.click('#timing summary');
+    const moments = page.locator('#moments button');
+    const cue = page.locator('.fp-pose-tag');
+    assert.equal(await moments.count(), 8);
+    for (const [i, label] of [[1, 'Stand tall'], [3, 'Reach up'], [5, 'Reach up'], [7, 'Stand tall']]) {
+      await moments.nth(i).click();
+      assert.equal(await cue.textContent(), label);
+      assert.ok((await page.locator('canvas').getAttribute('aria-label')).endsWith(', ' + label));
+    }
+    assert.match(await moments.nth(6).textContent(), /\[1\] via \[1\]/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    // a supplied name that happens to look like a placeholder is still a cue.
+    await page.locator('#file').setInputFiles(file('named.json', {
+      beat: 1, poses: [{ label: 'Sit', hold: 1, via: [{ label: 'Via 1' }, {}, { label: 'Up' }] }, { label: 'Back' }],
+    }));
+    await page.waitForFunction(() => document.getElementById('move-sub').textContent.includes('named.json'));
+    await moments.nth(1).click();
+    assert.equal(await cue.textContent(), 'Via 1');
+    await moments.nth(3).click();
+    assert.equal(await cue.textContent(), 'Up');
+  }, phone);
+});

@@ -14,6 +14,7 @@ node cli/render.mjs --all [--strict] [--look both] [--fps 12] [--json]
 node cli/render.mjs <[category/]id | file.json> --strict [--look both] [--json]
   --time seconds   still time, defaulting to the defining pose
   --pose index     still at this zero-based pose instead
+  --via index      select a zero-based waypoint after --pose
   --look name      blocky (default), round or both
   --palette name   e.g. sandstone
   --view name      auto (default) or a preset. repeat to see several angles side by side
@@ -27,7 +28,7 @@ function options() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { values: args, positionals } = parseArgs({
     options: { id: string, look: string, view: { type: 'string', multiple: true }, palette: string, size: string,
-      time: string, pose: string, fps: string, out: string, before: string, all: flag, strict: flag, json: flag, help: flag },
+      time: string, pose: string, via: string, fps: string, out: string, before: string, all: flag, strict: flag, json: flag, help: flag },
     allowPositionals: true,
   });
   if (args.help) return null;
@@ -40,7 +41,9 @@ function options() {
   if (args.before === '') throw new Error('--before needs a library id, move file or built checkout');
   const ext = checkPlayback ? '' : extname(args.out).toLowerCase();
   if (!checkPlayback && !['.png', '.mp4'].includes(ext)) throw new Error('Use .png or .mp4 for --out');
-  if ((args.time !== undefined || args.pose !== undefined) && ext !== '.png') throw new Error('--time and --pose need .png output');
+  if ((args.time !== undefined || args.pose !== undefined || args.via !== undefined) && ext !== '.png') {
+    throw new Error('--time, --pose and --via need .png output');
+  }
   const size = args.size ?? (checkPlayback ? '240x180' : '480x360');
   const [width, height] = size.split('x').map(Number);
   if (!/^\d+x\d+$/.test(size) || [width, height].some((v) => v < 32 || v > 4096 || v % 2)) {

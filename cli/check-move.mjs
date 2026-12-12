@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, frameRate, loadMove, sampleTime, stepCount } from './library.mjs';
 
-const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index | --time seconds]
+const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index [--via index] | --time seconds]
   [--fps 30] [--look blocky|round] [--palette id] [--out file.png] [--no-sheet] [--json]
   --strict         fail on warnings too
   --substeps n     split each baked interval into n steps to check playback between frames
@@ -18,7 +18,7 @@ const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--
 async function main() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { positionals, values: args } = parseArgs({
-    options: { id: string, pose: string, time: string, fps: string, substeps: string, look: string, palette: string, out: string,
+    options: { id: string, pose: string, via: string, time: string, fps: string, substeps: string, look: string, palette: string, out: string,
       track: { type: 'string', multiple: true }, footwork: flag, strict: flag, json: flag, 'no-sheet': flag, help: flag },
     allowPositionals: true,
   });

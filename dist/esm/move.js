@@ -276,7 +276,10 @@ export function normalizeMove(raw) {
                     if (record(point) && ('hold' in point || 'via' in point || 'transition' in point)) {
                         errors.push(`${path}: put hold, via and transition on the numbered pose`);
                     }
-                    return normalizePose(point, index, path, `Via ${i + 1}`);
+                    const via = normalizePose(point, index, path, `Via ${i + 1}`);
+                    if (!record(point) || !point.label)
+                        via.autoLabel = true;
+                    return via;
                 });
         }
         return p;

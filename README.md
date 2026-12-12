@@ -209,7 +209,7 @@ Use `--track heelL` to see how far the heel travels, where it peaks and when. [T
 
 Add [`--footwork`](AUTHORING.md#check-what-stays-on-the-floor) to see how far each shoe travels while touching the ground, including when a move declares no contacts. `node cli/audit.mjs --footwork` lists the ten biggest slides. A deliberate glide can be exactly right, so these measurements don’t change the verdict.
 
-Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
+Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. Use `--pose 0 --via 1` for the second waypoint between poses 0 and 1. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
 
 For a closer look at the motion the player actually draws, use `node cli/check-move.mjs upward-salute-gentle --substeps 4 --strict --no-sheet`. This checks three extra moments in each interval without changing how contacts were solved. `node cli/audit.mjs --strict --substeps 4` does the same for the library.
 

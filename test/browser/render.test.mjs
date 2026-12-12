@@ -139,3 +139,15 @@ test('a checkout looks up the same category and id as a file reference', t => {
   writeFileSync(file, JSON.stringify({ poses: [{}] }));
   assert.throws(() => render(file, '--before', ROOT, '--out', out), /needs an id/);
 });
+
+test('rendering a waypoint by index matches the PNG drawn at its exact time', t => {
+  const dir = scratch(t);
+  const id = 'upward-salute-gentle';
+  const solved = solveMove(normalizeMove(byId(loadLibrary().moves, id)));
+  const time = solved.poseTimes[1].via[1].time;
+  const first = join(dir, 'index.png'), second = join(dir, 'time.png');
+  const data = JSON.parse(render(id, '--size', '160x120', '--pose', '1', '--via', '1', '--json', '--out', first));
+  assert.equal(data.results[0].time, time);
+  render(id, '--size', '160x120', '--time', String(time), '--out', second);
+  assert.deepEqual(readFileSync(first), readFileSync(second));
+});

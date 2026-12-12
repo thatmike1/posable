@@ -58,6 +58,7 @@ export function buildTimeline(move) {
                 time: Number(t.toPrecision(14)),
                 holdEnd: Number((t + (pose.hold || 0)).toPrecision(14)),
                 ...(pose.via?.length ? { via: pose.via.map((point, i) => ({
+                        ...(point.autoLabel ? { autoLabel: point.autoLabel } : {}),
                         label: point.label, time: Number((t + pose.hold + step * (i + 1)).toPrecision(14)),
                     })) } : {}),
             });

@@ -80,21 +80,23 @@
   function times(solved) {
     const list = $('moments');
     list.replaceChildren();
-    const add = (point, index) => {
-      const via = index === undefined;
+    const add = (point, index, step) => {
+      const via = step !== undefined;
       const b = button('');
       const number = document.createElement('span');
-      number.textContent = via ? 'Via' : index;
+      number.textContent = via ? '↳' : index;
+      if (via) number.setAttribute('aria-hidden', 'true');
       const time = document.createElement('span');
       const hold = via ? 0 : point.holdEnd - point.time;
       time.textContent = timeLabel(point.time) + (hold > 0 ? ' · Hold ' + timeLabel(hold) : '');
-      b.append(number, point.label, time);
+      const label = via ? `[${index}] via [${step}]` + (point.autoLabel ? '' : ' · ' + point.label) : point.label;
+      b.append(number, label, time);
       b.onclick = () => jumpTo(point.time);
       list.append(b);
     };
     for (const pose of solved.poseTimes) {
       add(pose, pose.index);
-      for (const via of pose.via || []) add(via);
+      for (const [i, via] of (pose.via ?? []).entries()) add(via, pose.index, i);
     }
   }
   function show(raw, solved, fileName) {

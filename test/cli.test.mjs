@@ -145,3 +145,19 @@ test('the checker can reproduce a brief shoulder limit between clean stored fram
   assert.match(check(dir, 2, 'sweep.json', '--substeps', '3.2').error, /substeps/);
   assert.match(check(dir, 2, 'sweep.json', '--substeps', '1000000').error, /exceeds/);
 });
+
+test('pose and via indices address the same waypoint the player samples', () => {
+  const solved = solveMove(normalizeMove(loadMove('upward-salute-gentle')));
+  for (const i of [0, 1]) {
+    const report = check(tmpdir(), 0, 'upward-salute-gentle', '--pose', String(i), '--via', '1');
+    const t = solved.poseTimes[i].via[1].time;
+    assert.deepEqual(report.sample, JSON.parse(JSON.stringify(measure(solved.sampleAt(t)))));
+    assert.equal(report.sample.poseIndex, i);
+    assert.equal(report.sample.label, 'Via 2');
+  }
+  assert.throws(() => sampleTime({ via: '0' }, solved), /--pose/);
+  assert.throws(() => sampleTime({ time: '0', pose: '1', via: '0' }, solved), /--time/);
+  for (const via of ['3', '', '-1', '0.5']) assert.throws(() => sampleTime({ pose: '0', via }, solved), /--via/);
+  const none = solveMove(normalizeMove({ poses: [{}] }));
+  assert.throws(() => sampleTime({ pose: '0', via: '0' }, none), /no waypoints/);
+});
