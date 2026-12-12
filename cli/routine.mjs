@@ -1,7 +1,7 @@
 // standalone HTML for a small selection of exercises. only the library and the
 // serialized catalog enter script context. titles, instructions and IDs are text.
-const escapeHTML = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const escapeHTML = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const style = `
 *{box-sizing:border-box}
@@ -24,7 +24,26 @@ article:only-child{padding-top:0;border-top:0}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
 `;
 
-export function routinePage(script, moves, { look, palette, title }) {
+export function playerTag(move, options = {}) {
+  const attrs = ['look', 'palette', 'view', 'turn', 'speed']
+    .filter(key => options[key] != null && options[key] !== '')
+    .map(key => ` ${key}="${escapeHTML(options[key])}"`).join('');
+  const key = options.inline
+    ? "'" + JSON.stringify(move).replace(/&/g, '&amp;').replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;').replace(/>/g, '&gt;') + "'"
+    : '"' + escapeHTML(move.category + '/' + move.id) + '"';
+  return `<posable-player${attrs} move=${key}></posable-player>`;
+}
+
+export function embedCode(move, options) {
+  const caution = options.steps.filter(s => s.startsWith('!Watch only'))
+    .map(s => '<p><strong>' + escapeHTML(s.slice(1)) + '</strong></p>\n').join('');
+  return '<script src="posable.js"></script>\n' + caution + playerTag(move, options);
+}
+
+export function routinePage(script, moves, options) {
+  const { title } = options;
+  if (/<\/script|<!--/i.test(script)) throw new Error('Unexpected HTML delimiter in script');
   const multiple = moves.length > 1 || !!title;
   const heading = title || (multiple ? 'Exercises' : moves[0].name);
   const links = moves.map((m, i) => `<a href="#move-${i + 1}">${escapeHTML(m.name)}</a>`);
@@ -36,7 +55,7 @@ export function routinePage(script, moves, { look, palette, title }) {
     const cues = steps.filter(s => !s.startsWith('!')).map(s => `<li>${escapeHTML(s)}</li>`);
     const tag = multiple ? 'h2' : 'h1';
     return `<article id="move-${i + 1}">
-<div>${watch.join('')}<posable-player move="${escapeHTML(move.category + '/' + move.id)}"${look ? ' look="' + escapeHTML(look) + '"' : ''}${palette ? ' palette="' + escapeHTML(palette) + '"' : ''}></posable-player></div>
+<div>${watch.join('')}${playerTag(move, options)}</div>
 <div><${tag}>${escapeHTML(name)}</${tag}>
 ${amount ? '<p>' + escapeHTML(amount) + '</p>' : ''}
 ${notes.join('')}

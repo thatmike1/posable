@@ -18,7 +18,9 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 - [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
 - [The move library](pages/demo.html) searches all 451 moves offline. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
 
-Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](pages/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle or palette updates the local link. Files that you open from your computer stay in the tab.
+Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](pages/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
+
+Open **Save or embed this exercise** to download a single playable HTML file with the movement cues, or a 1600 × 1200 PNG of the current frame. To put the exercise on another page, save the player script next to that page and paste the HTML from the same panel. It includes the move, figure, palette, angle and speed. These exports also work with your own JSON files.
 
 ## Quick embed on any static page
 

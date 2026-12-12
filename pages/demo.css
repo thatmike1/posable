@@ -59,6 +59,13 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 #diagnostics > * { display: block; text-align: left; font-weight: 535; margin-block: 5px; overflow-wrap: anywhere }
 #diagnostics button { color: var(--accent); padding-inline: 8px }
 #metrics-line { margin-bottom: 1em }
+#export h3 { margin: 18px 0 4px; font-size: 1.08rem }
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px 8px }
+.export-actions button:not(.primary) { background: var(--soft); color: var(--accent) }
+.export-actions button:not(.primary):hover { background: var(--active) }
+#snippet { display: block; width: 100%; padding: 14px; margin-block: 14px 0; resize: vertical; font: 14px/1.5 monospace; background: var(--soft); border: 0; color: var(--ink); overflow-wrap: anywhere }
+#snippet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+#export-status { min-height: 1.55em; color: var(--accent-dark); font-weight: 565; margin-block: 0 4px }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 1em; font-size: 14px }
 #library h2 { margin-block: 0 20px }
 #search-input { padding: 8px 14px; cursor: text; border: 0; background-color: var(--soft) }

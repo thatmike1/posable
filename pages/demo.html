@@ -9,7 +9,8 @@
   <script>document.fonts.load('600 16px Figtree')</script>
   <link rel="stylesheet" href="assets/pages.css">
   <link rel="stylesheet" href="demo.css">
-  <script defer src="../dist/posable.js"></script>
+  <script defer id="posable-script" data-posable-source src="../dist/posable.js"></script>
+  <script defer src="../dist/demo-tools.js"></script>
   <script defer src="../dist/demo-moves.js"></script>
   <script defer blocking="render" src="demo.js"></script>
 </head>
@@ -72,6 +73,22 @@
           <h2>Movement cues</h2>
           <ol id="steps-list"></ol>
         </section>
+        <details id="export">
+          <summary>Save or embed this exercise</summary>
+          <p>Save the moving figure and its cues in one offline file, or take a picture of the current pose.</p>
+          <div class="export-actions">
+            <button type="button" class="primary" id="save-page">Save playable HTML</button>
+            <button type="button" id="save-pose">Save pose PNG</button>
+          </div>
+          <h3>Use it on your own page</h3>
+          <p>Put the player script next to your HTML and paste this snippet. It includes the move and your display settings.</p>
+          <textarea id="snippet" rows="5" spellcheck="false" aria-label="HTML to embed this exercise" readonly></textarea>
+          <div class="export-actions">
+            <button type="button" id="copy">Copy HTML</button>
+            <button type="button" id="save-script">Save player script</button>
+          </div>
+          <p id="export-status" role="status"></p>
+        </details>
         <details id="checks">
           <summary id="check-pill"></summary>
           <div id="diagnostics"></div>

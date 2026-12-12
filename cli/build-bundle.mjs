@@ -11,6 +11,12 @@ import { catalogScript, deskBreakNotice } from './catalog.mjs';
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 compile('tsconfig.json');
 
+// file:// cannot reliably fetch adjacent scripts as text. the move library can
+// opt in to copying this exact classic script for its standalone HTML download.
+const banner = `/* posable v${pkg.version} • zero-dependency browser player */`;
+const prefix = banner + '\n;(';
+const suffix = ')();\n';
+
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
   entryPoints: ['src/index.ts'],
@@ -21,10 +27,11 @@ const { outputFiles } = await build({
   platform: 'browser',
   target: 'es2020',
   minify: true,
-  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */
-${deskBreakNotice('joint layout and pose conventions')}
-;(function(){` },
-  footer: { js: 'if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;})();' },
+  banner: { js: `${prefix}function posableScript(){
+${deskBreakNotice('joint layout and pose conventions')}` },
+  footer: { js: `if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;
+if(typeof document!=="undefined"&&document?.currentScript?.hasAttribute?.("data-posable-source"))document.currentScript.posableSource=${JSON.stringify(prefix)}+posableScript+${JSON.stringify(suffix)};
+}${suffix.trimEnd()}` },
 });
 
 function emit(name, text) {
@@ -53,3 +60,9 @@ declare global {
 }
 `);
 console.log(`${data.moves.length} moves, ${data.categories.length} categories`);
+
+const helper = await build({
+  absWorkingDir: ROOT, entryPoints: ['cli/routine.mjs'], bundle: true, write: false,
+  format: 'iife', globalName: 'PosableRoutine', platform: 'browser', target: 'es2020', minify: true,
+});
+emit('demo-tools.js', helper.outputFiles[0].text);

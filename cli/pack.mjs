@@ -60,7 +60,6 @@ function pack(keys, args) {
   }
   let script = catalogScript({ moves, categories: [...categories.values()], attribution: library.attribution });
   if (!args['data-only']) script += readFileSync(join(ROOT, 'dist/posable.js'), 'utf8');
-  if (html && /<\/script|<!--/i.test(script)) throw new Error('Unexpected HTML delimiter in script');
   const output = html ? routinePage(script, moves, args) : script;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, output, { flag: force ? 'w' : 'wx' });

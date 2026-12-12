@@ -4,9 +4,9 @@
   const { moves, categories } = POSABLE_MOVES;
   const query = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.slice(1));
-  const param = key => hash.get(key) ?? query.get(key);
+  const param = key => hash.get(key) ?? (hash.has('move') ? null : query.get(key));
   const pageSize = 10;
-  let downloadUrl;
+  let downloadUrl, selected;
   const keyOf = m => m.category + '/' + m.id;
   const matches = (m, id) => m.id === id || keyOf(m) === id;
   const simplify = value => value.toLowerCase().replace(/[-_–]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -36,13 +36,18 @@
   for (const name of Object.keys(Posable.VIEW_PRESETS)) view.add(new Option(displayView(name), name));
   if (Posable.getPalette(param('palette'))) palette.value = param('palette');
   if (Object.prototype.hasOwnProperty.call(Posable.VIEW_PRESETS, param('view'))) view.value = param('view');
-  const player = Posable.mountPlayer($('player-mount'), { look, palette: palette.value || null, view: view.value, controls: true });
+  if (Array.from(speed.options).some(option => option.value === param('speed'))) speed.value = param('speed');
+  const player = Posable.mountPlayer($('player-mount'), {
+    look, palette: palette.value || null, view: view.value, controls: true, speed: Number(speed.value),
+  });
   const canvas = $('player-mount').querySelector('canvas');
 
   function remember() {
+    updateSnippet();
     if (!active) return;
     const saved = new URLSearchParams({ move: keyOf(active), look, palette: palette.value, view: view.value });
     if (turn.valueAsNumber) saved.set('turn', turn.value);
+    if (speed.value !== '1') saved.set('speed', speed.value);
     history.replaceState(null, '', '#' + saved.toString());
   }
   function showProblem(message = '') {
@@ -145,8 +150,10 @@
     $('metrics-line').textContent = 'Bone stretch ' + m.maxBoneStretchCm + ' cm · Lowest point ' + m.lowestFloorCm +
       ' cm · Loop gap ' + m.loopSeamCm + ' cm · Largest turn per frame ' + m.maxStepJumpDeg + '°';
     $('data').open = false;
-    const data = !fileName && raw.source === 'desk-break' ? { ...raw, attribution: POSABLE_MOVES.attribution } : raw;
-    const json = JSON.stringify(data, null, 2);
+    selected = raw.source === 'desk-break' && !raw.attribution
+      ? { ...raw, attribution: POSABLE_MOVES.attribution } : raw;
+    updateSnippet();
+    const json = JSON.stringify(selected, null, 2);
     $('json').textContent = json;
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     const download = $('download');
@@ -218,7 +225,7 @@
   }
   palette.onchange = () => { player.setPalette(palette.value || null); remember(); };
   view.onchange = () => { setAngle(0); player.setView(view.value); describe(); remember(); };
-  speed.onchange = () => player.setSpeed(Number(speed.value));
+  speed.onchange = () => { player.setSpeed(Number(speed.value)); remember(); };
   search.oninput = filter.onchange = () => renderList(true);
   search.onkeydown = e => {
     if (!e.isComposing && e.key === 'Enter' && list.firstChild) list.firstChild.click();
@@ -258,6 +265,66 @@
     }
   };
   canvas.onlostpointercapture = remember;
+
+  // reuse the same exercise template as the command line. local pages have no server.
+  const source = $('posable-script').posableSource;
+  const snippet = $('snippet'), message = $('export-status');
+  const fileStem = () => $('download').download.replace(/\.json$/, '');
+  const settings = () => ({
+    inline: true, steps: player.getSolved().move.steps,
+    look, palette: palette.value, view: view.value, turn: turn.value, speed: speed.value,
+  });
+  function updateSnippet() {
+    if (!$('export').open) return;
+    message.textContent = '';
+    snippet.value = PosableRoutine.embedCode(selected, settings());
+  }
+  $('export').ontoggle = updateSnippet;
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      message.textContent = 'HTML copied.';
+    } catch {
+      snippet.focus();
+      snippet.select();
+      message.textContent = 'HTML selected. Use Copy to put it on your clipboard.';
+    }
+  };
+  function save(blob, filename) {
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  }
+  $('save-script').onclick = () => {
+    if (!source) {
+      message.textContent = 'Copy dist/posable.js from the library folder.';
+      return;
+    }
+    save(new Blob([source], { type: 'text/javascript' }), 'posable.js');
+  };
+  $('save-page').onclick = () => {
+    if (!source) {
+      message.textContent = 'This browser cannot copy the script. Use the HTML snippet below.';
+      return;
+    }
+    const { name, steps } = player.getSolved().move;
+    const html = PosableRoutine.routinePage(source, [{ ...selected, name, steps }], settings());
+    save(new Blob([html], { type: 'text/html' }), fileStem() + '.html');
+  };
+  $('save-pose').onclick = () => {
+    const image = document.createElement('canvas');
+    const filename = fileStem() + '.png';
+    Posable.renderFrameToCanvas(image, player.getSolved(), {
+      width: 1600, height: 1200, dpr: 1, time: player.getTime(), look,
+      palette: palette.value || null, view: view.value, azimuthOffsetDeg: turn.valueAsNumber,
+    });
+    image.toBlob(blob => {
+      if (blob) save(blob, filename);
+      else message.textContent = 'This browser could not save the image.';
+    });
+  };
 
   async function loadFile(file) {
     if (!file) return;
