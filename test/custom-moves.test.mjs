@@ -8,6 +8,9 @@ import { normalizeMove } from '../dist/esm/move.js';
 import { solveMove } from '../dist/esm/solver.js';
 import { checkSolvedMove } from '../dist/esm/check.js';
 import { getWorldContactPoints } from '../dist/esm/figure.js';
+import { quatAngleDeg, v3Dist } from '../dist/esm/math.js';
+import { curlChange } from '../dist/esm/hands.js';
+import { byId, loadLibrary } from '../cli/library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CUSTOM_DIR = path.join(ROOT, 'moves', 'custom');
@@ -43,6 +46,43 @@ test('glute bridge keeps the heels and toes on the mat throughout the move', () 
   }
 });
 
+function assertRepeats(s, timing) {
+  for (const [side, [from, to]] of (timing.rep ?? [[0, s.poseTimes.length]]).entries()) {
+    const key = `${s.move.id} poses ${from} to ${to}`;
+    const first = s.poseTimes[from].time;
+    assert.equal(s.timeAt({ ...timing, side }, 0), first, key);
+    const start = s.sampleAt(first);
+    // sampling at duration wraps to the first frame and would hide a bad return.
+    const end = to === s.poseTimes.length ? s.frames.at(-1) : s.sampleAt(s.poseTimes[to].time);
+    for (const [bone, p] of Object.entries(start.fk.worldPos)) {
+      assert.ok(v3Dist(p, end.fk.worldPos[bone]) < 0.001, key + ' position ' + bone);
+      assert.ok(quatAngleDeg(start.quats[bone], end.quats[bone]) < 0.05, key + ' angle ' + bone);
+      const change = (start.focusWeights[bone] ?? 0) - (end.focusWeights[bone] ?? 0);
+      assert.ok(Math.abs(change) < 0.01, key + ' highlight ' + bone);
+    }
+    for (const hand of ['L', 'R']) {
+      assert.equal(!!start.fingers?.[hand], !!end.fingers?.[hand], key + ' hand detail ' + hand);
+      assert.ok(curlChange(start.fingers, end.fingers, hand) < 1e-8, key + ' fingers ' + hand);
+    }
+  }
+}
+
+test('all twelve repeat ranges in the original stretching timer end where they started', () => {
+  // the timer indexes these poses directly. a new in-between pose belongs in via.
+  const { moves } = loadLibrary();
+  for (const [id, rep] of Object.entries({
+    'squat-w-to-y': [[0, 4]],
+    'small-hops': [[0, 4]],
+    'pelvic-tilt-lying': [[0, 2]],
+    'knee-rolls': [[0, 2], [2, 4]],
+    'glute-bridge': [[0, 2]],
+    'bird-dog': [[0, 3], [3, 6]],
+    'standing-back-extension': [[0, 2]],
+    'couch-figure-four': [[0, 3], [4, 7]],
+    'couch-hip-rotations': [[0, 4]],
+  })) assertRepeats(solveMove(normalizeMove(byId(moves, id))), { rep });
+});
+
 test('all six optional stretching figures run through their side ranges and loop back to the same body', () => {
   const extra = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples/stretching.json')));
   assert.equal(Object.keys(extra).length, 6);
@@ -50,19 +90,7 @@ test('all six optional stretching figures run through their side ranges and loop
     const raw = JSON.parse(fs.readFileSync(path.join(CUSTOM_DIR, timing.move + '.json')));
     const s = solveMove(normalizeMove(raw));
     assert.equal(s.move.id, id);
-    for (const [side, [from, to]] of (timing.rep ?? [[0, s.poseTimes.length]]).entries()) {
-      const first = s.poseTimes[from].time;
-      const end = s.poseTimes[to]?.time ?? s.duration;
-      assert.equal(s.timeAt({ ...timing, side }, 0), first);
-      const start = s.sampleAt(first), final = s.sampleAt(end);
-      for (const [bone, p] of Object.entries(start.fk.worldPos)) {
-        const d = Math.hypot(...p.map((v, i) => v - final.fk.worldPos[bone][i]));
-        assert.ok(d < 0.001, id + ' ' + bone);
-      }
-      for (const [hand, bends] of Object.entries(start.fingers ?? {})) {
-        assert.ok(bends.every((angle, j) => Math.abs(angle - final.fingers[hand][j]) < 1e-8));
-      }
-    }
+    assertRepeats(s, timing);
   }
 });
 

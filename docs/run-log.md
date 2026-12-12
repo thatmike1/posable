@@ -1295,3 +1295,9 @@ I measured the joint positions, angles and highlights at both ends of all 19 rep
 The chair now uses the same hand declarations as the movement, including waypoints and overrides of move-wide contacts. On both sides a two-waypoint grip at 33° changed from 16.8 cm beyond the rail to resting on it. All ten variations across five arm angles reached the rail without a checker finding. All 24 support and balance tests passed. `node cli/audit.mjs --strict --details` reported 456 clean, zero errors and zero warnings.
 
 Next compare both sides of the couch movements at several angles. A clearer view of both hands can hide the crossed ankle or shorten the visible lean. Change the starting view only if the whole action reads better. Also keep a regression check for the original timer’s repeat points so a later move edit cannot silently break a range.
+
+## 12 December · A repeat must come back to the same pose
+
+Added the 12 repetition ranges used by the unmodified timer to the test suite. Checked those and the seven extra ranges for position, rotation, highlight and hand shape. The shake-out has no subrange and gets the same checks over its whole cycle. At the end of a loop the test reads the final frame directly. Sampling the duration can wrap to the first frame and hide an error. All 13 stretching and timing tests passed.
+
+Next choose the couch angles after watching the trial in motion. Then check two camera risks. A custom side angle can make the depth row identical to the primary view in the checker. A manual view on the comparison page must preserve each original view when switching back to Auto. I’ll also measure how much memory stays in use after playing all the pairs.
