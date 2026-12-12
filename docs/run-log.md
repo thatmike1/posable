@@ -823,3 +823,17 @@ While the machine is reserved for timings, prepare the importer to keep joint tr
 The generated files now occupy 41,929 lines instead of 131,080. I compared the parsed input and output for every category. All 435 moves stayed identical, as did the packed browser catalog. A second import matched byte for byte. The new test exercises an exponent, quotes and escapes in labels. `npm test` passed 261/261.
 
 The 120 Hz trace has also come back. In the march, the automatic foot plant lowers the pelvis 5 mm and pushes a near-straight knee forward about 4 cm in one frame. Some lateral steps do the reverse on release. Next smooth that automatic correction across the approach to the floor.
+
+## 12 December · Timing risk to measure next
+
+A uniform bake can miss a contact that lasts for one pose, or a guide that falls between two frames. Before adding hand-held items, measure how often this happens and try keeping exact pose, hold and waypoint times, as the solver already does for flights. The risk is exposing new contact jumps or changing the stretches the timer relies on. Prototype it in scratch, check all rates and compare the timer before adopting it.
+
+The all-move renderer currently prints frozen looks but exits successfully. Next give authors a way to enforce a moving image in both looks. The encoder currently writes directly to the destination. An interrupted or failed encode risks destroying a good old video. Check that an unsuccessful replacement leaves the old bytes intact.
+
+## 12 December · Landing and releasing a foot
+
+The automatic leg solver now eases the bend over the last few centimetres of a step. As a toe slows just above the floor it settles before the horizontal lock. The first version exposed a 120 Hz jump in the reverse toe tap. A regression test covers the tap, a march and a side step. The 120 Hz peak velocity change fell from 5.31 to 0.63 m/s for the march and 5.41 to 0.32 for the side step. All thresholds are unchanged.
+
+`npm test` passed 262/262. Of the 145 entries eligible for automatic steps, 50 trajectories changed at 30 and 120 Hz. None was a timer move. In partially released automatic plants the largest ankle difference was under 8 mm. The only remaining finding on these 145 was the jump in the one-shot sleepy nod at 120 Hz. I watched the tap, march and step jack in both looks against the previous solver. The leg behind is hard to see from the original front angle. Give these moves a distinct weight shift and camera in a later pass.
+
+Next verify the strict playback check and the failed-encode case. Then fix the remaining jump, which starts from a mismatched planted pose, and measure the timing changes.

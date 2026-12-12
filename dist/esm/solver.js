@@ -572,10 +572,16 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 const seatFoot = move.seated && limb.kind === 'leg';
                 const settle = seatFoot && !declared && Math.abs(yMin) < SEATED_REACH &&
                     (st.mode === 'free' || (st.mode === 'plant' && st.weight < 1));
+                const autoStep = limb.kind === 'leg' && !declared && !hasFlight &&
+                    !sample.anchored && !move.seated && !sample.restingLimb[li];
+                const approach = autoStep
+                    ? smoothstep(2 - yMin / TOUCH_Y) * smoothstep((3 - speed / SETTLED_SPEED) / 2)
+                    : 0;
+                const groundWeight = settle
+                    ? smoothstep((SEATED_REACH - Math.abs(yMin)) / (SEATED_REACH - TOUCH_Y))
+                    : approach;
                 const floorGap = clamp(yMin, 0, 0.002);
-                const freePos = settle ? v3Add(hfk, [
-                    0, (floorGap - yMin) * smoothstep((SEATED_REACH - Math.abs(yMin)) / (SEATED_REACH - TOUCH_Y)), 0,
-                ]) : hfk;
+                const freePos = groundWeight ? v3Add(hfk, [0, (floorGap - yMin) * groundWeight, 0]) : hfk;
                 let targetPos = freePos;
                 let targetRot = Rfk;
                 if (st.mode === 'fade' && explicitlyFree)
@@ -616,8 +622,10 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                     if (s > 0.5)
                         plantedNow.add(limb.end);
                 }
-                if (st.mode !== 'free' || settle) {
-                    goals.set(li, { pos: targetPos, rot: targetRot });
+                const nearFloor = autoStep ? smoothstep((LIFT_HI - yMin) / (LIFT_HI - TOUCH_Y)) : 0;
+                if (st.mode !== 'free' || settle || nearFloor) {
+                    const support = autoStep ? Math.max(nearFloor, st.mode === 'plant' ? st.weight : 0) : 1;
+                    goals.set(li, { pos: targetPos, rot: targetRot, support });
                 }
             }
             let drop = 0;
@@ -629,10 +637,11 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                     if (limb.kind !== 'leg')
                         continue;
                     const H = fk.worldPos[limb.upper];
-                    const maxR = v3Len(BONE_OFFSETS[limb.mid]) + v3Len(BONE_OFFSETS[limb.end]) - (fullReach ? 0 : 0.003);
+                    const support = fullReach ? 0 : (goal.support ?? 1);
+                    const maxR = v3Len(BONE_OFFSETS[limb.mid]) + v3Len(BONE_OFFSETS[limb.end]) - 0.003 * support;
                     const hor = Math.hypot(goal.pos[0] - H[0], goal.pos[2] - H[2]);
                     if (hor < maxR) {
-                        const needDrop = (H[1] - goal.pos[1]) - Math.sqrt(maxR * maxR - hor * hor) + (fullReach ? 0 : 0.002);
+                        const needDrop = (H[1] - goal.pos[1]) - Math.sqrt(maxR * maxR - hor * hor) + 0.002 * support;
                         if (needDrop > drop)
                             drop = needDrop;
                     }
@@ -648,7 +657,8 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             }
             for (const [li, goal] of goals) {
                 const limb = LIMBS[li];
-                const solved = solveTwoBoneIK(fk, limb, goal.pos);
+                const follow = drop * (1 - (goal.support ?? 1));
+                const solved = solveTwoBoneIK(fk, limb, follow ? v3Add(goal.pos, [0, -follow, 0]) : goal.pos);
                 quats[limb.upper] = quatFromM3(solved.upperLocal);
                 quats[limb.mid] = quatFromM3(solved.midLocal);
                 const endLocal = m3Mul(m3Transpose(solved.midWorld), goal.rot);
