@@ -137,3 +137,9 @@ I measured the centre of each palm against the axis of the intended part of the 
 The reclined figure four currently reaches into empty space too. Next, place the ankle across the other thigh, keep it attached on the way up, then bring the hands in. Two risks are drawing the leg through the supporting knee and losing the upper hand behind the crossed leg. Check their paths from more than one view.
 
 A prototype also produced a 45 cm wrist jump in one frame with no angle warning. In the catalog the maximum single-frame hand travel was 48.1 cm on the skater step. After the lying grips I will address abrupt collision corrections in the solver and checker. That could change moves across categories, cause new intersections, or introduce drift during holds. Measure per-frame position and acceleration before and after, compare unchanged poses, and check whole loops.
+
+## 12 December · The crossed ankle stays in place
+
+I watched reclined pigeon, figure four and butterfly beside the originals and checked the blocky contact sheet. The first two now cross from opposite sides, lift together and get both palms behind the supporting thigh. The gap from the ankle centre to the leg axis stays between 11.09 and 11.15 cm throughout each lift. The butterfly opens to 81 cm between the knees with both heels down and soles meeting. A move can specify a starting camera angle to show the ankle from either side. Selecting a view in the player still takes precedence.
+
+Exactly those three imported moves changed. The Node suite passed 78/78, the browser suite 10/10. The full audit has 69 errors on 25 moves, 86 warnings on 47. Next I will test smoother collision correction. I saved the current frames' hashes and measurements before that change. I will check both the hands' paths and the distance inside the body, so smoothing cannot hide a hand moving through the chest.

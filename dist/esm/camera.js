@@ -54,10 +54,11 @@ export function defaultViewFor(solved) {
     }
     return (move && move.view) || 'full';
 }
-export function createCamera({ view = 'full', bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
+export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
     const preset = VIEW_PRESETS[view] || VIEW_PRESETS.full;
-    const azim = ((preset.azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
-    const elev = ((preset.elevDeg + elevOffsetDeg) * Math.PI) / 180;
+    const { azimDeg, elevDeg } = angles ?? preset;
+    const azim = ((azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
+    const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + elevOffsetDeg)) * Math.PI) / 180;
     const fov = (preset.fovDeg * Math.PI) / 180;
     let minY = bounds.min[1];
     let maxY = bounds.max[1];

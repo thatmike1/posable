@@ -127,3 +127,36 @@ test('the overhead view shows both knees tipping opposite to the head turn', () 
     assert.ok((knees.x - 120) * turn < 0);
   }
 });
+
+test('both reclined figure fours keep the ankle across the thigh while the hands draw it in', () => {
+  for (const [id, base, raised] of [['figure-four-stretch', 'R', 'L'], ['reclined-pigeon', 'L', 'R']]) {
+    const s = solve(id);
+    assert.equal(Math.sign(s.move.camera.azimDeg), raised === 'L' ? 1 : -1);
+    const target = key(s, 2);
+    const grip = v3Lerp(target.worldPos['knee' + base], target.worldPos['leg' + base], 0.26);
+    for (const hand of SIDES) assert.ok(v3Dist(palm(target, hand), grip) < 0.11);
+    for (const [i, { time, fk }] of s.frames.entries()) {
+      assert.ok(Math.abs(boneLowestY(fk, 'neck')) < 0.002);
+      if (i) for (const hand of SIDES) {
+        assert.ok(v3Dist(palm(s.frames[i - 1].fk, hand), palm(fk, hand)) < 0.07);
+      }
+      if (time < s.poseTimes[1].time || time > s.poseTimes[2].holdEnd) continue;
+      const w = fk.worldPos;
+      const distance = v3Dist(w['foot' + raised], v3Lerp(w['leg' + base], w['knee' + base], 0.94));
+      assert.ok(Math.abs(distance - 0.111) < 0.003);
+    }
+  }
+});
+
+test('the butterfly keeps both heels down and brings the soles together', () => {
+  const s = solve('reclined-butterfly');
+  const open = key(s, 1);
+  assert.ok(open.worldPos.kneeL[0] - open.worldPos.kneeR[0] > 0.75);
+  for (const side of SIDES) {
+    for (const pt of sole(open, side)) assert.ok(Math.abs(pt[0]) < 0.002);
+    for (const { fk } of s.frames) {
+      const heel = sole(fk, side).slice(0, 2);
+      assert.ok(Math.abs(Math.min(...heel.map(pt => pt[1]))) < 0.002);
+    }
+  }
+});

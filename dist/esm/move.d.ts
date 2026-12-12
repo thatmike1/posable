@@ -1,5 +1,5 @@
 import { type Bone, type Offsets, type PairedBone } from './figure.js';
-import { type View } from './camera.js';
+import { type CameraAngles, type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { type Contact } from './contacts.js';
 import { type Support } from './support.js';
@@ -46,6 +46,7 @@ type MoveOptions = {
     seated?: boolean;
     support?: Support;
     view?: View;
+    camera?: CameraAngles;
     linear?: boolean;
     curve?: Curve | 'arc';
     restPose?: 'zero' | 'default';
@@ -95,6 +96,7 @@ export interface NormalizedMove {
     seated: boolean;
     support: Support | null;
     view: View;
+    camera?: CameraAngles;
     explicitView: boolean;
     contacts: Contact[] | null;
     focus: Focus[] | null;

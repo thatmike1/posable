@@ -76,14 +76,16 @@ export async function renderSheet({ raw, solved, report, look, palette, output, 
         ['Depth check', secondaryView, schedule.secondary],
       ]) {
         const h = document.createElement('h2');
+        const angles = items === schedule.primary && solved.move.camera;
         h.textContent = title + ' · ' + view;
+        if (angles) h.textContent += ` · ${angles.azimDeg}° around, ${angles.elevDeg}° up`;
         const grid = document.createElement('section');
         document.body.append(h, grid);
         for (const item of items) {
           const tile = document.createElement('figure');
           const canvas = document.createElement('canvas');
           Posable.renderFrameToCanvas(canvas, solved, {
-            time: item.time, look, palette, view, width: 240, height: 180, dpr: 2,
+            time: item.time, look, palette, view: angles ? 'auto' : view, width: 240, height: 180, dpr: 2,
           });
           const caption = document.createElement('figcaption');
           const label = document.createElement('span');

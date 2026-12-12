@@ -40,6 +40,8 @@ const player = Posable.mountPlayer(containerEl, {
 
 The element accepts its `move` before or after it connects. The `look`, `palette`, `face`, `view`, `paused` and `controls` attributes also update a running player. Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
 
+A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. An explicit player view overrides that angle. Use `player.setView('auto')` to follow the move again.
+
 `mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
 
 ## TypeScript and ES modules

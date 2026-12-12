@@ -3895,7 +3895,7 @@
       "id": "reclined-butterfly",
       "name": "Reclined butterfly",
       "category": "yoga",
-      "view": "floor",
+      "view": "overhead",
       "seated": false,
       "poseCount": 2,
       "file": "yoga.json"

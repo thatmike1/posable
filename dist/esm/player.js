@@ -20,6 +20,7 @@ export function renderFrameToCanvas(canvas, solved, { time = 0, look = DEFAULT_L
     const activeView = view && view !== 'auto' ? view : defaultViewFor(solved);
     const camera = createCamera({
         view: activeView,
+        angles: !view || view === 'auto' ? solved.move.camera : undefined,
         bounds: boundsForView(solved, activeView),
         width: w,
         height: h,

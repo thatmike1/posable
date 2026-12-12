@@ -4,6 +4,7 @@ import { registerLook, roundLook, type PaletteOverrides } from 'posable/looks';
 const move: Move = {
   id: 'reach',
   view: 'front',
+  camera: { azimDeg: -40, elevDeg: 18 },
   contacts: ['footL', 'footR'],
   poses: [{}, { arm: [-90, 0, 0], hold: 1 }],
 };

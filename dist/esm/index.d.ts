@@ -15,6 +15,6 @@ export type { Contact, Curve, DeskBreakMove, Focus, Move, MoveInput, NormalizedM
 export type { Playback } from './timing.js';
 export type { Frame, PoseTime, SolvedMove } from './solver.js';
 export type { CheckReport, Diagnostic } from './check.js';
-export type { Camera, CameraOptions, Projection, View } from './camera.js';
+export type { Camera, CameraAngles, CameraOptions, Projection, View } from './camera.js';
 export type { Face, FaceInput, Look, LookInput, Palette, PaletteInput, PaletteKey, PaletteOverrides, RenderState } from './looks/index.js';
 export type { Player, PlayerElement, PlayerOptions, RenderOptions } from './player.js';

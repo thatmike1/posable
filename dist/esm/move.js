@@ -188,6 +188,16 @@ export function normalizeMove(raw) {
     }
     if (raw.view !== undefined && !isView(raw.view))
         errors.push(`move.view: unknown view "${raw.view}"`);
+    let camera;
+    if (raw.camera !== undefined) {
+        const { azimDeg, elevDeg } = record(raw.camera) ? raw.camera : {};
+        if (typeof azimDeg === 'number' && Number.isFinite(azimDeg)
+            && typeof elevDeg === 'number' && Math.abs(elevDeg) < 90) {
+            camera = { azimDeg, elevDeg };
+        }
+        else
+            errors.push('move.camera needs a finite azimDeg and an elevDeg strictly between -90 and 90');
+    }
     if (raw.restPose !== undefined && raw.restPose !== 'zero' && raw.restPose !== 'default') {
         errors.push('move.restPose must be "zero" or "default"');
     }
@@ -268,6 +278,7 @@ export function normalizeMove(raw) {
         curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
         seated, support,
         view: isView(raw.view) ? raw.view : 'full',
+        camera,
         explicitView: isView(raw.view),
         contacts,
         focus: list(raw.focus, 'move.focus', isFocus, errors),

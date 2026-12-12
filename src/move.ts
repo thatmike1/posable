@@ -1,6 +1,6 @@
 // read both native moves and the compact keys from Desk Break.
 import { isBone, isPaired, type Bone, type Offsets, type PairedBone } from './figure.js';
-import { isView, type View } from './camera.js';
+import { isView, type CameraAngles, type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { CONTACTS, isSupportHand, type Contact } from './contacts.js';
 import { isSupport, type Support } from './support.js';
@@ -44,6 +44,7 @@ type MoveOptions = {
   seated?: boolean;
   support?: Support;
   view?: View;
+  camera?: CameraAngles;
   linear?: boolean;
   curve?: Curve | 'arc';
   restPose?: 'zero' | 'default';
@@ -89,6 +90,7 @@ export interface NormalizedMove {
   seated: boolean;
   support: Support | null;
   view: View;
+  camera?: CameraAngles;
   explicitView: boolean;
   contacts: Contact[] | null;
   focus: Focus[] | null;
@@ -261,6 +263,14 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     errors.push('move.beat must be a positive number of seconds');
   }
   if (raw.view !== undefined && !isView(raw.view)) errors.push(`move.view: unknown view "${raw.view}"`);
+  let camera: CameraAngles | undefined;
+  if (raw.camera !== undefined) {
+    const { azimDeg, elevDeg } = record(raw.camera) ? raw.camera : {};
+    if (typeof azimDeg === 'number' && Number.isFinite(azimDeg)
+      && typeof elevDeg === 'number' && Math.abs(elevDeg) < 90) {
+      camera = { azimDeg, elevDeg };
+    } else errors.push('move.camera needs a finite azimDeg and an elevDeg strictly between -90 and 90');
+  }
   if (raw.restPose !== undefined && raw.restPose !== 'zero' && raw.restPose !== 'default') {
     errors.push('move.restPose must be "zero" or "default"');
   }
@@ -331,6 +341,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
     seated, support,
     view: isView(raw.view) ? raw.view : 'full',
+    camera,
     explicitView: isView(raw.view),
     contacts,
     focus: list(raw.focus, 'move.focus', isFocus, errors),

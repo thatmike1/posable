@@ -21,10 +21,14 @@ export const VIEW_PRESETS = {
 };
 
 export type View = keyof typeof VIEW_PRESETS;
+export interface CameraAngles {
+  azimDeg: number;
+  elevDeg: number;
+}
 export type Camera = ReturnType<typeof createCamera>;
 export type Projection = ReturnType<Camera['project']>;
 export type CameraOptions = {
-  view?: View; bounds: Bounds; width: number; height: number;
+  view?: View; angles?: CameraAngles; bounds: Bounds; width: number; height: number;
   azimuthOffsetDeg?: number; elevOffsetDeg?: number;
 };
 
@@ -78,10 +82,12 @@ export function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'
  * create a perspective camera framed stably around the move's overall bounding box,
  * so the viewport never jumps or zooms mid-animation.
  */
-export function createCamera({ view = 'full', bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }: CameraOptions) {
+export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }: CameraOptions) {
   const preset = VIEW_PRESETS[view] || VIEW_PRESETS.full;
-  const azim = ((preset.azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
-  const elev = ((preset.elevDeg + elevOffsetDeg) * Math.PI) / 180;
+  const { azimDeg, elevDeg } = angles ?? preset;
+  const azim = ((azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
+  // keep world up and the line of sight independent even at the poles.
+  const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + elevOffsetDeg)) * Math.PI) / 180;
   const fov = (preset.fovDeg * Math.PI) / 180;
 
   let minY = bounds.min[1];
