@@ -585,3 +585,11 @@ The Desk Break importer can now copy or mirror an earlier pose with a few edits.
 `npm test` passed 198/198. It now checks every replacement sequence against its generated data and rejects cycles, forward references and mixed copy and mirror edits. The full catalog at 15, 30 and 60 Hz now has 18, 14 and 11 warnings respectively and the same two errors at each rate. All the remaining cases are in the comic exercises.
 
 Next the bow, fist pump, keyboard and loose-arm shake. Check the direction through the shoulder and the path of a wrist as a punch reverses. Very quick reversals can look violent at low frame rates and a straight line to the belly can run through the ribs.
+
+## 12 December · Four gestures
+
+On main the arm had to move 31.2 cm out of the body's way in the bow. It now sweeps out, comes forward and rests on the belly within 1 cm. The other arm was hidden by the head in my first video. I changed the camera to show both. The fist closes, reaches overhead and comes down as the opposite knee rises. The two palms in the seated gesture descend together to about 72 cm, and the hands in the shake trail the turning shoulders. None of the four needs an arm correction at 30 Hz.
+
+I watched all four alongside main in both looks. The first low keyboard pose and the fastest twist failed the low-rate motion check. The new versions pass at 15, 30 and 60 Hz. `npm test` passed 202/202. The 30 Hz audit found one error and 11 warnings on six moves with 445 entirely clean.
+
+Next the moonwalk, the last joint error. The planted toe must carry the body while the other sole deliberately slides. The risk is accidentally pinning the sliding shoe or leaving it above the floor. Measure both sole edges through each transfer.
