@@ -927,3 +927,11 @@ I watched four more chair exercises in both looks against main. The seated pedal
 Opening the knees leaves both feet flat. The sideways tap lifts one shoe. Chair jacks lift both shoes and land with arms overhead. All four passed at 15, 30, 60 and 120 Hz. The eight leg tests and all 296 Node tests passed.
 
 Next work on marches, knee pulls and crunches. Check the hands behind the head, which knee rises toward which elbow and whether the support foot stays put.
+
+## 12 December · Four crunches
+
+The original standing cross crunch kept the opposite elbow and knee centres 72 cm apart at the lifted pose. Now they come within 11 cm. The standing bicycle and smaller seated twist come within 20 cm, and the side crunch brings the same-side elbow within 14 cm. The palms stay around the back of the head, the other elbow stays open and the planted shoe stays still.
+
+I watched both looks against main, compared front and side views, then watched the three revised camera choices. All four passed at 15 through 120 Hz, with 297/297 Node tests. The test checks the approximate balance point over the loaded foot at the standing holds. It does not model human stability.
+
+Next review the marches and knee pulls. Check that the feet alternate through a flat-footed step and that the hands work with the opposite leg.
