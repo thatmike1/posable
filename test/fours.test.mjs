@@ -214,3 +214,18 @@ test('the palms stay in place through cobra, the folded rest and the full sun sa
     }
   }
 });
+
+test('pedalling in downward dog alternates heels without walking the hands or toes', () => {
+  const s = solve('downward-dog-pedal');
+  const start = key(s, 0), other = key(s, 1);
+  for (const frame of s.frames) {
+    const { points } = measure(frame);
+    for (const b of ['handL', 'handR', 'toeL', 'toeR']) assert.ok(v3Dist(points[b], start[b]) < 0.001);
+    assert.ok(v3Dist(points.hips, start.hips) < 0.004);
+  }
+  for (const [k, up, down] of [[start, 'L', 'R'], [other, 'R', 'L']]) {
+    assert.ok(k['heel' + down][1] < 0.005);
+    assert.ok(k['heel' + up][1] > 0.12);
+    assert.ok(k['knee' + up][2] > k['knee' + down][2] + 0.18);
+  }
+});

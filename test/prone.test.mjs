@@ -13,7 +13,8 @@ const key = (s, i) => s.sampleAt(s.poseTimes[i].time).fk;
 
 test('all prone lifts keep the pelvis on the mat and the head clear', () => {
   const ids = ['prone-superman', 'prone-opposite-lift', 'prone-swimmers', 'prone-y-raise',
-    'prone-w-squeeze', 'sphinx', 'gentle-cobra', 'prone-leg-lift', 'prone-heel-to-seat'];
+    'prone-w-squeeze', 'sphinx', 'gentle-cobra', 'prone-leg-lift', 'prone-heel-to-seat',
+    'baby-cobra', 'locust-gentle'];
   for (const id of ids) {
     const s = solve(id);
     for (const frame of s.frames) {
@@ -21,6 +22,23 @@ test('all prone lifts keep the pelvis on the mat and the head clear', () => {
       assert.ok(Math.abs(lowestY.hips) < 0.002, id);
       assert.ok(v3Dist(points.hips, s.frames[0].fk.worldPos.hips) < 0.002, id);
       assert.ok(points.head[1] > HEAD_RADIUS, id);
+    }
+  }
+});
+
+test('baby cobra leaves the legs down and locust holds both feet just clear', () => {
+  const baby = solve('baby-cobra'), locust = solve('locust-gentle');
+  const torsoLift = s => key(s, 1).worldPos.neck[1] - key(s, 0).worldPos.neck[1];
+  assert.ok(torsoLift(baby) > 0.08 && torsoLift(baby) < torsoLift(solve('gentle-cobra')));
+  assert.ok(torsoLift(locust) > 0.045 && torsoLift(locust) < 0.06);
+  assert.ok(Math.abs(locust.poseTimes[1].holdEnd - locust.poseTimes[1].time - 2) < 1e-6);
+  for (const side of SIDES) {
+    const foot = 'foot' + side, hand = 'hand' + side;
+    for (const { fk } of baby.frames) assert.ok(Math.abs(boneLowestY(fk, foot)) < 0.001);
+    const up = boneLowestY(key(locust, 1), foot);
+    assert.ok(up > 0.04 && up < 0.06);
+    for (const s of [baby, locust]) {
+      for (const { fk } of s.frames) assert.ok(Math.abs(boneLowestY(fk, hand)) < 0.001);
     }
   }
 });

@@ -367,3 +367,9 @@ All three sample rates were clean, the importer changed exactly the two intended
 I kept the five numbered poses and their timings. Between them the knees touch down, the feet roll over, the belly meets the mat before the chest lifts, and the toes tuck under again before the hips rise. I watched both directions of the cobra stretch and the entire 11.2-second sun salutation beside main, including the return to plank. The first path lifted the wrists by more than a centimetre at the tuck. An eased transfer brought that below 1 mm of movement in all three rate checks.
 
 Loaded knees stayed within 3 mm of the mat in both flows. In the longer sequence the knee centres travel about 16 mm along the mat as the shins turn over, within the contact tolerance. In the shorter one the knees stayed within 2 mm of their anchors. The importer changed exactly the two intended records. Node passed 141/141. The audit gave 51 errors on 20 moves and 27 warnings on 20. Next check the alternating heel drop, small prone lifts, the kneeling reach and the other yoga poses still using a tilted pelvis for a camera angle.
+
+## 12 December · Both heels are visible
+
+I watched three more yoga moves in both looks against main. I widened the pedalling stance and tried six angles before picking a rear three-quarter view. The highlighted shin bends and the other heel lowers. Each heel now moves about 12.5 cm, while both toe edges and wrists stay put within 1 mm and the hips within 4 mm. Baby cobra lifts the chest less than gentle cobra. The small locust raises both feet about 5 cm off the mat for the requested two seconds. The hands rest at the sides.
+
+All three passed at 15, 30 and 60 Hz. The importer changed exactly those three moves. Node passed 143/143. Next finish the two kneeling reaches and check whether the hands actually hold the feet in happy baby.
