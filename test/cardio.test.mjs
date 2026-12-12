@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handGeometry, normalizeMove, solveMove } from 'posable';
-import { measure, trackFeet, trackPoint } from 'posable/author';
+import { measure, playbackFrames, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
 
@@ -69,6 +69,22 @@ test('each march passes through two flat feet and stays over its supporting shoe
       const p = key(s, id === 'standing-climber' ? 1 - i : i), foot = p['foot' + land];
       assert.ok(Math.abs(p.balance[0] - foot[0]) < 0.035, id);
       assert.ok(p['heel' + lift][1] > 0.07 && Math.abs(p['heel' + land][1]) < 0.001, id);
+    }
+  }
+});
+
+test('marching feet pick up before moving, including between frames', () => {
+  for (const id of [...marches, 'march-arm-circles']) {
+    const move = normalizeMove(byId(moves, id));
+    for (const fps of [15, 30, 120]) {
+      const s = solveMove(move, { fps });
+      const feet = trackFeet(fps === 30 ? playbackFrames(s, { substeps: 4 }) : s.frames);
+      assert.equal(feet.offFloor, 0, id);
+      assert.ok(feet.maxGap.metres < 0.04, id);
+      for (const foot of [feet.footL, feet.footR]) {
+        assert.ok(foot.maxLift.metres > 0.08 && foot.contacts.length, id);
+        assert.ok(foot.maxSlide.travel < 0.01, id + ' scuffs a shoe at ' + fps + ' Hz');
+      }
     }
   }
 });

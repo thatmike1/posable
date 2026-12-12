@@ -1371,3 +1371,13 @@ I watched the new swings beside 6d17793, changed two views, then watched the eig
 All five new tests failed on the previous data. All 16 rail and support tests now pass. The eight moves passed the four rates and four subdivisions of the 30 Hz playback path without findings.
 
 Next check the unsupported marches, knee taps and balances. Moving a contact boundary could change when both feet carry the weight. Preserve the high points, grip, step timing and passing stance, and check the whole transition at several rates.
+
+## 12 December · A shoe can slide between two clean frames
+
+Checking only at 30 Hz, the high-knee march appeared to have no floor travel. Sampling the same animation four times as often showed 39 mm of movement while the sole was near the floor. In the regular march that number was 91 mm.
+
+There is now a short lift at each transfer in seven marches, including the arm circles. I watched them in both looks alongside the earlier versions. The opposite arm still leads, the knee heights are distinct and the circle can finish in time with the steps. I removed the recordings.
+
+The new test failed on the old data. All 34 cardio and upright tests pass. Across these marches the largest travel per contact was under 8 mm at 15, 30, 60 and 120 Hz and on a four-way subdivision of 30 Hz playback. All seven have a foot on the floor throughout. Estimating balance from the soles alone gives a gap of up to 38 mm on a stride. This is a drawing check and does not model momentum.
+
+Next keep the one-legged holds steady until the shoe has left the floor. Retain the grips and arm paths on knee hugs and keep planted feet in place on both sides.
