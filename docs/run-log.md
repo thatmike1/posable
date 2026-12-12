@@ -1035,3 +1035,11 @@ Next make the method used to place feet available to other authors. Computing hi
 The type check covered browser, Node and all 456 moves. All 13 reach and stance tests and all 322 Node tests passed. I tried 500 more stances with varied positions, rotations, lifts and bends. All 1,000 targets landed within 0.02 mm. Eight of these generated poses exceeded the ankle limit. A reachable target can still be a bad pose, so the guide calls for solving and checking afterwards.
 
 Next fix the two step-and-clap motions, two-step and side-step arm swing. Then watch the grapevine and shuffle. I will preserve the named beats and the imported dance tempos.
+
+## 12 December · Four side steps
+
+The new footprint helper supplied the legs for both step-and-clap motions, the dance two-step and the wide step with an arm swing. I watched them beside main in both looks. The two claps briefly bring the palms together as the trailing toes touch. At that beat I measured a 1.5 mm gap between palm markers. The dance versions keep four beats at the original 100 and 92 beats per minute. I also ran the footprint example directly from the guide. It passed the strict check with the planted shoe stationary and 6.50 cm lift on the other.
+
+Only those four imported moves changed. The two new tests and all 324 Node tests passed. No findings at 15, 30, 60 or 120 Hz.
+
+Next finish the grapevine and shuffle. The first attempt crossed the legs too closely on the grapevine and moved one hand too abruptly as the shuffle changed direction.
