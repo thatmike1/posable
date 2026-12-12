@@ -1011,3 +1011,11 @@ I watched the toe taps, step jack, half jack and side leg raise beside main, wit
 The reverse tap's longest slide went from 101 cm to 0.51 cm at 30 Hz, with 6.40 cm clearance. Ten targeted tests and all 313 Node tests passed. Only six imported records changed and all six checked cleanly at 15, 30, 60 and 120 Hz.
 
 Next reduce the risk of editing the outward path while forgetting its return. I found 125 returns that simply repeat the intermediates in reverse order. A mistake converting those references would affect up to 104 exercises. Compare each expanded sequence and then require byte-identical regenerated moves and demo data before keeping the change.
+
+## 12 December · One path to maintain for an out-and-back motion
+
+The local importer now understands `"via": {"reverse": 0}` inside a replacement sequence. This retraces the earlier waypoints without copying either endpoint or its timing. The authoring guide and tests cover composition with mirrors, independent edits and invalid references. No new syntax reaches the player.
+
+Converted 125 paths in 104 moves, removing 262 repeated poses and 3,684 lines. I compared the complete expanded JSON for each, reimported all 435 originals and rebuilt. Git saw no changes to any generated move, index, script or type. All nine importer tests and 315 Node tests passed.
+
+Next watch heel kicks and the standing hamstring curl and measure floor travel through the handover between feet.

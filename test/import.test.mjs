@@ -112,3 +112,33 @@ test('joint triples stay on one line without changing small values or strings', 
   assert.deepEqual(move.poses, keys);
   assert.deepEqual(move.steps, steps);
 });
+
+test('a return retraces earlier waypoints independently of the endpoints, timing and later edits', () => {
+  const waypoints = [{ pos: [-0.08, 0, 0] }, { kneeL: [60, 0, 0], contacts: ['footR'] }];
+  const reverse = { reverse: 0 };
+  const entry = {
+    poses: [
+      { label: 'Stand', transition: 3, via: waypoints },
+      { label: 'Lift', transition: 2, via: reverse },
+      { mirror: 1, label: 'Other' },
+      { copy: 0, via: { reverse: 2 } },
+    ],
+    poseChanges: { 0: { via: null } },
+  };
+  const { poses } = applyOverrides({ id: 'toe' }, entry);
+  assert.deepEqual(poses[0], { label: 'Stand', transition: 3 });
+  assert.deepEqual(poses[1], { label: 'Lift', transition: 2, via: [...waypoints].reverse() });
+  assert.deepEqual(poses[3].via, [{ pos: [0.08, 0, 0] }, { kneeR: [60, 0, 0], contacts: ['footL'] }]);
+  assert.deepEqual(entry.poses[1].via, { reverse: 0 });
+  poses[1].via[0].kneeL[0]++;
+  assert.equal(waypoints[1].kneeL[0], 60);
+  assert.equal(poses[2].via[0].kneeR[0], 60);
+});
+
+test('reject invalid, missing, empty or future return paths at import', () => {
+  for (const via of [{ reverse: -1 }, { reverse: 0 }, { reverse: 1 }, { reverse: 3 },
+    { reverse: 4 }, { reverse: '2' }, { reverse: 2, other: 2 }, {}, 0, false]) {
+    const poses = [{}, { via: [] }, { via: [{}] }, { via }, { via: [{}] }];
+    assert.throws(() => applyOverrides({ id: 'toe' }, { poses }), /toe.*pose 3.*via\.reverse.*earlier/);
+  }
+});

@@ -16,6 +16,14 @@ function expandPoses(id, entries) {
       throw new Error(`Invalid override for "${id}" pose ${poses.length}`);
     }
     const { copy, mirror, ...fields } = entry;
+    if (fields.via != null && !Array.isArray(fields.via)) {
+      const { reverse } = fields.via;
+      const path = Number.isInteger(reverse) && poses[reverse]?.via;
+      if (Object.keys(fields.via).length !== 1 || !Array.isArray(path) || !path.length) {
+        throw new Error(`"${id}" pose ${poses.length}: use via.reverse with an earlier pose that has waypoints`);
+      }
+      fields.via = structuredClone(path).reverse();
+    }
     if (copy === undefined && mirror === undefined) {
       poses.push(fields);
       continue;
