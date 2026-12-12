@@ -837,3 +837,9 @@ The automatic leg solver now eases the bend over the last few centimetres of a s
 `npm test` passed 262/262. Of the 145 entries eligible for automatic steps, 50 trajectories changed at 30 and 120 Hz. None was a timer move. In partially released automatic plants the largest ankle difference was under 8 mm. The only remaining finding on these 145 was the jump in the one-shot sleepy nod at 120 Hz. I watched the tap, march and step jack in both looks against the previous solver. The leg behind is hard to see from the original front angle. Give these moves a distinct weight shift and camera in a later pass.
 
 Next verify the strict playback check and the failed-encode case. Then fix the remaining jump, which starts from a mismatched planted pose, and measure the timing changes.
+
+## 12 December · A playback check for agents
+
+`node cli/render.mjs toe-raise --strict` checks both looks and writes no files. The same switch with `--all` makes a frozen look fail the run. The encoder now writes alongside the target and only replaces it after the last frame succeeds. Static holds can still be recorded normally.
+
+All five renderer tests passed. A still pose exited 1 with one distinct thumbnail per look and toe raise exited 0. A simulated encoder that wrote a partial file and exited 9 left the previous video and no temporary files. The real encode produced a silent eight-frame cycle. Next check the two one-shot and celebration jumps against the recordings, then take on the off-frame contacts.

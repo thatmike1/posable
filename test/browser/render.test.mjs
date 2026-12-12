@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { ROOT } from '../../cli/library.mjs';
 
 import { normalizeMove, solveMove } from 'posable';
@@ -49,4 +49,40 @@ test('the still for a pose matches the still for its exact time', (t) => {
   assert.equal(results[0].time, time);
   render(file, '--size', '160x120', '--time', String(time), '--out', second);
   assert.deepEqual(readFileSync(first), readFileSync(second));
+});
+
+test('a playback check reports a frozen pose in both looks and fails in strict mode', t => {
+  const file = join(scratch(t), 'pose.json');
+  writeFileSync(file, JSON.stringify({ id: 'still', poses: [{}], beat: 0.4 }));
+  assert.throws(() => render(file, '--strict', '--json'), error => {
+    assert.equal(error.status, 1);
+    const report = JSON.parse(error.stdout);
+    assert.deepEqual(report.looks, ['blocky', 'round']);
+    assert.deepEqual(report.staticMoves, ['still']);
+    assert.deepEqual(report.results[0].distinct, [1, 1]);
+    return true;
+  });
+  const result = JSON.parse(render('toe-raise', '--strict', '--json'));
+  assert.deepEqual(result.staticMoves, []);
+  assert.ok(result.results[0].distinct.every(n => n > 1));
+});
+
+test('a failed encode preserves the previous video and cleans up the partial one', {
+  skip: process.platform === 'win32',
+}, t => {
+  const dir = scratch(t);
+  const out = join(dir, 'cycle.mp4');
+  const move = join(dir, 'move.json');
+  writeFileSync(out, 'previous');
+  writeFileSync(move, JSON.stringify({ id: 'quick', poses: [{}], beat: 0.25 }));
+  // simulate an encoder that fails after writing its first bytes.
+  writeFileSync(join(dir, 'ffmpeg'), '#!/bin/sh\nfor file do :; done\nprintf partial > "$file"\ncat >/dev/null\nexit 9\n', { mode: 0o755 });
+  assert.throws(() => execFileSync(process.execPath, [
+    join(ROOT, 'cli/render.mjs'), move, '--fps', '8', '--size', '160x120', '--out', out,
+  ], {
+    env: { ...process.env, PATH: dir + delimiter + process.env.PATH },
+    stdio: 'pipe',
+  }), /ffmpeg exited with 9/);
+  assert.equal(readFileSync(out, 'utf8'), 'previous');
+  assert.deepEqual(readdirSync(dir).sort(), ['cycle.mp4', 'ffmpeg', 'move.json']);
 });
