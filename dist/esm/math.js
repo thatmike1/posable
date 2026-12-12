@@ -1,5 +1,6 @@
 export const DEG = Math.PI / 180;
 export const RAD = 180 / Math.PI;
+export const EULER_SINGULARITY = 1e-6;
 export function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
 }
@@ -123,7 +124,7 @@ export function m3ToEulerYZX(m) {
     const rz = Math.asin(sz);
     const cz = Math.cos(rz);
     let rx, ry;
-    if (Math.abs(cz) > 1e-6) {
+    if (Math.abs(cz) > EULER_SINGULARITY) {
         rx = Math.atan2(m[7], m[4]);
         ry = Math.atan2(m[2], m[0]);
     }

@@ -24,6 +24,16 @@ export type Diagnostic = {
     bone: Bone;
     time: number;
 } | {
+    code: 'path-jump';
+    bone: Bone;
+    time: number;
+    speedChange: number;
+} | {
+    code: 'arm-detour';
+    bone: Bone;
+    time: number;
+    distanceCm: number;
+} | {
     code: 'loop-seam-world';
     bone: Bone;
 } | {
@@ -54,6 +64,9 @@ export declare function checkSolvedMove(solved: SolvedMove): {
         maxBoneStretchCm: number;
         lowestFloorCm: number;
         maxStepJumpDeg: number;
+        maxStepCm: number;
+        maxVelocityChange: number;
+        maxArmCorrectionCm: number;
         loopSeamDeg: number;
         loopSeamCm: number;
         contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR", {

@@ -1,6 +1,6 @@
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldContactPoints, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
 import { armPenetration, bodyVolumes } from './body.js';
-import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
+import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
 import { handGeometry } from './hands.js';
 import { distanceOutside, supportSurface } from './support.js';
@@ -11,6 +11,8 @@ const SELF_CLIP_DEPTH = 0.025;
 const LIFT_TOLERANCE = 0.035;
 const LENGTH_TOLERANCE = 0.002;
 const MAX_STEP_DEG = 55;
+const MAX_SPEED_CHANGE = 3.6;
+const MAX_ARM_DETOUR = 0.27;
 const LOOP_SEAM_DEG = 18;
 const LOOP_SEAM_WORLD = 0.02;
 const HOVER_LO = 0.015;
@@ -19,9 +21,40 @@ const HOVER_SHOULDER_LOW = 0.8;
 const HOVER_SHOULDER_LYING = 0.15;
 const HOVER_PARKED_SPEED = 0.12;
 const HOVER_MIN_S = 0.4;
-function wrapDeg(a) {
-    let x = ((a + 180) % 360 + 360) % 360 - 180;
-    return x === -180 ? 180 : x;
+const axes = ['x', 'y', 'z'];
+const ROUND_OFF = 1e-7;
+function violations(x, y, z, limits) {
+    function score(triplet) {
+        let total = 0;
+        const issues = [];
+        for (let i = 0; i < 3; i++) {
+            const ax = axes[i];
+            const [lo, hi] = limits[ax];
+            const a = triplet[i];
+            const val = a + 360 * Math.round(((lo + hi) / 2 - a) / 360);
+            const over = Math.max(lo - val, val - hi);
+            if (over > ROUND_OFF) {
+                total += over;
+                issues.push({ ax, val, lo, hi, over });
+            }
+        }
+        return { total, issues };
+    }
+    let best = score([x, y, z]);
+    if (!best.total)
+        return best.issues;
+    const alt = score([x + 180, y + 180, 180 - z]);
+    if (alt.total < best.total)
+        best = alt;
+    if (best.total && Math.abs(Math.cos(z * DEG)) <= EULER_SINGULARITY) {
+        const sign = Math.sign(z);
+        for (const twist of limits.y) {
+            const option = score([x + sign * (twist - y), twist, z]);
+            if (option.total < best.total)
+                best = option;
+        }
+    }
+    return best.issues;
 }
 function curlChange(a, b, side) {
     const x = a?.[side], y = b?.[side];
@@ -60,6 +93,10 @@ export function checkSolvedMove(solved) {
     let worstFloorTime = 0;
     const romWorst = new Map();
     let maxStepJump = { deg: 0, bone: 'hips', time: 0 };
+    let maxStep = 0;
+    let maxChange = 0;
+    let changeBone = 'hips';
+    let changeTime = 0;
     const selfClipWorst = new Map();
     for (let f = 0; f < frames.length; f++) {
         const frame = frames[f];
@@ -99,39 +136,17 @@ export function checkSolvedMove(solved) {
             if (!limits)
                 continue;
             const euler = m3ToEulerYZX(fk.localRot[bone]);
-            const mirror = isRightBone(bone);
-            const primary = mirror ? [euler[0], -euler[1], -euler[2]] : euler;
-            const altZ = primary[2] >= 0 ? 180 - primary[2] : -180 - primary[2];
-            const alt = [wrapDeg(primary[0] + 180), wrapDeg(primary[1] + 180), altZ];
-            const axes = ['x', 'y', 'z'];
-            const scoreTriplet = (trip) => {
-                let total = 0;
-                const violations = [];
-                for (let a = 0; a < 3; a++) {
-                    const ax = axes[a];
-                    const [lo, hi] = limits[ax];
-                    const val = trip[a];
-                    if (val < lo || val > hi) {
-                        const over = val < lo ? lo - val : val - hi;
-                        total += over;
-                        violations.push({ ax, val, lo, hi, over });
-                    }
-                }
-                return { total, violations };
-            };
-            const s1 = scoreTriplet(primary);
-            const s2 = scoreTriplet(alt);
-            const best = s2.total < s1.total ? s2 : s1;
-            for (const v of best.violations) {
+            const sign = isRightBone(bone) ? -1 : 1;
+            for (const v of violations(euler[0], euler[1] * sign, euler[2] * sign, limits)) {
                 const key = `${bone}.${v.ax}`;
                 const prev = romWorst.get(key);
                 if (!prev || v.over > prev.over) {
                     romWorst.set(key, {
                         bone,
                         axis: v.ax,
-                        value: Number(v.val.toFixed(1)),
+                        value: Number(v.val.toFixed(v.over < 0.1 ? 5 : 1)),
                         limit: [v.lo, v.hi],
-                        over: Number(v.over.toFixed(1)),
+                        over: v.over,
                         time: Number(frame.time.toFixed(2)),
                         poseLabel: frame.label,
                     });
@@ -140,6 +155,7 @@ export function checkSolvedMove(solved) {
         }
         if (f > 0) {
             const prev = frames[f - 1];
+            const earlier = f > 1 ? frames[f - 2] : move.loop && frames.length > 2 ? frames[frames.length - 2] : null;
             if (frame.fingers)
                 for (const side of SIDES) {
                     const deg = curlChange(frame.fingers, prev.fingers, side);
@@ -148,6 +164,17 @@ export function checkSolvedMove(solved) {
                 }
             for (const bone of BONE_NAMES) {
                 const dDeg = quatAngleDeg(prev.quats[bone], frame.quats[bone]);
+                const p = prev.fk.worldPos[bone], q = fk.worldPos[bone];
+                maxStep = Math.max(maxStep, v3Dist(p, q));
+                if (earlier) {
+                    const o = earlier.fk.worldPos[bone];
+                    const change = Math.hypot(q[0] - 2 * p[0] + o[0], q[1] - 2 * p[1] + o[1], q[2] - 2 * p[2] + o[2]) / frameDt;
+                    if (change > maxChange) {
+                        maxChange = change;
+                        changeBone = bone;
+                        changeTime = prev.time;
+                    }
+                }
                 if (dDeg > maxStepJump.deg) {
                     maxStepJump = { deg: dDeg, bone, time: Number(frame.time.toFixed(2)) };
                 }
@@ -204,7 +231,7 @@ export function checkSolvedMove(solved) {
             time: item.time,
             message: `${item.bone}.${item.axis} reaches ${item.value}° (limit ${item.limit[0]}°..${item.limit[1]}°) at t=${item.time}s (${item.poseLabel})`,
         };
-        if (item.over >= 15) {
+        if (item.over >= 15 - ROUND_OFF) {
             errors.push(entry);
         }
         else {
@@ -217,6 +244,25 @@ export function checkSolvedMove(solved) {
             bone: maxStepJump.bone,
             time: maxStepJump.time,
             message: `${maxStepJump.bone} jumps ${maxStepJump.deg.toFixed(0)}° in one frame at t=${maxStepJump.time}s (add an intermediate pose if crossing 170°)`,
+        });
+    }
+    if (maxChange > MAX_SPEED_CHANGE) {
+        warnings.push({
+            code: 'path-jump',
+            bone: changeBone,
+            time: Number(changeTime.toFixed(3)),
+            speedChange: Number(maxChange.toFixed(2)),
+            message: `${changeBone} changes velocity by ${maxChange.toFixed(1)} m/s at t=${changeTime.toFixed(3)}s (check the contact change or add a via pose)`,
+        });
+    }
+    const correction = solved.armCorrection;
+    if (correction && correction.distance > MAX_ARM_DETOUR) {
+        warnings.push({
+            code: 'arm-detour',
+            bone: correction.bone,
+            time: Number(correction.time.toFixed(3)),
+            distanceCm: Number((100 * correction.distance).toFixed(1)),
+            message: `Avoiding the body moves ${correction.bone} by ${(correction.distance * 100).toFixed(1)} cm at t=${correction.time.toFixed(3)}s (check the elbow and guide the reach with a via pose)`,
         });
     }
     for (const clip of selfClipWorst.values()) {
@@ -391,6 +437,9 @@ export function checkSolvedMove(solved) {
             maxBoneStretchCm: Number((maxStretch * 100).toFixed(3)),
             lowestFloorCm: Number((worstFloorY * 100).toFixed(2)),
             maxStepJumpDeg: Number(maxStepJump.deg.toFixed(1)),
+            maxStepCm: Number((maxStep * 100).toFixed(2)),
+            maxVelocityChange: Number(maxChange.toFixed(2)),
+            maxArmCorrectionCm: Number(((correction?.distance ?? 0) * 100).toFixed(2)),
             loopSeamDeg: Number(loopSeamDeg.toFixed(1)),
             loopSeamCm: Number((loopSeamWorld * 100).toFixed(1)),
             contacts: contactMetrics,

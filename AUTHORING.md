@@ -108,6 +108,8 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
 - **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
+- **`path-jump`** flags a change in a joint's velocity greater than 3.6 m/s from one baked step to the next, including across a loop. A foot can snap sideways even when each joint turns only a little. Watch just before and after the timestamp. Check which contacts are planted there and guide the free limb through a `via` pose if needed. The report gives the largest step in centimetres and the largest velocity change in m/s.
+- **`arm-detour`** means keeping the arm clear moved the wrist more than 27 cm from the authored path. Check which side of the body the arm travels on. Set the elbow and shoulder angles explicitly. The report gives the largest correction in centimetres even for smaller changes.
 - **Depth illusion on contact sheet**: always read all the depth checks. If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.
 
 

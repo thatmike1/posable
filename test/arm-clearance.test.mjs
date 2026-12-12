@@ -26,6 +26,16 @@ const twist = {
   ],
 };
 
+test('a large clearance adjustment points the author to the actual wrist and time', () => {
+  const s = solveMove(normalizeMove(swing));
+  const result = checkSolvedMove(s);
+  const warning = result.warnings.find(w => w.code === 'arm-detour');
+  assert.ok(warning && warning.bone === s.armCorrection.bone);
+  assert.ok(Math.abs(warning.time - s.armCorrection.time) < 0.001);
+  assert.ok(Math.abs(warning.distanceCm - s.armCorrection.distance * 100) < 0.051);
+  assert.ok(result.metrics.maxArmCorrectionCm > 27);
+});
+
 test('a swing or a twist can clear the body without popping through it', () => {
   for (const raw of [swing, twist]) {
     const move = normalizeMove(raw);

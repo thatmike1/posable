@@ -3,6 +3,7 @@ export type Mat3 = [number, number, number, number, number, number, number, numb
 export type Quat = [number, number, number, number];
 export declare const DEG: number;
 export declare const RAD: number;
+export declare const EULER_SINGULARITY = 0.000001;
 export declare function clamp(v: number, lo: number, hi: number): number;
 export declare function smoothstep(t: number): number;
 export declare function v3(x?: number, y?: number, z?: number): Vec3;
