@@ -86,3 +86,26 @@ test('arching, turning and reaching under the chest leave the support points in 
     }
   }
 });
+
+test('rocking back keeps both shins in place and only the resting stretch lowers the head to the mat', () => {
+  for (const id of ['child-pose', 'yoga-child-pose', 'fours-rock-back']) {
+    const s = solve(id);
+    const start = key(s, 0), end = key(s, 1);
+    assert.ok(start.hips[2] - end.hips[2] > 0.32);
+    if (id === 'fours-rock-back') {
+      assert.ok(end.head[1] > 0.4);
+      assert.ok(Math.abs(end.neck[1] - end.hips[1]) < 0.07);
+    } else {
+      assert.ok(end.head[1] >= 0.132 && end.head[1] < 0.14);
+      assert.ok(Math.abs(end.hips[2] - end.footL[2]) < 0.07);
+      assert.ok(end.handR[2] - end.armR[2] > 0.5);
+    }
+    for (const frame of s.frames) {
+      const { points, lowestY } = measure(frame);
+      for (const bone of ['kneeL', 'kneeR', 'footL', 'footR', 'handL', 'handR']) {
+        assert.ok(v3Dist(points[bone], start[bone]) < 0.002, id + ' ' + bone);
+        assert.ok(Math.abs(lowestY[bone]) < 0.002, id + ' ' + bone);
+      }
+    }
+  }
+});

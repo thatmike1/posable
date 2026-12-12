@@ -333,3 +333,11 @@ Next check the cat–cow contact positions, the forward reach under the chest an
 I watched both cat–cows, the wag and thread the needle against main. The back now passes through level, palms flat, while the hips and head work in opposite directions in cat–cow. They move together in the wag. The first reach trial pushed the fingers through the floor between keys and lifted both knees 11 cm. The arm now lifts, rolls over and crosses behind the other planted wrist. The new front view shows the hand emerging on either side.
 
 All four are clean at 15, 30 and 60 Hz. At 30 Hz all loaded knees and hands stayed within 1 mm of their anchors through all four. The importer changed exactly the four intended records. Node passed 136/136 and the two Chromium drawing tests passed, including the cat–cow profile. The audit gave 51 errors on 20 moves and 33 warnings on 25. Next compare the seated-back kneeling stretches and planks. The unchanged page also needs its vendor check again after these first two page moves.
+
+## 12 December · Lower the head only in the resting stretch
+
+I ran the stretching page's own vendor step again at 941c5e2 in the unmodified copy. The 1,596 timer checks and the separate 1,890 checks with the optional mappings all matched. The stretching repository is untouched.
+
+The old yoga child's pose passed the checker even with both knees above the floor. I watched both versions of the stretch and the rock-back beside main. The resting head now ends 5 mm above the mat. In the rock-back the figure keeps its back long and the head high. Both shins, wrists and ankles stayed within 2 mm of the starting positions throughout all three. The importer changed exactly those three moves. All three passed at 15, 30 and 60 Hz. Node passed 137/137.
+
+Next separate the forearm, hand and full plank positions and check each transfer of weight. It would be easy to get a straight back in the hold while pulling the hands or knees along the floor to get there.
