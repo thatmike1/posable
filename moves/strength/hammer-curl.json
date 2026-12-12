@@ -1,0 +1,40 @@
+{
+  "id": "hammer-curl",
+  "name": "Hammer curl",
+  "steps": [
+    "Stand with a weight in each hand and your palms facing one another.",
+    "Keep both elbows by your sides as the weights rise.",
+    "Pause and lower them together."
+  ],
+  "equipment": "dumbbells",
+  "contacts": ["footL", "footR"],
+  "focus": ["arms"],
+  "view": "upper",
+  "curve": "smooth",
+  "camera": {
+    "azimDeg": 38,
+    "elevDeg": 8
+  },
+  "beat": 1.55,
+  "poses": [
+    {
+      "leg": [-6, 0, 6],
+      "knee": [11, 0, 0],
+      "foot": [-4.97, 4.37, -5.97],
+      "arm": [-6, 0, 10],
+      "label": "Arms down",
+      "hold": 0.25,
+      "elbow": [-11, 87, 0]
+    },
+    {
+      "leg": [-6, 0, 6],
+      "knee": [11, 0, 0],
+      "foot": [-4.97, 4.37, -5.97],
+      "arm": [-6, 0, 10],
+      "label": "Curl up",
+      "hold": 0.48,
+      "transition": 2,
+      "elbow": [-128, 87, 0]
+    }
+  ]
+}

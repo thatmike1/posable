@@ -1,0 +1,65 @@
+{
+  "id": "supported-row",
+  "name": "Supported dumbbell row",
+  "steps": [
+    "Brace the right hand on a steady chair and step the left leg back.",
+    "Draw the left elbow back to bring the weight towards the ribs.",
+    "Lower the weight while keeping the back steady."
+  ],
+  "equipment": "dumbbell",
+  "contacts": ["footL", "footR", "supportHandR"],
+  "focus": ["armL"],
+  "view": "full",
+  "curve": "smooth",
+  "camera": {
+    "azimDeg": 57,
+    "elevDeg": 13
+  },
+  "beat": 1.55,
+  "support": "chair-back",
+  "poses": [
+    {
+      "pos": [0, 0, -0.179],
+      "hips": [47, 0, 0],
+      "legL": [-61.37, 8.54, 10.59],
+      "kneeL": [49.85, 0, 0],
+      "footL": [-33.91, 4, -8],
+      "legR": [-82.25, 6.1, 6.96],
+      "kneeR": [22, 0, 0],
+      "footR": [13.79, -5, -2.12],
+      "spine": [1, 0, 0],
+      "neck": [-24, 0, 0],
+      "prop": "handL",
+      "armR.pos": [-0.016, -0.013, 0.018],
+      "armR": [53.7, 81.7, 74.4],
+      "elbowR": [-123.3, 87, 0],
+      "armL": [-43, 0, 9],
+      "elbowL": [-9, 89, 0],
+      "armL.pos": [0, -0.021, 0.009],
+      "label": "Let the weight hang",
+      "hold": 0.26
+    },
+    {
+      "pos": [0, 0, -0.179],
+      "hips": [47, 0, 0],
+      "legL": [-61.37, 8.54, 10.59],
+      "kneeL": [49.85, 0, 0],
+      "footL": [-33.91, 4, -8],
+      "legR": [-82.25, 6.1, 6.96],
+      "kneeR": [22, 0, 0],
+      "footR": [13.79, -5, -2.12],
+      "spine": [1, 0, 0],
+      "neck": [-24, 0, 0],
+      "prop": "handL",
+      "armR.pos": [-0.016, -0.013, 0.018],
+      "armR": [53.7, 81.7, 74.4],
+      "elbowR": [-123.3, 87, 0],
+      "armL": [40, 0, 10],
+      "elbowL": [-99, 89, 0],
+      "armL.pos": [0, 0.013, -0.024],
+      "label": "Pull the elbow back",
+      "hold": 0.55,
+      "transition": 1.75
+    }
+  ]
+}

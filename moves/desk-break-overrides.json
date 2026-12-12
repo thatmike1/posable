@@ -23004,7 +23004,8 @@
       "azimDeg": 32,
       "elevDeg": 12
     },
-    "beat": 0.667
+    "beat": 0.667,
+    "equipment": "mouse"
   },
   "funny-mouse-drop": {
     "view": "full",
@@ -23114,7 +23115,8 @@
       "azimDeg": 32,
       "elevDeg": 12
     },
-    "beat": 0.5
+    "beat": 0.5,
+    "equipment": "mouse"
   },
   "dance-macarena": {
     "view": "full",

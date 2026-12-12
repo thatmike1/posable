@@ -177,3 +177,22 @@ test('both one-shot drops open the hand before folding the arms and looking up o
     assert.ok(i ? gaze[2] > 0.7 : gaze[5] > 0.2);
   }
 });
+
+test('the mouse leaves the opening hand, falls to the floor and stays there during the finish', () => {
+  for (const [id, i] of [['dance-drop-the-mouse', 1], ['funny-mouse-drop', 2]]) {
+    const s = solve(id);
+    const start = s.poseTimes[i].holdEnd, end = s.poseTimes[i + 1].time;
+    const at = t => s.sampleAt(t).props[0];
+    const held = at(start);
+    assert.equal(held.kind, 'mouse');
+    assert.equal(held.heldBy, 'handR');
+    assert.ok(held.center[1] > 1.3);
+    const midway = at((start + end) / 2);
+    assert.ok(midway.center[1] > 0.96 && midway.center[1] < 1.07);
+    assert.equal(at(end).center[1], 0.02);
+    for (const f of s.frames) if (f.time >= end) {
+      assert.equal(f.props[0].heldBy, undefined);
+      assert.ok(v3Dist(f.props[0].center, at(end).center) < 1e-8);
+    }
+  }
+});

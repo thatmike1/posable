@@ -889,3 +889,11 @@ The checker spots missed two-hand grips, body or plate overlaps and equipment pa
 `npm test` passed 279/279. Eight focused tests including Chromium passed on the revised rendering. They cover pixels at the expected positions in both looks and the hand close-up, a sparse toss, intervening seeks, landing, mirroring, input errors and physical faults. Frame and report hashes, including 3,004 marked times, matched exactly for all 451 moves with no equipment selected. The script is 109,949 bytes raw and 44,646 gzip.
 
 Next add checked examples to the library, including one hand braced against a chair while the other lifts a dumbbell. Turn on the two existing mouse props without touching the timer's moves.
+
+## 12 December · Five exercises with equipment
+
+The new Strength section has a hammer curl, a supported row, a seated press, a band pull-apart and a ball squat. Search also matches equipment and supports. The two existing mouse drops use their original release coordinates. The only imported data changes were on those two moves.
+
+I watched all five motions in both looks. I adjusted the row until the viewer can see both the moving weight and the chair hand, then watched the row and press again. The tests measure the grip, elbow path, press height, band span, palm on the rail, planted feet and landing. The 16 strength and dance tests, four browser library tests and all 286 Node tests passed. All 456 moves were clean at 15, 30, 60 and 120 Hz, including 65,041 frames at 30 Hz.
+
+Next check the unchanged timer and refine three more knee hugs. A hand can miss the leg while still passing mechanical checks, so measure each palm against the upper shin. Check that the standing figure shifts weight onto the foot that stays down.

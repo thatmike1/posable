@@ -8,19 +8,20 @@ export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 export function loadLibrary(root = ROOT) {
-  const customDir = join(root, 'moves', 'custom');
   const dbDir = join(root, 'moves', 'desk-break');
   const catalog = json(join(dbDir, 'catalog.json'));
-  const custom = readdirSync(customDir)
-    .filter((name) => name.endsWith('.json')).sort()
-    .map((name) => ({ ...json(join(customDir, name)), category: 'custom' }));
+  const local = [{ id: 'custom', name: 'Custom (Mike’s stretching)' }];
+  // a comparison checkout can predate the strength exercises.
+  if (existsSync(join(root, 'moves', 'strength'))) local.push({ id: 'strength', name: 'Strength' });
+  const authored = local.flatMap(({ id }) => {
+    const dir = join(root, 'moves', id);
+    return readdirSync(dir).filter(name => name.endsWith('.json')).sort()
+      .map(name => ({ ...json(join(dir, name)), category: id }));
+  });
   return {
     attribution: catalog.attribution,
-    categories: [
-      { id: 'custom', name: 'Custom (Mike’s stretching)' },
-      ...catalog.categories.map(({ id, name }) => ({ id, name })),
-    ],
-    moves: [...custom, ...catalog.categories.flatMap(({ file }) => json(join(dbDir, file)).moves)],
+    categories: [...local, ...catalog.categories.map(({ id, name }) => ({ id, name }))],
+    moves: [...authored, ...catalog.categories.flatMap(({ file }) => json(join(dbDir, file)).moves)],
   };
 }
 

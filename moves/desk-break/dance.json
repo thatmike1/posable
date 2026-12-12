@@ -1995,7 +1995,8 @@
       "camera": {
         "azimDeg": 32,
         "elevDeg": 12
-      }
+      },
+      "equipment": "mouse"
     },
     {
       "id": "dance-side-sway",

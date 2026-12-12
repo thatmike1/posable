@@ -110,3 +110,17 @@ test('a saved Desk Break exercise keeps its notice and opens as one local move',
     assert.match(await page.textContent('#watch'), /Watch only/);
   });
 });
+
+test('search finds a weight by equipment and a supported move by its furniture', async () => {
+  await inStaticPage('demo.html', async page => {
+    const search = page.locator('#search-input');
+    await page.selectOption('#cat-select', 'strength');
+    await search.fill('dumbbell');
+    const ids = await page.locator('.move-item').evaluateAll(nodes => nodes.map(n => n.dataset.id));
+    assert.deepEqual(ids, ['strength/hammer-curl', 'strength/seated-press', 'strength/supported-row']);
+    await search.fill('chair-back');
+    await search.press('Enter');
+    assert.equal(await page.locator('.move-item[aria-current="true"]').getAttribute('data-id'), 'strength/supported-row');
+    assert.match(page.url(), /#move=strength%2Fsupported-row/);
+  }, { viewport: { width: 1280, height: 880 }, reducedMotion: 'reduce' });
+});

@@ -1,0 +1,49 @@
+{
+  "id": "seated-press",
+  "name": "Seated dumbbell press",
+  "steps": [
+    "Sit tall with both feet flat and a weight above each elbow.",
+    "Press both weights overhead in an arc.",
+    "Pause and bring them back to shoulder height."
+  ],
+  "equipment": "dumbbells",
+  "contacts": ["hips", "footL", "footR"],
+  "focus": ["arms"],
+  "view": "full",
+  "curve": "smooth",
+  "camera": {
+    "azimDeg": 24,
+    "elevDeg": 6
+  },
+  "beat": 1.55,
+  "seated": true,
+  "poses": [
+    {
+      "hips": [5, 0, 0],
+      "spine": [-4, 0, 0],
+      "neck": [0, 0, 0],
+      "leg": [-91.45, -0.67, 3.88],
+      "knee": [85.94, 0, 0],
+      "foot": [0.51, 1.17, -0.91],
+      "arm": [0, 90, 79],
+      "elbow": [-101, 90, 0],
+      "arm.pos": [0, 0, 0.025],
+      "hold": 0.42,
+      "label": "Weights by shoulders"
+    },
+    {
+      "hips": [5, 0, 0],
+      "spine": [-4, 0, 0],
+      "neck": [0, 0, 0],
+      "leg": [-91.45, -0.67, 3.88],
+      "knee": [85.94, 0, 0],
+      "foot": [0.51, 1.17, -0.91],
+      "arm": [0, 90, 163],
+      "elbow": [-17, 90, 0],
+      "arm.pos": [-0.014, 0.042, 0.005],
+      "hold": 0.46,
+      "label": "Press overhead",
+      "transition": 1.75
+    }
+  ]
+}

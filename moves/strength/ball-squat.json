@@ -1,0 +1,49 @@
+{
+  "id": "ball-squat",
+  "name": "Ball squat",
+  "steps": [
+    "Hold the ball at chest height between your palms.",
+    "Sit the hips back, keeping both heels down.",
+    "Stand tall with the ball still at your chest."
+  ],
+  "equipment": "ball",
+  "contacts": ["footL", "footR"],
+  "focus": ["legs"],
+  "view": "full",
+  "curve": "smooth",
+  "camera": {
+    "azimDeg": 29,
+    "elevDeg": 17
+  },
+  "beat": 1.55,
+  "poses": [
+    {
+      "leg": [-5.58, 18.82, 9.41],
+      "knee": [10, 0, 0],
+      "foot": [-1.63, -7.8, -7.05],
+      "spine": [0, 0, 0],
+      "neck": [0, 0, 0],
+      "arm.pos": [0, -0.022, 0.025],
+      "arm": [-30.9, -30.5, 11.6],
+      "elbow": [-117.3, 85, 0],
+      "hand": [-31.5, 1.6, 28.5],
+      "label": "Stand tall",
+      "hold": 0.4
+    },
+    {
+      "hips": [31, 0, 0],
+      "pos": [0, 0, -0.196],
+      "leg": [-92.52, 7.07, 18.7],
+      "knee": [80, 0, 0],
+      "foot": [-16.88, -7.8, -2.49],
+      "spine": [3, 0, 0],
+      "neck": [-31, 0, 0],
+      "arm.pos": [0, -0.022, 0.025],
+      "arm": [-30.9, -30.5, 11.6],
+      "elbow": [-117.3, 85, 0],
+      "hand": [-31.5, 1.6, 28.5],
+      "label": "Sit back",
+      "hold": 0.55
+    }
+  ]
+}

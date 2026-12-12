@@ -1,0 +1,44 @@
+{
+  "id": "band-pull-apart",
+  "name": "Band pull-apart",
+  "steps": [
+    "Hold the ends of the band in front of you at shoulder height.",
+    "Spread your hands to draw the band towards your chest.",
+    "Bring the hands back together slowly."
+  ],
+  "equipment": "band",
+  "contacts": ["footL", "footR"],
+  "focus": ["arms"],
+  "view": "upper",
+  "curve": "smooth",
+  "camera": {
+    "azimDeg": 19,
+    "elevDeg": 26
+  },
+  "beat": 1.55,
+  "poses": [
+    {
+      "leg": [-6, 0, 6],
+      "knee": [11, 0, 0],
+      "foot": [-4.97, 4.37, -5.97],
+      "elbow": [-4, 0, 0],
+      "label": "Reach forward",
+      "hold": 0.37,
+      "arm": [-87, 0, 9],
+      "arm.pos": [0, -0.002, 0.036]
+    },
+    {
+      "leg": [-6, 0, 6],
+      "knee": [11, 0, 0],
+      "foot": [-4.97, 4.37, -5.97],
+      "elbow": [-4, 0, 0],
+      "label": "Open wide",
+      "hold": 0.66,
+      "transition": 1.83,
+      "arm.pos": [0, -0.008, -0.03],
+      "arm": [-87, 0, 70],
+      "spine": [-5, 0, 0],
+      "neck": [4, 0, 0]
+    }
+  ]
+}

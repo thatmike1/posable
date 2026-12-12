@@ -183,7 +183,7 @@
     const words = term.split(' ');
     const visible = moves.filter(m => {
       if (filter.value !== 'all' && filter.value !== m.category) return false;
-      const tags = simplify(m.name + ' ' + keyOf(m));
+      const tags = simplify([m.name, keyOf(m), m.support, m.equipment].join(' '));
       return words.every(word => tags.includes(word));
     });
     if (term) {

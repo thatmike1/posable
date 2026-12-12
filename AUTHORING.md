@@ -88,7 +88,7 @@ To move fingers separately, give the hand an object. `all` sets the starting sha
 
 ### Holding a weight, a band or a ball
 
-Add `equipment` to the move. Try this short pull-apart in the [library](pages/demo.html) as a local JSON file.
+See the [strength moves](moves/strength/hammer-curl.json) for examples. Add `equipment` to the move. Try this short pull-apart in the [library](pages/demo.html) as a local JSON file.
 
 ```json
 {
