@@ -1301,3 +1301,11 @@ Next compare both sides of the couch movements at several angles. A clearer view
 Added the 12 repetition ranges used by the unmodified timer to the test suite. Checked those and the seven extra ranges for position, rotation, highlight and hand shape. The shake-out has no subrange and gets the same checks over its whole cycle. At the end of a loop the test reads the final frame directly. Sampling the duration can wrap to the first frame and hide an error. All 13 stretching and timing tests passed.
 
 Next choose the couch angles after watching the trial in motion. Then check two camera risks. A custom side angle can make the depth row identical to the primary view in the checker. A manual view on the comparison page must preserve each original view when switching back to Auto. I’ll also measure how much memory stays in use after playing all the pairs.
+
+## 12 December · Both hands show during hip rotations
+
+I watched the two couch moves side by side with two camera trials in both looks. For the alternating hip rotations I raised the view from 6° to 20°. The gap between knee and palm centres grows from 5.2 to 14.9 pixels at 200 × 160. The knee still travels nearly 18 pixels sideways. I kept the original three-quarter angle for figure four because a view from closer to the front shortened the lean without revealing the far hand for the whole motion. All 20 framing, stretching and timing tests passed. Hip rotations stayed clean at 15, 30, 60 and 120 Hz.
+
+I also ran the current solver and checker on the 445 original moves. They found 53 errors and 186 warnings across 124 entries. The joint limits and eleven numerical thresholds match the original. All 445 category and ID pairs still exist and pass on their revised data. Keep the original run’s own 73 errors and 121 warnings as the baseline.
+
+Next fix the depth view in the sheet. I reproduced an exact duplicate using a full view with a custom 82° turn and 9° elevation. In the actual library 12 custom cameras put the depth check within 10° of the original line of sight. The closest was less than 1° away on the standing hamstring stretch. Guard the old primary view against any change.

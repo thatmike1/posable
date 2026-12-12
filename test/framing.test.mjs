@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { boundsForView, createCamera, handGeometry, normalizeMove, solveMove, defaultViewFor } from 'posable';
+import { measure } from 'posable/author';
 import { plateCenters } from '../dist/esm/equipment.js';
 import { getWorldContactPoints, SIDES } from '../dist/esm/figure.js';
 import { bodyVolumes } from '../dist/esm/body.js';
@@ -32,6 +33,21 @@ test('the head and upper views follow the region of the body at any height', () 
         }
       }
     }
+  }
+});
+
+test('the turning knees clear both supporting palms in a small couch preview', () => {
+  const s = solve('couch-hip-rotations');
+  const camera = fit(s, 200, 160);
+  for (const side of SIDES) {
+    const xs = s.frames.map(frame => {
+      const { points } = measure(frame);
+      const hand = camera.project(points['palm' + side]);
+      const knee = camera.project(points['knee' + side]);
+      assert.ok(knee.y - hand.y > 12, side + ' at ' + frame.time);
+      return knee.x;
+    });
+    assert.ok(Math.max(...xs) - Math.min(...xs) > 17, side + ' knee swing');
   }
 });
 

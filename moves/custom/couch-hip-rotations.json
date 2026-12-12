@@ -9,6 +9,7 @@
   "seated": true,
   "support": "couch",
   "view": "front",
+  "camera": { "azimDeg": 0, "elevDeg": 20 },
   "contacts": [
     "footPivotL",
     "footPivotR",
