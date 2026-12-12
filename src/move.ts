@@ -42,6 +42,12 @@ export interface Attribution {
   notice: string;
 }
 
+export interface MoveCatalog {
+  attribution?: Attribution;
+  categories: { id: string; name: string }[];
+  moves: (Move & { id: string; name: string; category: string })[];
+}
+
 type MoveOptions = {
   id?: string;
   name?: string;

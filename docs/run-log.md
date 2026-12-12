@@ -1487,3 +1487,11 @@ I compared five angles from 22° to 54° and measured both sides. At 38° in a 2
 The new framing assertion failed at 22°. All 21 framing and hand tests passed at 38°. I watched the change from reach to press on both sides and deleted the recording. Only the camera of this one move changed.
 
 Next address the TypeScript error for packs of local moves. I reproduced TS2741 in a strict consumer without the optional credit.
+
+## 12 December · One catalog type for packs and the demo
+
+`MoveCatalog` now describes the data script for both a full library and a smaller pack. The credit is optional on a selection without Desk Break data. The strict example that gave TS2741 now compiles. The type test also requires a check for the optional credit before reading it.
+
+`npm run typecheck` passed for Node, the browser, 456 local moves and 435 upstream moves. The six search and pack tests passed, including the full notice for mixed output. All three scripts and the portable phone page are byte-identical to the previous commit.
+
+Next make the documentation easier to enter from scratch, verify the examples and link targets, then start the final clean build and full playback checks.

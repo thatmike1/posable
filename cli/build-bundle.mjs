@@ -63,13 +63,9 @@ const marker = /<!-- begin device scripts -->[\s\S]*?<!-- end device scripts -->
 if (!marker.test(devicePage) || /<\/script|<!--/i.test(scripts)) throw new Error('Cannot inline device check');
 emit('device.html', devicePage.replace(marker, () => '<script>' + scripts + '</script>'));
 
-emit('demo-moves.d.ts', `import type { Attribution, Move } from './esm/index.js';
+emit('demo-moves.d.ts', `import type { MoveCatalog } from './esm/index.js';
 declare global {
-  var POSABLE_MOVES: {
-    attribution: Attribution;
-    categories: { id: string; name: string }[];
-    moves: (Move & { id: string; name: string; category: string })[];
-  };
+  var POSABLE_MOVES: MoveCatalog;
 }
 `);
 console.log(`${data.moves.length} moves, ${data.categories.length} categories`);

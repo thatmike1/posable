@@ -15,8 +15,16 @@ registerLook({ id: 'custom', render(ctx, state) { roundLook.render(ctx, { ...sta
 const element = document.createElement('posable-player');
 element.move = move;
 element.player?.setMove(window.POSABLE_MOVES.moves[0]);
-const saved: Move = { ...move, attribution: window.POSABLE_MOVES.attribution };
+const credit = window.POSABLE_MOVES.attribution;
+const saved: Move = credit ? { ...move, attribution: credit } : move;
 saved.attribution?.notice.includes('Copyright');
+const local: import('posable').MoveCatalog = {
+  categories: [{ id: 'my-moves', name: 'My moves' }],
+  moves: [{ ...move, category: 'my-moves', id: 'reach', name: 'Reach' }],
+};
+window.POSABLE_MOVES = local;
+// @ts-expect-error a selection with no Desk Break moves has no catalog notice
+window.POSABLE_MOVES.attribution.notice.includes('Copyright');
 const player = Posable.mountPlayer(document.body, { move, view: 'auto', palette });
 player.setTime(sample.time);
 const check = checkSolvedMove(solved);

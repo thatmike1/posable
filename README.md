@@ -104,7 +104,9 @@ The packer checks the whole selection before writing. Errors stop the export. Ad
 
 ## TypeScript and ES modules
 
-The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.
+The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data.
+
+To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog or a pack. Keep `dist/esm/` alongside the declarations. `MoveCatalog` describes `POSABLE_MOVES`. Read the optional credit with `POSABLE_MOVES.attribution?.notice`. A pack without Desk Break moves leaves it out.
 
 ```ts
 import { mountPlayer, type Move } from 'posable';
