@@ -671,3 +671,11 @@ A test move clears the floor at both ends of a swing but passes 13.8 cm through 
 All 451 reports at 30 Hz match the previous run. `npm test` passed 217/217, `npm run test:browser` passed 20/20. The script is 97,525 bytes, 39,279 gzip.
 
 Next finish the cartwheel. The timing trial cleared the last 15 Hz warning, but one palm still comes 10.5 mm off the floor during the turn.
+
+## 12 December · A clean catalog
+
+The cartwheel now crosses from one foot onto one hand, both hands, the opposite hand and the other foot. A slight elbow bend cleared the 10.5 mm lift and a softer knee removed a snap at 120 Hz. Both palms, wrists and each supporting shoe remain within 1 mm during contact at 15, 30, 60 and 120 Hz. I watched it against main in both looks. The five primary poses and the original watch-only caution stay. Only this one of the 435 imports changed.
+
+`npm test` passed 218/218. It now fails on a diagnostic from an imported move at 15 or 30 Hz, including a warning. The separate custom-move test already rejects warnings. `node cli/audit.mjs --strict --details` printed **451 moves, 451 clean. 0 errors on 0 moves, 0 warnings on 0 moves.** I also ran a rate sweep. All 451 passed at 15 Hz (31,617 frames), 30 Hz (62,729 frames) and 60 Hz (124,998 frames) without warnings. This checks the figure's mechanics. It cannot certify form or instruction.
+
+Next fix the little grid that ends before the cartwheel lands. Extend it for long travel without changing the floor on ordinary exercises. Bound the drawing cost for very large positions. Then work on browsing and inspecting the moves.

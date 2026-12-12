@@ -238,3 +238,35 @@ test('the watch-only backflip completes one backward turn and absorbs the landin
     assert.ok(Math.abs(turn + Math.PI * 2) < 1e-6);
   }
 });
+
+test('the watch-only cartwheel turns over planted hands and lands on the other foot', () => {
+  for (const fps of [15, 30, 60, 120]) {
+    const s = solve('cartwheel', fps);
+    assert.ok(s.move.steps.some(step => step.includes('Watch only')));
+    const start = points(at(s, 0)), mid = points(at(s, 2)), end = points(at(s, 4));
+    assert.ok(start.hips[0] - end.hips[0] > 3);
+    assert.ok(mid.footR[1] > mid.hips[1] && mid.footL[1] > mid.hips[1]);
+    assert.ok(mid.footR[0] - mid.footL[0] > 1.4);
+    const sequence = [];
+    for (const f of s.frames) {
+      const { points: p, planted } = measure(f);
+      assert.ok(p.head[1] > 0.3);
+      const support = [...planted].sort().join(' ');
+      if (sequence.at(-1) !== support) sequence.push(support);
+      for (const side of ['R', 'L']) {
+        if (planted.includes('hand' + side)) {
+          for (const b of ['palm' + side, 'hand' + side]) assert.ok(v3Dist(p[b], mid[b]) < 0.001);
+          assert.ok(Math.abs(p['palm' + side][1]) < 0.001);
+        }
+        if (planted.includes('foot' + side)) {
+          const ref = f.time < s.poseTimes[2].time ? start : end;
+          for (const b of ['heel' + side, 'toe' + side]) assert.ok(v3Dist(p[b], ref[b]) < 0.001);
+        }
+      }
+    }
+    assert.deepEqual(sequence, [
+      'footL footR', 'footR', 'footR handR', 'handR', 'handL handR',
+      'handL', 'footL handL', 'footL', 'footL footR',
+    ]);
+  }
+});
