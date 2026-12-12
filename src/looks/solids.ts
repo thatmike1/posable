@@ -106,11 +106,11 @@ export function fitShirt(fk: FK, mesh: Mesh) {
 
 // a stack of bevelled rectangular sections. local +Y runs toward the
 // shoulder. assemble the static pieces once, including outward normals.
-export function bevel(sections: Ring[], cut = 0.26): Mesh {
-  const corner = 1 - cut;
+export function bevel(sections: Ring[], cut = 0.26, frontCut = cut): Mesh {
+  const corner = 1 - cut, front = 1 - frontCut;
   const verts: Vec3[] = [];
   for (const [y, a, b, z = 0, dx = 0] of sections) {
-    for (const [x, v] of [[1, corner], [corner, 1], [-corner, 1], [-1, corner],
+    for (const [x, v] of [[1, corner], [front, 1], [-front, 1], [-1, corner],
       [-1, -corner], [-corner, -1], [corner, -1], [1, -corner]]) {
       verts.push([a * x + dx, y, b * v + z]);
     }

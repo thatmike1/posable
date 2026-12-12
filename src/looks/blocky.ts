@@ -10,12 +10,18 @@ import { drawStudio } from './studio.js';
 import type { Look, Mesh } from './types.js';
 
 const skull = bevel([
-  [-0.133, 0.073, 0.076, 0.018],
-  [-0.073, 0.105, 0.113, 0.007],
-  [ 0.048, 0.120, 0.122, -0.003],
-  [ 0.107, 0.104, 0.104, -0.006],
-  [ 0.135, 0.076, 0.076, -0.007],
-], 0.56);
+  [-0.133, 0.073, 0.074, 0.016],
+  [-0.073, 0.105, 0.111, 0.005],
+  [ 0.048, 0.120, 0.120, -0.005],
+  [ 0.107, 0.104, 0.102, -0.008],
+  [ 0.135, 0.076, 0.074, -0.009],
+], 0.56, 0.42);
+// a wider, lighter plane turns with the head. even the side facing away
+// from the light stays distinguishable when the face is left blank.
+for (const face of skull.faces) {
+  const z = face.n[2];
+  face.shadeRange = z > 0.9 ? [1.055, 1.215] : z > 0.52 ? [0.79, 1.09] : [0.67, 1];
+}
 const neck = bevel([[-0.031, 0.052, 0.052], [0.092, 0.043, 0.046]], 0.45);
 const torso = bevel(chest, 0.28);
 const shorts = bevel(pelvis, 0.29);

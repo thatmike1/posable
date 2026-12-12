@@ -1099,3 +1099,11 @@ I watched eleven seated and standing moves in both looks against main. The chin 
 Five new tests check the paths, direction of gaze, hand orientation, still joints, holds and screen travel at 220 × 154. All 338 Node tests passed and the eleven moves had no findings at 15, 30, 60 or 120 Hz. The other 424 imported moves and all timer data were unchanged.
 
 One risk I saw in the recordings is that a plain Blocky head looks almost the same from the front and at a turn. Next try clearer shading on its front plane in a scratch build. That could affect every Blocky drawing, so compare close-ups and small full-body renders against this version before adopting anything. Keep the plain head, optional faces, Round and the default selection intact.
+
+## 12 December · A readable head turn with no face
+
+I tried several head shapes and lighting schemes in scratch. The front plane is now wider and picks up a little more light as it turns away. The outline, choice of faces and default look stay familiar. I watched head turns, nods and shrugs against the previous version, then small full-body exercises on a dark background.
+
+In 80 forehead and side comparisons (two turns, eight palettes and five sizes from 128 to 600 px) the front measured 18–38 RGB levels lighter on average per pixel. Before, it could be 27 levels darker in one direction. The browser test covers 32 cases at 128 and 360 px. Across 2,736 whole-frame comparisons with 13808a8, 1,347 Blocky frames changed and no Round frames changed. All 338 Node and 40 browser tests passed. The script grew by 123 bytes, 94 gzipped.
+
+Next check how the hips move back and how the arms are held during the standing hinges. The old poses bend at the waist even when the cue calls for a straight back.

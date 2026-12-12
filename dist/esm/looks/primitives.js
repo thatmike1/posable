@@ -302,7 +302,8 @@ export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, sha
         const pts = f.idx.map((i) => projVerts[i]);
         const light = -0.56 * v3Dot(wNormal, camera.right) + 0.62 * v3Dot(wNormal, camera.up) - 0.55 * v3Dot(wNormal, camera.forward);
         const ndl = Math.max(0, 0.37 + light * 0.63);
-        const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
+        const [low, high] = f.shadeRange ?? shadeRange;
+        const shade = low + ndl * (high - low);
         faces.push({ pts, color: scaleHexColor(baseColor, shade) });
     }
     return { faces, hull: convexHull2D(projVerts), projVerts };

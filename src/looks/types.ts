@@ -42,5 +42,5 @@ export interface Look {
 }
 export type LookInput = Look | string;
 export type Drawable = { depth: number; draw(ctx: Context): void };
-export type MeshFace = { idx: number[]; n: Vec3 };
+export type MeshFace = { idx: number[]; n: Vec3; shadeRange?: [number, number] };
 export type Mesh = { verts: Vec3[]; faces: MeshFace[] };

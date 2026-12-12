@@ -89,11 +89,11 @@ export function fitShirt(fk, mesh) {
     const verts = mesh.verts.map(fit);
     return { verts, faces: mesh.faces.map(({ idx }) => meshFace(verts, idx)) };
 }
-export function bevel(sections, cut = 0.26) {
-    const corner = 1 - cut;
+export function bevel(sections, cut = 0.26, frontCut = cut) {
+    const corner = 1 - cut, front = 1 - frontCut;
     const verts = [];
     for (const [y, a, b, z = 0, dx = 0] of sections) {
-        for (const [x, v] of [[1, corner], [corner, 1], [-corner, 1], [-1, corner],
+        for (const [x, v] of [[1, corner], [front, 1], [-front, 1], [-1, corner],
             [-1, -corner], [-corner, -1], [corner, -1], [1, -corner]]) {
             verts.push([a * x + dx, y, b * v + z]);
         }

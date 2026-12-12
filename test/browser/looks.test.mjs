@@ -127,3 +127,41 @@ test('a detailed fist takes the same side and focus colours as its forearm when 
     for (const r of rows) assert.ok(Math.max(...r.arm.map((v, i) => Math.abs(v - r.palm[i]))) < 25, JSON.stringify(r));
   });
 });
+
+test('the plain front plane of the blocky head stays lighter than its side through either turn', async () => {
+  const turn = byId(loadLibrary().moves, 'neck-rotation');
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(raw => {
+      const solved = Posable.solveMove(Posable.normalizeMove(raw));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const value = (x, y) => {
+        const [r, g, b] = ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+        return (r + g + b) / 3;
+      };
+      const rows = [];
+      for (const width of [128, 360]) {
+        for (const palette of Object.keys(Posable.PALETTES)) {
+          for (const [pose, direction] of [[1, -1], [3, 1]]) {
+            let marker, radius;
+            Posable.renderFrameToCanvas(canvas, solved, {
+              width, height: width * 0.75, dpr: 1, look: 'blocky', palette,
+              time: solved.poseTimes[pose].time,
+              // measure the projection of the blank face without marking the canvas.
+              face(c, { onFace, headR }) {
+                marker = onFace(0, 0);
+                radius = headR;
+              },
+            });
+            const { x, y } = marker;
+            const contrast = value(x, y) - value(x + direction * radius * 0.78, y);
+            rows.push({ width, palette, pose, contrast });
+          }
+        }
+      }
+      return rows;
+    }, turn);
+    assert.ok(samples.length >= 32);
+    for (const row of samples) assert.ok(row.contrast > 14, JSON.stringify(row));
+  });
+});

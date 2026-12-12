@@ -46,6 +46,7 @@ export type Drawable = {
 export type MeshFace = {
     idx: number[];
     n: Vec3;
+    shadeRange?: [number, number];
 };
 export type Mesh = {
     verts: Vec3[];

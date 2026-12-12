@@ -343,7 +343,7 @@ export function meshFace(verts: Vec3[], idx: number[]): MeshFace {
 
 /**
  * project a generic convex mesh ({ verts, faces }) into camera-culled, Lambert-shaded 2D polygons.
- * each face is { idx: number[], n: [nx, ny, nz] }.
+ * each face has vertex indices and a local normal. a material can override its shade range.
  */
 export function projectMesh(
   center: Vec3, rot: Mat3, verts: Vec3[], faceDefs: MeshFace[], camera: Camera, baseColor: string,
@@ -361,7 +361,8 @@ export function projectMesh(
     const pts = f.idx.map((i) => projVerts[i]);
     const light = -0.56 * v3Dot(wNormal, camera.right) + 0.62 * v3Dot(wNormal, camera.up) - 0.55 * v3Dot(wNormal, camera.forward);
     const ndl = Math.max(0, 0.37 + light * 0.63);
-    const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
+    const [low, high] = f.shadeRange ?? shadeRange;
+    const shade = low + ndl * (high - low);
 
     faces.push({ pts, color: scaleHexColor(baseColor, shade) });
   }

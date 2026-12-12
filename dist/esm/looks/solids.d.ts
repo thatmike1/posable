@@ -19,7 +19,7 @@ export declare function projectRings(state: RenderState, rings: Vec3[][], bone: 
     scale: number;
 }[];
 export declare function fitShirt(fk: FK, mesh: Mesh): Mesh;
-export declare function bevel(sections: Ring[], cut?: number): Mesh;
+export declare function bevel(sections: Ring[], cut?: number, frontCut?: number): Mesh;
 export declare function silhouette(hull: Projection[]): Path2D;
 export declare function sectionPath(points: Projection[], count: number): Path2D;
 export declare function pen({ width, height }: RenderState, P: Palette, line: number): (c: Context, path: Path2D, adjacent?: Path2D[], crease?: number, colour?: string) => void;
