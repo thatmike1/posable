@@ -231,3 +231,19 @@ The head and upper views now use the actual shoulders, head and hands at any hei
 I compared eight upper and eight floor poses visually. A black silhouette against white at 128 × 92 and 124 × 420 covered the key poses of all 451 moves in both looks. No full-body silhouette touched the edge after the fix. Expected crops in the detail views are checked separately, including shoe corners and fingertips. All per-entry trajectory hashes and diagnostic reports matched the pre-rendering snapshot. Node passed 100/100, browser tests 11/11. Laptop Chromium measured 60.0 fps in both looks before the drawing changes on the 656 × 492 device check.
 
 Next, fix the floor moving with the hips, use the actual contact points for shadows and keep the grid from competing with the figure. Risks are losing references for foot sliding and making a grounded shape look like it floats. Check a static patch of mat while the pelvis moves, shoe rolls, palm supports and light and dark palettes.
+
+## 12 December · Drawing experiments to check before shipping
+
+The first floor pass uses one mat, a fading grid and separate shadows under the sole, hands, knees and supports. The review queue is waiting for a quiet machine. While it waits, prototype the figure changes in scratch. The main risks are losing a grip behind the body, outlining straight joints like disconnected parts, moving a planted wrist away from its solved position, or slowing phone-sized canvases. Inspect side and front views, overlaps during motion and small stills, measure frame intervals, and verify every pose still fits. Keep the two looks and the current defaults.
+
+### Comparison page risks
+
+While renders wait, prepare an offline page in scratch. Mixing two copies of the player can overwrite globals or register the old custom element. Wrap the executable body from the original commit in its own scope with a private window, skip that version's incorrect licence banner, and take its move JSON from the same commit, including the correct versions of both duplicate ids. Compare original and wrapped pixels and confirm no requests leave disk. Use a single playback clock, the same look and palette, and show entirely new moves separately. Include the notice for any local font.
+
+### Checker and solver experiments to check before shipping
+
+The queued render still waits for the other job. Prepare a separate copy for diagnostic experiments. Two risks in the remaining checks are reporting an equivalent Euler rotation as out of range, and reporting fast but even motion as a jump. Test both representations, genuine violations and motion across the wrap. Use actual timestamps and measure how far the clearance pass changes a wrist. For automatic support changes, inspect paths and comparison videos before keeping a release or timing adjustment. The mechanical thresholds for contact, reach and range of motion should stay intact.
+
+## 12 December · Correct the release checklist
+
+I checked the counts in the release list against both 30 Hz reports. The initial 72 hovers were on 40 moves and 15 collisions on seven. The last verified build has 36 hovers on 22 moves and three collisions on three. It still has 67 errors and 55 warnings overall. The checklist now points to the live per-move report and separates the open decisions from the implementation. This is a documentation checkpoint while the other job is active. The floor, drawing, comparison and checker experiments still need their runs.
