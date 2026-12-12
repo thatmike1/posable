@@ -203,3 +203,26 @@ test('the squat stays still as forearms turn forward to vertical and the elbows 
     }
   }
 });
+
+test('a short hop pushes off the toes and settles over the same footprints', () => {
+  const s = solve('small-hops');
+  assert.equal(s.duration, 1.5);
+  const start = key(s, 0), top = key(s, 2);
+  const apex = s.poseTimes[2].time;
+  for (const f of s.frames) {
+    const p = measure(f).points;
+    const dt = Math.abs(f.time - apex);
+    for (const side of ['L', 'R']) {
+      const toe = 'toe' + side, heel = 'heel' + side;
+      const [x, y, z] = v3Sub(p[toe], start[toe]);
+      assert.ok(Math.hypot(x, z) < 0.001);
+      if (dt > 0.133) assert.ok(Math.abs(y) < 0.001);
+      if (dt > 0.13 && dt < 0.14) assert.ok(p[heel][1] > 0.05);
+      if (dt > 0.3) assert.ok(Math.abs(p[heel][1]) < 0.001);
+      assert.ok(top[toe][1] > 0.07 && top[toe][1] < 0.08);
+    }
+    // compare pelvis height to the free-flight arc, in metres.
+    if (dt < 0.134) assert.ok(Math.abs(top.hips[1] - p.hips[1] - 4.905 * dt ** 2) < 0.004);
+  }
+  for (const i of [1, 3]) assert.ok(key(s, i).hips[1] < start.hips[1] - 0.06);
+});

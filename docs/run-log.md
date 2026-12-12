@@ -427,3 +427,11 @@ I bent the hips and knees as well as the spine for the roll-down. The chin dips 
 I watched both looks against main and checked five angles for each. The two moves passed at 15, 30 and 60 Hz. Only the roll-down changed on import. Node passed 153/153 and the audit still reports 51 errors and 25 warnings.
 
 Next the small hop. In the old data the toe moved about 8 cm both sideways and backwards on takeoff. The timer gives the figure 1.5 seconds per rep. The risk is extending the hang time while it waits for the next rep. I will put the extra time on the ground and measure the flight and both toe positions.
+
+## 12 December · A short flight inside a 1.5 second hop
+
+The heels rise first. Both toes stay on the ground until takeoff and touch first on the way down. They now travel less than 1 mm horizontally at 30 Hz, with 7.6 cm clearance at the top. I used the page's actual 1.5 second repetition, including the dip and settling. The pelvis follows the short free-flight arc within 3 mm at 30 and 60 Hz. This tests that specific animation, without adding a physics engine.
+
+I watched a 30 fps recording against main in both looks. The move is clean at 15, 30 and 60 Hz. Node passed 154/154, browser 18/18. The 451-move audit stays at 51 errors and 25 warnings. The largest isolated pixel change for this hop in a 24 fps screen scan fell substantially.
+
+Next inspect the biggest remaining change in that scan, at 4.158 seconds into the single knee hug. A large pixel difference might mean a layer changed order or a colour changed, even where joints travel smoothly. Isolate that first. Avoid changing the general drawing order for a single exercise without a reproducible case.

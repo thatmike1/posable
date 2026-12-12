@@ -18,7 +18,7 @@
     'standing-back-extension': ['Back extension', 'From behind, you can see both palms stay on the lower back as the chest lifts.'],
     'squat-w-to-y': ['Squat and reach', 'The elbows stay level as the forearms turn up. Both hands then reach into a Y.'],
     'arm-circles-small': ['Arm circles', 'The hands now circle forward and back as far as they travel up and down.'],
-    'small-hops': ['Small hops', 'The shadows stay on the floor. Look for the gap under both feet before the landing.'],
+    'small-hops': ['Small hops', 'The heels lift first. Both feet leave together and land where they started.'],
     'pelvic-tilt-lying': ['Pelvic tilt', 'The small rock of the pelvis is easier to distinguish from a bridge. The feet stay flat.'],
     'knee-rolls': ['Knee rolls', 'The knees roll together while the shoulders stay down. The mat gives a fixed reference.'],
     'single-knee-hug-behind-knee': ['Single knee hug', 'Both hands reach behind the same knee. The other foot stays on the mat.'],
