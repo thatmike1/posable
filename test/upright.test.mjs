@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMove, solveMove } from 'posable';
+import { boundsForView, createCamera, normalizeMove, solveMove } from 'posable';
 import { measure } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { m3MulVec, m3Transpose, v3Dist, v3Sub } from '../dist/esm/math.js';
@@ -47,5 +47,57 @@ test('both directions of the neck half-circle pass in front with the shoulders s
     const { points } = measure(frame);
     assert.ok(points.head[2] >= start.head[2] - 0.001);
     assert.ok(v3Dist(start.armL, points.armL) < 0.001 && v3Dist(start.armR, points.armR) < 0.001);
+  }
+});
+
+// measure the whole path, including its direction and its return through the loop seam.
+function oneTurn(s, joint, reference, radius, direction) {
+  const path = s.frames.map(({ fk }) => v3Sub(fk.worldPos[joint], fk.worldPos[reference]));
+  const middle = axis => {
+    const values = path.map(p => p[axis]);
+    return (Math.min(...values) + Math.max(...values)) / 2;
+  };
+  const y = middle(1), z = middle(2);
+  let turn = 0;
+  for (let i = 1; i < path.length; i++) {
+    const [, a, b] = path[i - 1], [, c, d] = path[i];
+    assert.ok(Math.abs(Math.hypot(c - y, d - z) - radius) < 0.003, s.move.id);
+    const step = Math.atan2((a - y) * (d - z) - (b - z) * (c - y), (a - y) * (c - y) + (b - z) * (d - z));
+    assert.ok(direction * step > 0, s.move.id);
+    turn += step;
+  }
+  assert.ok(Math.abs(turn - direction * Math.PI * 2) < 0.001, s.move.id);
+}
+
+test('standing, chair and marching arm circles go around at shoulder height, also in a small player', () => {
+  for (const id of ['arm-circles-small', 'chair-arm-circles', 'march-arm-circles']) {
+    const s = solve(id);
+    for (const side of ['L', 'R']) oneTurn(s, 'hand' + side, 'arm' + side, 0.112, 1);
+    const { view, camera: angles } = s.move;
+    const camera = createCamera({ view, angles, width: 276, height: 210, bounds: boundsForView(s, view) });
+    const points = s.frames.map(f => camera.project(f.fk.worldPos.handL));
+    const span = axis => Math.max(...points.map(p => p[axis])) - Math.min(...points.map(p => p[axis]));
+    assert.ok(span('x') > 12 && span('y') > 22, id);
+    for (const f of s.frames) {
+      const { declared, lowestY } = measure(f);
+      assert.ok(declared.length >= 1);
+      for (const foot of declared) assert.ok(Math.abs(lowestY[foot]) < 0.001, id);
+    }
+    if (id === 'march-arm-circles') {
+      assert.ok(key(s, 0).heelL[1] > 0.1 && key(s, 0).hips[0] < -0.04);
+      assert.ok(key(s, 2).heelR[1] > 0.1 && key(s, 2).hips[0] > 0.04);
+    }
+  }
+});
+
+test('shoulders roll in the named direction while the head stays still', () => {
+  for (const id of ['shoulder-rolls-back', 'shoulder-rolls-forward', 'chair-shoulder-rolls']) {
+    const s = solve(id);
+    const direction = id.endsWith('forward') ? 1 : -1;
+    for (const side of ['L', 'R']) oneTurn(s, 'arm' + side, 'hips', 0.047, direction);
+    const start = key(s, 0);
+    assert.ok(key(s, 2).armL[2] * direction > 0.045);
+    assert.ok(start.armL[1] > key(s, 4).armL[1] + 0.09);
+    for (const frame of s.frames) assert.ok(v3Dist(start.head, measure(frame).points.head) < 0.001, id);
   }
 });

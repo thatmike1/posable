@@ -403,3 +403,11 @@ Next check the remaining page motions, starting with the neck and shoulders. The
 The pre-change side stretch required the clearance solver to move the wrist as much as 23 cm. I rotated the forearm and wrist and guided the hand over the crown before bringing it down. The palm now faces the head 11.6 cm across from centre and 8.1 cm above it locally, 14.2 cm from its centre overall. There is no arm correction. The opposite shoulder stays still during the hold. The half-circle takes the chin forward between the two sides. The pose numbers and durations are unchanged.
 
 I watched cream and dark arms take their turns in both looks against main. Node passed 147/147. Both moves are clean at 15, 30 and 60 Hz. The importer changed only the half-circle. Whole-library counts are unchanged. Next fix the small arm circles. The old 25 cm up-and-down motion has just 2.3 cm of travel in depth at the palm, and the same issue occurs in the seated and marching versions. Check the diameter, direction and camera projection as well as range of motion.
+
+## 12 December · The circles go through depth
+
+The wrists in the standing, marching and chair moves now trace a full turn with radii of 11.1 to 11.3 cm. Measuring relative to the shoulders prevents a sway of the body from counting as a circle. I turned the camera until the paths read from a 276 × 210 player and kept both shoes in the chair view. In the march one foot lifts 10 cm as the pelvis shifts 4.8 cm toward the other. The shoulders themselves now roll in a 4.7 cm radius while the head stays still. Forward and back give opposite turns.
+
+I watched all six paired against main in both looks. Node passed 149/149. The new tests measure radius, direction, projected travel, head stability and foot contact. Six imported moves changed, all clean at 15, 30 and 60 Hz. The catalog remains at 51 errors and 25 warnings. The timer can still run the small arm circles backwards for the second interval.
+
+Next check hand placement and weight in the standing stretches. A side switch risks swinging a hand through the ribs or dragging a foot. Watch both switches and test the anchors before keeping them.

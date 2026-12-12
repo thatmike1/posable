@@ -60,6 +60,10 @@ Use this guide when turning a written exercise description into a verified `move
 - `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"footL"`, `"handR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
 - `definingPose`: 0-based index shown when paused under `prefers-reduced-motion`.
 
+### Drawing a circle
+
+Check the wrist path from the side. With `arm: [x, 0, 90]` the straight arm lies along X. Changing `x` mostly twists it in place. In [arm-circles-small](moves/desk-break/neck-shoulders-arms.json) the arm changes tilt and twist together through eight poses. The wrist traces a circle about 22 cm across in both height and depth. Use `measure(frame).points` to subtract the shoulder position from the wrist position, especially if the body is moving too.
+
 ### Showing a finger movement
 
 Use the [finger glides](moves/custom/tendon-glides.json) as a starting point. `handL` and `handR` still turn the wrists. On a pose, `fingersL` or `fingersR` adds a detailed hand to that side for the whole move. `fingers` sets both. The four fingers bend together and the thumb follows the curl. Omitted shapes return to open. Use `"view": "hands"` for a close-up of the detailed sides, with the wrists in frame. Switch to a full view to check the arms.

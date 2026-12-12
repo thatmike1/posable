@@ -17,7 +17,7 @@
     'standing-roll-down': ['Roll-down', 'Watch the curve of the back as the head and hands move toward the floor.'],
     'standing-back-extension': ['Back extension', 'Watch the upper body tip back while the feet stay planted.'],
     'squat-w-to-y': ['Squat and reach', 'Follow the elbows. The forearms turn up before the hands reach overhead.'],
-    'arm-circles-small': ['Arm circles', 'Follow the nearer hand and watch where it crosses shoulder height.'],
+    'arm-circles-small': ['Arm circles', 'The hands now circle forward and back as far as they travel up and down.'],
     'small-hops': ['Small hops', 'The shadows stay on the floor. Look for the gap under both feet before the landing.'],
     'pelvic-tilt-lying': ['Pelvic tilt', 'The small rock of the pelvis is easier to distinguish from a bridge. The feet stay flat.'],
     'knee-rolls': ['Knee rolls', 'The knees roll together while the shoulders stay down. The mat gives a fixed reference.'],

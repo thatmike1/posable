@@ -1204,7 +1204,7 @@
       "id": "chair-shoulder-rolls",
       "name": "Seated shoulder rolls",
       "category": "chair",
-      "view": "upper",
+      "view": "head",
       "seated": true,
       "poseCount": 8,
       "file": "chair.json"
@@ -3274,7 +3274,7 @@
       "id": "shoulder-rolls-back",
       "name": "Shoulder rolls backward",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "head",
       "seated": false,
       "poseCount": 8,
       "file": "neck-shoulders-arms.json"
@@ -3283,7 +3283,7 @@
       "id": "shoulder-rolls-forward",
       "name": "Shoulder rolls forward",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "head",
       "seated": false,
       "poseCount": 8,
       "file": "neck-shoulders-arms.json"
@@ -3301,7 +3301,7 @@
       "id": "arm-circles-small",
       "name": "Small arm circles",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 8,
       "file": "neck-shoulders-arms.json"

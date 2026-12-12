@@ -227,11 +227,158 @@
   },
   "chair-shoulder-rolls": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "view": "head",
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [6.6, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, 0.06, 0]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [6.13, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, 0.046, -0.034]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [5, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.009, 0.013, -0.048]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [3.87, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, -0.02, -0.034]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [3.4, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, -0.034, 0]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [3.87, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, -0.02, 0.034]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [5, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.009, 0.013, 0.048]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [6.13, 0, 13],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, 0.046, 0.034]
+      }
+    ],
+    "camera": {
+      "azimDeg": 53,
+      "elevDeg": 8
+    },
+    "beat": 0.3
   },
   "chair-arm-circles": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "view": "full",
+    "focus": ["handL", "handR"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [0, 0, 102],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-87.26, 0, 4],
+            "knee": [87.26, 0, 0],
+            "foot": [0, -4, 0],
+            "arm": [45, 45, 102],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [-90, -90, 78],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-87.26, 0, 4],
+            "knee": [87.26, 0, 0],
+            "foot": [0, -4, 0],
+            "arm": [-45, -45, 78],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [0, 0, 78],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-87.26, 0, 4],
+            "knee": [87.26, 0, 0],
+            "foot": [0, -4, 0],
+            "arm": [45, 45, 78],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "arm": [-90, -90, 102],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-87.26, 0, 4],
+            "knee": [87.26, 0, 0],
+            "foot": [0, -4, 0],
+            "arm": [-45, -45, 102],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      }
+    ],
+    "camera": {
+      "azimDeg": 49,
+      "elevDeg": 10
+    },
+    "beat": 0.22
   },
   "chair-wrist-circles": {
     "curve": "smooth",
@@ -514,15 +661,227 @@
   },
   "shoulder-rolls-back": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "view": "head",
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.6, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, 0.06, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.13, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, 0.046, -0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [5, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.009, 0.013, -0.048]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.87, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, -0.02, -0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.4, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, -0.034, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.87, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, -0.02, 0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [5, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.009, 0.013, 0.048]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.13, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, 0.046, 0.034]
+      }
+    ],
+    "camera": {
+      "azimDeg": 53,
+      "elevDeg": 8
+    },
+    "beat": 0.3
   },
   "shoulder-rolls-forward": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "view": "head",
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.6, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, 0.06, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.13, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, 0.046, 0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [5, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.009, 0.013, 0.048]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.87, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0.006, -0.02, 0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.4, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [0, -0.034, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [3.87, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, -0.02, -0.034]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [5, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.009, 0.013, -0.048]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [6.13, 0, 8],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.006, 0.046, -0.034]
+      }
+    ],
+    "camera": {
+      "azimDeg": 53,
+      "elevDeg": 8
+    },
+    "beat": 0.3
   },
   "arm-circles-small": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "view": "upper",
+    "focus": ["handL", "handR"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [0, 0, 102],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [45, 45, 102],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [-90, -90, 78],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [-45, -45, 78],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [0, 0, 78],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [45, 45, 78],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [-90, -90, 102],
+        "elbow": [-2, 0, 0]
+      },
+      {
+        "leg": [-6, 0, 6],
+        "knee": [11, 0, 0],
+        "foot": [-4.97, 4.37, -5.97],
+        "arm": [-45, -45, 102],
+        "elbow": [-2, 0, 0]
+      }
+    ],
+    "camera": {
+      "azimDeg": 51,
+      "elevDeg": 11
+    },
+    "beat": 0.22
   },
   "wrist-circles": {
     "curve": "smooth",
@@ -12253,5 +12612,113 @@
       "elevDeg": 28
     },
     "beat": 1.2
+  },
+  "march-arm-circles": {
+    "view": "full",
+    "focus": ["handL", "handR"],
+    "poses": [
+      {
+        "leg": [-5, 0, 3],
+        "knee": [9, 0, 0],
+        "foot": [-3.99, 3.74, -2.99],
+        "contacts": ["footR"],
+        "legL": [-44, 0, 7],
+        "kneeL": [59, 0, 0],
+        "footL": [-4, 0, -6],
+        "pos": [-0.048, -0.003, 0],
+        "arm": [0, 0, 102],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-5, 0, 3],
+            "knee": [9, 0, 0],
+            "foot": [-3.99, 3.74, -2.99],
+            "contacts": ["footR"],
+            "legL": [-24, 0, 6],
+            "kneeL": [40, 0, 0],
+            "footL": [-14, 0, -4],
+            "pos": [-0.031200000000000002, -0.001, 0],
+            "arm": [45, 45, 102],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-5, 0, 3],
+        "knee": [9, 0, 0],
+        "foot": [-3.99, 3.74, -2.99],
+        "contacts": ["footL", "footR"],
+        "arm": [-90, -90, 78],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-5, 0, 3],
+            "knee": [9, 0, 0],
+            "foot": [-3.99, 3.74, -2.99],
+            "contacts": ["footL"],
+            "pos": [0.031200000000000002, -0.001, 0],
+            "legR": [-24, 0, 6],
+            "kneeR": [40, 0, 0],
+            "footR": [-14, 0, -4],
+            "arm": [-45, -45, 78],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-5, 0, 3],
+        "knee": [9, 0, 0],
+        "foot": [-3.99, 3.74, -2.99],
+        "contacts": ["footL"],
+        "pos": [0.048, -0.003, 0],
+        "legR": [-44, 0, 7],
+        "kneeR": [59, 0, 0],
+        "footR": [-4, 0, -6],
+        "arm": [0, 0, 78],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-5, 0, 3],
+            "knee": [9, 0, 0],
+            "foot": [-3.99, 3.74, -2.99],
+            "contacts": ["footL"],
+            "pos": [0.031200000000000002, -0.001, 0],
+            "legR": [-24, 0, 6],
+            "kneeR": [40, 0, 0],
+            "footR": [-14, 0, -4],
+            "arm": [45, 45, 78],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      },
+      {
+        "leg": [-5, 0, 3],
+        "knee": [9, 0, 0],
+        "foot": [-3.99, 3.74, -2.99],
+        "contacts": ["footL", "footR"],
+        "arm": [-90, -90, 102],
+        "elbow": [-2, 0, 0],
+        "via": [
+          {
+            "leg": [-5, 0, 3],
+            "knee": [9, 0, 0],
+            "foot": [-3.99, 3.74, -2.99],
+            "contacts": ["footR"],
+            "legL": [-24, 0, 6],
+            "kneeL": [40, 0, 0],
+            "footL": [-14, 0, -4],
+            "pos": [-0.031200000000000002, -0.001, 0],
+            "arm": [-45, -45, 102],
+            "elbow": [-2, 0, 0]
+          }
+        ]
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 34,
+      "elevDeg": 21
+    },
+    "beat": 0.4
   }
 }
