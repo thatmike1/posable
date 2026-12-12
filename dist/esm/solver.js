@@ -9,11 +9,13 @@ import { interpolateFingers } from './hands.js';
 export { ARM_SKIN } from './arm-clearance.js';
 export const BAKE_FPS = 30;
 const TOUCH_Y = 0.02;
+const SEATED_REACH = 0.06;
 const LIFT_LO = 0.018;
 const LIFT_HI = 0.07;
+const SLIDE_START = 0.03;
 const SLIDE_RELEASE = 0.16;
 const SETTLED_SPEED = 0.18;
-const FADE_FRAMES = 7;
+const RELEASE_SECONDS = 7 / BAKE_FPS;
 const MAX_PELVIS_DROP = 0.06;
 function boneLowestContact(fk, boneName) {
     const pts = CONTACT_POINTS[boneName] || [[0, 0, 0]];
@@ -458,12 +460,22 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             shifts[f][2] -= endDz * alpha;
         }
     }
+    const cyclic = move.loop && numFrames > 2;
+    const sampleRate = (numFrames - 1) / timeline.duration;
+    const hasFlight = !move.seated && timeline.keyframes.some(k => k.lift > 0);
+    const fadeFrames = Math.max(2, Math.round(RELEASE_SECONDS * sampleRate));
     const fkEnds = rawSamples.map((s, f) => LIMBS.map((limb) => v3Add(s.fk.worldPos[limb.end], shifts[f])));
-    const endSpeeds = fkEnds.map((row, f) => row.map((pos, li) => (f === 0 ? 0 : v3Dist(pos, fkEnds[f - 1][li]) * fps)));
+    const endSpeeds = fkEnds.map((row, f) => {
+        if (!cyclic && f === 0)
+            return row.map(() => 0);
+        const prev = f === 0 ? numFrames - 2 : f - 1;
+        const next = f < numFrames - 1 ? f + 1 : cyclic ? 1 : f;
+        const rate = next === f ? sampleRate : sampleRate / 2;
+        return row.map((_, li) => v3Dist(fkEnds[prev][li], fkEnds[next][li]) * rate);
+    });
     const limbState = LIMBS.map(() => ({ mode: 'free' }));
     const freeArms = { L: [], R: [] };
     let bakedFrames = [];
-    const cyclic = move.loop && numFrames > 2;
     const cycleFrames = cyclic ? numFrames - 1 : numFrames;
     const maxPasses = cyclic ? 6 : 1;
     let prevFirst = null;
@@ -512,24 +524,22 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 const yMin = low.y;
                 const speed = endSpeeds[f][li];
                 const explicitlyPlanted = declared ? declared.has(limb.end) : false;
-                const explicitlyFree = declared ? !declared.has(limb.end) : false;
+                const explicitlyFree = declared ? !explicitlyPlanted : hasFlight && sample.raw.lift > 0;
                 const hipsInv = m3Transpose(fk.worldRot.hips);
                 const rel = m3MulVec(hipsInv, v3Sub(hfk, fk.worldPos.hips));
                 if (st.mode === 'plant') {
                     const moved = v3Sub(hfk, st.fk0);
                     const relDelta = v3Sub(rel, st.rel0);
                     const byBody = v3Sub(moved, m3MulVec(fk.worldRot.hips, relDelta));
-                    const movedLen = v3Len(moved);
-                    const byBodyLen = v3Len(byBody);
-                    const slid = !explicitlyPlanted &&
-                        yMin < 2 * TOUCH_Y &&
-                        movedLen > SLIDE_RELEASE &&
-                        byBodyLen < 0.5 * movedLen;
-                    const lifted = explicitlyPlanted ? 0 : Math.min(yMin, yMin - byBody[1]);
-                    if (explicitlyFree || lifted > LIFT_HI) {
+                    const travel = Math.max(0, v3Len(moved) - v3Len(byBody));
+                    const lift = Math.min(yMin, yMin - byBody[1]);
+                    if (explicitlyPlanted) {
+                        st.weight = 1;
+                    }
+                    else if (explicitlyFree || lift > LIFT_HI || travel >= SLIDE_RELEASE) {
                         st = { mode: 'free' };
                     }
-                    else if ((!explicitlyPlanted && sample.restingLimb[li]) || slid) {
+                    else if (sample.restingLimb[li]) {
                         st = {
                             mode: 'fade', fadeStep: 0,
                             dp: v3Sub(st.lastEndPos || hfk, hfk),
@@ -537,24 +547,34 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                         };
                     }
                     else {
-                        st.lifted = lifted;
+                        st.weight = smoothstep(Math.min((LIFT_HI - lift) / (LIFT_HI - LIFT_LO), (SLIDE_RELEASE - travel) / (SLIDE_RELEASE - SLIDE_START)));
                     }
                 }
-                let targetPos = hfk;
+                const seatFoot = move.seated && limb.kind === 'leg';
+                const settle = seatFoot && !declared && Math.abs(yMin) < SEATED_REACH &&
+                    (st.mode === 'free' || (st.mode === 'plant' && st.weight < 1));
+                const floorGap = clamp(yMin, 0, 0.002);
+                const freePos = settle ? v3Add(hfk, [
+                    0, (floorGap - yMin) * smoothstep((SEATED_REACH - Math.abs(yMin)) / (SEATED_REACH - TOUCH_Y)), 0,
+                ]) : hfk;
+                let targetPos = freePos;
                 let targetRot = Rfk;
+                if (st.mode === 'fade' && explicitlyFree)
+                    st = { mode: 'free' };
                 if (st.mode === 'fade') {
                     st.fadeStep++;
-                    if (st.fadeStep > FADE_FRAMES) {
+                    if (st.fadeStep > fadeFrames) {
                         st = { mode: 'free' };
                     }
                     else {
-                        const w = 1 - smoothstep(st.fadeStep / FADE_FRAMES);
+                        const w = 1 - smoothstep(st.fadeStep / fadeFrames);
                         targetPos = v3Add(hfk, [st.dp[0] * w, st.dp[1] * w, st.dp[2] * w]);
                         targetRot = m3Mul(m3FromQuat(quatSlerp(quatIdentity(), st.dq, w)), Rfk);
                     }
                 }
-                const shouldAutoPlant = !declared &&
-                    st.mode !== 'plant' &&
+                const shouldAutoPlant = !declared && !explicitlyFree &&
+                    st.mode === 'free' &&
+                    (!seatFoot || yMin >= -TOUCH_Y) &&
                     yMin < TOUCH_Y &&
                     !sample.restingLimb[li] &&
                     speed < SETTLED_SPEED;
@@ -562,38 +582,37 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 if (shouldExplicitPlant || shouldAutoPlant) {
                     st = {
                         mode: 'plant',
-                        anchorWorld: [low.world[0], Math.max(0, Math.min(low.world[1], 0.002)), low.world[2]],
-                        anchorLocal: low.local, anchorRot: Rfk, fk0: hfk, rel0: rel, lifted: 0,
+                        anchorWorld: [low.world[0], floorGap, low.world[2]],
+                        anchorLocal: low.local, anchorRot: Rfk, fk0: hfk, rel0: rel, weight: 1,
                     };
                 }
                 limbState[li] = st;
                 if (st.mode === 'plant') {
                     const plantedRot = st.anchorRot;
                     const plantedEndPos = v3Sub(st.anchorWorld, m3MulVec(plantedRot, st.anchorLocal));
-                    const s = explicitlyPlanted
-                        ? 1
-                        : smoothstep(clamp((LIFT_HI - (st.lifted || 0)) / (LIFT_HI - LIFT_LO), 0, 1));
-                    targetPos = v3Lerp(hfk, plantedEndPos, s);
+                    const s = st.weight;
+                    targetPos = v3Lerp(freePos, plantedEndPos, s);
                     const qBlend = quatSlerp(quatFromM3(Rfk), quatFromM3(plantedRot), s);
                     targetRot = m3FromQuat(qBlend);
                     if (s > 0.5)
                         plantedNow.add(limb.end);
                 }
-                if (st.mode !== 'free') {
+                if (st.mode !== 'free' || settle) {
                     goals.set(li, { pos: targetPos, rot: targetRot });
                 }
             }
             let drop = 0;
             if (!sample.anchored && !move.seated) {
+                const fullReach = hasFlight && !declared;
                 for (const [li, goal] of goals) {
                     const limb = LIMBS[li];
                     if (limb.kind !== 'leg')
                         continue;
                     const H = fk.worldPos[limb.upper];
-                    const maxR = v3Len(BONE_OFFSETS[limb.mid]) + v3Len(BONE_OFFSETS[limb.end]) - 0.003;
+                    const maxR = v3Len(BONE_OFFSETS[limb.mid]) + v3Len(BONE_OFFSETS[limb.end]) - (fullReach ? 0 : 0.003);
                     const hor = Math.hypot(goal.pos[0] - H[0], goal.pos[2] - H[2]);
                     if (hor < maxR) {
-                        const needDrop = (H[1] - goal.pos[1]) - Math.sqrt(maxR * maxR - hor * hor) + 0.002;
+                        const needDrop = (H[1] - goal.pos[1]) - Math.sqrt(maxR * maxR - hor * hor) + (fullReach ? 0 : 0.002);
                         if (needDrop > drop)
                             drop = needDrop;
                     }
@@ -624,14 +643,16 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 posOffsets: sample.raw.posOffsets,
                 rootOffset: finalRoot,
             });
-            if (surface?.kind === 'chair-back') {
+            if (surface?.kind === 'chair-back' || (drop > 0 && !declared)) {
                 for (const [li, limb] of LIMBS.entries()) {
                     if (limb.kind !== 'leg' || goals.has(li))
                         continue;
                     const clearance = boneLowestY(finalFk, limb.end);
-                    if (clearance >= 0)
+                    const radius = surface ? 0 : Math.min(drop, 0.006);
+                    if (clearance >= radius)
                         continue;
-                    const target = v3Add(finalFk.worldPos[limb.end], [0, -clearance, 0]);
+                    const raise = clearance <= -radius ? -clearance : (radius - clearance) ** 2 / (4 * radius);
+                    const target = v3Add(finalFk.worldPos[limb.end], [0, raise, 0]);
                     const leg = solveTwoBoneIK(finalFk, limb, target);
                     quats[limb.upper] = quatFromM3(leg.upperLocal);
                     quats[limb.mid] = quatFromM3(leg.midLocal);
