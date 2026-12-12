@@ -75,3 +75,72 @@ test('side angle rests a forearm on the thigh and triangle reaches the shin', ()
     assert.ok(q['hand' + back][1] - q['arm' + back][1] > 0.539);
   }
 });
+
+function steady(s, from, to, markers) {
+  const first = measure(s.sampleAt(from)).points;
+  for (const f of s.frames) {
+    if (f.time < from || f.time > to) continue;
+    const { points } = measure(f);
+    for (const name of markers) {
+      assert.ok(Math.abs(points[name][1]) < 0.001 && v3Dist(first[name], points[name]) < 0.001,
+        s.move.id + ' ' + name + ' at ' + f.time);
+    }
+  }
+}
+
+test('the front shoe lands before the forward bend and the rear toe stays down', () => {
+  for (const id of ['warrior-1-gentle', 'lunge-hip-flexor-stretch', 'lunge-stretch-reach']) {
+    const s = solve(id);
+    for (const [i, front, back, sign] of sides) {
+      const start = s.poseTimes[i - 1], hold = s.poseTimes[i];
+      const p = key(s, i), foot = p['foot' + front];
+      const shin = v3Sub(p['knee' + front], foot);
+      assert.ok(Math.hypot(shin[0], shin[2]) < 0.001 && foot[2] > 0.75);
+      steady(s, start.via?.at(-1).time ?? start.time, hold.holdEnd, ['heel' + front, 'toe' + front, 'toe' + back]);
+      if (id === 'warrior-1-gentle') {
+        steady(s, start.time, s.poseTimes[i + 1]?.time ?? s.duration, ['toe' + back, 'heel' + back]);
+        assert.ok(measure(s.sampleAt(start.via[1].time)).lowestY['foot' + front] > 0.07);
+        assert.ok(Math.min(p.palmL[1], p.palmR[1]) > p.head[1] + 0.3);
+      } else {
+        const a = key(s, i - 1);
+        assert.ok(p.hips[2] > a.hips[2] + 0.13);
+        assert.ok(p['heel' + back][1] > 0.07);
+        if (id === 'lunge-stretch-reach') {
+          const up = p['palm' + back];
+          assert.ok(up[1] > p.head[1] + 0.3 && (up[0] - p.hips[0]) * sign > 0.08);
+        } else {
+          assert.ok(v3Dist(p.palmL, p.hips) < 0.18 && v3Dist(p.palmR, p.hips) < 0.18);
+        }
+      }
+    }
+  }
+});
+
+test('the reach and the lifted leg in warrior three make one line over the planted shoe', () => {
+  const s = solve('warrior-3-gentle');
+  for (const [i, base, raised] of sides) {
+    steady(s, s.poseTimes[i - 1].time, s.poseTimes[i + 1]?.time ?? s.duration, ['toe' + base, 'heel' + base]);
+    const p = key(s, i);
+    const line = v3Norm(v3Sub(p.hips, p['foot' + raised]));
+    assert.ok(p['toe' + raised][1] > 0.30 && p['heel' + raised][2] < -0.9);
+    assert.ok(Math.abs(p.hips[0] - p['foot' + base][0]) < 0.02);
+    for (const side of ['L', 'R']) {
+      const arm = v3Norm(v3Sub(p['hand' + side], p['arm' + side]));
+      assert.ok(v3Dot(line, arm) > 0.98);
+    }
+  }
+});
+
+test('the reverse lunge pushes off the back toe into a high knee and swings the opposite arm', () => {
+  const s = solve('reverse-lunge-knee-drive');
+  for (const [i, front, back] of sides) {
+    const lunge = key(s, i - 1), drive = key(s, i);
+    steady(s, s.poseTimes[i - 1].time, s.poseTimes[i].via[1].time, ['toe' + front, 'heel' + front]);
+    assert.ok(Math.abs(lunge['toe' + back][1]) < 0.001 && lunge['heel' + back][1] > 0.1);
+    const shin = v3Sub(lunge['knee' + front], lunge['foot' + front]);
+    assert.ok(Math.hypot(shin[0], shin[2]) < 0.001);
+    assert.ok(Math.abs(drive['knee' + back][1] - drive['leg' + back][1]) < 0.015);
+    assert.ok(lunge['hand' + back][2] > lunge['hand' + front][2] + 0.4);
+    assert.ok(drive['hand' + front][2] > drive['hand' + back][2] + 0.4);
+  }
+});

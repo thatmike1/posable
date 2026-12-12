@@ -891,7 +891,7 @@
       "category": "cardio-low-impact",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "cardio-low-impact.json"
     },
     {
@@ -3132,7 +3132,7 @@
       "category": "hips-legs",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "hips-legs.json"
     },
     {
@@ -3141,7 +3141,7 @@
       "category": "hips-legs",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "hips-legs.json"
     },
     {

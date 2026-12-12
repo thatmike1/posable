@@ -511,3 +511,11 @@ The four wide yoga turns now plant both heels, lift one forefoot at a time and g
 I watched the whole sequences in both looks against main. The side-angle return was quick in the first pass. Another intermediate pose cut the biggest wrist step from 9.6 to 4.4 cm at 30 Hz. The four pass at 15, 30 and 60 Hz. `npm test` passed 173/173. At 30 Hz 430 of 451 are clean with 10 errors on six moves and 23 warnings on 17 moves.
 
 Next forward and reverse lunges. The risk in an upright step is moving the supporting foot to achieve the reach. Track both ends of each shoe and check the loop back to the first side. Then consider a wall support for the standing calf stretch.
+
+## 12 December · A clean check can still miss a floating foot
+
+Warrior I and both standing lunges passed on main, despite the entire front shoe being 12.7 cm above the floor at the bend. The new moves step out, plant the shoe, then bend the knee over the ankle. The hip stretch and raised-arm stretch now show both sides, as does the reverse lunge. The reverse lunge pushes off the back toe into a high knee and swings the opposite arm. In warrior III I moved the camera after watching one arm cover the head, then narrowed the reach after a test showed the two arms diverged.
+
+I watched all five against main in both looks. Tests verify the front shoe and rear toe stay within 1 mm during the bend and the base foot holds through the high knee or reach. All five pass at 15, 30 and 60 Hz. `npm test` passed 176/176. The catalog diagnostics are unchanged.
+
+Next add a wall for the calf stretch. The old cue explicitly says both hands on the wall and back heel down. In the old bend there was no wall and the heel stayed 10 cm up. A vertical support changes the axes for palm slide and lift. Check both axes at several wall angles, avoid hiding the figure behind the panel and compare all old solves and diagnostics before adapting the move.
