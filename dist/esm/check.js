@@ -1,7 +1,7 @@
-import { BONE_NAMES, BONE_PARENTS, SIDES, boneLowestY, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
+import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
 import { armPenetration, bodyVolumes } from './body.js';
-import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist } from './math.js';
-import { CONTACTS } from './move.js';
+import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
+import { CONTACTS, offsetLimit } from './move.js';
 const FLOOR_TOLERANCE = -0.018;
 const SLIDE_TOLERANCE = 0.035;
 const SELF_CLIP_DEPTH = 0.025;
@@ -16,13 +16,13 @@ const HOVER_SHOULDER_LOW = 0.8;
 const HOVER_SHOULDER_LYING = 0.15;
 const HOVER_PARKED_SPEED = 0.12;
 const HOVER_MIN_S = 0.4;
-const FRAME_DT = 1 / 30;
 function wrapDeg(a) {
     let x = ((a + 180) % 360 + 360) % 360 - 180;
     return x === -180 ? 180 : x;
 }
 export function checkSolvedMove(solved) {
     const { move, frames } = solved;
+    const frameDt = solved.duration / (frames.length - 1);
     const errors = [];
     const warnings = [];
     for (const msg of move.schemaErrors || []) {
@@ -41,9 +41,10 @@ export function checkSolvedMove(solved) {
             const parent = BONE_PARENTS[bone];
             if (!parent)
                 continue;
-            if (frame.posOffsets && frame.posOffsets[bone])
-                continue;
-            const expected = SEGMENT_LENGTHS[`${parent}->${bone}`];
+            const offset = frame.posOffsets?.[bone];
+            const expected = offset && offsetLimit(bone)
+                ? v3Len(v3Add(BONE_OFFSETS[bone], offset))
+                : SEGMENT_LENGTHS[`${parent}->${bone}`];
             const actual = v3Dist(fk.worldPos[parent], fk.worldPos[bone]);
             const diff = Math.abs(actual - expected);
             if (diff > maxStretch)
@@ -168,7 +169,7 @@ export function checkSolvedMove(solved) {
             warnings.push(entry);
         }
     }
-    if (maxStepJump.deg > MAX_STEP_DEG) {
+    if (maxStepJump.deg > MAX_STEP_DEG * 30 * frameDt) {
         warnings.push({
             code: 'sudden-jump',
             bone: maxStepJump.bone,
@@ -229,7 +230,7 @@ export function checkSolvedMove(solved) {
     const hoverRuns = new Map();
     const hoverWorst = new Map();
     const closeHover = (bone, run) => {
-        if (run.end - run.start + FRAME_DT / 2 < HOVER_MIN_S)
+        if (run.end - run.start + frameDt / 2 < HOVER_MIN_S)
             return;
         const prev = hoverWorst.get(bone);
         if (!prev || run.maxY > prev.maxY)
@@ -257,7 +258,7 @@ export function checkSolvedMove(solved) {
         for (const bone of ['handL', 'handR', 'kneeL', 'kneeR']) {
             const y = boneLowestY(frame.fk, bone);
             const run = hoverRuns.get(bone);
-            const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / FRAME_DT < HOVER_PARKED_SPEED;
+            const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / frameDt < HOVER_PARKED_SPEED;
             if (parked && y > HOVER_LO && y < HOVER_HI && !declared.has(bone) && supporting(frame.fk, bone)) {
                 if (run) {
                     run.end = frame.time;

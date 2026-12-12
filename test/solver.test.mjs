@@ -65,3 +65,39 @@ test('solver grounds seated moves at chair seat height', () => {
   const pelvisY = lowestContactY(solved.frames[0].fk, true);
   assert.ok(Math.abs(pelvisY - SEAT_HEIGHT) < 0.015, `Seated pelvis bottom ${pelvisY} vs ${SEAT_HEIGHT}`);
 });
+
+test('smooth shoulder offsets stay bounded even at a curve overshoot', () => {
+  const solved = solveMove(normalizeMove({ curve: 'smooth', poses: [
+    {}, { 'arm.pos': [0, 0, 0.07] }, { 'arm.pos': [0, 0, 0.07] }, {},
+  ] }));
+  for (const f of solved.frames) assert.ok(Math.hypot(...(f.posOffsets.armL ?? [0])) <= 0.07000001);
+});
+
+test('at a contact change the pose itself owns the contacts, between poses only common contacts stay', () => {
+  const solved = solveMove(normalizeMove({ beat: 1, poses: [
+    { contacts: ['footR'] }, { contacts: ['footL', 'footR'] }, { contacts: ['footL'] },
+  ] }));
+  assert.deepEqual(solved.sampleAt(0.55).declaredContacts, ['footR']);
+  assert.deepEqual(solved.sampleAt(1).declaredContacts, ['footL', 'footR']);
+  assert.deepEqual(solved.sampleAt(1.5).declaredContacts, ['footL']);
+  assert.deepEqual(solved.sampleAt(2.5).declaredContacts, []);
+});
+
+test('reject invalid frame clocks and excessive durations before allocating the bake', () => {
+  const m = normalizeMove({ beat: 1, poses: [{}, {}] });
+  for (const fps of [0, -1, NaN, Infinity]) assert.throws(() => solveMove(m, { fps }), /fps/);
+  assert.throws(() => solveMove(m, { maxFrames: 60 }), /maxFrames/);
+  assert.equal(solveMove(m, { maxFrames: 61 }).frames.length, 61);
+  assert.throws(() => solveMove(normalizeMove({ poses: [{ hold: 1e15 }] })), /maxFrames/);
+  assert.throws(() => solveMove(m).sampleAt(NaN), /finite time/);
+});
+
+test('a smooth move holds still for the entire authored hold', () => {
+  const solved = solveMove(normalizeMove({
+    curve: 'smooth', beat: 1, poses: [{}, { arm: [-90, 0, 0], hold: 1 }, {}],
+  }));
+  const start = solved.sampleAt(1).fk.worldPos;
+  for (const f of solved.frames.filter((f) => f.time > 1 && f.time <= 2)) {
+    for (const bone of BONE_NAMES) assert.ok(v3Dist(f.fk.worldPos[bone], start[bone]) < 1e-6, bone);
+  }
+});

@@ -1,6 +1,7 @@
 import { BONE_NAMES, boneLowestY, SIDES, filledBones, isBone, BONE_OFFSETS, BONE_PARENTS, CONTACT_POINTS, LIMBS, SEAT_HEIGHT, evaluateFK, figureBounds, lowestContactY, } from './figure.js';
 import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
+import { offsetLimit } from './move.js';
 export const ARM_SKIN = 0.012;
 const ARM_PUSH_ITERS = 8;
 const ARM_MAX_BEND_STEP = 20;
@@ -249,7 +250,7 @@ function sampleRawAt(timeline, t, linear) {
     const u = curve === 'ease' ? smoothstep(rawU) : rawU;
     const quats = filledBones(quatIdentity());
     const posOffsets = {};
-    if (curve === 'smooth') {
+    if (curve === 'smooth' && !a.holdStart) {
         const n = keyframes.length;
         let p0 = keyframes[idx - 1];
         let p3 = keyframes[idx + 2];
@@ -267,7 +268,10 @@ function sampleRawAt(timeline, t, linear) {
             const pb = b.posOffsets[bone];
             if (pa || pb) {
                 const z = [0, 0, 0];
-                posOffsets[bone] = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+                const offset = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+                const limit = offsetLimit(bone);
+                const length = v3Len(offset);
+                posOffsets[bone] = length > limit ? v3Scale(offset, limit / length) : offset;
             }
         }
         return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
@@ -303,7 +307,11 @@ function quatCatmullRom(q0, q1, q2, q3, u) {
 }
 function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
     let contacts = null;
-    if (a.contacts && b.contacts) {
+    if (rawU <= 1e-9)
+        contacts = a.contacts;
+    else if (rawU >= 1 - 1e-9)
+        contacts = b.contacts;
+    else if (a.contacts && b.contacts) {
         const setB = new Set(b.contacts);
         contacts = a.contacts.filter((c) => setB.has(c));
     }
@@ -331,9 +339,16 @@ function framesMatch(a, b) {
     }
     return true;
 }
-export function solveMove(move, { fps = BAKE_FPS } = {}) {
+export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
+    if (!Number.isFinite(fps) || fps <= 0)
+        throw new RangeError('fps must be a positive finite number');
+    if (!Number.isSafeInteger(maxFrames) || maxFrames < 2)
+        throw new RangeError('maxFrames must be an integer of at least 2');
     const timeline = buildTimeline(move);
     const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
+    if (numFrames > maxFrames || !Number.isFinite(numFrames)) {
+        throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
+    }
     const rawSamples = [];
     const shifts = [];
     const stillBones = ['hips', 'spine', 'neck', 'kneeL', 'kneeR', 'elbowL', 'elbowR'];
@@ -673,6 +688,8 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         (overallBounds.min[2] + overallBounds.max[2]) * 0.5,
     ];
     function sampleAt(timeSec) {
+        if (!Number.isFinite(timeSec))
+            throw new RangeError('sampleAt needs a finite time in seconds');
         const dur = timeline.duration;
         let t = timeSec;
         if (move.loop && dur > 0) {
@@ -710,6 +727,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
             fk,
             bounds: figureBounds(fk),
             planted: alpha < 0.5 ? f0.planted : f1.planted,
+            declaredContacts: alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
             focus: alpha < 0.5 ? f0.focus : f1.focus,
             focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
         };

@@ -43,7 +43,8 @@ export declare function solveTwoBoneIK(fk: FK, limb: Limb, targetWorld: Vec3): {
     midPos: Vec3;
     endPos: Vec3;
 };
-export declare function solveMove(move: NormalizedMove, { fps }?: {
+export declare function solveMove(move: NormalizedMove, { fps, maxFrames }?: {
     fps?: number | undefined;
+    maxFrames?: number | undefined;
 }): SolvedMove;
 export {};

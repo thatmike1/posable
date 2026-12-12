@@ -2,9 +2,9 @@
 
 What the first real use (the stretching page, 11 Dec 2026) left open. Nothing here blocks the page.
 
-## From Sol's review (`REVIEW-sol.md`), still open
+## From Sol's review (`REVIEW-sol.md`)
 
-- **#6 detached limbs pass the checker.** Any known bone accepts a `.pos` offset, FK adds it and the checker skips that joint, so a translated elbow reads `PASS, stretch=0cm` with the arm visibly split. Limit offsets to the root and the bounded shoulder and neck translations the imported library uses, and reject the rest as a schema error.
+- **#6 covered.** Only root, shoulder and neck offsets are accepted. Shoulder and neck travel is bounded and the checker measures the translated joints.
 - **#7 covered.** Contact names are checked in both places. The diagnostic identifies the field, index and value.
 - **#8 covered.** Sheets wrap, show every transition including the loop return and show every pose from a second angle.
 - **#9 covered.** The importer applies the local overrides before validation. A regression test covers both knee hugs.

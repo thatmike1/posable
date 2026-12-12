@@ -78,3 +78,52 @@ test('a contact typo at either level names the field, index and bad value', () =
     assert.ok(report.errors.some((e) => e.code === 'schema' && e.message.includes(path) && /footl/i.test(e.message)));
   }
 });
+
+test('allow only root motion and bounded neck and shoulder offsets, including nested bones', () => {
+  for (const [key, val] of [
+    ['elbowL.pos', [0, -0.25, 0]], ['knee.pos', [0, 0, 0]], ['handR.pos', [0.01, 0, 0]],
+    ['arm.pos', [0.05, 0.05, 0]], ['armR.pos', [0, 0, -0.071]], ['neck.pos', [0, 0.046, 0]],
+  ]) {
+    for (const pose of [{ [key]: val }, { bones: { [key]: val } }]) {
+      const bad = normalizeMove({ poses: [{}, pose] });
+      const report = checkSolvedMove(solveMove(bad));
+      assert.ok(report.errors.some((e) => e.code === 'schema' && e.message.includes('pose[1]') && e.message.includes(key)));
+      assert.deepEqual(bad.poses[1].posOffsets, {}, key);
+    }
+  }
+  const ok = normalizeMove({ poses: [
+    { pos: [0.1, 0, 0], 'arm.pos': [0.01, 0.04, 0.02] },
+    { bones: { 'hips.pos': [0.1, 0, 0], 'neck.pos': [0, 0, 0.04], 'armR.pos': [0.02, 0, 0] } },
+  ] });
+  assert.deepEqual(ok.schemaErrors, []);
+  assert.deepEqual(ok.poses[0].posOffsets.armR, [-0.01, 0.04, 0.02]);
+  const solved = solveMove(ok);
+  assert.equal(checkSolvedMove(solved).metrics.maxBoneStretchCm, 0);
+  solved.frames[0].fk.worldPos.armR[1] += 0.2;
+  assert.ok(checkSolvedMove(solved).errors.some((e) => e.code === 'bone-stretch'));
+});
+
+test('bad durations, poses and camera choices give actionable diagnostics', () => {
+  const move = normalizeMove({
+    beat: -1, view: 'sideways', definingPose: 8, loop: 'false',
+    poses: [
+      { hold: -0.4, lift: Infinity, neck: [1, , 0], bones: [] },
+      { arm: [0, 0, 0], bones: { elbow: [0, 0, 0] } },
+      null,
+    ],
+  });
+  for (const key of ['beat', 'view', 'definingPose', 'loop', 'hold', 'lift', 'neck', 'bones', 'arm', 'pose[2]']) {
+    assert.ok(move.schemaErrors.some((s) => s.includes(key)), key);
+  }
+  assert.equal(checkSolvedMove(solveMove(move)).ok, false);
+});
+
+test('jump detection scales the frame interval at different bake rates', () => {
+  for (const fps of [10, 30, 60]) {
+    for (const turn of [120, 170]) {
+      const move = normalizeMove({ loop: false, contacts: [], beat: 0.1, linear: true, poses: [{}, { hips: [0, turn, 0] }] });
+      const report = checkSolvedMove(solveMove(move, { fps }));
+      assert.equal(report.warnings.some((w) => w.code === 'sudden-jump'), turn === 170, turn + ' at ' + fps);
+    }
+  }
+});

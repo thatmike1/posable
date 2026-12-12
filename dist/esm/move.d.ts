@@ -9,7 +9,8 @@ export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kn
 export type Contact = typeof CONTACTS[number];
 export type Focus = Bone | 'arms' | 'legs' | 'torso';
 export type Curve = 'ease' | 'linear' | 'smooth';
-type BoneInput = Partial<Record<Bone | PairedBone | `${Bone | PairedBone}.pos`, Vec3>>;
+type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
+type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
     label?: string;
     hold?: number;
@@ -85,6 +86,7 @@ export interface NormalizedMove {
     poses: NormalizedPose[];
     schemaErrors: string[];
 }
+export declare function offsetLimit(name: string): number;
 export declare function expandPose(value: unknown, { useRestPose }?: {
     useRestPose?: boolean | undefined;
 }): {

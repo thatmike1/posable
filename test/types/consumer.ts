@@ -43,3 +43,5 @@ const upstream: import('posable').DeskBreakMove = {
   id: 'mouse', amount_en: 'Once', keys: [{ prop: 'handR' }, { prop: [-0.3, 0, 0.5] }],
 };
 player.setMove(upstream);
+// @ts-expect-error elbow translations would detach the forearm
+const detached: Move = { poses: [{ 'elbowL.pos': [0, -0.25, 0] }] };

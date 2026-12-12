@@ -44,7 +44,7 @@ Use this guide when turning a written exercise description into a verified `move
 ```
 
 - `view`: `"full"` (default slight 3/4), `"front"`, `"three-quarter"`, `"side"`, `"floor"`, `"upper"`, `"head"`.
-- `beat`: seconds between neighbouring poses. Add `"hold": s` on any pose that pauses.
+- `beat` sets the positive number of seconds between poses. A pose's `hold` adds a pause in seconds. Author one short cycle. A bake stores each frame in memory and defaults to at most 18,001 frames (ten minutes at 30 Hz). For longer sessions use an external clock, or explicitly set `solveMove(move, { maxFrames })`.
 - `loop`: `true` by default (solver returns smoothly to pose 0). Set `"loop": false` for one-shot motions.
 - `curve`: how the figure travels between poses. `"ease"` (default) eases in and out of every pose, so a path through several poses turns sharp corners; `"smooth"` (alias `"arc"`) runs one curve through all the poses, so a circle drawn as four poses comes out round instead of as a diamond of V shapes. Use `"smooth"` for every circling move (neck, shoulder, arm, wrist, ankle, hip, torso circles). `"linear"` is constant speed. Can be set per pose for the segment leaving that pose. Holds still come to a stop.
 - `seated`: `true` places the pelvis on the 0.45 m chair and draws the chair prop.
@@ -60,6 +60,7 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 
 - **Bones (15):** `hips` (root), `spine`, `neck`, `armL/R`, `elbowL/R`, `handL/R`, `legL/R`, `kneeL/R`, `footL/R`.
 - **Mirroring:** write `"arm"`, `"elbow"`, `"hand"`, `"leg"`, `"knee"`, `"foot"` (without `L`/`R`) to set both sides symmetrically. Write `armR`/`legR` using the **same left-side sign convention** — the solver mirrors `Y` and `Z` automatically for right-side bones, and a specific `L`/`R` entry overrides the paired entry.
+- `pos` or `"hips.pos"` moves the root in metres. Only the shoulder and neck joints may slide relative to the body. `"arm.pos"`, `"armL.pos"` and `"armR.pos"` allow up to 7 cm of total travel from rest. `"neck.pos"` allows 4.5 cm. The right side mirrors X for offsets. For example, `"arm.pos": [0, 0, 0.05]` brings both shoulders 5 cm forward. Keep rotations and offsets together, directly on the pose or together inside `bones`. Put `hold`, `contacts`, `pos` and other pose options outside `bones`.
 - **Rest defaults:** unset arms default to `arm [0, 0, 6]`, `elbow [-6, 0, 0]`. Set `"restPose": "zero"` to disable defaults.
 - **Arms stay out of the body:** a free arm (not in `contacts`) whose elbow, forearm or hand ends up inside the head, torso, pelvis or legs is pushed back out on the side it came from, so a hand can rest on the head or hold a knee without passing through. Poses still read better when they place the hand on the near surface themselves.
 - **Grounding:** the solver shifts the whole body vertically onto `y = 0` (or chair seat `0.45 m` when `seated: true`) and applies 2-bone IK to hold planted contacts without stretching bones. Use `"lift": m` only for jumps. Use `"pos": [x, 0, z]` for deliberate horizontal weight shifts (e.g., hip shift in a side stretch).

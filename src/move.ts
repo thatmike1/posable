@@ -12,7 +12,8 @@ export const CONTACTS = ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'] a
 export type Contact = typeof CONTACTS[number];
 export type Focus = Bone | 'arms' | 'legs' | 'torso';
 export type Curve = 'ease' | 'linear' | 'smooth';
-type BoneInput = Partial<Record<Bone | PairedBone | `${Bone | PairedBone}.pos`, Vec3>>;
+type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
+type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
   label?: string;
   hold?: number;
@@ -92,7 +93,16 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 
 function vector(value: unknown): value is Vec3 {
-  return Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+  return Array.isArray(value) && value.length === 3 &&
+    Number.isFinite(value[0]) && Number.isFinite(value[1]) && Number.isFinite(value[2]);
+}
+
+// only these joints can translate relative to their parent. the root moves freely.
+export function offsetLimit(name: string): number {
+  if (name === 'hips') return Infinity;
+  if (name === 'arm' || name === 'armL' || name === 'armR') return 0.07;
+  if (name === 'neck') return 0.045;
+  return 0;
 }
 
 function list<T extends string>(
@@ -129,7 +139,20 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
   const errors: string[] = [];
   const raw = record(value) ? value : {};
   if (raw !== value) errors.push('expected a pose object');
+  if (raw.bones !== undefined && !record(raw.bones)) errors.push('bones must be an object');
+  if (raw.hold !== undefined && (typeof raw.hold !== 'number' || !Number.isFinite(raw.hold) || raw.hold < 0)) {
+    errors.push('hold must be a non-negative number of seconds');
+  }
+  if (raw.lift !== undefined && !Number.isFinite(raw.lift)) errors.push('lift must be a finite number');
   const source = record(raw.bones) ? raw.bones : raw;
+  if (source !== raw) {
+    for (const key of Object.keys(raw)) {
+      if (!RESERVED_POSE_KEYS.has(key)) errors.push(`move "${key}" inside bones`);
+    }
+    for (const key of Object.keys(source)) {
+      if (RESERVED_POSE_KEYS.has(key)) errors.push(`move "${key}" outside bones`);
+    }
+  }
   const merged = useRestPose ? { ...DEFAULT_REST_POSE, ...source } : source;
 
   function apply(key: string, val: unknown) {
@@ -141,6 +164,17 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
       return;
     }
     const [x, y, z] = val;
+    if (isPos) {
+      const limit = offsetLimit(name);
+      if (!limit) {
+        errors.push(`"${key}" cannot translate. Use pos for the root or a rotation for this joint`);
+        return;
+      }
+      if (Math.hypot(x, y, z) > limit) {
+        errors.push(`"${key}" exceeds its ${Number((limit * 100).toFixed(1))} cm translation limit`);
+        return;
+      }
+    }
     function write(bone: Bone) {
       const mirror = bone.endsWith('R');
       if (isPos) posOffsets[bone] = mirror ? [-x || 0, y, z] : [x, y, z];
@@ -160,8 +194,9 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
   const sided = (key: string) => /[LR](?:\.pos)?$/.test(key);
   for (const [key, val] of Object.entries(merged)) if (!sided(key)) apply(key, val);
   for (const [key, val] of Object.entries(source)) if (sided(key)) apply(key, val);
-  if (raw.pos !== undefined && !posOffsets.hips) {
-    if (vector(raw.pos)) posOffsets.hips = [...raw.pos];
+  if (raw.pos !== undefined) {
+    if (posOffsets.hips) errors.push('choose just one of pos and hips.pos');
+    else if (vector(raw.pos)) posOffsets.hips = [...raw.pos];
     else errors.push('Invalid pose.pos (expected [x, y, z])');
   }
 
@@ -182,7 +217,20 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     throw new Error(`Move "${raw.id || 'unnamed'}" must have a non-empty "poses" or "keys" array`);
   }
   const errors: string[] = [];
-  const poses: NormalizedPose[] = source.map((pose: unknown, index: number) => {
+  if (raw.beat !== undefined && (typeof raw.beat !== 'number' || !Number.isFinite(raw.beat) || raw.beat <= 0)) {
+    errors.push('move.beat must be a positive number of seconds');
+  }
+  if (raw.view !== undefined && !isView(raw.view)) errors.push(`move.view: unknown view "${raw.view}"`);
+  if (raw.restPose !== undefined && raw.restPose !== 'zero' && raw.restPose !== 'default') {
+    errors.push('move.restPose must be "zero" or "default"');
+  }
+  for (const key of ['loop', 'once', 'linear', 'seated']) {
+    if (raw[key] !== undefined && typeof raw[key] !== 'boolean') errors.push(`move.${key} must be a boolean`);
+  }
+  const defining = raw.definingPose;
+  const validIndex = typeof defining === 'number' && Number.isInteger(defining) && defining >= 0 && defining < source.length;
+  if (defining !== undefined && !validIndex) errors.push(`move.definingPose must be an index from 0 to ${source.length - 1}`);
+  const poses: NormalizedPose[] = Array.from(source, (pose: unknown, index: number) => {
     const { errors: problems, label, ...data } = expandPose(pose, { useRestPose: raw.restPose !== 'zero' });
     const where = `pose[${index}]`;
     for (const error of problems) errors.push(`${where}: ${error}`);
@@ -206,7 +254,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     explicitView: isView(raw.view),
     contacts: list(raw.contacts, 'move.contacts', isContact, errors),
     focus: list(raw.focus, 'move.focus', isFocus, errors),
-    definingPose: typeof raw.definingPose === 'number' ? raw.definingPose : poses.length > 1 ? 1 : 0,
+    definingPose: validIndex ? defining : poses.length > 1 ? 1 : 0,
     poses,
     schemaErrors: errors,
   };

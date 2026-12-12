@@ -4,6 +4,7 @@
 
 import {
   BONE_NAMES,
+  BONE_OFFSETS,
   BONE_PARENTS,
   SIDES,
   boneLowestY,
@@ -14,10 +15,10 @@ import {
   lowestContactY,
 } from './figure.js';
 import { armPenetration, bodyVolumes } from './body.js';
-import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist } from './math.js';
+import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 
 import type { Bone, FK } from './figure.js';
-import { CONTACTS, type Contact } from './move.js';
+import { CONTACTS, offsetLimit, type Contact } from './move.js';
 import type { SolvedMove } from './solver.js';
 import type { Vec3 } from './math.js';
 
@@ -54,7 +55,6 @@ const HOVER_SHOULDER_LOW = 0.8;      // shoulders below this with the forearm po
 const HOVER_SHOULDER_LYING = 0.15;   // shoulders this low: the body lies and its arms rest beside it
 const HOVER_PARKED_SPEED = 0.12;     // metres per second; faster than this the limb is travelling
 const HOVER_MIN_S = 0.4;             // parked that long, not passing through
-const FRAME_DT = 1 / 30;
 
 function wrapDeg(a: number) {
   let x = ((a + 180) % 360 + 360) % 360 - 180;
@@ -63,6 +63,7 @@ function wrapDeg(a: number) {
 
 export function checkSolvedMove(solved: SolvedMove) {
   const { move, frames } = solved;
+  const frameDt = solved.duration / (frames.length - 1);
   const errors: Diagnostic[] = [];
   const warnings: Diagnostic[] = [];
 
@@ -82,12 +83,14 @@ export function checkSolvedMove(solved: SolvedMove) {
     const frame = frames[f];
     const { fk } = frame;
 
-    // 2. Fixed bone length invariant (skip bones with explicit .pos offsets like shoulder shrug)
+    // compare with the actual rest length, including permitted shoulder or neck travel.
     for (const bone of BONE_NAMES) {
       const parent = BONE_PARENTS[bone];
       if (!parent) continue;
-      if (frame.posOffsets && frame.posOffsets[bone]) continue;
-      const expected = SEGMENT_LENGTHS[`${parent}->${bone}`];
+      const offset = frame.posOffsets?.[bone];
+      const expected = offset && offsetLimit(bone)
+        ? v3Len(v3Add(BONE_OFFSETS[bone], offset))
+        : SEGMENT_LENGTHS[`${parent}->${bone}`];
       const actual = v3Dist(fk.worldPos[parent], fk.worldPos[bone]);
       const diff = Math.abs(actual - expected);
       if (diff > maxStretch) maxStretch = diff;
@@ -227,7 +230,7 @@ export function checkSolvedMove(solved: SolvedMove) {
     }
   }
 
-  if (maxStepJump.deg > MAX_STEP_DEG) {
+  if (maxStepJump.deg > MAX_STEP_DEG * 30 * frameDt) {
     warnings.push({
       code: 'sudden-jump',
       bone: maxStepJump.bone,
@@ -299,7 +302,7 @@ export function checkSolvedMove(solved: SolvedMove) {
   const hoverRuns = new Map<Contact, HoverRun>();
   const hoverWorst = new Map<Contact, HoverRun>();
   const closeHover = (bone: Contact, run: HoverRun) => {
-    if (run.end - run.start + FRAME_DT / 2 < HOVER_MIN_S) return;
+    if (run.end - run.start + frameDt / 2 < HOVER_MIN_S) return;
     const prev = hoverWorst.get(bone);
     if (!prev || run.maxY > prev.maxY) hoverWorst.set(bone, run);
   };
@@ -324,7 +327,7 @@ export function checkSolvedMove(solved: SolvedMove) {
       const y = boneLowestY(frame.fk, bone);
       const run = hoverRuns.get(bone);
       // parked, not on its way somewhere: a hand reaching for a knee passes through the band
-      const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / FRAME_DT < HOVER_PARKED_SPEED;
+      const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / frameDt < HOVER_PARKED_SPEED;
       if (parked && y > HOVER_LO && y < HOVER_HI && !declared.has(bone) && supporting(frame.fk, bone)) {
         if (run) {
           run.end = frame.time;

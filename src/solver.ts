@@ -45,6 +45,7 @@ import {
 import type { Bone, BoneMap, Bounds, FK, Limb, Offsets, Side } from './figure.js';
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
+import { offsetLimit } from './move.js';
 
 export type PoseTime = { index: number; label: string; time: number; holdEnd: number };
 type FocusWeights = Partial<BoneMap<number>>;
@@ -345,7 +346,8 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
 
   const quats = filledBones(quatIdentity());
   const posOffsets: Offsets = {};
-  if (curve === 'smooth') {
+  // a hold repeats the pose exactly, without tangents from either neighbour.
+  if (curve === 'smooth' && !a.holdStart) {
     // catmull-Rom through the neighbouring keyframes; a neighbour across a hold (or past the end of
     // a one-shot) is the keyframe itself, which gives that end a zero tangent so it arrives at rest
     const n = keyframes.length;
@@ -361,7 +363,11 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
       const pb = b.posOffsets[bone];
       if (pa || pb) {
         const z: Vec3 = [0, 0, 0];
-        posOffsets[bone] = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+        const offset = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
+        // a smooth curve can overshoot even when both endpoint translations are in range.
+        const limit = offsetLimit(bone);
+        const length = v3Len(offset);
+        posOffsets[bone] = length > limit ? v3Scale(offset, limit / length) : offset;
       }
     }
     return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
@@ -406,7 +412,9 @@ function finishRaw(
 ): RawSample {
 
   let contacts = null;
-  if (a.contacts && b.contacts) {
+  if (rawU <= 1e-9) contacts = a.contacts;
+  else if (rawU >= 1 - 1e-9) contacts = b.contacts;
+  else if (a.contacts && b.contacts) {
     const setB = new Set(b.contacts);
     contacts = a.contacts.filter((c) => setB.has(c));
   } else {
@@ -440,9 +448,14 @@ function framesMatch(a: Frame, b: Frame) {
   return true;
 }
 
-export function solveMove(move: NormalizedMove, { fps = BAKE_FPS } = {}): SolvedMove {
+export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18001 } = {}): SolvedMove {
+  if (!Number.isFinite(fps) || fps <= 0) throw new RangeError('fps must be a positive finite number');
+  if (!Number.isSafeInteger(maxFrames) || maxFrames < 2) throw new RangeError('maxFrames must be an integer of at least 2');
   const timeline = buildTimeline(move);
   const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
+  if (numFrames > maxFrames || !Number.isFinite(numFrames)) {
+    throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
+  }
 
   // pass 1: evaluate raw FK, push up out of floor between keys, anchor non-IK resting parts in XZ
   const rawSamples = [];
@@ -839,6 +852,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS } = {}): Solved
   ];
 
   function sampleAt(timeSec: number): Frame {
+    if (!Number.isFinite(timeSec)) throw new RangeError('sampleAt needs a finite time in seconds');
     const dur = timeline.duration;
     let t = timeSec;
     if (move.loop && dur > 0) {
@@ -879,6 +893,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS } = {}): Solved
       fk,
       bounds: figureBounds(fk),
       planted: alpha < 0.5 ? f0.planted : f1.planted,
+      declaredContacts: alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
       focus: alpha < 0.5 ? f0.focus : f1.focus,
       focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
     };
