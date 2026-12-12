@@ -1,5 +1,13 @@
 # Posable run log
 
+## Result
+
+[Watch all 20 timer moves and two foot exercises against main](../pages/before-after.html). Choose **Play all** to run through them. The original side follows the new holds and transitions so the two figures reach each pose together. The six exercises below the comparison would complete the timer’s coverage.
+
+All 456 moves play in both looks. The checker went from 73 errors and 121 warnings on 445 entries to zero of either on 456. The classic script still works with the timer’s original data. Posable now ships the TypeScript declarations, [a headless video tool](../cli/render.mjs), and [a searchable library](../pages/demo.html) that can save an exercise as a playable file.
+
+The [final checks](#final-checks) cover a fresh build, the full library and the unmodified timer. The [release list](before-public-release.md) records the remaining physical phone check and Mike’s decisions. Nothing has been published.
+
 ## 12 December 2026 · Starting point
 
 Both local and remote main were `e4175d9071c48d02c962d0323f438b1fb8200966`. GitHub reported a private repository. I saved that tree in scratch for measurements and comparison. Work stays on `astra/best-tool`. The library's own licence, default look, merge and any public release are Mike's calls.
@@ -1504,7 +1512,23 @@ I checked 52 local links including section anchors and ran all five complete JSO
 
 Next verify the branch from a fresh archive with no dependencies or build products, the whole library in the browser, the comparison against the archived main and the stretching page in scratch with its unchanged code. Use separate copies so a vendor rebuild cannot affect the original. Record the results and any decisions still open here and on the bead.
 
-## 12 December · Fresh checkout verification
+## Final checks
+
+These results use the same code and generated files as `99d97c2`. The later commits record verification.
+
+| Check | Main as found | Final |
+| --- | ---: | ---: |
+| Library entries | 445 | 456 |
+| Entries with no diagnostics at 30 Hz | 365 | 456 |
+| Errors (affected moves) | 73 (26) | 0 (0) |
+| Warnings (affected moves) | 121 (62) | 0 (0) |
+| Static in either look | 2 | 0 |
+| Classic script in bytes | 113,252 | 112,529 |
+| Classic script after gzip | 31,231 | 45,785 |
+
+The [port alone](#12-december--strict-typescript-port) matched every baked frame and all 2,670 pixel checks before the movement changes. It was 64,620 bytes raw and 24,940 gzip. The finished player includes the new solver, checker and rendering features. Its raw size fell 723 bytes versus main, while gzip grew 14,554 bytes. The separate optional demo catalog grew from 262,468 to 1,316,027 bytes (44,557 to 170,722 gzip). A page can still take only the moves it uses.
+
+### 12 December · Fresh checkout verification
 
 I made a fresh archive of 99d97c2 in scratch without dist or node_modules. `npm ci --no-fund --no-audit` added five packages. npm warned that its allowScripts list does not cover esbuild's postinstall. No permission change or extra step was needed on this machine. `npm run build` reproduced every tracked dist file byte for byte, including declarations, the two standalone scripts for the demo, the player and the single-file phone check.
 
@@ -1512,7 +1536,7 @@ I made a fresh archive of 99d97c2 in scratch without dist or node_modules. `npm 
 
 Next compare the audit with main and replay the whole catalog. Recheck the stretching page and both figures at the same build.
 
-## 12 December · All 456 moves play in both looks
+### 12 December · All 456 moves play in both looks
 
 `node cli/audit.mjs --strict --details` reported **456 moves, 456 clean. 0 errors on 0 moves, 0 warnings on 0 moves.** The same result held at 15, 30, 60 and 120 Hz, with 35,919, 71,124, 141,962 and 283,229 frames respectively. `node cli/audit.mjs --strict --substeps 4` checked 283,128 samples of the 30 Hz playback paths, also clean. The original 445 category and ID pairs remain. There are 11 additions. Reimporting the original 435 Desk Break entries from the upstream files reproduced the checked-in move files.
 
@@ -1524,7 +1548,7 @@ The comparison contains all 20 exact timer IDs plus toe and calf raises. Its 22 
 
 Next retest the timer first with the script alone and then with refreshed moves. Confirm the page's view of each exercise in motion and check the standalone device page. Use only scratch copies of the consumer because its vendor command writes files.
 
-## 12 December · The timer accepts a direct script swap
+### 12 December · The timer accepts a direct script swap
 
 I extracted the integrated page at `5b26836e4` again into scratch. With **only** `figure/posable.js` replaced by the new `dist/posable.js`, all 20 moves worked with the original move data. A recursive diff verified that no other file changed. Then I ran the page's own `node figure/vendor.mjs <clean-checkout>` in a separate scratch copy. It reported `figure/: player a2b70cc, 20 moves (10 from Desk Break)`. Only the two generated files differed. The stamped script and moves together went from 133,534 to 156,012 bytes, including more detailed pose data. Running the vendor command from a fresh clone now needs `npm ci` in Posable once for the build tools.
 
@@ -1534,10 +1558,20 @@ I switched between two tabs, froze and resumed the page in headless Chromium and
 
 I replayed all 20 against main in both looks, in ten short videos. The couch and braced hands, the curved back in cat and cow, the resting arms in the bridge and the clearer changes of side in the knee hug stand out. I deleted the videos. The back extension's rear angle shows both hands but foreshortens the lean. Next compare other angles against both cues at timer size. The risk is trading a clearer bend for a hidden grip, so change the camera only if the result improves overall.
 
-## 12 December · How far old moves get with a script swap
+### 12 December · How far old moves get with a script swap
 
 I compared twelve angles for the standing back extension and replayed the four closest in both looks. At 328 × 246 the head moves 28.2 pixels relative to the hips, up from 26.1 on main. Changing azimuth from 123° to 106° adds 3.6 pixels of lean but takes the gap between palms from 21.1 to 10.7 pixels and puts the near elbow in front of one hand. I kept 123° for the automatic angle. Side view is available on the comparison. I drove Play all with a 100 ms clock step in Chromium. Each look passed all 22 exercises and returned to the first in 1,183 steps.
 
 I also played the 445 original JSON entries unchanged in the new player. All loaded, with the original 21,302 samples per look. Two still failed the static-image check, standing and seated toe raises. Both had zero toe travel on main too. The new catalog fixes them explicitly. A minimal new draft containing just `foot: [-30, 0, 0]` still loses the same movement to an automatic flat plant. Declaring a pivot in that draft gives 10 cm of toe motion over still heels.
 
 Next try automatic rocking of a grounded shoe in a fixed stance when the author only changes ankle pitch. The risk is pinning a free foot, turning a squat into a heel raise or ignoring a deliberate contact. Check raised ankles, steps, squats, turns, lifts and explicit constraints, compare every shipped frame against this commit and replay the old data. Keep this only if the visible faults improve without disturbing the current library.
+
+### 12 December · Final handoff
+
+The last experiment inferred automatic pivots for ankle pitch. My comparison of all 456 current moves found no changes to their baked frames, but eight old inputs behaved differently. The new inference still needs its own tests of deliberate flat contacts, free ankles and single-foot support, plus a full playback run. I will restore only my two experimental source files and their five generated outputs to the last fully tested version. Check the names first to avoid discarding unrelated edits, then compare the entire distribution with the clean build.
+
+Restored those seven files. A recursive comparison of both `dist` and `pages` against the fresh build found no differences, and only this log differs from `99d97c2`. The offline comparison therefore plays the final code and data. No MP4 or WebM files remain in the run folder.
+
+**Follow-up for old files.** Revisit automatic ankle pivots separately. Both standing and seated toe raises in the current library already lift. For an older draft, use `"contacts": ["footPivotL", "footPivotR"]` or take the updated moves with the script. Keep the existing warning for an intentional flat plant that erases the motion.
+
+I recommend merging the private branch and trying the [device check](../dist/device.html) on a physical phone before a release. Mike decides on the six optional timer additions, the default look (still Blocky), a project licence and whether to publish anything. I left main and the stretching code untouched. Next record the results on the bead and sync it.
