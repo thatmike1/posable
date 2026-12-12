@@ -14,8 +14,8 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 ## Pages to open
 
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub or change figures on both at once. The original side follows the new pose timing. The six additions play separately.
-- [`pages/palettes.html`](pages/palettes.html) — Compare six distinct non-blue colour palettes (including portfolio aubergine) across both **blocky** and **round** in four poses.
-- [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side by side in the same palette.
+- [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
+- [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
 - [The move library](pages/demo.html) searches all 451 moves offline. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
 
 Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](pages/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle or palette updates the local link. Files that you open from your computer stay in the tab.

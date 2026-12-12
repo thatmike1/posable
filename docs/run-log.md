@@ -693,3 +693,11 @@ The offline demo now searches all 451 moves, prioritises exact matches and gives
 The test opened literal HTML as text, jumped to a fault and a waypoint, tried a bad contact, reloaded a spun figure at the same pixels and round-tripped a saved cartwheel. Chromium recorded no unexpected layout shifts, overflow or external requests at widths 320, 360, 620, 880, 1280 and 2560 (both 1080 and 1440 tall). Headless Firefox also loaded and searched offline at 360 and 1280. `npm run typecheck` passed including the new attribution type, `npm test` passed 218/218 and `npm run test:browser` passed 24/24.
 
 Next make both look comparisons offline and connect the examples to the same player. Check that the samples represent the same pose, palette and camera on both figures and avoid running an invisible gallery of animations.
+
+## 12 December · Both galleries work offline
+
+Figures shows eight pairs. Each pair can use both current defaults or a shared palette. Palettes compares all eight colourways, with filters for light, dark or defaults. On a phone the first view shows the same exercise on both figures so the colours can be compared side by side. Four poses are still available. Both pages start with stills. Playback uses one shared clock, skips offscreen rows and stops when the tab is hidden. Pause preserves the current frame. The key poses button returns to the stills. Each image links to the matching exercise, look, palette and camera in the library.
+
+`npm run test:browser` passed 26/26, including the highlight toggle, both sides of the pause and reset, filtering the mobile grid and following links to both featured exercises. The two pages showed no unexpected layout shifts, overflow or external requests at 320, 360, 620, 880, 1280 and both 2560 sizes. All four pages also loaded offline in Firefox at 1280 and 360.
+
+Next check the gallery exercises and the other library variants against their written cues. Seated cat-cow promises hands on the knees. Both happy baby variants describe holding the legs. A clean motion check cannot tell whether those grips actually meet. I will measure them and watch the results. Before further catalog work, test a small CLI improvement to expose these distances and the time they peak across a move, keeping the browser script unchanged.
