@@ -11,7 +11,7 @@ export declare const palm: Ring[];
 export declare const pelvis: Ring[];
 export declare const chest: Ring[];
 export declare function ellipses(sections: Ring[], count?: number): Vec3[][];
-export declare function shoulderFit(fk: FK): ((v: Vec3) => Vec3) | null;
+export declare function shirtFit(fk: FK): ((v: Vec3) => Vec3) | null;
 export declare function projectRings(state: RenderState, rings: Vec3[][], bone: Bone): {
     x: number;
     y: number;
@@ -21,5 +21,6 @@ export declare function projectRings(state: RenderState, rings: Vec3[][], bone: 
 export declare function fitShirt(fk: FK, mesh: Mesh): Mesh;
 export declare function bevel(sections: Ring[], cut?: number): Mesh;
 export declare function silhouette(hull: Projection[]): Path2D;
+export declare function shirtPath(points: Projection[], count: number): Path2D;
 export declare function pen({ width, height }: RenderState, P: Palette, line: number): (c: Context, path: Path2D, adjacent?: Path2D[], crease?: number, colour?: string) => void;
 export {};

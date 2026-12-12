@@ -319,3 +319,11 @@ The page version still reaches first with the arm, then adds the opposite leg. I
 I watched all five beside main in both looks. The page version looks down over level arms and back. The two sides stay separate in the new view. At 30 Hz, the loaded wrists and knees stayed within 2 mm of their anchors through all five movements and the easy reach kept its sliding shoe within 2 mm of the mat. All five checked clean at three rates. Exactly four imported records and one custom move changed. Node passed 134/134. The 30 Hz audit gave 51 errors on 20 moves and 37 warnings on 27.
 
 Next I will look at the trunk and the hand and knee anchors as the figure rounds, arches, rocks back or threads an arm through. A risk is using joint positions alone as evidence of a readable curve in cat–cow. I will compare silhouettes in both looks, including the actual page palette.
+
+## 12 December · Let the back curve
+
+I tried a bend in the actual 3D cross-sections of the shirt. Drawing one outline around all sections erased the inside of an arch. Both looks now join neighbouring sections. The waist and shoulder sockets stay fixed and the maximum extra bow at the middle is 5 cm. The skeleton and collision model are unchanged. The shirt flattens at the mat when rolling onto the shoulders.
+
+I watched paired clips of cat–cow, the rocking hug and the standing roll-down. I compared stills of 18 more poses, including the seated and prone stretches and the page holds. A new Chromium test measures a difference above 4.5 cm between the ink profiles at mid-back in cat and cow. Node passed 135/135 and Chromium 16/16. The same two page moves as before the change led the frame-difference check, single knee hug and hops. I will check those transitions up close. The five-second mobile viewport sample at 656 × 492 backing pixels gave 60.0 fps in both looks and 95th-percentile intervals of 16.7 ms in Round and 16.8 ms in Blocky. The script is 89,795 bytes raw, 36,204 gzip.
+
+Next check the cat–cow contact positions, the forward reach under the chest and the sideways wag.

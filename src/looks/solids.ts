@@ -1,7 +1,7 @@
 import type { Projection } from '../camera.js';
 import { BONE_OFFSETS, type Bone, type FK, type Side } from '../figure.js';
 import { m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub, type Vec3 } from '../math.js';
-import { boneFocusWeight, lerpHexColor, meshFace, type Palette } from './primitives.js';
+import { boneFocusWeight, convexHull2D, lerpHexColor, meshFace, type Palette } from './primitives.js';
 import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 
 export function at(fk: FK, bone: Bone, v: Vec3) {
@@ -45,8 +45,10 @@ export const pelvis: Ring[] = [
 ];
 export const chest: Ring[] = [
   [-0.026, 0.143, 0.093],
-  [ 0.049, 0.145, 0.096],
-  [ 0.211, 0.178, 0.108, 0.004],
+  [ 0.042, 0.149, 0.096],
+  [ 0.109, 0.158, 0.101, 0.002],
+  [ 0.176, 0.171, 0.106, 0.003],
+  [ 0.245, 0.187, 0.108, 0.004],
   [ 0.315, 0.201, 0.106],
   [ 0.363, 0.204, 0.090],
   [ 0.394, 0.184, 0.077],
@@ -62,26 +64,41 @@ export function ellipses(sections: Ring[], count = 16) {
 
 // the collar and outside edge follow an offset shoulder. the middle of
 // the chest stays put and the influence fades out toward the waist.
-export function shoulderFit(fk: FK) {
+export function shirtFit(fk: FK) {
   const inverse = m3Transpose(fk.worldRot.spine);
   const localShift = (bone: 'armL' | 'armR') =>
     v3Sub(m3MulVec(inverse, v3Sub(fk.worldPos[bone], fk.worldPos.spine)), BONE_OFFSETS[bone]);
   const l = localShift('armL'), r = localShift('armR');
-  if (Math.hypot(...l, ...r) < 0.0001) return null;
+  // the parent's vertical axis in chest space sets the tangent at the
+  // waist. ease toward the upper spine and leave both sockets fixed.
+  const rel = fk.localRot.spine;
+  const bend = Math.hypot(rel[3], rel[5]);
+  const amount = Math.min(0.085, 0.05 / Math.max(0.1, bend)) * smoothstep((bend - 0.12) / 0.24);
+  const above = Math.min(fk.worldPos.spine[1], fk.worldPos.neck[1]) > 0.32;
+  if (above && !amount && Math.hypot(...l, ...r) < 0.0001) return null;
   return (v: Vec3) => {
     const weight = smoothstep((v[1] - 0.21) / 0.15) * smoothstep(Math.abs(v[0]) / 0.20);
-    return weight === 0 ? v : v3Add(v, v3Scale(v[0] > 0 ? l : r, weight));
+    const u = Math.max(0, Math.min(1, v[1] / 0.36));
+    const offset = amount * 4 * u * (1 - u);
+    const q: Vec3 = [v[0] + rel[3] * offset, v[1], v[2] + rel[5] * offset];
+    const part = weight === 0 ? q : v3Add(q, v3Scale(v[0] > 0 ? l : r, weight));
+    if (above) return part;
+    // compress the cloth at the mat, e.g. when rolling onto the shoulders.
+    const height = at(fk, 'spine', part)[1];
+    if (height >= 0) return part;
+    const matrix = fk.worldRot.spine;
+    return v3Sub(part, v3Scale([matrix[3], matrix[4], matrix[5]], height));
   };
 }
 
 export function projectRings(state: RenderState, rings: Vec3[][], bone: Bone) {
   const { fk, camera } = state;
-  const fit = bone === 'spine' && shoulderFit(fk);
+  const fit = bone === 'spine' && shirtFit(fk);
   return rings.flatMap(ring => ring.map(v => camera.project(at(fk, bone, fit ? fit(v) : v))));
 }
 
 export function fitShirt(fk: FK, mesh: Mesh) {
-  const fit = shoulderFit(fk);
+  const fit = shirtFit(fk);
   if (!fit) return mesh;
   const verts = mesh.verts.map(fit);
   return { verts, faces: mesh.faces.map(({ idx }) => meshFace(verts, idx)) };
@@ -120,6 +137,16 @@ export function silhouette(hull: Projection[]) {
   for (let i = 1; i < hull.length; i++) path.lineTo(hull[i].x, hull[i].y);
   path.closePath();
   return path;
+}
+
+// use the union of adjacent projected cross-sections. the convex hull of
+// the whole shirt would draw a straight line across an arch in the back.
+export function shirtPath(points: Projection[], count: number) {
+  const shape = new Path2D();
+  for (let i = count; i < points.length; i += count) {
+    shape.addPath(silhouette(convexHull2D(points.slice(i - count, i + count))));
+  }
+  return shape;
 }
 
 // outline only the outside of a continuous limb. keep a faint crease

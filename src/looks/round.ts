@@ -5,7 +5,7 @@ import { paint, span, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
 import { drawHand } from './hands.js';
 import { boneFocusWeight, convexHull2D, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
-import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, silhouette } from './solids.js';
+import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, shirtPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
 import type { Look, Context } from './types.js';
 
@@ -87,12 +87,13 @@ export const roundLook: Required<Look> = {
     const headColour = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
 
     const lower = convexHull2D(projectRings(state, shorts, 'hips'));
-    const upper = convexHull2D(projectRings(state, torso, 'spine'));
-    const belt = silhouette(lower), shirt = silhouette(upper);
+    const upper = projectRings(state, torso, 'spine');
+    const belt = silhouette(lower), shirt = shirtPath(upper, torso[0].length);
+    const mask = silhouette(convexHull2D(upper));
     layers.push({
       joint: 'pelvis', depth: hip.depth + 0.008, span: span(hip, body, 0.145),
       draw(c) {
-        ink(c, belt, [shirt]);
+        ink(c, belt, [mask]);
         c.fillStyle = softLight(c, lower, pelvisColour);
         c.fill(belt);
       },
@@ -111,7 +112,7 @@ export const roundLook: Required<Look> = {
     layers.push({
       joint: 'neck', depth: (neck.depth + head.depth) / 2 + 0.035, span: span(neck, head, 0.045),
       draw(c) {
-        ink(c, stem, [shirt]);
+        ink(c, stem, [mask]);
         c.fillStyle = shade(c, neck, head, neck.scale * 0.046, P.pelvis);
         c.fill(stem);
       },

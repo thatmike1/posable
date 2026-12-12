@@ -74,6 +74,12 @@ export declare function projectMesh(center: Vec3, rot: Mat3, verts: Vec3[], face
         depth: number;
         scale: number;
     }[];
+    projVerts: {
+        x: number;
+        y: number;
+        depth: number;
+        scale: number;
+    }[];
 };
 export declare function buildBoxMesh(half: Vec3, { topScaleX, topScaleZ, botScaleX, botScaleZ }?: {
     botScaleX?: number | undefined;

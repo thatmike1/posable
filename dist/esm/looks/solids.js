@@ -1,6 +1,6 @@
 import { BONE_OFFSETS } from '../figure.js';
 import { m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub } from '../math.js';
-import { boneFocusWeight, lerpHexColor, meshFace } from './primitives.js';
+import { boneFocusWeight, convexHull2D, lerpHexColor, meshFace } from './primitives.js';
 export function at(fk, bone, v) {
     return v3Add(fk.worldPos[bone], m3MulVec(fk.worldRot[bone], v));
 }
@@ -37,8 +37,10 @@ export const pelvis = [
 ];
 export const chest = [
     [-0.026, 0.143, 0.093],
-    [0.049, 0.145, 0.096],
-    [0.211, 0.178, 0.108, 0.004],
+    [0.042, 0.149, 0.096],
+    [0.109, 0.158, 0.101, 0.002],
+    [0.176, 0.171, 0.106, 0.003],
+    [0.245, 0.187, 0.108, 0.004],
     [0.315, 0.201, 0.106],
     [0.363, 0.204, 0.090],
     [0.394, 0.184, 0.077],
@@ -50,24 +52,38 @@ export function ellipses(sections, count = 16) {
         return [Math.cos(t) * x, y, Math.sin(t) * z + offset];
     }));
 }
-export function shoulderFit(fk) {
+export function shirtFit(fk) {
     const inverse = m3Transpose(fk.worldRot.spine);
     const localShift = (bone) => v3Sub(m3MulVec(inverse, v3Sub(fk.worldPos[bone], fk.worldPos.spine)), BONE_OFFSETS[bone]);
     const l = localShift('armL'), r = localShift('armR');
-    if (Math.hypot(...l, ...r) < 0.0001)
+    const rel = fk.localRot.spine;
+    const bend = Math.hypot(rel[3], rel[5]);
+    const amount = Math.min(0.085, 0.05 / Math.max(0.1, bend)) * smoothstep((bend - 0.12) / 0.24);
+    const above = Math.min(fk.worldPos.spine[1], fk.worldPos.neck[1]) > 0.32;
+    if (above && !amount && Math.hypot(...l, ...r) < 0.0001)
         return null;
     return (v) => {
         const weight = smoothstep((v[1] - 0.21) / 0.15) * smoothstep(Math.abs(v[0]) / 0.20);
-        return weight === 0 ? v : v3Add(v, v3Scale(v[0] > 0 ? l : r, weight));
+        const u = Math.max(0, Math.min(1, v[1] / 0.36));
+        const offset = amount * 4 * u * (1 - u);
+        const q = [v[0] + rel[3] * offset, v[1], v[2] + rel[5] * offset];
+        const part = weight === 0 ? q : v3Add(q, v3Scale(v[0] > 0 ? l : r, weight));
+        if (above)
+            return part;
+        const height = at(fk, 'spine', part)[1];
+        if (height >= 0)
+            return part;
+        const matrix = fk.worldRot.spine;
+        return v3Sub(part, v3Scale([matrix[3], matrix[4], matrix[5]], height));
     };
 }
 export function projectRings(state, rings, bone) {
     const { fk, camera } = state;
-    const fit = bone === 'spine' && shoulderFit(fk);
+    const fit = bone === 'spine' && shirtFit(fk);
     return rings.flatMap(ring => ring.map(v => camera.project(at(fk, bone, fit ? fit(v) : v))));
 }
 export function fitShirt(fk, mesh) {
-    const fit = shoulderFit(fk);
+    const fit = shirtFit(fk);
     if (!fit)
         return mesh;
     const verts = mesh.verts.map(fit);
@@ -104,6 +120,13 @@ export function silhouette(hull) {
         path.lineTo(hull[i].x, hull[i].y);
     path.closePath();
     return path;
+}
+export function shirtPath(points, count) {
+    const shape = new Path2D();
+    for (let i = count; i < points.length; i += count) {
+        shape.addPath(silhouette(convexHull2D(points.slice(i - count, i + count))));
+    }
+    return shape;
 }
 export function pen({ width, height }, P, line) {
     return (c, path, adjacent = [], crease = 0, colour = P.outline) => {

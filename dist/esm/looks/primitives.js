@@ -305,7 +305,7 @@ export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, sha
         const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
         faces.push({ pts, color: scaleHexColor(baseColor, shade) });
     }
-    return { faces, hull: convexHull2D(projVerts) };
+    return { faces, hull: convexHull2D(projVerts), projVerts };
 }
 export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}) {
     const verts = BOX_CORNERS.map(([sx, sy, sz]) => {

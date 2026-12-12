@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { byId, loadLibrary } from '../../cli/library.mjs';
 import { inPlayerPage } from './fixture.mjs';
 
 test('faces are optional, follow the head and stay clipped in either look', async () => {
@@ -42,6 +43,45 @@ test('faces are optional, follow the head and stay clipped in either look', asyn
       const [x, r, alpha] = eyes[0];
       assert.ok(x > 0 && x < 300 && r > 20 && alpha === 1);
       assert.ok(count > 2 * r * r && count < 4.2 * r * r, look + ' face should stay on its head');
+    }
+  });
+});
+
+test('the drawn back visibly rounds and arches in profile in both looks', async () => {
+  const catCow = byId(loadLibrary().moves, 'cat-cow');
+  await inPlayerPage(async page => {
+    const rows = await page.evaluate(raw => {
+      const s = Posable.solveMove(Posable.normalizeMove(raw));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const w = 620, h = 400;
+      function profile(style, pose) {
+        let p, q;
+        const look = {
+          id: 'profile',
+          render(c, state) {
+            p = state.camera.project(state.fk.worldPos.spine);
+            q = state.camera.project(state.fk.worldPos.neck);
+            Posable.getLook(style).render(c, state);
+          },
+        };
+        Posable.renderFrameToCanvas(canvas, s, {
+          width: w, height: h, dpr: 1, look, time: s.poseTimes[pose].time,
+          view: 'side', azimuthOffsetDeg: 8, elevOffsetDeg: -9,
+          palette: { bgTop: '#ffffff', bgBottom: '#ffffff', torso: '#222222', outline: '#000000' },
+        });
+        // distance from the middle of the straight spine axis to the first
+        // ink above it, in world metres. the camera may fit at any scale.
+        const x = Math.round(p.x + (q.x - p.x) * 0.44);
+        const y = p.y + (q.y - p.y) * 0.44;
+        const column = ctx.getImageData(x, 0, 1, h).data;
+        for (let i = 0; i < y; i++) if (column[i * 4] < 100) return (y - i) / p.scale;
+        throw Error('missing torso');
+      }
+      return ['blocky', 'round'].map(style => [style, profile(style, 0), profile(style, 1)]);
+    }, catCow);
+    for (const [style, round, arch] of rows) {
+      assert.ok(round - arch > 0.045, style + ' profile ' + [round, arch]);
     }
   });
 });

@@ -365,7 +365,7 @@ export function projectMesh(
 
     faces.push({ pts, color: scaleHexColor(baseColor, shade) });
   }
-  return { faces, hull: convexHull2D(projVerts) };
+  return { faces, hull: convexHull2D(projVerts), projVerts };
 }
 
 export function buildBoxMesh(half: Vec3, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}): Mesh {

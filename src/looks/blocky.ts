@@ -4,7 +4,7 @@ import { paint, span, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
 import { drawHand } from './hands.js';
 import { boneFocusWeight, lerpHexColor, projectMesh, resolvePalette, tracePoly, WARM_PALETTE } from './primitives.js';
-import { at, bevel, chest, colours, fitShirt, palm, pelvis, pen, shoe, silhouette } from './solids.js';
+import { at, bevel, chest, colours, fitShirt, palm, pelvis, pen, shoe, shirtPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
 import type { Look, Mesh } from './types.js';
 
@@ -16,7 +16,7 @@ const skull = bevel([
   [ 0.135, 0.076, 0.076, -0.007],
 ], 0.56);
 const neck = bevel([[-0.031, 0.052, 0.052], [0.092, 0.043, 0.046]], 0.45);
-const torso = bevel([chest[0], chest[3], chest[4], chest[5], chest[6]], 0.28);
+const torso = bevel(chest, 0.28);
 const shorts = bevel(pelvis, 0.29);
 const upperArm = bevel([
   [-0.304, 0.041, 0.040], [-0.275, 0.047, 0.047],
@@ -59,9 +59,10 @@ export const blockyLook: Required<Look> = {
       bone: Bone, mesh: Mesh, colour: string, a: Vec3, b: Vec3, r: number,
       joint?: Layer['joint'], origin = w[bone], bias = 0,
     ) {
-      const { faces, hull } = projectMesh(origin, fk.worldRot[bone], mesh.verts, mesh.faces, camera, colour);
+      const { faces, hull, projVerts } = projectMesh(origin, fk.worldRot[bone], mesh.verts, mesh.faces, camera, colour);
       const pa = point(a), pb = point(b);
-      const shape = silhouette(hull);
+      const outer = silhouette(hull);
+      const shape = bone === 'spine' ? shirtPath(projVerts, 8) : outer;
       const around: Path2D[] = [];
       layers.push({
         joint, depth: (pa.depth + pb.depth) / 2 + bias, span: span(pa, pb, r),
@@ -85,7 +86,7 @@ export const blockyLook: Required<Look> = {
           c.restore();
         },
       });
-      return { around, shape };
+      return { around, shape: outer };
     }
     const belt = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
     const shirt = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
