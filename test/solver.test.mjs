@@ -132,3 +132,63 @@ test('smooth one-shots start and finish at rest but pass through a waypoint', ()
   assert.ok(v3Dist(wrist(1.99), wrist(2)) < 0.00025);
   assert.ok(v3Dist(wrist(0.99), wrist(1.01)) > 0.01);
 });
+
+test('a contact can start and stop exactly on a pose between two frame ticks', () => {
+  const feet = ['footL', 'footR'];
+  const move = normalizeMove({ beat: 0.55, poses: [
+    { contacts: ['footL'] }, { contacts: feet }, { contacts: ['footR'] }, { contacts: feet },
+  ] });
+  for (const fps of [15, 30, 60]) {
+    const s = solveMove(move, { fps });
+    assert.ok(s.frames.some(f => f.time === 0.55));
+    for (const i of [1, 3]) {
+      const t = s.poseTimes[i].time;
+      assert.deepEqual(s.sampleAt(t).declaredContacts, feet);
+      assert.deepEqual(s.sampleAt(t).planted, feet);
+      assert.deepEqual(s.sampleAt(t - 0.00001).declaredContacts, move.poses[i - 1].contacts);
+      assert.deepEqual(s.sampleAt(t + 0.00001).declaredContacts, move.poses[(i + 1) % 4].contacts);
+    }
+  }
+});
+
+test('short waypoints and hold boundaries stay on the clock at every bake rate', () => {
+  const move = normalizeMove({
+    contacts: [], curve: 'smooth', loop: false,
+    poses: [
+      { label: 'Start', transition: 0.43, via: [
+        { label: 'Near', arm: [0, 0, 95] }, { label: 'Far', arm: [0, 0, 110] },
+      ] },
+      { label: 'Hold', arm: [0, 0, 70], hold: 0.016, transition: 0.31 },
+      { label: 'End' },
+    ],
+  });
+  for (const fps of [5, 15, 30, 60]) {
+    const s = solveMove(move, { fps });
+    const [near, far] = s.poseTimes[0].via;
+    assert.ok(Math.abs(near.time - 0.43 / 3) < 1e-12);
+    assert.ok(Math.abs(far.time - 0.86 / 3) < 1e-12);
+    assert.equal(s.armCorrection, undefined);
+    for (const [key, angle] of [[near, 95], [far, 110]]) {
+      const f = s.sampleAt(key.time);
+      assert.equal(f.label, key.label);
+      assert.ok(s.frames.includes(f));
+      assert.ok(Math.abs(f.fk.localRot.armL[4] - Math.cos(angle * Math.PI / 180)) < 1e-8);
+    }
+    const a = s.sampleAt(0.43), b = s.sampleAt(0.446);
+    assert.ok(s.frames.includes(a) && s.frames.includes(b));
+    for (const t of [0.431, 0.441, 0.446]) {
+      assert.ok(v3Dist(a.fk.worldPos.handL, s.sampleAt(t).fk.worldPos.handL) < 1e-10);
+    }
+    assert.ok(s.frames.every((f, i) => !i || f.time > s.frames[i - 1].time));
+  }
+});
+
+test('a fast one-shot still visits the middle pose and respects the frame cap', () => {
+  const move = normalizeMove({ loop: false, contacts: [], poses: [
+    { transition: 0.01 }, { label: 'Up', arm: [-54, 0, 0], transition: 0.015 }, {},
+  ] });
+  const s = solveMove(move);
+  assert.equal(s.sampleAt(0.01).label, 'Up');
+  assert.ok(v3Dist(s.frames[0].fk.worldPos.handL, s.sampleAt(0.01).fk.worldPos.handL) > 0.4);
+  assert.throws(() => solveMove(move, { maxFrames: 2 }), /maxFrames/);
+});

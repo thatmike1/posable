@@ -55,7 +55,7 @@ test('a swing or a twist can clear the body without popping through it', () => {
         assert.ok(v3Dist(motion, before) < 0.045);
       }
     }
-    for (const fps of [15, 60]) {
+    for (const fps of [15, 24, 45, 60, 90, 120]) {
       const other = solveMove(move, { fps });
       for (const { time, fk } of s.frames) {
         const sample = other.sampleAt(time).fk;

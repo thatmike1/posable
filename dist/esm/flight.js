@@ -20,9 +20,9 @@ export function balancePoint(fk) {
     }
     return sum;
 }
-export function planFlights(keys, fps, maxFrames) {
-    if (keys[0].airborne || !keys.some(k => k.airborne))
-        return;
+export function planSamples(keys, duration, fps, maxFrames) {
+    if (keys.length === 1)
+        keys = [keys[0], { ...keys[0], time: duration }];
     const times = [0];
     const arcs = [];
     const segments = [];
@@ -30,10 +30,13 @@ export function planFlights(keys, fps, maxFrames) {
     for (let i = 1; i < keys.length; i++) {
         const start = keys[i - 1].time;
         const span = keys[i].time - start;
+        if (!(span > 0))
+            throw new RangeError('Two pose times are too close to distinguish');
         const jumping = keys[i - 1].airborne || keys[i].airborne;
         const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
-        if (times.length + count > maxFrames)
-            throw new RangeError(`Move exceeds ${maxFrames} frames including takeoff and landing`);
+        if (times.length + count > maxFrames || !Number.isFinite(count)) {
+            throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
+        }
         for (let j = 1; j < count; j++)
             times.push(start + span * (j / count));
         times.push(keys[i].time);

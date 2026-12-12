@@ -851,3 +851,15 @@ The sleepy one-shot was still jumping from the planted solution straight to a di
 I watched both against main with both new figures and replayed the startle at closer time intervals. The toe anchors stayed within 1 mm whenever the figure was on the ground. Both checked clean at 15, 30, 60 and 120 Hz. `npm test` passed 264/264. The other 433 imported moves did not change.
 
 The preliminary timing comparison found 705 pose, hold or waypoint times between baked samples, and 58 differences in declared contacts over 17 moves at 30 Hz. The exact-time prototype had zero diagnostics. The largest change at a timer key was 1.01 mm. Next check the exact-time bake, subframe contact changes and timer integration.
+
+## 12 December · Arm path risk
+
+Although the exact-time schedule passed all four catalog scans, an older synthetic swing and seated twist failed their cross-rate test. The arm solver samples an obstacle every few frames. Moving even one sample can send the hand around the other side. The previous solver also disagreed by up to 53 cm between 24 and 30 Hz on the twist. Try a common time reference for these corrections and keep the original 4 cm limit. Avoid carrying an adjustment into a braced hand, changing the usual playback unnecessarily or hiding a collision between reference samples.
+
+## 12 December · Exact poses and steady wrists
+
+The solver now includes every pose, hold boundary and waypoint and spaces the intervening samples evenly within each span. A seek between frames only reports the contacts held across that interval. A 25 ms one-shot still visits its middle pose. For a crowded arm path, corrections now start with the regular playback clock and get a second pass at the requested rate. Planted hands and the frame cap take priority.
+
+Across 451 moves I checked all 2,988 marked times including 491 holds and 984 waypoints. None fell between frames and every label and declared contact matched. On the synthetic swing and twist, the largest wrist discrepancies against 30 Hz fell from 144 and 529 mm to 13 and 5 mm across 15, 24, 45, 60, 90 and 120 Hz. Both tests retain the 40 mm limit. All 451 moves had zero errors and zero warnings at 15, 30, 60 and 120 Hz (32,552, 64,307, 128,151 and 255,750 frames). `npm test` passed 267/267. The first combined run ended with a termination signal during the browser tests. The standalone `npm run test:browser` passed 35/35.
+
+Next recheck both timer configurations. Before adding handheld equipment, separate the authored timeline and two-bone reach calculation from the solver. Moving the code risks a change at the loop seam or a duplicated hold. Compare hashes of every solved frame, timed sample and diagnostic before and after the extraction.

@@ -1,13 +1,14 @@
 // plan free-arm paths after the support and contact passes have settled the body.
 // a separate nearest exit per frame can teleport a hand from one side of a thigh
 // to the other. spread each small turn over neighbouring samples instead.
+import { framePosition } from './flight.js';
 import { armPenetration, bodyVolumes, quatAxisAngle } from './body.js';
 import {
   boneLowestY, evaluateFK, figureBounds, getWorldContactPoints, SIDES, type FK, type Side,
 } from './figure.js';
 import {
   clamp, DEG, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, quatFromM3,
-  v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Norm, v3Scale, v3Sub, type Vec3,
+  v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Lerp, v3Norm, v3Scale, v3Sub, type Vec3,
 } from './math.js';
 import type { Frame, PoseTime } from './solver.js';
 
@@ -84,12 +85,12 @@ function addTurn(step: Step, change: Turn, weight: number) {
   step.bend = clamp(step.bend + change.bend * weight, step.minBend, step.maxBend);
 }
 
-function relax(frames: Frame[], path: Step[], side: Side, loop: boolean, fps: number) {
+function relax(frames: Frame[], path: Step[], side: Side, loop: boolean, fps: number, refine = false) {
   const n = path.length;
   const at = (i: number) => path[loop ? (i + n) % n : i];
   // resolve large obstacles on the same coarse time grid at different bake
   // rates, then refine every sample. alternate directions to avoid trailing.
-  const radii = [0.32, 0.32, 0.32, 0.31, 0.27, 0.22, 0.16];
+  const radii = refine ? [0.16, 0.12] : [0.32, 0.32, 0.32, 0.31, 0.27, 0.22, 0.16];
   for (const [pass, seconds] of radii.entries()) {
     const stride = pass < radii.length - 2 ? Math.max(1, Math.round(fps / 15)) : 1;
     const radius = Math.min(seconds * fps, 32, loop ? n / 2 : n);
@@ -122,29 +123,68 @@ function relax(frames: Frame[], path: Step[], side: Side, loop: boolean, fps: nu
   }
 }
 
-export function clearArms(frames: Frame[], times: PoseTime[], free: Record<Side, boolean[]>, loop: boolean, fps: number) {
-  let worst: ArmCorrection | undefined;
-  for (const side of SIDES) {
-    const path: Step[] = [];
-    let pose = 0;
-    for (const [i, frame] of frames.entries()) {
-      // solve a hold once and apply the same turn to all its frames.
-      while (pose + 1 < times.length && frame.time > times[pose].holdEnd + 1e-8) pose++;
-      const { time, holdEnd } = times[pose];
-      if (i && frames[i - 1].time >= time - 1e-8 && frame.time <= holdEnd + 1e-8 && free[side][i] === free[side][i - 1]) {
-        path[path.length - 1].last = i;
-        continue;
-      }
-      const vols = bodyVolumes(frame.fk);
-      const hit = free[side][i] && (armPenetration(frame.fk, side, { vols })?.depth ?? 0) > ARM_SKIN;
-      const bend = m3ToEulerYZX(frame.fk.localRot[`elbow${side}`])[0] * DEG;
-      path.push({
-        first: i, last: i, free: free[side][i], hit, vols, shoulder: [0, 0, 0], bend: 0,
-        minBend: clamp(-154 * DEG - bend, -0.6, 0), maxBend: clamp(5 * DEG - bend, 0, 0.6),
-      });
+function armPath(frames: Frame[], times: PoseTime[], free: boolean[], side: Side) {
+  const path: Step[] = [];
+  let pose = 0;
+  for (let i = 0; i < free.length; i++) {
+    const frame = frames[i];
+    // solve a hold once and apply the same turn to all its frames.
+    while (pose + 1 < times.length && frame.time > times[pose].holdEnd + 1e-8) pose++;
+    const { time, holdEnd } = times[pose];
+    if (i && frames[i - 1].time >= time - 1e-8 && frame.time <= holdEnd + 1e-8 && free[i] === free[i - 1]) {
+      path[path.length - 1].last = i;
+      continue;
     }
+    const vols = bodyVolumes(frame.fk);
+    const hit = free[i] && (armPenetration(frame.fk, side, { vols })?.depth ?? 0) > ARM_SKIN;
+    const bend = m3ToEulerYZX(frame.fk.localRot[`elbow${side}`])[0] * DEG;
+    path.push({
+      first: i, last: i, free: free[i], hit, vols, shoulder: [0, 0, 0], bend: 0,
+      minBend: clamp(-154 * DEG - bend, -0.6, 0), maxBend: clamp(5 * DEG - bend, 0, 0.6),
+    });
+  }
+  return path;
+}
+
+type Reference = { frames: Frame[]; times: number[]; slots: number[]; fps: number };
+
+// a crowded pose can have two ways around the same obstacle. choose one
+// on the playback clock, then refine on the requested clock. keep each
+// hold rigid and never carry a turn into a planted wrist.
+function guidePath(
+  frames: Frame[], path: Step[], side: Side, loop: boolean, poses: PoseTime[], free: boolean[], guide: Reference,
+) {
+  const planned = armPath(guide.frames, poses, guide.slots.map(i => free[i]), side);
+  relax(guide.frames, planned, side, loop, guide.fps);
+  const turns: Step[] = [];
+  for (const step of planned) {
+    for (let i = step.first; i <= step.last; i++) turns.push(step);
+  }
+  if (loop) turns.push(turns[0]);
+  for (const step of path) {
+    if (!step.free) continue;
+    const pos = framePosition(guide.times, frames[step.first].time);
+    const i = Math.floor(pos), alpha = pos - i;
+    const a = turns[i], b = turns[i + 1] ?? a;
+    step.shoulder = v3Lerp(a.shoulder, b.shoulder, alpha);
+    step.bend = clamp(a.bend + (b.bend - a.bend) * alpha, step.minBend, step.maxBend);
+  }
+}
+
+export function clearArms(
+  frames: Frame[], times: PoseTime[], free: Record<Side, boolean[]>, loop: boolean, fps: number,
+  makeReference?: () => Reference,
+) {
+  let worst: ArmCorrection | undefined;
+  let guide: Reference | undefined;
+  for (const side of SIDES) {
+    const path = armPath(frames, times, free[side], side);
     if (!path.some(step => step.hit)) continue;
-    relax(frames, path, side, loop, fps);
+    if (makeReference) {
+      guide ??= makeReference();
+      guidePath(frames, path, side, loop, times, free[side], guide);
+    }
+    relax(frames, path, side, loop, fps, !!guide);
     for (const step of path) {
       if (!step.bend && !v3Len(step.shoulder)) continue;
       for (let i = step.first; i <= step.last; i++) {

@@ -14,11 +14,11 @@ type Flight = {
     from: Vec3;
     to: Vec3;
 };
-export declare function planFlights(keys: Key[], fps: number, maxFrames: number): {
+export declare function planSamples(keys: Key[], duration: number, fps: number, maxFrames: number): {
     times: number[];
     arcs: Flight[];
     segments: (Flight | undefined)[];
-} | undefined;
+};
 export declare function framePosition(times: number[], time: number): number;
 export declare function flightShift(arc: Flight, time: number, fk: FK): Vec3;
 export declare function settleFlights(arcs: Flight[], frames: Frame[]): void;

@@ -1,6 +1,7 @@
+import { framePosition } from './flight.js';
 import { armPenetration, bodyVolumes, quatAxisAngle } from './body.js';
 import { boneLowestY, evaluateFK, figureBounds, getWorldContactPoints, SIDES, } from './figure.js';
-import { clamp, DEG, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, quatFromM3, v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
+import { clamp, DEG, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, quatFromM3, v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Lerp, v3Norm, v3Scale, v3Sub, } from './math.js';
 export const ARM_SKIN = 0.012;
 function trial(frame, side, turn, weight = 1) {
     const upper = `arm${side}`, mid = `elbow${side}`;
@@ -56,10 +57,10 @@ function addTurn(step, change, weight) {
     step.shoulder = v3Len(sum) > 0.9 ? v3Scale(v3Norm(sum), 0.9) : sum;
     step.bend = clamp(step.bend + change.bend * weight, step.minBend, step.maxBend);
 }
-function relax(frames, path, side, loop, fps) {
+function relax(frames, path, side, loop, fps, refine = false) {
     const n = path.length;
     const at = (i) => path[loop ? (i + n) % n : i];
-    const radii = [0.32, 0.32, 0.32, 0.31, 0.27, 0.22, 0.16];
+    const radii = refine ? [0.16, 0.12] : [0.32, 0.32, 0.32, 0.31, 0.27, 0.22, 0.16];
     for (const [pass, seconds] of radii.entries()) {
         const stride = pass < radii.length - 2 ? Math.max(1, Math.round(fps / 15)) : 1;
         const radius = Math.min(seconds * fps, 32, loop ? n / 2 : n);
@@ -95,30 +96,60 @@ function relax(frames, path, side, loop, fps) {
         }
     }
 }
-export function clearArms(frames, times, free, loop, fps) {
-    let worst;
-    for (const side of SIDES) {
-        const path = [];
-        let pose = 0;
-        for (const [i, frame] of frames.entries()) {
-            while (pose + 1 < times.length && frame.time > times[pose].holdEnd + 1e-8)
-                pose++;
-            const { time, holdEnd } = times[pose];
-            if (i && frames[i - 1].time >= time - 1e-8 && frame.time <= holdEnd + 1e-8 && free[side][i] === free[side][i - 1]) {
-                path[path.length - 1].last = i;
-                continue;
-            }
-            const vols = bodyVolumes(frame.fk);
-            const hit = free[side][i] && (armPenetration(frame.fk, side, { vols })?.depth ?? 0) > ARM_SKIN;
-            const bend = m3ToEulerYZX(frame.fk.localRot[`elbow${side}`])[0] * DEG;
-            path.push({
-                first: i, last: i, free: free[side][i], hit, vols, shoulder: [0, 0, 0], bend: 0,
-                minBend: clamp(-154 * DEG - bend, -0.6, 0), maxBend: clamp(5 * DEG - bend, 0, 0.6),
-            });
+function armPath(frames, times, free, side) {
+    const path = [];
+    let pose = 0;
+    for (let i = 0; i < free.length; i++) {
+        const frame = frames[i];
+        while (pose + 1 < times.length && frame.time > times[pose].holdEnd + 1e-8)
+            pose++;
+        const { time, holdEnd } = times[pose];
+        if (i && frames[i - 1].time >= time - 1e-8 && frame.time <= holdEnd + 1e-8 && free[i] === free[i - 1]) {
+            path[path.length - 1].last = i;
+            continue;
         }
+        const vols = bodyVolumes(frame.fk);
+        const hit = free[i] && (armPenetration(frame.fk, side, { vols })?.depth ?? 0) > ARM_SKIN;
+        const bend = m3ToEulerYZX(frame.fk.localRot[`elbow${side}`])[0] * DEG;
+        path.push({
+            first: i, last: i, free: free[i], hit, vols, shoulder: [0, 0, 0], bend: 0,
+            minBend: clamp(-154 * DEG - bend, -0.6, 0), maxBend: clamp(5 * DEG - bend, 0, 0.6),
+        });
+    }
+    return path;
+}
+function guidePath(frames, path, side, loop, poses, free, guide) {
+    const planned = armPath(guide.frames, poses, guide.slots.map(i => free[i]), side);
+    relax(guide.frames, planned, side, loop, guide.fps);
+    const turns = [];
+    for (const step of planned) {
+        for (let i = step.first; i <= step.last; i++)
+            turns.push(step);
+    }
+    if (loop)
+        turns.push(turns[0]);
+    for (const step of path) {
+        if (!step.free)
+            continue;
+        const pos = framePosition(guide.times, frames[step.first].time);
+        const i = Math.floor(pos), alpha = pos - i;
+        const a = turns[i], b = turns[i + 1] ?? a;
+        step.shoulder = v3Lerp(a.shoulder, b.shoulder, alpha);
+        step.bend = clamp(a.bend + (b.bend - a.bend) * alpha, step.minBend, step.maxBend);
+    }
+}
+export function clearArms(frames, times, free, loop, fps, makeReference) {
+    let worst;
+    let guide;
+    for (const side of SIDES) {
+        const path = armPath(frames, times, free[side], side);
         if (!path.some(step => step.hit))
             continue;
-        relax(frames, path, side, loop, fps);
+        if (makeReference) {
+            guide ?? (guide = makeReference());
+            guidePath(frames, path, side, loop, times, free[side], guide);
+        }
+        relax(frames, path, side, loop, fps, !!guide);
         for (const step of path) {
             if (!step.bend && !v3Len(step.shoulder))
                 continue;

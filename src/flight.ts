@@ -28,11 +28,11 @@ export function balancePoint(fk: FK): Vec3 {
 type Key = Parameters<typeof evaluateFK>[0] & { time: number; airborne?: boolean };
 type Flight = { first: number; last: number; start: number; end: number; from: Vec3; to: Vec3 };
 
-// sample takeoff, landing and each tuck exactly. rounding each span to
-// whole frames avoids a tiny extra time step beside a contact change.
-// leave the uniform bake alone for moves without a flight.
-export function planFlights(keys: Key[], fps: number, maxFrames: number) {
-  if (keys[0].airborne || !keys.some(k => k.airborne)) return;
+// keep every pose, hold boundary and waypoint on the clock. spread
+// samples evenly within each span so a key off the nominal frame grid
+// doesn't create a tiny extra time step beside a contact change.
+export function planSamples(keys: Key[], duration: number, fps: number, maxFrames: number) {
+  if (keys.length === 1) keys = [keys[0], { ...keys[0], time: duration }];
   const times = [0];
   const arcs: Flight[] = [];
   const segments: (Flight | undefined)[] = [];
@@ -40,11 +40,14 @@ export function planFlights(keys: Key[], fps: number, maxFrames: number) {
   for (let i = 1; i < keys.length; i++) {
     const start = keys[i - 1].time;
     const span = keys[i].time - start;
+    if (!(span > 0)) throw new RangeError('Two pose times are too close to distinguish');
     // a leg can swing through the floor even when both ends are clear.
     // always check at least one interior sample on each airborne span.
     const jumping = keys[i - 1].airborne || keys[i].airborne;
     const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
-    if (times.length + count > maxFrames) throw new RangeError(`Move exceeds ${maxFrames} frames including takeoff and landing`);
+    if (times.length + count > maxFrames || !Number.isFinite(count)) {
+      throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
+    }
     for (let j = 1; j < count; j++) times.push(start + span * (j / count));
     times.push(keys[i].time);
     if (keys[i].airborne) continue;
