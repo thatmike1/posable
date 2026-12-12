@@ -12,6 +12,7 @@ import type { Look, Context, Drawable, Mesh } from './types.js';
 
 import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 import { getFace } from './faces.js';
+import { drawHand, drawHandView } from './hands.js';
 import {
   SAGE_PALETTE,
   boneFocusWeight,
@@ -110,8 +111,10 @@ function roundDrawLimbChain(
   ctx.lineJoin = 'round';
   ctx.lineWidth = outlinePx * 2;
   ctx.strokeStyle = P.outline;
-  traceRoundedPoly(ctx, endHull, endCornerR);
-  ctx.stroke();
+  if (endHull.length) {
+    traceRoundedPoly(ctx, endHull, endCornerR);
+    ctx.stroke();
+  }
 
   // pass 2: softly shaded upper & lower segments (order closer segment second when bent!)
   const upperFirst = pU.depth >= pE.depth;
@@ -149,6 +152,10 @@ function roundDrawLimbChain(
   }
 
   // pass 3: foot/hand fill merged cleanly onto wrist/ankle
+  if (!endHull.length) {
+    ctx.restore();
+    return;
+  }
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const p of endHull) {
     if (p.x < minX) minX = p.x;
@@ -180,6 +187,7 @@ export const roundLook: Required<Look> = {
     grad.addColorStop(1, P.bgBottom);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
+    if (drawHandView(ctx, state, P, true)) return;
 
     const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
     drawFloorAndShadows(ctx, fk, camera, {
@@ -286,10 +294,11 @@ export const roundLook: Required<Look> = {
     // --- Arms ---
     for (const side of SIDES) {
       const u = `arm${side}` as const, m = `elbow${side}` as const, e = `hand${side}` as const;
+      const detailed = !!state.frame.fingers?.[side];
       const off = visualShoulderOffset(fk, side);
       const wU = v3Add(fk.worldPos[u], off);
       const wM = v3Add(fk.worldPos[m], off);
-      const wE = v3Add(fk.worldPos[e], off);
+      const wE = detailed ? fk.worldPos[e] : v3Add(fk.worldPos[e], off);
       const pU = camera.project(wU);
       const pM = camera.project(wM);
       const pE = camera.project(wE);
@@ -309,11 +318,12 @@ export const roundLook: Required<Look> = {
         depth,
         draw(c) {
           roundDrawLimbChain(
-            c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024),
+            c, pU, pM, pE, detailed ? [] : handHull.hull, Math.max(4, handHull.scale * 0.024),
             rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx
           );
         },
       });
+      if (detailed) drawables.push({ depth: pE.depth, draw: (c) => drawHand(c, state, side, P, true) });
     }
 
     // --- Legs ---

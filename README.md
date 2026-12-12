@@ -59,7 +59,7 @@ const player = mountPlayer(document.body, { move: reach, look: 'round' });
 
 `posable/looks` shares the same registry. `normalizeMove` accepts unknown JSON and returns a `NormalizedMove`. Check its `schemaErrors` before using it. `solveMove` returns a `SolvedMove` with typed pose times, frames and camera bounds. `npm run typecheck` also compiles browser and Node consumers, including a solver import without DOM types.
 
-The stretching timer can keep all its current mappings. [Extra figures](examples/stretching.json) maps exercise IDs to optional `figure` values for the page's missing couch demonstrations. Add the values to the exercise data only if the page should start using them.
+The stretching timer can keep all its current mappings. [Extra figures](examples/stretching.json) maps exercise IDs to optional `figure` values for new demonstrations, including [finger glides](moves/custom/tendon-glides.json). Add the values to the exercise data only if the page should start using them.
 
 ## Colours
 

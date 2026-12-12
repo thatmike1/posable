@@ -4,6 +4,7 @@ import { isView, type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { CONTACTS, isSupportHand, type Contact } from './contacts.js';
 import { isSupport, type Support } from './support.js';
+import { fingerAngles, type FingerShape, type Fingers } from './hands.js';
 export { CONTACTS, type Contact } from './contacts.js';
 
 export const DEFAULT_REST_POSE = {
@@ -24,6 +25,9 @@ type PoseOptions = {
   curve?: Curve | 'arc';
   prop?: string | Vec3;
   propRot?: Vec3;
+  fingers?: FingerShape;
+  fingersL?: FingerShape;
+  fingersR?: FingerShape;
 };
 export type Waypoint = PoseOptions & (BoneInput | { bones: BoneInput });
 export type Pose = Waypoint & { hold?: number; transition?: number; via?: Waypoint[] };
@@ -64,6 +68,7 @@ export interface NormalizedWaypoint {
   rotDeg: Offsets;
   posOffsets: Offsets;
   curve: Curve | null;
+  fingers?: Fingers;
 }
 
 export interface NormalizedPose extends NormalizedWaypoint {
@@ -94,6 +99,7 @@ export interface NormalizedMove {
 
 const RESERVED_POSE_KEYS = new Set([
   'label', 'hold', 'transition', 'via', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
+  'fingers', 'fingersL', 'fingersR',
 ]);
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -222,13 +228,25 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
     else errors.push('Invalid pose.pos (expected [x, y, z])');
   }
 
+  let fingers: Fingers | undefined;
+  for (const key of ['fingers', 'fingersL', 'fingersR'] as const) {
+    if (raw[key] === undefined) continue;
+    const angles = fingerAngles(raw[key]);
+    if (!angles) {
+      errors.push(`${key}: expected a hand shape or three bends in [0..100, 0..115, 0..90] degrees`);
+      continue;
+    }
+    fingers ??= {};
+    if (key !== 'fingersR') fingers.L = angles;
+    if (key !== 'fingersL') fingers.R = angles;
+  }
   return {
     label: typeof raw.label === 'string' ? raw.label : null,
     hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
     lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
     contacts: contactsOf(raw.contacts, 'contacts', errors),
     focus: list(raw.focus, 'focus', isFocus, errors),
-    rotDeg, posOffsets, errors,
+    rotDeg, posOffsets, fingers, errors,
   };
 }
 
@@ -284,6 +302,13 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     return p;
   });
   const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
+  // once requested on a side, keep that hand visible even on unspecified (open) poses.
+  const all = poses.flatMap((p) => [p, ...(p.via ?? [])]);
+  for (const side of ['L', 'R'] as const) {
+    if (all.some((p) => p.fingers?.[side])) {
+      for (const pose of all) (pose.fingers ??= {})[side] ??= [0, 0, 0];
+    }
+  }
   const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
   const seated = !!support && support !== 'chair-back';
   if (raw.support !== undefined && !isSupport(raw.support)) errors.push(`move.support: unknown support "${raw.support}"`);

@@ -5,6 +5,7 @@ import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock } from './timing.js';
+import { interpolateFingers } from './hands.js';
 export const ARM_SKIN = 0.012;
 const ARM_PUSH_ITERS = 8;
 const ARM_MAX_BEND_STEP = 20;
@@ -128,6 +129,7 @@ function buildTimeline(move) {
             lift: pose.lift || 0,
             contacts: activeContacts,
             focus: activeFocus,
+            fingers: pose.fingers,
             curve: pose.curve || move.curve || 'ease',
             held: false,
         });
@@ -143,6 +145,7 @@ function buildTimeline(move) {
                 lift: pose.lift || 0,
                 contacts: activeContacts,
                 focus: activeFocus,
+                fingers: pose.fingers,
                 curve: pose.curve || move.curve || 'ease',
                 held: true,
             });
@@ -229,6 +232,7 @@ function sampleRawAt(timeline, t, linear) {
             label: k.label,
             contacts: k.contacts,
             focus: k.focus,
+            fingers: k.fingers,
             focusWeights: focusListToWeights(k.focus),
         };
     }
@@ -243,6 +247,7 @@ function sampleRawAt(timeline, t, linear) {
             label: last.label,
             contacts: last.contacts,
             focus: last.focus,
+            fingers: last.fingers,
             focusWeights: focusListToWeights(last.focus),
         };
     }
@@ -338,6 +343,7 @@ function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
         label: rawU < 0.5 ? a.label : b.label,
         contacts,
         focus: rawU < 0.5 ? a.focus : b.focus,
+        fingers: interpolateFingers(a.fingers, b.fingers, u),
         focusWeights: lerpFocusWeights(focusListToWeights(a.focus), focusListToWeights(b.focus), u),
     };
 }
@@ -707,6 +713,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 planted: [...plantedNow],
                 declaredContacts: sample.raw.contacts ? [...sample.raw.contacts] : [],
                 focus: sample.raw.focus,
+                fingers: sample.raw.fingers,
                 focusWeights: sample.raw.focusWeights,
             });
         }
@@ -790,6 +797,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             planted: alpha < 0.5 ? f0.planted : f1.planted,
             declaredContacts: alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
             focus: alpha < 0.5 ? f0.focus : f1.focus,
+            fingers: interpolateFingers(f0.fingers, f1.fingers, alpha),
             focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
         };
     }

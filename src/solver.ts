@@ -49,6 +49,7 @@ import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
+import { interpolateFingers, type Fingers } from './hands.js';
 
 export type PoseTime = {
   index: number; label: string; time: number; holdEnd: number;
@@ -62,6 +63,7 @@ type Sample = {
   posOffsets: Offsets;
   rootOffset: Vec3;
   focus: Focus[] | null;
+  fingers?: Fingers;
 };
 type Key = Sample & {
   time: number; lift: number; contacts: Contact[] | null; curve: Curve;
@@ -251,6 +253,7 @@ function buildTimeline(move: NormalizedMove): Timeline {
       lift: pose.lift || 0,
       contacts: activeContacts,
       focus: activeFocus,
+      fingers: pose.fingers,
       curve: pose.curve || move.curve || 'ease',
       held: false,
     });
@@ -267,6 +270,7 @@ function buildTimeline(move: NormalizedMove): Timeline {
         lift: pose.lift || 0,
         contacts: activeContacts,
         focus: activeFocus,
+        fingers: pose.fingers,
         curve: pose.curve || move.curve || 'ease',
         held: true,
       });
@@ -328,6 +332,7 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
       label: k.label,
       contacts: k.contacts,
       focus: k.focus,
+      fingers: k.fingers,
       focusWeights: focusListToWeights(k.focus),
     };
   }
@@ -342,6 +347,7 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
       label: last.label,
       contacts: last.contacts,
       focus: last.focus,
+      fingers: last.fingers,
       focusWeights: focusListToWeights(last.focus),
     };
   }
@@ -446,6 +452,7 @@ function finishRaw(
     label: rawU < 0.5 ? a.label : b.label,
     contacts,
     focus: rawU < 0.5 ? a.focus : b.focus,
+    fingers: interpolateFingers(a.fingers, b.fingers, u),
     focusWeights: lerpFocusWeights(focusListToWeights(a.focus), focusListToWeights(b.focus), u),
   };
 }
@@ -875,6 +882,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         planted: [...plantedNow],
         declaredContacts: sample.raw.contacts ? [...sample.raw.contacts] : [],
         focus: sample.raw.focus,
+        fingers: sample.raw.fingers,
         focusWeights: sample.raw.focusWeights,
       });
     }
@@ -962,6 +970,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       planted: alpha < 0.5 ? f0.planted : f1.planted,
       declaredContacts: alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
       focus: alpha < 0.5 ? f0.focus : f1.focus,
+      fingers: interpolateFingers(f0.fingers, f1.fingers, alpha),
       focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
     };
   }

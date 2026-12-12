@@ -3,6 +3,7 @@ import { type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { type Contact } from './contacts.js';
 import { type Support } from './support.js';
+import { type FingerShape, type Fingers } from './hands.js';
 export { CONTACTS, type Contact } from './contacts.js';
 export declare const DEFAULT_REST_POSE: {
     arm: [number, number, number];
@@ -21,6 +22,9 @@ type PoseOptions = {
     curve?: Curve | 'arc';
     prop?: string | Vec3;
     propRot?: Vec3;
+    fingers?: FingerShape;
+    fingersL?: FingerShape;
+    fingersR?: FingerShape;
 };
 export type Waypoint = PoseOptions & (BoneInput | {
     bones: BoneInput;
@@ -72,6 +76,7 @@ export interface NormalizedWaypoint {
     rotDeg: Offsets;
     posOffsets: Offsets;
     curve: Curve | null;
+    fingers?: Fingers;
 }
 export interface NormalizedPose extends NormalizedWaypoint {
     transition?: number;
@@ -108,6 +113,7 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     focus: Focus[] | null;
     rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
     posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;
+    fingers: Partial<Record<"L" | "R", Vec3>> | undefined;
     errors: string[];
 };
 export declare function normalizeMove(raw: unknown): NormalizedMove;

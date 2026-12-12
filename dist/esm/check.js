@@ -2,6 +2,7 @@ import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldCon
 import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
+import { handGeometry } from './hands.js';
 import { distanceOutside, supportSurface } from './support.js';
 import { CONTACTS, contactBone, contactOrigin, isSupportHand } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
@@ -22,15 +23,23 @@ function wrapDeg(a) {
     let x = ((a + 180) % 360 + 360) % 360 - 180;
     return x === -180 ? 180 : x;
 }
+function curlChange(a, b, side) {
+    const x = a?.[side], y = b?.[side];
+    if (!x || !y)
+        return 0;
+    return Math.max(Math.abs(x[0] - y[0]), Math.abs(x[1] - y[1]), Math.abs(x[2] - y[2]));
+}
 function motionLocked({ move, frames }) {
     const first = move.poses[0];
     const zero = [0, 0, 0];
-    const intended = move.poses.flatMap((p) => [p, ...(p.via ?? [])]).some((p) => Math.abs(p.lift - first.lift) > 0.01 || BONE_NAMES.some((bone) => v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
-        v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
+    const intended = move.poses.flatMap((p) => [p, ...(p.via ?? [])]).some((p) => Math.abs(p.lift - first.lift) > 0.01 || SIDES.some((s) => curlChange(p.fingers, first.fingers, s) > 2) ||
+        BONE_NAMES.some((bone) => v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
+            v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
     if (!intended)
         return false;
     const start = getWorldContactPoints(frames[0].fk);
-    return frames.every((frame) => getWorldContactPoints(frame.fk).every((p, i) => v3Dist(p.pos, start[i].pos) < 0.005));
+    return frames.every((frame) => !SIDES.some((s) => curlChange(frame.fingers, first.fingers, s) > 2) &&
+        getWorldContactPoints(frame.fk).every((p, i) => v3Dist(p.pos, start[i].pos) < 0.005));
 }
 export function checkSolvedMove(solved) {
     const { move, frames } = solved;
@@ -68,7 +77,16 @@ export function checkSolvedMove(solved) {
             if (diff > maxStretch)
                 maxStretch = diff;
         }
-        const minY = lowestContactY(fk, false);
+        let minY = lowestContactY(fk, false);
+        if (frame.fingers)
+            for (const side of SIDES) {
+                if (!frame.fingers[side])
+                    continue;
+                for (const { radius, joints } of handGeometry(fk, side, frame.fingers[side]).digits) {
+                    for (const point of joints)
+                        minY = Math.min(minY, point[1] - radius);
+                }
+            }
         if (minY < worstFloorY) {
             worstFloorY = minY;
             worstFloorTime = frame.time;
@@ -122,6 +140,12 @@ export function checkSolvedMove(solved) {
         }
         if (f > 0) {
             const prev = frames[f - 1];
+            if (frame.fingers)
+                for (const side of SIDES) {
+                    const deg = curlChange(frame.fingers, prev.fingers, side);
+                    if (deg > maxStepJump.deg)
+                        maxStepJump = { deg, bone: `hand${side}`, time: Number(frame.time.toFixed(2)) };
+                }
             for (const bone of BONE_NAMES) {
                 const dDeg = quatAngleDeg(prev.quats[bone], frame.quats[bone]);
                 if (dDeg > maxStepJump.deg) {

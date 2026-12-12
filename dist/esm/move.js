@@ -2,6 +2,7 @@ import { isBone, isPaired } from './figure.js';
 import { isView } from './camera.js';
 import { CONTACTS, isSupportHand } from './contacts.js';
 import { isSupport } from './support.js';
+import { fingerAngles } from './hands.js';
 export { CONTACTS } from './contacts.js';
 export const DEFAULT_REST_POSE = {
     arm: [0, 0, 6],
@@ -9,6 +10,7 @@ export const DEFAULT_REST_POSE = {
 };
 const RESERVED_POSE_KEYS = new Set([
     'label', 'hold', 'transition', 'via', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
+    'fingers', 'fingersL', 'fingersR',
 ]);
 function record(value) {
     return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -148,16 +150,32 @@ export function expandPose(value, { useRestPose = true } = {}) {
         else
             errors.push('Invalid pose.pos (expected [x, y, z])');
     }
+    let fingers;
+    for (const key of ['fingers', 'fingersL', 'fingersR']) {
+        if (raw[key] === undefined)
+            continue;
+        const angles = fingerAngles(raw[key]);
+        if (!angles) {
+            errors.push(`${key}: expected a hand shape or three bends in [0..100, 0..115, 0..90] degrees`);
+            continue;
+        }
+        fingers ?? (fingers = {});
+        if (key !== 'fingersR')
+            fingers.L = angles;
+        if (key !== 'fingersL')
+            fingers.R = angles;
+    }
     return {
         label: typeof raw.label === 'string' ? raw.label : null,
         hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
         lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
         contacts: contactsOf(raw.contacts, 'contacts', errors),
         focus: list(raw.focus, 'focus', isFocus, errors),
-        rotDeg, posOffsets, errors,
+        rotDeg, posOffsets, fingers, errors,
     };
 }
 export function normalizeMove(raw) {
+    var _a;
     if (!record(raw))
         throw new Error('Move must be a JSON object');
     const source = Array.isArray(raw.poses) ? raw.poses : raw.keys;
@@ -219,6 +237,13 @@ export function normalizeMove(raw) {
         return p;
     });
     const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
+    const all = poses.flatMap((p) => [p, ...(p.via ?? [])]);
+    for (const side of ['L', 'R']) {
+        if (all.some((p) => p.fingers?.[side])) {
+            for (const pose of all)
+                (_a = (pose.fingers ?? (pose.fingers = {})))[side] ?? (_a[side] = [0, 0, 0]);
+        }
+    }
     const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
     const seated = !!support && support !== 'chair-back';
     if (raw.support !== undefined && !isSupport(raw.support))

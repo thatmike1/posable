@@ -39,6 +39,11 @@ export declare const VIEW_PRESETS: {
         fovDeg: number;
         cropY: number[];
     };
+    hands: {
+        azimDeg: number;
+        elevDeg: number;
+        fovDeg: number;
+    };
 };
 export type View = keyof typeof VIEW_PRESETS;
 export type Camera = ReturnType<typeof createCamera>;
@@ -52,9 +57,10 @@ export type CameraOptions = {
     elevOffsetDeg?: number;
 };
 export declare function isView(value: unknown): value is View;
+export declare function boundsForView(solved: SolvedMove, view: View): Bounds;
 export declare function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'>): View;
 export declare function createCamera({ view, bounds, width, height, azimuthOffsetDeg, elevOffsetDeg }: CameraOptions): {
-    view: "floor" | "front" | "full" | "head" | "side" | "three-quarter" | "upper";
+    view: "floor" | "front" | "full" | "hands" | "head" | "side" | "three-quarter" | "upper";
     pos: Vec3;
     target: Vec3;
     right: Vec3;

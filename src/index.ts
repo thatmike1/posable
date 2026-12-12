@@ -14,11 +14,12 @@ export {
 } from './figure.js';
 
 export { SUPPORTS, supportSurface, type Support, type Surface } from './support.js';
+export { HAND_SHAPES, handGeometry, type Digit, type Fingers, type FingerShape } from './hands.js';
 export { CONTACTS, contactBone, contactOrigin } from './contacts.js';
 export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
 export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';
 export { checkSolvedMove } from './check.js';
-export { VIEW_PRESETS, createCamera, defaultViewFor, secondaryViewFor } from './camera.js';
+export { VIEW_PRESETS, boundsForView, createCamera, defaultViewFor, secondaryViewFor } from './camera.js';
 export { DEFAULT_FACE, getFace, listFaces, registerFace } from './looks/faces.js';
 export { DEFAULT_LOOK, PALETTES, PALETTE_KEYS, blockyLook, getLook, getPalette, listLooks, listPalettes, registerLook, registerPalette, roundLook } from './looks/index.js';
 export { mountPlayer, renderFrameToCanvas } from './player.js';

@@ -1,6 +1,7 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 import { getFace } from './faces.js';
+import { drawHand, drawHandView } from './hands.js';
 import { SAGE_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, convexHull2D, drawFloorAndShadows, lerpHexColor, resolvePalette, scaleHexColor, traceRoundedPoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const ROUND_CHEST_MESH = buildBoxMesh([0.206, 0.202, 0.098], { topScaleX: 1.07, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
 const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92, botScaleX: 1.02 });
@@ -70,8 +71,10 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
     ctx.lineJoin = 'round';
     ctx.lineWidth = outlinePx * 2;
     ctx.strokeStyle = P.outline;
-    traceRoundedPoly(ctx, endHull, endCornerR);
-    ctx.stroke();
+    if (endHull.length) {
+        traceRoundedPoly(ctx, endHull, endCornerR);
+        ctx.stroke();
+    }
     const upperFirst = pU.depth >= pE.depth;
     const drawUpper = () => {
         const g = roundCylindricalGrad(ctx, pU, pM, rUpper, colU);
@@ -102,6 +105,10 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
             ctx.restore();
         }
         drawUpper();
+    }
+    if (!endHull.length) {
+        ctx.restore();
+        return;
     }
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const p of endHull) {
@@ -135,6 +142,8 @@ export const roundLook = {
         grad.addColorStop(1, P.bgBottom);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+        if (drawHandView(ctx, state, P, true))
+            return;
         const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
         drawFloorAndShadows(ctx, fk, camera, {
             gridColor: P.grid,
@@ -225,10 +234,11 @@ export const roundLook = {
         });
         for (const side of SIDES) {
             const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
+            const detailed = !!state.frame.fingers?.[side];
             const off = visualShoulderOffset(fk, side);
             const wU = v3Add(fk.worldPos[u], off);
             const wM = v3Add(fk.worldPos[m], off);
-            const wE = v3Add(fk.worldPos[e], off);
+            const wE = detailed ? fk.worldPos[e] : v3Add(fk.worldPos[e], off);
             const pU = camera.project(wU);
             const pM = camera.project(wM);
             const pE = camera.project(wE);
@@ -244,9 +254,11 @@ export const roundLook = {
             drawables.push({
                 depth,
                 draw(c) {
-                    roundDrawLimbChain(c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024), rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx);
+                    roundDrawLimbChain(c, pU, pM, pE, detailed ? [] : handHull.hull, Math.max(4, handHull.scale * 0.024), rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx);
                 },
             });
+            if (detailed)
+                drawables.push({ depth: pE.depth, draw: (c) => drawHand(c, state, side, P, true) });
         }
         for (const side of SIDES) {
             const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;

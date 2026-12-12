@@ -5,7 +5,7 @@
 import { createPlayerUI } from './player-ui.js';
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
-import { createCamera, defaultViewFor, isView, type View } from './camera.js';
+import { boundsForView, createCamera, defaultViewFor, isView, type View } from './camera.js';
 import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
 
 import type { FaceInput, LookInput, PaletteInput } from './looks/index.js';
@@ -91,7 +91,7 @@ export function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, {
   const activeView = view && view !== 'auto' ? view : defaultViewFor(solved);
   const camera = createCamera({
     view: activeView,
-    bounds: solved.overallBounds,
+    bounds: boundsForView(solved, activeView),
     width: w,
     height: h,
     azimuthOffsetDeg,

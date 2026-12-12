@@ -1,5 +1,6 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
+import { drawHand, drawHandView } from './hands.js';
 import { WARM_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, buildOctagonPrismMesh, buildSculptedHeadMesh, drawFloorAndShadows, lerpHexColor, projectMesh, resolvePalette, scaleHexColor, tracePoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const BLOCKY_HEAD_MESH = buildSculptedHeadMesh(0.124, 0.138, 0.128);
 const BLOCKY_ELBOW_DRUM = buildOctagonPrismMesh(0.050, 0.050, 0.051, 'x');
@@ -54,6 +55,8 @@ export const blockyLook = {
         grad.addColorStop(1, P.bgBottom);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+        if (drawHandView(ctx, state, P, false))
+            return;
         const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
         drawFloorAndShadows(ctx, fk, camera, {
             gridColor: P.grid,
@@ -95,10 +98,11 @@ export const blockyLook = {
         const handMesh = buildBoxMesh([0.053, 0.062, 0.032], { topScaleX: 0.94, botScaleX: 1.06 });
         for (const side of SIDES) {
             const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
+            const detailed = !!state.frame.fingers?.[side];
             const off = visualShoulderOffset(fk, side);
             const pU = v3Add(fk.worldPos[u], off);
             const pM = v3Add(fk.worldPos[m], off);
-            const pE = v3Add(fk.worldPos[e], off);
+            const pE = detailed ? fk.worldPos[e] : v3Add(fk.worldPos[e], off);
             const upperC = v3Lerp(pU, pM, 0.5);
             const lowerC = v3Lerp(pM, pE, 0.5);
             const handC = v3Add(pE, m3MulVec(fk.worldRot[e], [0, -0.062, 0.012]));
@@ -110,7 +114,10 @@ export const blockyLook = {
             blockyPushMesh(drawables, upperC, fk.worldRot[u], upperArmMesh, camera, colU, P, outlinePx);
             blockyPushMesh(drawables, pM, fk.worldRot[m], BLOCKY_ELBOW_DRUM, camera, colJ, P, outlinePx, { depthBias: -0.003, innerEdgeAlpha: 0.35 });
             blockyPushMesh(drawables, lowerC, fk.worldRot[m], forearmMesh, camera, colL, P, outlinePx);
-            blockyPushMesh(drawables, handC, fk.worldRot[e], handMesh, camera, colE, P, outlinePx);
+            if (detailed)
+                drawables.push({ depth: camera.project(pE).depth, draw: (c) => drawHand(c, state, side, P, false) });
+            else
+                blockyPushMesh(drawables, handC, fk.worldRot[e], handMesh, camera, colE, P, outlinePx);
         }
         const thighMesh = buildBoxMesh([0.064, 0.192, 0.066], { topScaleX: 1.05, topScaleZ: 1.04, botScaleX: 0.96, botScaleZ: 0.96 });
         const shinMesh = buildBoxMesh([0.058, 0.184, 0.060], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.93, botScaleZ: 0.93 });

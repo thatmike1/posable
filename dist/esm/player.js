@@ -1,7 +1,7 @@
 import { createPlayerUI } from './player-ui.js';
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
-import { createCamera, defaultViewFor, isView } from './camera.js';
+import { boundsForView, createCamera, defaultViewFor, isView } from './camera.js';
 import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
 export function renderFrameToCanvas(canvas, solved, { time = 0, look = DEFAULT_LOOK, palette = null, face = null, view = null, azimuthOffsetDeg = 0, elevOffsetDeg = 0, width = null, height = null, dpr = null, } = {}) {
     const ratio = dpr || (typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1);
@@ -20,7 +20,7 @@ export function renderFrameToCanvas(canvas, solved, { time = 0, look = DEFAULT_L
     const activeView = view && view !== 'auto' ? view : defaultViewFor(solved);
     const camera = createCamera({
         view: activeView,
-        bounds: solved.overallBounds,
+        bounds: boundsForView(solved, activeView),
         width: w,
         height: h,
         azimuthOffsetDeg,

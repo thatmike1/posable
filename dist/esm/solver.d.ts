@@ -2,6 +2,7 @@ import type { BoneMap, Bounds, FK, Limb, Offsets } from './figure.js';
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Focus, NormalizedMove } from './move.js';
 import { type Playback } from './timing.js';
+import { type Fingers } from './hands.js';
 export type PoseTime = {
     index: number;
     label: string;
@@ -20,6 +21,7 @@ type Sample = {
     posOffsets: Offsets;
     rootOffset: Vec3;
     focus: Focus[] | null;
+    fingers?: Fingers;
 };
 export type Frame = Sample & {
     time: number;

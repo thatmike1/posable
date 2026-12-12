@@ -43,7 +43,7 @@ Use this guide when turning a written exercise description into a verified `move
 }
 ```
 
-- `view`: `"full"` (default slight 3/4), `"front"`, `"three-quarter"`, `"side"`, `"floor"`, `"upper"`, `"head"`.
+- `view`: `"full"` (default slight 3/4), `"front"`, `"three-quarter"`, `"side"`, `"floor"`, `"upper"`, `"head"`, `"hands"`.
 - `beat` sets the positive number of seconds between poses. A pose's `hold` adds a pause in seconds. Author one short cycle. A bake stores each frame in memory and defaults to at most 18,001 frames (ten minutes at 30 Hz). For longer sessions use an external clock, or explicitly set `solveMove(move, { maxFrames })`.
 - `transition` on a pose replaces the beat for the trip to the next pose, after any hold. Use `via` for intermediate poses when a straight path would cut through the body. For example, `"transition": 2, "via": [{"label": "Feet down", "leg": [-87,0,0], "knee": [87,0,0]}]` puts both feet down halfway through a two-second leg switch. Waypoints are full poses with the usual defaults. They divide the transition evenly and can change contacts, focus and curve. Put holds and timing on numbered poses. The sheet includes waypoints and their midpoints. Adding them leaves the pose numbers in timer ranges and player controls alone.
 - `loop`: `true` by default (solver returns smoothly to pose 0). Set `"loop": false` for one-shot motions.
@@ -54,6 +54,12 @@ Use this guide when turning a written exercise description into a verified `move
 - Use `"footPivotL"` or `"footPivotR"` **instead of** the fixed foot on that side for a heel raise, toe raise or rock. They keep the supporting edge of the shoe on the floor while the ankle moves. A two-pose toe raise can be as short as `{"contacts":["footPivotL","footPivotR"],"focus":["footL","footR"],"poses":[{},{"foot":[-30,0,0]}]}`. Inspect the toe and heel separately. A `motion-locked` warning means different poses produced less than 5 mm of movement at every body surface sample.
 - `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"footL"`, `"handR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
 - `definingPose`: 0-based index shown when paused under `prefers-reduced-motion`.
+
+### Showing a finger movement
+
+Use the [finger glides](moves/custom/tendon-glides.json) as a starting point. `handL` and `handR` still turn the wrists. On a pose, `fingersL` or `fingersR` adds a detailed hand to that side for the whole move. `fingers` sets both. The four fingers bend together and the thumb follows the curl. Omitted shapes return to open. Use `"view": "hands"` for a close-up of the detailed sides, with the wrists in frame. Switch to a full view to check the arms.
+
+Use `"open"`, `"hook"`, `"tabletop"`, `"straight-fist"`, `"fist"` or a custom triple of bends in degrees from the big knuckle to the tip. The accepted ranges are 0–100, 0–115 and 0–90. For example, `"fingersL": [0, 96, 65]` curls the two outer joints. The checker measures finger speed and floor penetration. The [hand tests](test/hands.test.mjs) show how to measure a fingertip with `handGeometry(frame.fk, side, frame.fingers[side])`.
 
 ## Skeleton & angle reference
 

@@ -1,6 +1,7 @@
 import type { Bounds } from './figure.js';
 import type { Vec3 } from './math.js';
 import type { SolvedMove } from './solver.js';
+import { handGeometry } from './hands.js';
 
 // perspective camera presets and stable whole-move framing.
 // right-handed Y-up, figure faces +Z, +X is figure's left.
@@ -15,6 +16,7 @@ export const VIEW_PRESETS = {
   floor:           { azimDeg: 75, elevDeg: 15, fovDeg: 34 },
   upper:           { azimDeg: 16, elevDeg: 7,  fovDeg: 31, cropY: [0.85, 1.80] },
   head:            { azimDeg: 16, elevDeg: 5,  fovDeg: 27, cropY: [1.32, 1.82] },
+  hands:           { azimDeg: 0,  elevDeg: 13, fovDeg: 20 },
 };
 
 export type View = keyof typeof VIEW_PRESETS;
@@ -27,6 +29,34 @@ export type CameraOptions = {
 
 export function isView(value: unknown): value is View {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(VIEW_PRESETS, value);
+}
+
+// fit the whole gesture once. a closing fist must not make the camera zoom in.
+const handBounds = new WeakMap<SolvedMove, Bounds>();
+export function boundsForView(solved: SolvedMove, view: View): Bounds {
+  if (view !== 'hands') return solved.overallBounds;
+  const cached = handBounds.get(solved);
+  if (cached) return cached;
+  const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
+  const include = (p: Vec3, radius: number) => {
+    for (let i = 0; i < 3; i++) {
+      min[i] = Math.min(min[i], p[i] - radius);
+      max[i] = Math.max(max[i], p[i] + radius);
+    }
+  };
+  for (const { fk, fingers } of solved.frames) {
+    for (const side of ['L', 'R'] as const) {
+      if (fingers && !fingers[side]) continue;
+      const { wrist, digits } = handGeometry(fk, side, fingers?.[side]);
+      include(wrist, 0.036);
+      const forearm = v3Sub(fk.worldPos[`elbow${side}`], wrist);
+      include(v3Add(wrist, v3Scale(forearm, 0.22)), 0.027);
+      for (const { joints, radius } of digits) for (const p of joints) include(p, radius);
+    }
+  }
+  const bounds = { min, max, center: v3Scale(v3Add(min, max), 0.5) };
+  handBounds.set(solved, bounds);
+  return bounds;
 }
 
 /**
@@ -58,7 +88,7 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
   if ('cropY' in preset) {
     minY = Math.max(minY, preset.cropY[0]);
     maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
-  } else {
+  } else if (view !== 'hands') {
     minY = Math.min(minY, 0);
   }
 
@@ -83,11 +113,12 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
   const halfTanV = Math.tan(fov * 0.5);
   const halfTanH = halfTanV * aspect;
 
-  const xs = [bounds.min[0] - 0.08, bounds.max[0] + 0.08];
-  const ys = [minY - 0.04, maxY + 0.08];
-  const zs = [bounds.min[2] - 0.08, bounds.max[2] + 0.08];
+  const margin = view === 'hands' ? 0.006 : 0.08;
+  const xs = [bounds.min[0] - margin, bounds.max[0] + margin];
+  const ys = [minY - margin / 2, maxY + margin];
+  const zs = [bounds.min[2] - margin, bounds.max[2] + margin];
 
-  let reqDist = 1.45;
+  let reqDist = view === 'hands' ? 0.36 : 1.45;
   const pad = 1.09;
   for (const x of xs) {
     for (const y of ys) {
