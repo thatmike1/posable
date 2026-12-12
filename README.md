@@ -203,7 +203,7 @@ Repeat `--view` to see multiple angles in one recording. The example above shows
 
 The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` to `node cli/audit.mjs` for individual findings. An error exits 1. With `--strict`, a warning does too. Browser tests also need ffprobe. [The device check](test/device.html) measures frame intervals and hidden-tab time on the device running it.
 
-The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error. Add `--strict` to fail on warnings.
+The checker draws every pose twice. It picks a second view for depth, accounting for custom camera angles. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error. Add `--strict` to fail on warnings.
 
 Use `--track heelL` to see how far the heel travels, where it peaks and when. [Track a palm relative to the knee or the nearest part of the thigh](AUTHORING.md#measure-a-whole-move) to check a grip. Use `--track elbowL,handL,elbowR,handR` to find when the forearms come closest. Repeat `--track` to compare points in one run.
 

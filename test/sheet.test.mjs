@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sampleSchedule } from '../cli/sheet.mjs';
-import { normalizeMove, solveMove } from 'posable';
+import { normalizeMove, solveMove, secondaryViewFor, VIEW_PRESETS } from 'posable';
 import { byId, loadLibrary } from '../cli/library.mjs';
+
+test('the depth view looks across the primary axis even when a move sets its own angle', () => {
+  assert.equal(secondaryViewFor('full', VIEW_PRESETS.side), 'front');
+  assert.equal(secondaryViewFor('upper', { azimDeg: -98, elevDeg: -9 }), 'front');
+  assert.equal(secondaryViewFor('full', VIEW_PRESETS.front), 'side');
+  assert.equal(secondaryViewFor('floor', VIEW_PRESETS.floor), 'overhead');
+  assert.equal(secondaryViewFor('floor', VIEW_PRESETS.overhead), 'side');
+  assert.equal(secondaryViewFor('focus'), 'side');
+});
 
 test('a contact sheet keeps both sides, every midpoint and the exact loop return', () => {
   const solved = solveMove(normalizeMove(byId(loadLibrary().moves, 'bird-dog')));

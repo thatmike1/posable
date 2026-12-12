@@ -114,5 +114,5 @@ export async function renderSheet({ raw, solved, report, look, palette, time, ou
     }, { raw, fps: solved.fps, report, look, palette, schedule, primaryView, secondaryView, columns });
     await page.screenshot({ path: output, type: 'png', fullPage: true });
   });
-  return schedule;
+  return { ...schedule, primaryView, secondaryView };
 }

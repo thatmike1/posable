@@ -24,6 +24,8 @@ Use this guide when turning a written exercise description into a verified `move
 
 5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs moves/custom/<id>.json --look both --out .check/<id>.mp4`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png`. A moving arm can hide a locked heel from the frozen-move check.
 
+The JSON sheet report names both views in `schedule.primaryView` and `schedule.secondaryView`. A custom camera overrides the angle of the primary view. In a script, use `secondaryViewFor(defaultViewFor(solved), solved.move.camera)` to pick the same depth check.
+
 For a draft based on an existing exercise, add `--before floor-lying/bird-dog` or the pathname of the previous JSON file. Use `--view auto --view side` together to compare both versions twice. Each pair shows the reference on the left, the draft on the right, at the same fraction of a cycle. The actual pose times can differ.
 
 For a closer look, drop one JSON file on [the move library](pages/demo.html) or use **Open JSON**. The page reads the file locally. Choose **Poses and timing** to jump to a pose or a point along the path. A checker message with a time pauses the player there. Drag the figure or use **Turn the figure** to see a hidden hand. Opening invalid data keeps the last working preview. **Move data** saves a copy, including the Desk Break notice for an imported exercise.

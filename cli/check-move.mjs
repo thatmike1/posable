@@ -56,7 +56,7 @@ async function main() {
     const primaryView = api.defaultViewFor(solved);
     schedule = await renderSheet({
       raw, solved, report, look, time, palette: args.palette, output: contactSheet,
-      primaryView, secondaryView: api.secondaryViewFor(primaryView),
+      primaryView, secondaryView: api.secondaryViewFor(primaryView, move.camera),
     });
   }
   if (args.json) {

@@ -1309,3 +1309,11 @@ I watched the two couch moves side by side with two camera trials in both looks.
 I also ran the current solver and checker on the 445 original moves. They found 53 errors and 186 warnings across 124 entries. The joint limits and eleven numerical thresholds match the original. All 445 category and ID pairs still exist and pass on their revised data. Keep the original run’s own 73 errors and 121 warnings as the baseline.
 
 Next fix the depth view in the sheet. I reproduced an exact duplicate using a full view with a custom 82° turn and 9° elevation. In the actual library 12 custom cameras put the depth check within 10° of the original line of sight. The closest was less than 1° away on the standing hamstring stretch. Guard the old primary view against any change.
+
+## 12 December · A second angle that reveals depth
+
+The sheet now chooses the second view from the actual camera direction, including views from behind. A custom floor view keeps the overhead check when it shows a different axis. The JSON schedule reports both view names. Of 397 custom cameras, zero now look along a line within 30° of the second view. The smallest angle between views across all 456 moves is 38.21°. The deliberate duplicate went from 0° apart to 81.2°.
+
+I inspected the standing hamstring sheet. The profile shows the hinge and the front view shows both hands around the same thigh. All 13 framing and sheet tests passed, including a real Chromium sheet. All 2,736 primary images comparing the new and previous camera code were pixel-identical.
+
+Next let the comparison page switch both figures to the same angle and limit how many full motions it keeps. In my Chromium test two trips through all 22 pairs left 46.65 MiB on the JavaScript heap after garbage collection. Changing the angle during a pause should leave both figures on the exact same frame. I also noticed the sheet repeats “Via” on unnamed waypoints.

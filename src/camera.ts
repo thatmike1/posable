@@ -52,23 +52,25 @@ export function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'
   return (move && move.view) || 'full';
 }
 
+function direction({ azimDeg, elevDeg }: CameraAngles, turn = 0, tilt = 0): Vec3 {
+  const azim = ((azimDeg + turn) * Math.PI) / 180;
+  // keep world up and the line of sight independent even at the poles.
+  const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + tilt)) * Math.PI) / 180;
+  return [
+    Math.sin(azim) * Math.cos(elev),
+    Math.sin(elev),
+    Math.cos(azim) * Math.cos(elev),
+  ];
+}
+
 /**
  * create a perspective camera framed stably around the move's overall bounding box,
  * so the viewport never jumps or zooms mid-animation.
  */
 export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }: CameraOptions) {
   const preset = isView(view) ? VIEW_PRESETS[view] : VIEW_PRESETS.full;
-  const { azimDeg, elevDeg } = angles ?? preset;
-  const azim = ((azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
-  // keep world up and the line of sight independent even at the poles.
-  const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + elevOffsetDeg)) * Math.PI) / 180;
+  const dir = direction(angles ?? preset, azimuthOffsetDeg, elevOffsetDeg);
   const fov = (preset.fovDeg * Math.PI) / 180;
-
-  const dir: Vec3 = [
-    Math.sin(azim) * Math.cos(elev),
-    Math.sin(elev),
-    Math.cos(azim) * Math.cos(elev),
-  ];
 
   const forward = v3Norm(v3Scale(dir, -1));
   const worldUp: Vec3 = [0, 1, 0];
@@ -170,8 +172,15 @@ function fitBox(bounds: ViewBounds, view: View, dir: Vec3, right: Vec3, up: Vec3
   return { target, distance: reqDist };
 }
 
-export function secondaryViewFor(primaryView: View): View {
-  if (primaryView === 'focus') return 'full';
+export function secondaryViewFor(primaryView: View, angles?: CameraAngles): View {
+  if (angles) {
+    // a custom angle can be exactly side-on even when the preset says full.
+    // looking down the same line from behind hides the same depth.
+    const axis = direction(angles);
+    const alignment = (view: View) => Math.abs(v3Dot(axis, direction(VIEW_PRESETS[view])));
+    if (primaryView === 'floor' && alignment('overhead') < Math.SQRT1_2) return 'overhead';
+    return alignment('front') < alignment('side') ? 'front' : 'side';
+  }
   if (primaryView === 'side') return 'front';
   if (primaryView === 'front') return 'three-quarter';
   if (primaryView === 'floor') return 'overhead';

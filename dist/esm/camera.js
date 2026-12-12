@@ -26,17 +26,19 @@ export function defaultViewFor(solved) {
     }
     return (move && move.view) || 'full';
 }
-export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
-    const preset = isView(view) ? VIEW_PRESETS[view] : VIEW_PRESETS.full;
-    const { azimDeg, elevDeg } = angles ?? preset;
-    const azim = ((azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
-    const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + elevOffsetDeg)) * Math.PI) / 180;
-    const fov = (preset.fovDeg * Math.PI) / 180;
-    const dir = [
+function direction({ azimDeg, elevDeg }, turn = 0, tilt = 0) {
+    const azim = ((azimDeg + turn) * Math.PI) / 180;
+    const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + tilt)) * Math.PI) / 180;
+    return [
         Math.sin(azim) * Math.cos(elev),
         Math.sin(elev),
         Math.cos(azim) * Math.cos(elev),
     ];
+}
+export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
+    const preset = isView(view) ? VIEW_PRESETS[view] : VIEW_PRESETS.full;
+    const dir = direction(angles ?? preset, azimuthOffsetDeg, elevOffsetDeg);
+    const fov = (preset.fovDeg * Math.PI) / 180;
     const forward = v3Norm(v3Scale(dir, -1));
     const worldUp = [0, 1, 0];
     const right = v3Norm(v3Cross(forward, worldUp));
@@ -127,9 +129,14 @@ function fitBox(bounds, view, dir, right, up, halfTanH, halfTanV) {
     }
     return { target, distance: reqDist };
 }
-export function secondaryViewFor(primaryView) {
-    if (primaryView === 'focus')
-        return 'full';
+export function secondaryViewFor(primaryView, angles) {
+    if (angles) {
+        const axis = direction(angles);
+        const alignment = (view) => Math.abs(v3Dot(axis, direction(VIEW_PRESETS[view])));
+        if (primaryView === 'floor' && alignment('overhead') < Math.SQRT1_2)
+            return 'overhead';
+        return alignment('front') < alignment('side') ? 'front' : 'side';
+    }
     if (primaryView === 'side')
         return 'front';
     if (primaryView === 'front')

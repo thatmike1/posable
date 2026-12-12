@@ -98,4 +98,4 @@ export declare function createCamera({ view, angles, bounds, width, height, azim
     };
     worldToCam: (worldPt: Vec3) => Vec3;
 };
-export declare function secondaryViewFor(primaryView: View): View;
+export declare function secondaryViewFor(primaryView: View, angles?: CameraAngles): View;
