@@ -27,6 +27,11 @@ export declare const VIEW_PRESETS: {
         elevDeg: number;
         fovDeg: number;
     };
+    overhead: {
+        azimDeg: number;
+        elevDeg: number;
+        fovDeg: number;
+    };
     upper: {
         azimDeg: number;
         elevDeg: number;
@@ -60,7 +65,7 @@ export declare function isView(value: unknown): value is View;
 export declare function boundsForView(solved: SolvedMove, view: View): Bounds;
 export declare function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'>): View;
 export declare function createCamera({ view, bounds, width, height, azimuthOffsetDeg, elevOffsetDeg }: CameraOptions): {
-    view: "floor" | "front" | "full" | "hands" | "head" | "side" | "three-quarter" | "upper";
+    view: "floor" | "front" | "full" | "hands" | "head" | "overhead" | "side" | "three-quarter" | "upper";
     pos: Vec3;
     target: Vec3;
     right: Vec3;

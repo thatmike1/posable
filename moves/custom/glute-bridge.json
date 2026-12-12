@@ -6,7 +6,12 @@
   "beat": 1.2,
   "loop": true,
   "definingPose": 1,
-  "contacts": ["footL", "footR", "handL", "handR"],
+  "contacts": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+  ],
   "steps": [
     "Lie on your back with knees bent, feet flat and arms relaxed at your sides.",
     "Gently tighten your belly and buttocks, then lift your hips toward a line between shoulders and knees.",
@@ -15,29 +20,90 @@
   "poses": [
     {
       "label": "Lie on back",
+      "hold": 0.6,
       "hips": [-90, 0, 0],
-      "spine": [0, 0, 0],
-      "neck": [4, 0, 0],
-      "leg": [-48, 0, 4],
-      "knee": [96, 0, 0],
-      "foot": [42, 0, 0],
-      "arm": [10, 0, 14],
-      "elbow": [-6, 0, 0],
-      "focus": [],
-      "hold": 0.6
+      "leg": [-52.4, 0, 4],
+      "knee": [114, 0, 0],
+      "foot": [28.3, -2.4, 3.2],
+      "arm": [10.5, 0, 14],
+      "elbow": [-6.5, 0, 0],
+      "curve": "smooth",
+      "via": [
+        {
+          "hips": [-97.67, 0, 0],
+          "neck": [9.9, 0, 0],
+          "pos": [0, 0, -0.0042],
+          "arm": [18.17, 0, 14],
+          "elbow": [-6.5, 0, 0],
+          "leg": [-35.05, -1.55, 1.68],
+          "knee": [111.83, 0, 0],
+          "foot": [20.83, -2.24, 0.03],
+          "curve": "smooth"
+        },
+        {
+          "hips": [-105.33, 0, 0],
+          "neck": [19.8, 0, 0],
+          "pos": [0, 0, -0.0167],
+          "arm": [25.83, 0, 14],
+          "elbow": [-6.5, 0, 0],
+          "leg": [-17.41, -1.2, 1.86],
+          "knee": [106.52, 0, 0],
+          "foot": [16.17, -2.17, 0.03],
+          "curve": "smooth",
+          "focus": [
+            "hips",
+            "legL",
+            "legR"
+          ]
+        }
+      ]
     },
     {
       "label": "Lift hips",
-      "hips": [-115, 0, 0],
-      "spine": [0, 0, 0],
-      "neck": [22, 0, 0],
-      "leg": [16, 0, 4],
-      "knee": [108, 0, 0],
-      "foot": [-8, 0, 0],
-      "arm": [43.5, 0, 12],
-      "elbow": [-4, 0, 0],
-      "focus": ["hips", "legL", "legR"],
-      "hold": 1.5
+      "hold": 1.5,
+      "hips": [-113, 0, 0],
+      "neck": [29.6, 0, 0],
+      "pos": [0, 0, -0.0374],
+      "arm": [33.5, 0, 14],
+      "elbow": [-6.5, 0, 0],
+      "leg": [-0.03, -0.82, 1.94],
+      "knee": [98.35, 0, 0],
+      "foot": [14.63, -2.06, 0.03],
+      "curve": "smooth",
+      "focus": [
+        "hips",
+        "legL",
+        "legR"
+      ],
+      "via": [
+        {
+          "hips": [-105.33, 0, 0],
+          "neck": [19.8, 0, 0],
+          "pos": [0, 0, -0.0167],
+          "arm": [25.83, 0, 14],
+          "elbow": [-6.5, 0, 0],
+          "leg": [-17.41, -1.2, 1.86],
+          "knee": [106.52, 0, 0],
+          "foot": [16.17, -2.17, 0.03],
+          "curve": "smooth",
+          "focus": [
+            "hips",
+            "legL",
+            "legR"
+          ]
+        },
+        {
+          "hips": [-97.67, 0, 0],
+          "neck": [9.9, 0, 0],
+          "pos": [0, 0, -0.0042],
+          "arm": [18.17, 0, 14],
+          "elbow": [-6.5, 0, 0],
+          "leg": [-35.05, -1.55, 1.68],
+          "knee": [111.83, 0, 0],
+          "foot": [20.83, -2.24, 0.03],
+          "curve": "smooth"
+        }
+      ]
     }
   ]
 }

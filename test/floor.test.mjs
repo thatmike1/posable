@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMove, solveMove } from 'posable';
+import { normalizeMove, solveMove, createCamera, secondaryViewFor } from 'posable';
 import { boneLowestY, getWorldContactPoints, SIDES } from '../dist/esm/figure.js';
-import { v3Dist } from '../dist/esm/math.js';
+import { v3Dist, v3Lerp } from '../dist/esm/math.js';
 import { byId, loadLibrary } from '../cli/library.mjs';
 
 const { moves } = loadLibrary();
@@ -52,7 +52,55 @@ test('the straight leg rises to bent-knee height and the pelvic tilt keeps both 
   const tilt = solve('pelvic-tilt-lying');
   const rise = key(tilt, 1).worldPos.hips[1] - key(tilt, 0).worldPos.hips[1];
   assert.ok(rise > 0.02 && rise < 0.05);
+  assert.equal(tilt.duration, 3);
+  const arch = tilt.sampleAt(tilt.poseTimes[1].via.at(-1).time);
+  assert.ok(arch.fk.worldPos.spine[1] > key(tilt, 0).worldPos.spine[1] + 0.015);
   for (const { fk } of tilt.frames) {
     for (const side of SIDES) assert.ok(sole(fk, side).every(p => Math.abs(p[1]) < 0.002));
+  }
+});
+
+test('knees roll together and bridges rise into a line without carrying the shoulders along', () => {
+  for (const id of [
+    'knee-rolls', 'supine-knee-twist', 'supine-twist', 'knee-sways',
+    'custom/glute-bridge', 'floor-lying/glute-bridge',
+  ]) {
+    const s = solve(id);
+    const start = key(s, 0).worldPos;
+    for (const { fk } of s.frames) {
+      for (const side of SIDES) {
+        assert.ok(v3Dist(fk.worldPos['arm' + side], start['arm' + side]) < 0.006, id);
+        assert.ok(v3Dist(fk.worldPos['hand' + side], start['hand' + side]) < 0.001, id);
+        assert.ok(v3Dist(fk.worldPos['foot' + side], start['foot' + side]) < 0.001, id);
+        assert.ok(sole(fk, side).every(p => Math.abs(p[1]) < 0.002), id);
+      }
+    }
+    if (id.endsWith('glute-bridge')) {
+      const top = key(s, 1).worldPos;
+      assert.ok(top.hips[1] - start.hips[1] > 0.18);
+      const middle = b => v3Lerp(top[b + 'L'], top[b + 'R'], 0.5);
+      const line = v3Lerp(middle('arm'), middle('knee'), 0.52 / (0.52 + 0.42));
+      assert.ok(v3Dist(line, middle('leg')) < 0.005);
+    } else {
+      const x = s.frames.map(({ fk }) => (fk.worldPos.kneeL[0] + fk.worldPos.kneeR[0]) / 2);
+      const swing = id === 'knee-sways' ? 0.08 : 0.16;
+      assert.ok(Math.max(...x) > swing && Math.min(...x) < -swing, id);
+    }
+  }
+});
+
+test('the overhead view shows both knees tipping opposite to the head turn', () => {
+  const s = solve('supine-knee-twist');
+  assert.equal(s.move.view, 'overhead');
+  assert.equal(secondaryViewFor('overhead'), 'floor');
+  assert.equal(secondaryViewFor('floor'), 'overhead');
+  const camera = createCamera({ view: s.move.view, width: 240, height: 180, bounds: s.overallBounds });
+  for (const index of [1, 3]) {
+    const fk = key(s, index);
+    const knees = camera.project(v3Lerp(fk.worldPos.kneeL, fk.worldPos.kneeR, 0.5));
+    const turn = fk.worldRot.neck[2];
+    assert.ok(Math.abs(knees.x - 120) > 15);
+    assert.ok(Math.abs(turn) > 0.5);
+    assert.ok((knees.x - 120) * turn < 0);
   }
 });

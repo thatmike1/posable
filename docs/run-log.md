@@ -121,3 +121,11 @@ A more precise test for the breathing pose found that a declared palm slides 4.7
 Keeping explicit contacts won. Across the 451 moves, 445 frame hashes stayed identical. Three of the six differences rounded to zero millimetres. The other three affected elbows on the bridge, pelvic tilt and breathing pose. I watched them side by side and tuned the latter two again. The ten moves keep the hands within 1 mm of their starting positions and the head on the floor within 1 cm. The tilt lifts the pelvis 2.6 cm and leaves both entire soles flat. `npm test` passed 72/72. The audit still finds 69 errors and 103 warnings.
 
 The knee roll clip showed another problem. Both knees move, but the shoulders come up by 8.5 cm. Next, keep the shoulders down through the rolls and twists, and check the same points through a bridge. A deeper drop risks turning a flat foot through the ankle. Check actual shoe corners and shoulder height at every frame.
+
+## 12 December · Shoulders down and knees together
+
+The page's knee rolls now keep both knees about 13 cm apart, and the shoulders move at most 3 mm. The new overhead camera made it possible to see which way the head turns in a lying twist. I tried 25 angle combinations and kept the lower angle on the page's knee rolls to show the bend. Sheets pair the overhead and floor views. The two bridges form a line from shoulders through hips to knees. Both heels and toes stay within 2 mm of the mat in the six roll, twist and bridge exercises. I added the small return arch from the page's pelvic tilt instructions within the original three seconds.
+
+I watched paired clips in both looks. `npm test` passed 74/74 and the browser suite passed 10/10. The audit found 69 errors on 25 moves and 94 warnings on 50. Only the five intended imported entries changed in this step.
+
+Next, use the shoulder translation for knee grips. The risk is solving one pose while the hand swings through the chest on the way there, or pulling on the shin instead of behind the knee. Test the distance to the intended segment on both sides, watch the transition, and preserve the clock's pose numbers.

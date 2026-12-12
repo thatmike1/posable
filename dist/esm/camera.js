@@ -6,6 +6,7 @@ export const VIEW_PRESETS = {
     'three-quarter': { azimDeg: 38, elevDeg: 14, fovDeg: 33 },
     side: { azimDeg: 82, elevDeg: 9, fovDeg: 33 },
     floor: { azimDeg: 75, elevDeg: 15, fovDeg: 34 },
+    overhead: { azimDeg: 0, elevDeg: 68, fovDeg: 33 },
     upper: { azimDeg: 16, elevDeg: 7, fovDeg: 31, cropY: [0.85, 1.80] },
     head: { azimDeg: 16, elevDeg: 5, fovDeg: 27, cropY: [1.32, 1.82] },
     hands: { azimDeg: 0, elevDeg: 13, fovDeg: 20 },
@@ -149,6 +150,8 @@ export function secondaryViewFor(primaryView) {
     if (primaryView === 'front')
         return 'three-quarter';
     if (primaryView === 'floor')
-        return 'front';
+        return 'overhead';
+    if (primaryView === 'overhead')
+        return 'floor';
     return 'side';
 }

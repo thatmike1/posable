@@ -6,7 +6,12 @@
   "beat": 1.3,
   "loop": true,
   "definingPose": 1,
-  "contacts": ["footL", "footR", "handL", "handR"],
+  "contacts": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+  ],
   "steps": [
     "Lie on your back with knees bent together and feet on the floor.",
     "Let both knees drift to one side, then bring them back through the middle.",
@@ -14,50 +19,60 @@
   ],
   "poses": [
     {
-      "label": "Knees up, together",
       "hips": [-90, 0, 0],
-      "leg": [-48, 0, 2],
+      "arm": [26, 0, 63],
+      "elbow": [-11.5, 0, 0],
+      "leg": [-44.5, 0, -3.5],
       "knee": [96, 0, 0],
-      "foot": [42, 0, 0],
-      "arm": [27, 0, 60],
-      "elbow": [-15, 0, 0],
-      "focus": []
+      "foot": [38.4, 2.5, -2.5],
+      "label": "Knees up, together"
     },
     {
+      "hips": [-90, 22, 0],
+      "spine": [-2.49, -21.98, -1.01],
+      "neck": [2.7, 0, 0],
+      "arm": [28.7, 0, 63],
+      "elbow": [-11.5, 0, 0],
+      "legL": [-44.9, 7.6, 5.9],
+      "kneeL": [96.1, 0, 0],
+      "footL": [39.8, 1.4, 31.5],
+      "legR": [-39.5, -7.2, -13.7],
+      "kneeR": [95.2, 0, 0],
+      "footR": [31.5, 7.3, -36.1],
+      "hold": 0.6,
       "label": "Knees to the left",
-      "hips": [-90, -28, 0],
-      "spine": [0, 28, 0],
-      "knee": [96, 0, 0],
-      "foot": [42, 0, 0],
-      "arm": [27, 0, 60],
-      "elbow": [-15, 0, 0],
-      "focus": ["hips", "legs"],
-      "hold": 0.6,
-      "legL": [-48, 0, -12],
-      "legR": [-48, 0, 16]
+      "focus": [
+        "legs",
+        "hips"
+      ]
     },
     {
-      "label": "Knees up, together",
       "hips": [-90, 0, 0],
-      "leg": [-48, 0, 2],
+      "arm": [26, 0, 63],
+      "elbow": [-11.5, 0, 0],
+      "leg": [-44.5, 0, -3.5],
       "knee": [96, 0, 0],
-      "foot": [42, 0, 0],
-      "arm": [27, 0, 60],
-      "elbow": [-15, 0, 0],
-      "focus": []
+      "foot": [38.4, 2.5, -2.5],
+      "label": "Knees up, together"
     },
     {
-      "label": "Knees to the right",
-      "hips": [-90, 28, 0],
-      "spine": [0, -28, 0],
-      "knee": [96, 0, 0],
-      "foot": [42, 0, 0],
-      "arm": [27, 0, 60],
-      "elbow": [-15, 0, 0],
-      "focus": ["hips", "legs"],
+      "hips": [-90, -22, 0],
+      "spine": [-2.49, 21.98, 1.01],
+      "neck": [2.7, 0, 0],
+      "arm": [28.7, 0, 63],
+      "elbow": [-11.5, 0, 0],
+      "legL": [-39.5, -7.2, -13.7],
+      "kneeL": [95.2, 0, 0],
+      "footL": [31.5, 7.3, -36.1],
+      "legR": [-44.9, 7.6, 5.9],
+      "kneeR": [96.1, 0, 0],
+      "footR": [39.8, 1.4, 31.5],
       "hold": 0.6,
-      "legL": [-48, 0, 16],
-      "legR": [-48, 0, -12]
+      "label": "Knees to the right",
+      "focus": [
+        "legs",
+        "hips"
+      ]
     }
   ]
 }

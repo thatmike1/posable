@@ -1753,7 +1753,7 @@
       "id": "supine-twist",
       "name": "Supine knee drop twist",
       "category": "floor-lying",
-      "view": "floor",
+      "view": "overhead",
       "seated": false,
       "poseCount": 4,
       "file": "floor-lying.json"
@@ -1762,7 +1762,7 @@
       "id": "knee-sways",
       "name": "Knee windshield wipers",
       "category": "floor-lying",
-      "view": "floor",
+      "view": "overhead",
       "seated": false,
       "poseCount": 2,
       "file": "floor-lying.json"
@@ -3877,7 +3877,7 @@
       "id": "supine-knee-twist",
       "name": "Supine knee twist",
       "category": "yoga",
-      "view": "floor",
+      "view": "overhead",
       "seated": false,
       "poseCount": 4,
       "file": "yoga.json"
