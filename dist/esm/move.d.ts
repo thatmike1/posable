@@ -2,6 +2,7 @@ import { type Bone, type Offsets, type PairedBone } from './figure.js';
 import { type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { type Contact } from './contacts.js';
+import { type Support } from './support.js';
 export { CONTACTS, type Contact } from './contacts.js';
 export declare const DEFAULT_REST_POSE: {
     arm: [number, number, number];
@@ -35,6 +36,7 @@ type MoveOptions = {
     amount?: string;
     loop?: boolean;
     seated?: boolean;
+    support?: Support;
     view?: View;
     linear?: boolean;
     curve?: Curve | 'arc';
@@ -78,6 +80,7 @@ export interface NormalizedMove {
     linear: boolean;
     curve: Curve;
     seated: boolean;
+    support: Support | null;
     view: View;
     explicitView: boolean;
     contacts: Contact[] | null;
@@ -93,7 +96,7 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     label: string | null;
     hold: number;
     lift: number;
-    contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR")[] | null;
+    contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR")[] | null;
     focus: Focus[] | null;
     rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
     posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;

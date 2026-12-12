@@ -1,6 +1,6 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
-import { WARM_PALETTE, boneFocusWeight, buildBoxMesh, buildChairPrimitives, buildOctagonPrismMesh, buildSculptedHeadMesh, drawFloorAndShadows, lerpHexColor, projectMesh, resolvePalette, scaleHexColor, tracePoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
+import { WARM_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, buildOctagonPrismMesh, buildSculptedHeadMesh, drawFloorAndShadows, lerpHexColor, projectMesh, resolvePalette, scaleHexColor, tracePoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const BLOCKY_HEAD_MESH = buildSculptedHeadMesh(0.124, 0.138, 0.128);
 const BLOCKY_ELBOW_DRUM = buildOctagonPrismMesh(0.050, 0.050, 0.051, 'x');
 const BLOCKY_KNEE_DRUM = buildOctagonPrismMesh(0.062, 0.062, 0.062, 'x');
@@ -64,9 +64,8 @@ export const blockyLook = {
         });
         const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
         const drawables = [];
-        if (seated) {
-            drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
-        }
+        if (move.support)
+            drawables.push(...buildSupport(camera, move, P.chair, P.outline));
         const segColor = (side, bone, isLower) => {
             const w = boneFocusWeight(bone, state);
             const neutral = side === 'L'

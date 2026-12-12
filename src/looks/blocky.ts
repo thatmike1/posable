@@ -15,7 +15,7 @@ import {
   WARM_PALETTE,
   boneFocusWeight,
   buildBoxMesh,
-  buildChairPrimitives,
+  buildSupport,
   buildOctagonPrismMesh,
   buildSculptedHeadMesh,
   drawFloorAndShadows,
@@ -104,9 +104,7 @@ export const blockyLook: Required<Look> = {
     const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
     const drawables: Drawable[] = [];
 
-    if (seated) {
-      drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
-    }
+    if (move.support) drawables.push(...buildSupport(camera, move, P.chair, P.outline));
 
     const segColor = (side: Side, bone: Bone, isLower: boolean) => {
       const w = boneFocusWeight(bone, state);

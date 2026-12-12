@@ -1,7 +1,7 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 import { getFace } from './faces.js';
-import { SAGE_PALETTE, boneFocusWeight, buildBoxMesh, buildChairPrimitives, convexHull2D, drawFloorAndShadows, lerpHexColor, resolvePalette, scaleHexColor, traceRoundedPoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
+import { SAGE_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, convexHull2D, drawFloorAndShadows, lerpHexColor, resolvePalette, scaleHexColor, traceRoundedPoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const ROUND_CHEST_MESH = buildBoxMesh([0.206, 0.202, 0.098], { topScaleX: 1.07, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
 const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92, botScaleX: 1.02 });
 const ROUND_HAND_MESH = buildBoxMesh([0.053, 0.058, 0.032], { topScaleX: 0.92, botScaleX: 1.06 });
@@ -145,9 +145,8 @@ export const roundLook = {
         });
         const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
         const drawables = [];
-        if (seated) {
-            drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
-        }
+        if (move.support)
+            drawables.push(...buildSupport(camera, move, P.chair, P.outline));
         const segColor = (side, bone, isLower) => {
             const w = boneFocusWeight(bone, state);
             const neutral = side === 'L'

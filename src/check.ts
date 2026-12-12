@@ -20,7 +20,8 @@ import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './ma
 
 import type { Bone, FK } from './figure.js';
 import { offsetLimit } from './move.js';
-import { CONTACTS, contactBone, contactOrigin, type Contact } from './contacts.js';
+import { distanceOutside, supportSurface } from './support.js';
+import { CONTACTS, contactBone, contactOrigin, isSupportHand, type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
 import type { Mat3, Vec3 } from './math.js';
 
@@ -32,6 +33,7 @@ export type Diagnostic = { message: string } & (
   | ({ code: 'joint-limit' } & JointLimit)
   | { code: 'sudden-jump' | 'self-collision' | 'contact-hover'; bone: Bone; time: number }
   | { code: 'loop-seam-world'; bone: Bone }
+  | { code: 'support-miss'; bone: Contact; time: number; distanceCm: number }
   | { code: 'contact-slide'; bone: Contact; time: number; slideCm: number }
   | { code: 'contact-lift'; bone: Contact; time: number; liftCm: number }
 );
@@ -272,6 +274,8 @@ export function checkSolvedMove(solved: SolvedMove) {
 
   // 7. Declared planted contact drift & lift checks
   // track each continuous window where a bone is declared in `contacts`
+  const surface = supportSurface(move);
+  const missed = new Map<Contact, { time: number; distance: number }>();
   const contactWindows = new Map<Contact, ContactWindow>();
   const contactMetrics: ContactMetrics = {};
 
@@ -285,7 +289,14 @@ export function checkSolvedMove(solved: SolvedMove) {
       if (declaredSet.has(bone)) {
         const target = contactBone(bone);
         const pos = contactOrigin(frame.fk, bone, win?.original);
-        const minY = boneLowestY(frame.fk, target);
+        let minY = boneLowestY(frame.fk, target);
+        if (surface && isSupportHand(bone)) {
+          minY = pos[1] - surface.height;
+          const miss = Math.max(-minY, distanceOutside(surface, pos));
+          if (miss > 0.005 && miss > (missed.get(bone)?.distance ?? 0)) {
+            missed.set(bone, { time: frame.time, distance: miss });
+          }
+        }
         if (!win) {
           contactWindows.set(bone, {
             startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
@@ -314,6 +325,14 @@ export function checkSolvedMove(solved: SolvedMove) {
   }
   for (const [bone, win] of contactWindows) {
     recordContactWindow(bone, win, contactMetrics, errors);
+  }
+
+  for (const [bone, { time, distance }] of missed) {
+    const distanceCm = Number((distance * 100).toFixed(1));
+    errors.push({
+      code: 'support-miss', bone, time, distanceCm,
+      message: `${bone} is ${distanceCm} cm outside or below the ${move.support} at t=${time.toFixed(2)}s`,
+    });
   }
 
   // 7b. Hands and knees that hover just above the floor while placed to bear weight. Grounding
@@ -451,7 +470,7 @@ function recordContactWindow(bone: Contact, win: ContactWindow, metrics: Contact
       bone,
       time: Number(win.maxLiftTime.toFixed(2)),
       liftCm,
-      message: `Planted ${bone} hovers ${liftCm} cm off the floor (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+      message: `Planted ${bone} hovers ${liftCm} cm above the ${isSupportHand(bone) ? 'support' : 'floor'} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
     });
   }
 }

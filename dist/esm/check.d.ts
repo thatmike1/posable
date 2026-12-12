@@ -27,6 +27,11 @@ export type Diagnostic = {
     code: 'loop-seam-world';
     bone: Bone;
 } | {
+    code: 'support-miss';
+    bone: Contact;
+    time: number;
+    distanceCm: number;
+} | {
     code: 'contact-slide';
     bone: Contact;
     time: number;
@@ -51,7 +56,7 @@ export declare function checkSolvedMove(solved: SolvedMove): {
         maxStepJumpDeg: number;
         loopSeamDeg: number;
         loopSeamCm: number;
-        contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR", {
+        contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR", {
             maxSlideCm: number;
             maxLiftCm: number;
         }>>;

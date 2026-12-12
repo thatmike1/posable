@@ -1,9 +1,10 @@
+import { PALM } from './support.js';
 import { CONTACT_POINTS, type Bone, type FK, type Side } from './figure.js';
 import { m3MulVec, v3Add, type Mat3, type Vec3 } from './math.js';
 
 export const CONTACTS = [
   'footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR',
-  'footPivotL', 'footPivotR',
+  'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR',
 ] as const;
 export type Contact = typeof CONTACTS[number];
 export type Foot = `foot${Side}`;
@@ -11,6 +12,8 @@ export type Foot = `foot${Side}`;
 export function contactBone(contact: Contact): Bone {
   if (contact === 'footPivotL') return 'footL';
   if (contact === 'footPivotR') return 'footR';
+  if (contact === 'supportHandL') return 'handL';
+  if (contact === 'supportHandR') return 'handR';
   return contact;
 }
 
@@ -35,5 +38,10 @@ export function contactOrigin(fk: FK, contact: Contact, original?: Mat3): Vec3 {
     const rotation = fk.worldRot[foot];
     return v3Add(pos, pivotOffset(foot, rotation, original ?? rotation));
   }
+  if (isSupportHand(contact)) return v3Add(pos, m3MulVec(fk.worldRot[bone], PALM));
   return pos;
+}
+
+export function isSupportHand(contact: Contact) {
+  return contact === 'supportHandL' || contact === 'supportHandR';
 }

@@ -13,6 +13,7 @@ export {
   figureBounds,
 } from './figure.js';
 
+export { SUPPORTS, supportSurface, type Support, type Surface } from './support.js';
 export { CONTACTS, contactBone, contactOrigin } from './contacts.js';
 export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
 export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';

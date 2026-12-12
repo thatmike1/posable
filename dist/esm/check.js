@@ -2,7 +2,8 @@ import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldCon
 import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
-import { CONTACTS, contactBone, contactOrigin } from './contacts.js';
+import { distanceOutside, supportSurface } from './support.js';
+import { CONTACTS, contactBone, contactOrigin, isSupportHand } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
 const SLIDE_TOLERANCE = 0.035;
 const SELF_CLIP_DEPTH = 0.025;
@@ -202,6 +203,8 @@ export function checkSolvedMove(solved) {
             message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
         });
     }
+    const surface = supportSurface(move);
+    const missed = new Map();
     const contactWindows = new Map();
     const contactMetrics = {};
     for (let f = 0; f < frames.length; f++) {
@@ -213,7 +216,14 @@ export function checkSolvedMove(solved) {
             if (declaredSet.has(bone)) {
                 const target = contactBone(bone);
                 const pos = contactOrigin(frame.fk, bone, win?.original);
-                const minY = boneLowestY(frame.fk, target);
+                let minY = boneLowestY(frame.fk, target);
+                if (surface && isSupportHand(bone)) {
+                    minY = pos[1] - surface.height;
+                    const miss = Math.max(-minY, distanceOutside(surface, pos));
+                    if (miss > 0.005 && miss > (missed.get(bone)?.distance ?? 0)) {
+                        missed.set(bone, { time: frame.time, distance: miss });
+                    }
+                }
                 if (!win) {
                     contactWindows.set(bone, {
                         startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
@@ -244,6 +254,13 @@ export function checkSolvedMove(solved) {
     }
     for (const [bone, win] of contactWindows) {
         recordContactWindow(bone, win, contactMetrics, errors);
+    }
+    for (const [bone, { time, distance }] of missed) {
+        const distanceCm = Number((distance * 100).toFixed(1));
+        errors.push({
+            code: 'support-miss', bone, time, distanceCm,
+            message: `${bone} is ${distanceCm} cm outside or below the ${move.support} at t=${time.toFixed(2)}s`,
+        });
     }
     const hoverRuns = new Map();
     const hoverWorst = new Map();
@@ -377,7 +394,7 @@ function recordContactWindow(bone, win, metrics, errors) {
             bone,
             time: Number(win.maxLiftTime.toFixed(2)),
             liftCm,
-            message: `Planted ${bone} hovers ${liftCm} cm off the floor (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+            message: `Planted ${bone} hovers ${liftCm} cm above the ${isSupportHand(bone) ? 'support' : 'floor'} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
         });
     }
 }

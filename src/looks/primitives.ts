@@ -1,7 +1,8 @@
 import type { Camera, Projection } from '../camera.js';
 import type { Bone, FK, Side } from '../figure.js';
 import type { Vec3, Mat3 } from '../math.js';
-import type { Focus } from '../move.js';
+import type { Focus, NormalizedMove } from '../move.js';
+import { supportSurface } from '../support.js';
 import type { Context, Drawable, Mesh, MeshFace, RenderState } from './types.js';
 
 // shared 3D-to-2D projection primitives & palettes used by Look adapters:
@@ -608,43 +609,74 @@ export function drawFloorAndShadows(ctx: Context, fk: FK, camera: Camera, opts: 
   ctx.restore();
 }
 
-/**
- * draw a simple geometric chair for `seated: true` moves (seat top at SEAT_HEIGHT = 0.45m).
- */
-export function buildChairPrimitives(camera: Camera, color = '#d8d0c4', outline = '#2b2622'): Drawable[] {
-  const id: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  const parts: { c: Vec3; h: Vec3 }[] = [
-    { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.25, 0.022, 0.23] },
-    { c: [0, SEAT_HEIGHT + 0.25, -0.32], h: [0.24, 0.24, 0.02] },
-    { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
-    { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
-    { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
-    { c: [ 0.21, (SEAT_HEIGHT - 0.04) * 0.5,  0.08], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
-  ];
+// keep the support fixed in the scene even as the pelvis moves off the cushion.
+export function buildSupport(camera: Camera, move: NormalizedMove, color: string, outline: string): Drawable[] {
+  const surface = supportSurface(move);
+  if (!surface) return [];
+  const { kind, rotation, centerX, halfWidth, height, back, front } = surface;
+  const drawables: Drawable[] = [];
 
-  return parts.map((p) => {
-    const faces = buildBoxFaces(p.c, id, p.h, camera, color, [0.85, 1.04]);
-    const depth = camera.project(p.c).depth + 0.05;
-    return {
-      depth,
-      draw(ctx: Context) {
+  function part(local: Vec3, half: Vec3, tone = 1, rounding = 0, behind = 0.045) {
+    const center = m3MulVec(rotation, [local[0] + centerX, local[1], local[2]]);
+    const mesh = buildBoxMesh(half);
+    const base = scaleHexColor(color, tone);
+    const { faces, hull } = projectMesh(center, rotation, mesh.verts, mesh.faces, camera, base, [0.83, 1.08]);
+    const p = camera.project(center);
+    drawables.push({
+      depth: p.depth + behind,
+      draw(ctx) {
         ctx.save();
         ctx.lineJoin = 'round';
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = outline;
+        if (rounding) traceRoundedPoly(ctx, hull, rounding * p.scale);
+        else tracePoly(ctx, hull);
+        ctx.fillStyle = base;
+        ctx.fill();
+        ctx.clip();
         for (const f of faces) {
-          ctx.beginPath();
-          ctx.moveTo(f.pts[0].x, f.pts[0].y);
-          for (let i = 1; i < f.pts.length; i++) ctx.lineTo(f.pts[i].x, f.pts[i].y);
-          ctx.closePath();
+          tracePoly(ctx, f.pts);
           ctx.fillStyle = f.color;
           ctx.fill();
-          ctx.stroke();
         }
         ctx.restore();
+        ctx.save();
+        if (rounding) traceRoundedPoly(ctx, hull, rounding * p.scale);
+        else tracePoly(ctx, hull);
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(0.9, Math.min(1.5, p.scale * 0.006));
+        ctx.globalAlpha = 0.69;
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+        ctx.restore();
       },
-    };
-  });
+    });
+  }
+
+  const middle = (front + back) / 2;
+  const halfDepth = (front - back) / 2;
+  if (kind === 'couch') {
+    part([0, 0.052, middle], [halfWidth - 0.09, 0.052, halfDepth - 0.075], 0.71);
+    part([0, 0.19, middle], [halfWidth - 0.015, 0.128, halfDepth - 0.02], 0.91, 0.025);
+    part([0, height - 0.07, middle], [halfWidth, 0.07, halfDepth], 1, 0.038, 0.14);
+    return drawables;
+  }
+  const rail = kind === 'chair-back';
+  const z = rail ? middle + 0.22 : middle;
+  const depth = rail ? 0.23 : halfDepth;
+  const width = rail ? 0.25 : halfWidth;
+  const legHeight = SEAT_HEIGHT - 0.045;
+  for (const side of [-1, 1]) {
+    const x = side * (width - 0.04);
+    part([x, legHeight / 2, z + depth - 0.04], [0.019, legHeight / 2, 0.019], 0.88);
+    part([x, legHeight / 2, z - depth + 0.04], [0.019, legHeight / 2, 0.019], 0.88);
+    if (kind !== 'stool') {
+      const high = rail ? height - 0.03 : 0.87;
+      part([x, (high + legHeight) / 2, z - depth + 0.01], [0.017, (high - legHeight) / 2, 0.016], 0.88);
+    }
+  }
+  part([0, SEAT_HEIGHT - 0.0225, z], [width, 0.0225, depth], 1, 0.012, 0.09);
+  if (rail) part([0, height - 0.048, middle], [halfWidth, 0.048, halfDepth], 1, 0.014, 0.15);
+  else if (kind === 'chair') part([0, 0.83, back + 0.015], [width - 0.015, 0.112, 0.021], 1, 0.02);
+  return drawables;
 }
 
 export function convexHull2D(points: Projection[]) {

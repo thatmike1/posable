@@ -3094,7 +3094,7 @@
       "id": "ankle-circles",
       "name": "Ankle circles",
       "category": "hips-legs",
-      "view": "floor",
+      "view": "full",
       "seated": false,
       "poseCount": 8,
       "file": "hips-legs.json"
@@ -3103,7 +3103,7 @@
       "id": "ankle-pumps-standing",
       "name": "Standing ankle pumps",
       "category": "hips-legs",
-      "view": "floor",
+      "view": "full",
       "seated": false,
       "poseCount": 2,
       "file": "hips-legs.json"

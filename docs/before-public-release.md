@@ -17,8 +17,7 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 ## Found while dogfooding
 
 - **Clock-driven playback covered.** `solved.timeAt(pattern, elapsed, length)` handles holds, reps, loops, sides, previews and reduced motion. The existing timer can stay as it is.
-- **The seated figure cannot lift its hips off the seat.** `seated: true` pins the pelvis to the chair, so a seated hip lift or frog lift cannot be authored; three couch exercises on the page have no figure for this reason. Supporting the body on the hands (leaning back on the couch) needs the same work.
-- **The chair prop always has a backrest.** A couch-edge or stool prop would fit the moves done on the front edge of a seat.
+- **Seated lifts and supports covered.** The pelvis can rise and travel forward. Palms can now stay planted on a seat or a chair back. Both looks draw the same supporting surface the checker measures. The existing chair, a backless stool and a couch edge are available.
 - **No hands or fingers.** Tendon glides and other hand work cannot be shown.
 - **The default look is still `blocky`** while the first real page chose `round` (cleaner silhouette at phone size, and with its smiley face it shows where the head faces). Decide the default.
 - **DOM tests covered.** `npm run test:browser` loads the classic script from disk and exercises the player in Chromium, including late data, early properties, reconnects, auto view, paused resize, replay and reduced motion.

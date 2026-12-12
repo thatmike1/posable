@@ -46,6 +46,7 @@ import type { Bone, BoneMap, Bounds, FK, Limb, Offsets, Side } from './figure.js
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
 import { offsetLimit } from './move.js';
+import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
 
@@ -87,6 +88,7 @@ export interface SolvedMove {
 
 type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
   | { mode: 'free' }
+  | { mode: 'brace'; pos: Vec3; rot: Mat3 }
   | { mode: 'pivot'; footprint: Vec3; original: Mat3 }
   | { mode: 'fade'; fadeStep: number; dp: Vec3; dq: Quat }
   | { mode: 'plant'; anchorWorld: Vec3; anchorLocal: Vec3; anchorRot: Mat3; fk0: Vec3; rel0: Vec3; lifted: number }
@@ -456,6 +458,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
   if (!Number.isFinite(fps) || fps <= 0) throw new RangeError('fps must be a positive finite number');
   if (!Number.isSafeInteger(maxFrames) || maxFrames < 2) throw new RangeError('maxFrames must be an integer of at least 2');
   const timeline = buildTimeline(move);
+  const surface = supportSurface(move);
   const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
   if (numFrames > maxFrames || !Number.isFinite(numFrames)) {
     throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
@@ -488,7 +491,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
 
     // track non-IK parts resting on the floor (knees on all fours, back lying down, pelvis seated)
     const restingPts = new Map<string, [number, number]>();
-    const checkBones: Bone[] = move.seated ? ['hips'] : stillBones;
+    const checkBones: Bone[] = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
     const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
     for (const bName of checkBones) {
       const pts = CONTACT_POINTS[bName];
@@ -593,6 +596,16 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         let st = limbState[li];
         const hfk = fk.worldPos[limb.end];
         const Rfk = fk.worldRot[limb.end];
+        if (surface && limb.kind === 'arm' && declared?.has(`supportHand${limb.side}`)) {
+          if (st.mode !== 'brace') {
+            st = { mode: 'brace', ...braceHand(surface, hfk, Rfk) };
+            limbState[li] = st;
+          }
+          goals.set(li, st);
+          plantedNow.add(`supportHand${limb.side}`);
+          continue;
+        }
+        if (st.mode === 'brace') st = { mode: 'free' };
         if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
           const contact = `footPivot${limb.side}` as const;
           if (st.mode !== 'pivot') {
@@ -743,6 +756,22 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         rootOffset: finalRoot,
       });
 
+      // dipping a free toe during a supported swing should bend that knee, not lift the
+      // planted foot and both hands off the chair. preserve the free shoe's orientation.
+      if (surface?.kind === 'chair-back') {
+        for (const [li, limb] of LIMBS.entries()) {
+          if (limb.kind !== 'leg' || goals.has(li)) continue;
+          const clearance = boneLowestY(finalFk, limb.end);
+          if (clearance >= 0) continue;
+          const target = v3Add(finalFk.worldPos[limb.end], [0, -clearance, 0]);
+          const leg = solveTwoBoneIK(finalFk, limb, target);
+          quats[limb.upper] = quatFromM3(leg.upperLocal);
+          quats[limb.mid] = quatFromM3(leg.midLocal);
+          quats[limb.end] = quatFromM3(m3Mul(m3Transpose(leg.midWorld), finalFk.worldRot[limb.end]));
+          finalFk = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
+        }
+      }
+
       // safety floor clamp: if IK pushed any part below y = -0.003, lift slightly
       if (!move.seated) {
         const minY = lowestContactY(finalFk, false);
@@ -861,6 +890,16 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     for (let i = 0; i < 3; i++) {
       if (frame.bounds.min[i] < overallBounds.min[i]) overallBounds.min[i] = frame.bounds.min[i];
       if (frame.bounds.max[i] > overallBounds.max[i]) overallBounds.max[i] = frame.bounds.max[i];
+    }
+  }
+  if (surface?.kind === 'chair-back') {
+    // leave room for the seat beyond the rail.
+    for (const x of [-surface.halfWidth, surface.halfWidth]) {
+      const p = m3MulVec(surface.rotation, [surface.centerX + x, 0, surface.front + 0.43]);
+      for (const i of [0, 2]) {
+        overallBounds.min[i] = Math.min(overallBounds.min[i], p[i]);
+        overallBounds.max[i] = Math.max(overallBounds.max[i], p[i]);
+      }
     }
   }
   overallBounds.center = [

@@ -2,7 +2,8 @@
 import { isBone, isPaired, type Bone, type Offsets, type PairedBone } from './figure.js';
 import { isView, type View } from './camera.js';
 import type { Vec3 } from './math.js';
-import { CONTACTS, type Contact } from './contacts.js';
+import { CONTACTS, isSupportHand, type Contact } from './contacts.js';
+import { isSupport, type Support } from './support.js';
 export { CONTACTS, type Contact } from './contacts.js';
 
 export const DEFAULT_REST_POSE = {
@@ -37,6 +38,7 @@ type MoveOptions = {
   amount?: string;
   loop?: boolean;
   seated?: boolean;
+  support?: Support;
   view?: View;
   linear?: boolean;
   curve?: Curve | 'arc';
@@ -75,6 +77,7 @@ export interface NormalizedMove {
   linear: boolean;
   curve: Curve;
   seated: boolean;
+  support: Support | null;
   view: View;
   explicitView: boolean;
   contacts: Contact[] | null;
@@ -128,6 +131,9 @@ function contactsOf(value: unknown, key: string, errors: string[]) {
   const contacts = list(value, key, isContact, errors);
   if (!contacts) return null;
   for (const side of ['L', 'R'] as const) {
+    if (contacts.includes(`hand${side}`) && contacts.includes(`supportHand${side}`)) {
+      errors.push(`${key}: choose hand${side} or supportHand${side} for the same hand`);
+    }
     if (contacts.includes(`foot${side}`) && contacts.includes(`footPivot${side}`)) {
       errors.push(`${key}: choose foot${side} or footPivot${side} for the same foot`);
     }
@@ -248,6 +254,14 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     const curve = curveOf(record(pose) ? pose.curve : undefined, where, errors);
     return { index, ...data, label: label || `Pose ${index + 1}`, curve };
   });
+  const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
+  const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
+  const seated = !!support && support !== 'chair-back';
+  if (raw.support !== undefined && !isSupport(raw.support)) errors.push(`move.support: unknown support "${raw.support}"`);
+  if (typeof raw.seated === 'boolean' && raw.seated !== seated) errors.push('move.seated conflicts with move.support');
+  if (!support && (contacts?.some(isSupportHand) || poses.some((p) => p.contacts?.some(isSupportHand)))) {
+    errors.push('supportHandL and supportHandR require a support or seated: true');
+  }
   const steps = Array.isArray(raw.steps_en) ? raw.steps_en : raw.steps;
   const linear = Boolean(raw.linear);
   return {
@@ -260,10 +274,10 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     loop: raw.loop !== undefined ? Boolean(raw.loop) : !raw.once,
     linear,
     curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
-    seated: Boolean(raw.seated),
+    seated, support,
     view: isView(raw.view) ? raw.view : 'full',
     explicitView: isView(raw.view),
-    contacts: contactsOf(raw.contacts, 'move.contacts', errors),
+    contacts,
     focus: list(raw.focus, 'move.focus', isFocus, errors),
     definingPose: validIndex ? defining : poses.length > 1 ? 1 : 0,
     poses,

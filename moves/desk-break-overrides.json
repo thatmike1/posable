@@ -371,11 +371,71 @@
   },
   "small-leg-circles": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    }
   },
   "ankle-circles": {
     "curve": "smooth",
-    "_why": "a circle, so the path curves through its points instead of a polygon"
+    "_why": "a circle, so the path curves through its points instead of a polygon",
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "focus": [
+      "footL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    }
   },
   "neck-half-circle": {
     "curve": "smooth",
@@ -996,30 +1056,96 @@
   "calf-raise": {
     "contacts": [
       "footPivotL",
-      "footPivotR"
+      "footPivotR",
+      "supportHandL",
+      "supportHandR"
     ],
     "focus": [
       "footL",
       "footR"
-    ]
+    ],
+    "support": "chair-back",
+    "poseChanges": {
+      "all": {
+        "arm": [
+          -20,
+          0,
+          1
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ]
+      }
+    }
   },
   "toe-raise": {
     "contacts": [
       "footPivotL",
-      "footPivotR"
+      "footPivotR",
+      "supportHandL",
+      "supportHandR"
     ],
     "focus": [
       "footL",
       "footR"
-    ]
+    ],
+    "support": "chair-back",
+    "poseChanges": {
+      "all": {
+        "arm": [
+          -20,
+          0,
+          1
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ]
+      }
+    }
   },
   "single-calf-raise-supported": {
     "contacts": [
-      "footPivotL"
+      "footPivotL",
+      "supportHandL",
+      "supportHandR"
     ],
     "focus": [
       "footL"
-    ]
+    ],
+    "support": "chair-back",
+    "poseChanges": {
+      "all": {
+        "arm": [
+          -20,
+          0,
+          1
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ]
+      }
+    }
   },
   "chair-fast-feet": {
     "contacts": [
@@ -1090,5 +1216,394 @@
         ]
       }
     ]
+  },
+  "ankle-pumps-standing": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "poseChanges": {
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    },
+    "view": "full",
+    "focus": [
+      "footL"
+    ]
+  },
+  "front-leg-swing": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "0": {
+        "footL": [
+          30,
+          0,
+          0
+        ],
+        "kneeL": [
+          18,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "footL": [
+          -38,
+          0,
+          0
+        ],
+        "kneeL": [
+          18,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "standing-side-leg-swing": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandL",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "all": {
+        "arm": [
+          -20,
+          0,
+          2
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ],
+        "hips": [
+          0,
+          -25,
+          0
+        ]
+      }
+    }
+  },
+  "side-leg-raise": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "1": {
+        "footL": [
+          0,
+          0,
+          -28
+        ]
+      },
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "back-leg-raise": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandL",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "0": {
+        "legL": [
+          -3,
+          0,
+          0
+        ],
+        "kneeL": [
+          7,
+          0,
+          0
+        ],
+        "footL": [
+          -4,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "footL": [
+          -30,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "arm": [
+          -20,
+          0,
+          2
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "standing-fire-hydrant": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandL",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "0": {
+        "legL": [
+          -3,
+          0,
+          0
+        ],
+        "kneeL": [
+          7,
+          0,
+          0
+        ],
+        "footL": [
+          -4,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "footL": [
+          -32,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "arm": [
+          -20,
+          0,
+          2
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ],
+        "hips": [
+          0,
+          -25,
+          0
+        ]
+      }
+    }
+  },
+  "standing-hamstring-curl": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandL",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "0": {
+        "legL": [
+          -3,
+          0,
+          0
+        ],
+        "kneeL": [
+          7,
+          0,
+          0
+        ],
+        "footL": [
+          -4,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "footL": [
+          -32,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "arm": [
+          -20,
+          0,
+          2
+        ],
+        "elbow": [
+          -48,
+          0,
+          0
+        ],
+        "hand": [
+          -22,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "standing-quad-stretch": {
+    "support": "chair-back",
+    "contacts": [
+      "footR",
+      "supportHandR"
+    ],
+    "focus": [
+      "legL"
+    ],
+    "view": "full",
+    "poseChanges": {
+      "0": {
+        "legL": [
+          -3,
+          0,
+          0
+        ],
+        "kneeL": [
+          7,
+          0,
+          0
+        ],
+        "footL": [
+          -4,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "footL": [
+          -32,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "arm": null,
+        "elbow": null,
+        "armR": [
+          -20,
+          0,
+          11
+        ],
+        "elbowR": [
+          -46,
+          0,
+          0
+        ],
+        "handR": [
+          -24,
+          0,
+          0
+        ]
+      }
+    }
   }
 }

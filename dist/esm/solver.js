@@ -2,6 +2,7 @@ import { BONE_NAMES, boneLowestY, SIDES, filledBones, isBone, BONE_OFFSETS, BONE
 import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
+import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock } from './timing.js';
 export const ARM_SKIN = 0.012;
@@ -347,6 +348,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
     if (!Number.isSafeInteger(maxFrames) || maxFrames < 2)
         throw new RangeError('maxFrames must be an integer of at least 2');
     const timeline = buildTimeline(move);
+    const surface = supportSurface(move);
     const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
     if (numFrames > maxFrames || !Number.isFinite(numFrames)) {
         throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
@@ -373,7 +375,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             dy = Math.max(0, targetFloor - lowestContactY(fk, false));
         }
         const restingPts = new Map();
-        const checkBones = move.seated ? ['hips'] : stillBones;
+        const checkBones = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
         const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
         for (const bName of checkBones) {
             const pts = CONTACT_POINTS[bName];
@@ -458,6 +460,17 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 let st = limbState[li];
                 const hfk = fk.worldPos[limb.end];
                 const Rfk = fk.worldRot[limb.end];
+                if (surface && limb.kind === 'arm' && declared?.has(`supportHand${limb.side}`)) {
+                    if (st.mode !== 'brace') {
+                        st = { mode: 'brace', ...braceHand(surface, hfk, Rfk) };
+                        limbState[li] = st;
+                    }
+                    goals.set(li, st);
+                    plantedNow.add(`supportHand${limb.side}`);
+                    continue;
+                }
+                if (st.mode === 'brace')
+                    st = { mode: 'free' };
                 if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
                     const contact = `footPivot${limb.side}`;
                     if (st.mode !== 'pivot') {
@@ -588,6 +601,21 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 posOffsets: sample.raw.posOffsets,
                 rootOffset: finalRoot,
             });
+            if (surface?.kind === 'chair-back') {
+                for (const [li, limb] of LIMBS.entries()) {
+                    if (limb.kind !== 'leg' || goals.has(li))
+                        continue;
+                    const clearance = boneLowestY(finalFk, limb.end);
+                    if (clearance >= 0)
+                        continue;
+                    const target = v3Add(finalFk.worldPos[limb.end], [0, -clearance, 0]);
+                    const leg = solveTwoBoneIK(finalFk, limb, target);
+                    quats[limb.upper] = quatFromM3(leg.upperLocal);
+                    quats[limb.mid] = quatFromM3(leg.midLocal);
+                    quats[limb.end] = quatFromM3(m3Mul(m3Transpose(leg.midWorld), finalFk.worldRot[limb.end]));
+                    finalFk = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
+                }
+            }
             if (!move.seated) {
                 const minY = lowestContactY(finalFk, false);
                 if (minY < -0.003 && (sample.raw.lift || 0) === 0) {
@@ -696,6 +724,15 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 overallBounds.min[i] = frame.bounds.min[i];
             if (frame.bounds.max[i] > overallBounds.max[i])
                 overallBounds.max[i] = frame.bounds.max[i];
+        }
+    }
+    if (surface?.kind === 'chair-back') {
+        for (const x of [-surface.halfWidth, surface.halfWidth]) {
+            const p = m3MulVec(surface.rotation, [surface.centerX + x, 0, surface.front + 0.43]);
+            for (const i of [0, 2]) {
+                overallBounds.min[i] = Math.min(overallBounds.min[i], p[i]);
+                overallBounds.max[i] = Math.max(overallBounds.max[i], p[i]);
+            }
         }
     }
     overallBounds.center = [

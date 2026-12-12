@@ -73,3 +73,11 @@ Added `footPivotL` and `footPivotR`. A fixed footprint lets the ankle move aroun
 I watched paired playback of all 13, including the fast alternating lift. The original toe raise had zero toe travel. The new one reaches 10.0 cm over stationary heels. The old calf raise lifted heels and toes together by 1.5 cm. The new heels lift 11.47 cm while the toe corners stay on the ground. A new corner test caught a tilted toe in squat to calf raise, now corrected. `npm test` passed 52/52. `node cli/render.mjs --all --json` sampled all 445 moves in both looks and returned **no static moves**. The audit now finds 69 errors on 25 moves, 121 warnings on 62. The paired movies showed the standing figure still reaches for an absent chair. Address that with the props next.
 
 The seated solver already adds lift to pelvis height. The missing part was support at seat height plus a matching prop. Risk is pinning a hand outside the drawn seat or solving an unreachable pose. Check the palm against the actual extent and height, keep unsupported attempts visible to the checker, then verify bracing during a lift.
+
+## 12 December · Hands on real supports
+
+The solver, checker and two looks share one seat or rail. The original chair is still the default for seated moves. A backless stool and a wider couch support a lift. A standing figure can hold the back of a chair with one or both hands. The checker verifies palm height, drift and whether the contact falls inside that surface. I adapted 13 standing moves to the rail. In an early leg swing the free toe hit the floor and lifted the supporting foot and hands by almost 3 cm. Bending the swinging knee solved it. I watched paired clips of the 13 and turned the standing fire hydrant so the rail leaves the rising knee visible.
+
+The test checks every braced palm on every frame within 1 mm and the height of every declared supporting foot to the same tolerance. It also checks unreachable supports. `npm test` passed 55/55 and `npm run test:browser` passed 9/9. The 30 Hz audit still finds 69 errors and 121 warnings.
+
+Next I will build the four missing couch moves from the page's instructions and improve both it already plays. Changing transitions risks breaking its timed sides or passing one shin through the other. Keep the existing pose numbers, measure the weight-bearing points and compare the videos.

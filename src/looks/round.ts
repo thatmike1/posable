@@ -16,7 +16,7 @@ import {
   SAGE_PALETTE,
   boneFocusWeight,
   buildBoxMesh,
-  buildChairPrimitives,
+  buildSupport,
   convexHull2D,
   drawFloorAndShadows,
   lerpHexColor,
@@ -193,9 +193,7 @@ export const roundLook: Required<Look> = {
     const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
     const drawables: Drawable[] = [];
 
-    if (seated) {
-      drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
-    }
+    if (move.support) drawables.push(...buildSupport(camera, move, P.chair, P.outline));
 
     const segColor = (side: Side, bone: Bone, isLower: boolean) => {
       const w = boneFocusWeight(bone, state);
