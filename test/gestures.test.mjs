@@ -270,3 +270,38 @@ test('the watch-only cartwheel turns over planted hands and lands on the other f
     ]);
   }
 });
+
+test('the startle springs off both toes after the nod and lands back on them', () => {
+  for (const fps of [15, 30, 60, 120]) {
+    const s = solve('sleepy-nod-off', fps);
+    assert.equal(s.move.loop, false);
+    const start = points(at(s, 0)), sleep = points(at(s, 1));
+    assert.ok(start.head[1] > sleep.head[1] + 0.1);
+    assert.ok(sleep.head[2] > start.head[2] + 0.3);
+    const peak = at(s, 3);
+    assert.ok(peak.airborne && measure(peak).lowestY.footL > 0.06);
+    for (const side of ['L', 'R']) {
+      assert.ok(start['palm' + side][1] > start.head[1] + 0.25);
+      assert.ok(sleep['palm' + side][1] < sleep.hips[1]);
+      for (const f of s.frames) {
+        if (!f.airborne) assert.ok(v3Dist(points(f)['toe' + side], start['toe' + side]) < 0.001);
+      }
+    }
+  }
+});
+
+test('both hands form a V through the jump and the sway goes both ways after landing', () => {
+  const s = solve('code-works-victory');
+  const start = points(at(s, 0)), peak = at(s, 3);
+  assert.ok(peak.airborne && measure(peak).lowestY.footR > 0.15);
+  for (const f of s.frames) {
+    const p = points(f);
+    assert.ok(p.palmL[1] > p.head[1] && p.palmR[1] > p.head[1]);
+    assert.ok(p.palmL[0] - p.palmR[0] > 0.7);
+    if (!f.airborne) {
+      for (const side of ['L', 'R']) assert.ok(v3Dist(p['toe' + side], start['toe' + side]) < 0.001);
+    }
+  }
+  assert.ok(points(at(s, 6)).hips[0] > 0.07);
+  assert.ok(points(at(s, 7)).hips[0] < -0.07);
+});

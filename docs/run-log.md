@@ -843,3 +843,11 @@ Next verify the strict playback check and the failed-encode case. Then fix the r
 `node cli/render.mjs toe-raise --strict` checks both looks and writes no files. The same switch with `--all` makes a frozen look fail the run. The encoder now writes alongside the target and only replaces it after the last frame succeeds. Static holds can still be recorded normally.
 
 All five renderer tests passed. A still pose exited 1 with one distinct thumbnail per look and toe raise exited 0. A simulated encoder that wrote a partial file and exited 9 left the previous video and no temporary files. The real encode produced a silent eight-frame cycle. Next check the two one-shot and celebration jumps against the recordings, then take on the off-frame contacts.
+
+## 12 December · Startle and celebration
+
+The sleepy one-shot was still jumping from the planted solution straight to a different authored leg angle. It now nods forward, dips, springs up with open hands and lands on the same toes. The celebration has a V throughout, a dip, a short flight, a soft landing and then the two-sided sway. Both use a gravity arc between takeoff and landing.
+
+I watched both against main with both new figures and replayed the startle at closer time intervals. The toe anchors stayed within 1 mm whenever the figure was on the ground. Both checked clean at 15, 30, 60 and 120 Hz. `npm test` passed 264/264. The other 433 imported moves did not change.
+
+The preliminary timing comparison found 705 pose, hold or waypoint times between baked samples, and 58 differences in declared contacts over 17 moves at 30 Hz. The exact-time prototype had zero diagnostics. The largest change at a timer key was 1.01 mm. Next check the exact-time bake, subframe contact changes and timer integration.
