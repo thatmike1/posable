@@ -387,3 +387,13 @@ The source asks for the feet to be held through a gentle rock. The old move pass
 Only happy baby changed on import. It passed at 15, 30 and 60 Hz. Node passed 145/145, browser 16/16 and the full audit still has 51 errors and 25 warnings. The checker cannot tell whether a sentence about holding the feet is true. The new test measures that particular grip.
 
 Next bring the comparison into the tree. The first offline prototype loaded all drawings but a font preload failed on disk. Check the font, layout shifts, both duplicate IDs, mobile sizing, the fixed baseline and scrubbing before keeping it. I will give the remaining timer moves priority before the rest of the catalog, so the review page shows the whole routine first.
+
+## 12 December · One comparison, two live players
+
+[The comparison](../pages/before-after.html) opens locally with all 20 moves named by the timer plus two foot exercises. Both figures start in the page’s round look. Switch both to blocky or the dark palette, drag the shared slider, slow down, use arrow keys or choose Play all. Six new moves have their own previews. Each side uses its own player, camera and data. Where timing changed, the old side follows the new one's poses and holds. Matching only by percentage had the two figures changing legs at different times.
+
+I checked the wrapped executable body byte for byte against the archive of e4175d9. For each of 22 entries I compared five frames, both looks and both palettes to the unwrapped script. All 440 RGBA buffers matched. Every original move object matched, including the timer versions of bird dog and glute bridge. No video files are needed. The snapshot is outside the distribution, reproducible with `node cli/build-baseline.mjs` from a checkout with that commit.
+
+A font preload hit the browser’s local-file restrictions. Embedding the licensed font in CSS and starting it early eliminated the failed request and the first-paint shift. Chromium recorded no layout shifts or outside requests at 2560×1080, 2560×1440, 1280×840, 880×860, 620×820, 360×800 and 320×640. I also switched figures, palette and moves in offline headless Firefox at 1280×820 and 360×800. Browser tests passed 18/18 with new checks for every synchronized defining pose, playback, keyboard use, the playlist, scrubbing, high pixel density and reduced motion.
+
+Next check the remaining page motions, starting with the neck and shoulders. The risk is making a palm reach its goal by cutting through the head or giving a shoulder roll a direction the page cannot reverse. Keep the existing side and pose order and measure the whole path.

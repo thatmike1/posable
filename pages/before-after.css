@@ -1,0 +1,107 @@
+.introduction, .appearance, .transport, .navigator, .picker { display: flex; align-items: center }
+.introduction { justify-content: space-between; gap: 16px; margin-block: clamp(24px, 4.2vh, 60px) 28px }
+.appearance { gap: 12px }
+#theme { background-color: var(--soft); width: 50px; height: 50px }
+#theme:hover { background-color: var(--active) }
+#theme[aria-pressed="true"] { background: #441449; color: #fee9f9 }
+#theme[aria-pressed="true"]:hover { background-color: #65286b }
+.review { display: grid; grid-template-columns: minmax(0, 1fr) clamp(278px, 22.8vw, 314px); gap: clamp(26px, 3.2vw, 50px) }
+.stage, .selection, .pair, figure, .picker { min-width: 0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; clip-path: var(--mask) }
+@supports (corner-shape: squircle) {
+  .pair { clip-path: none; overflow: hidden; border-radius: 32px; corner-shape: squircle }
+}
+figure { background-color: #f4ecf0; transition: background-color var(--ease), color var(--ease) }
+figcaption { line-height: 1; padding: 21px 24px 0; font-size: 1.05rem; font-weight: 680 }
+figure + figure figcaption { color: var(--accent) }
+[data-dark] figure { background-color: #4c1755; color: #fff4f8 }
+[data-dark] figure + figure figcaption { color: #ffadd3 }
+.pair canvas { margin-top: -1px; display: block; width: 100%; height: clamp(322px, min(43svh, 31vw), 500px) }
+.transport { gap: 16px; padding-block-start: 14px }
+#toggle { width: 106px; flex: none; height: 46px }
+#toggle span { min-width: 46px }
+#toggle svg { width: 18px }
+#speed { width: 62px; flex: none; background: var(--soft); font-variant-numeric: tabular-nums }
+#speed:hover { background: var(--active) }
+#playlist { color: var(--accent); flex: none; padding-inline: 9px }
+#playlist svg { width: 17px }
+#playlist[aria-pressed="true"] { color: var(--accent-dark) }
+input[type=range] { height: 44px; margin: 0; min-width: 0; width: 100%; background: transparent; appearance: none; accent-color: var(--accent) }
+#scrub { --progress: 0%; --track: linear-gradient(90deg, var(--accent) var(--progress), var(--line) var(--progress)) }
+#scrub::-webkit-slider-runnable-track { height: 5px; background: var(--track) }
+#scrub::-moz-range-track { height: 5px; background: var(--track) }
+#scrub::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); margin-top: -5.5px; box-shadow: 0 0 0 3px var(--bg); transition: transform var(--ease) }
+#scrub::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: none; box-shadow: 0 0 0 3px var(--bg); transition: transform var(--ease) }
+#scrub:hover::-webkit-slider-thumb { transform: scale(1.15) }
+#scrub:hover::-moz-range-thumb { transform: scale(1.15) }
+.selection { display: flex; flex-direction: column; padding-top: 7px }
+.navigator { gap: 2px; margin-left: -10px }
+.navigator button { color: var(--accent) }
+#position { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted) }
+.picker { position: relative; margin-left: -10px; margin-block: 4px 8px }
+#move { font-size: clamp(21px, 1.76vw, 24px); letter-spacing: -0.02em; font-weight: 700; width: 100%; padding: 7px 31px 7px 10px; appearance: none; text-overflow: ellipsis }
+#move option { font-size: 17px; background: white; color: var(--ink) }
+.picker svg { position: absolute; right: 9px; color: var(--accent); pointer-events: none }
+#cue { font-size: 1.14rem; min-height: 5.85em; line-height: 1.45; text-wrap: pretty; padding-right: 10px }
+.shortcuts { margin-top: auto; padding-top: 16px }
+.shortcuts button { width: 100%; min-height: 52px; text-align: left; border-top: 1px solid var(--line); display: flex; justify-content: space-between; padding-inline: 5px 10px; font-size: 1.02rem; font-weight: 585; clip-path: none; border-radius: 0; color: var(--prose) }
+.shortcuts button::after { content: '→'; font-size: 1.22rem; transition: transform var(--ease) }
+.shortcuts button[aria-current="true"] { color: var(--accent); font-weight: 710 }
+.shortcuts button:hover { color: var(--accent-dark); background: transparent }
+.shortcuts button:hover::after { transform: translateX(4px) }
+.more, .summary { border-top: 1px solid var(--line); margin-block-start: clamp(26px, 5vh, 64px); padding-top: 34px }
+#additions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 22px }
+#additions button { display: flex; flex-direction: column; background: transparent; padding: 0 0 8px; overflow: hidden; --curve: 20px; font-size: 1rem; text-align: left; gap: 0; justify-content: start }
+#additions canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.36; background-color: var(--soft) }
+#additions span { width: 100%; padding: 10px 0 0 2px; display: flex; align-items: center; gap: 5px }
+#additions svg { color: var(--accent); width: 18px }
+#additions button:hover { color: var(--accent) }
+#additions button:active { transform: scale(0.985) }
+#additions button[aria-pressed="true"] { color: var(--accent) }
+.summary { display: grid; grid-template-columns: minmax(320px, 1fr) 2fr; gap: 26px; align-items: baseline }
+.summary ul { display: grid; gap: 6px; padding-left: 1.2em; font-size: 1.055rem }
+.summary li::marker { color: var(--accent) }
+
+@media (max-width: 1080px) {
+  #additions { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .review { gap: 24px }
+  .shortcuts button { min-height: 45px }
+  .pair canvas { height: 322px }
+}
+@media (max-width: 880px) {
+  .review, .summary { grid-template-columns: 1fr; gap: 16px }
+  .introduction { align-items: start; flex-direction: column; margin-bottom: 16px }
+  .appearance { align-self: stretch }
+  #theme { margin-left: auto }
+  .selection { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding-top: 0; border-top: 1px solid var(--line) }
+  .navigator { grid-column: 2; grid-row: 1 }
+  .picker { grid-column: 1; grid-row: 1; margin-block: 0 }
+  #cue, .shortcuts { grid-column: 1 / -1 }
+  #cue { min-height: 3em; font-size: 1.04rem }
+  .shortcuts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; padding: 0 }
+  .shortcuts button { font-size: 0.96rem }
+  .pair canvas { height: clamp(210px, 40vw, 330px) }
+  .summary h2 { text-wrap: pretty }
+}
+@media (max-width: 620px) {
+  .pair { gap: 3px }
+  figcaption { padding: 15px 14px 0; font-size: 0.98rem }
+  .pair canvas { height: clamp(174px, 52vw, 270px) }
+  .transport { padding-top: 8px; gap: 11px }
+  #toggle { width: 46px; padding-inline: 6px }
+  #toggle span { display: none }
+  #speed { width: 56px }
+  #playlist { padding-inline: 5px }
+  #playlist svg { display: none }
+  .selection { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 3px 4px; padding-top: 8px }
+  #position { display: none }
+  .navigator { margin-left: 0 }
+  #move { font-size: 1.08rem; padding-right: 32px }
+  .picker { margin-right: 0 }
+  .shortcuts { display: none }
+  #cue { min-height: 4.35em }
+  .more, .summary { margin-top: 20px; padding-top: 23px }
+  #additions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  #additions button { font-size: 0.96rem }
+  .summary ul { font-size: 1rem }
+}

@@ -1,0 +1,82 @@
+:root {
+  --bg: #fffcfa;
+  --ink: #321e2d;
+  --prose: #594452;
+  --muted: #705c68;
+  --line: #e7dce0;
+  --soft: #f5edef;
+  --active: #f9e3ec;
+  --accent: #a11b60;
+  --accent-dark: #801348;
+  --paper: #fff;
+  --curve: 15px;
+  --ease: 160ms ease;
+  --mask: polygon(0 11px,1px 5px,3px 2px,6px 1px,11px 0,calc(100% - 11px) 0,
+    calc(100% - 6px) 1px,calc(100% - 3px) 2px,calc(100% - 1px) 5px,100% 11px,
+    100% calc(100% - 11px),calc(100% - 1px) calc(100% - 5px),calc(100% - 3px) calc(100% - 2px),
+    calc(100% - 6px) calc(100% - 1px),calc(100% - 11px) 100%,11px 100%,6px calc(100% - 1px),
+    3px calc(100% - 2px),1px calc(100% - 5px),0 calc(100% - 11px));
+  font: 435 16px/1.55 Figtree, Ubuntu, system-ui, sans-serif;
+  letter-spacing: -0.002em;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, p, figure, ul { margin: 0 }
+body { padding-inline: clamp(14px, 4vw, 72px) }
+.wrap { margin-inline: auto; max-width: 1376px }
+h1, h2 { font-weight: 700; line-height: 1.15; letter-spacing: -0.032em; text-wrap: balance }
+h1 { font-size: clamp(30px, 3.25vw, 49px) }
+h2 { font-size: clamp(23px, 2.25vw, 29px) }
+p, ul { color: var(--prose) }
+h1 + p, h2 + p { margin-top: 7px; font-size: 1.08rem }
+a { color: var(--accent); text-decoration: none; font-weight: 640 }
+a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px }
+.icons { display: none }
+svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.masthead, footer { display: flex; align-items: center; gap: 18px; min-height: 82px }
+.masthead { border-bottom: 1px solid var(--line) }
+.brand, .masthead a, footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px }
+.brand { font-size: 24px; font-weight: 790; letter-spacing: -0.04em }
+.section-name { color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: 18px }
+.masthead a, footer a { margin-inline-start: auto; white-space: nowrap }
+.masthead a svg, footer a svg { width: 18px; transition: transform var(--ease) }
+.masthead a:hover svg, footer a:hover svg { transform: translateX(3px) }
+footer { margin-top: 44px; padding-block: 14px; color: var(--muted); font-size: 0.94rem; border-top: 1px solid var(--line) }
+code { padding-inline: 5px; background: var(--soft); font-size: 0.91em }
+button, select, input { font: inherit; color: inherit; cursor: pointer; margin: 0; touch-action: manipulation }
+button, select, input, a { transition: color var(--ease), background-color var(--ease), transform var(--ease), outline-color var(--ease), box-shadow var(--ease) }
+button, select { font-weight: 630; border: 0; background: transparent; padding: 8px 14px; min-height: 44px }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px }
+button, select, .choice, .icon, .primary, .clip { clip-path: var(--mask) }
+@supports (corner-shape: squircle) {
+  button, select, .choice, .icon, .primary, .clip { corner-shape: squircle; border-radius: var(--curve); clip-path: none }
+}
+:where(button, select, input, a):focus-visible { outline: 3px solid var(--accent); outline-offset: -3px }
+a:focus-visible { outline-offset: 3px }
+button:hover, select:hover { background-color: var(--soft); color: var(--accent) }
+button:active { transform: scale(0.97) }
+button[aria-pressed="true"] { color: var(--accent-dark); background-color: var(--active) }
+button[aria-pressed="true"]:hover { background-color: #f5d2e0 }
+.icon { width: 44px; height: 44px; padding: 0; flex: none }
+.primary { background-color: var(--accent); color: white; font-weight: 665 }
+.primary:hover { color: white; background-color: var(--accent-dark) }
+.primary:focus-visible { outline-color: white; outline-offset: -5px }
+.choice { display: flex; margin: 0; padding: 3px; background: var(--soft); gap: 3px; --curve: 18px }
+.choice button { --curve: 14px; min-width: 78px }
+.choice button[aria-pressed="true"] { color: var(--paper); background: var(--ink) }
+.choice button[aria-pressed="true"]:hover { background-color: var(--accent-dark) }
+.choice button[aria-pressed="true"]:focus-visible { outline-color: #ff92c4; outline-offset: -4px }
+.choice button[aria-pressed="false"]:hover { background-color: #fff9fb }
+@media (max-width: 620px) {
+  .masthead, footer { min-height: 64px; gap: 8px }
+  .section-name { display: none }
+  h1 + p, h2 + p { font-size: 1rem }
+  .masthead a, footer a { font-size: 0.95rem }
+  footer { margin-top: 26px; flex-wrap: wrap }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

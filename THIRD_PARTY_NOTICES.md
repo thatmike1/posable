@@ -27,3 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Figtree
+
+The offline pages use the Latin variable font from [Figtree](https://github.com/erikdkennedy/figtree), copyright 2022 The Figtree Project Authors. The font is embedded in `pages/assets/figtree.css`. The [SIL Open Font License 1.1](pages/assets/figtree-OFL.txt) is included alongside it.

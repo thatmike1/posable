@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posable · Before and after</title>
+  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/figtree.css">
+  <script>document.fonts.load('600 16px Figtree')</script>
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="before-after.css">
+  <script defer src="../dist/posable.js"></script>
+  <script defer src="../dist/demo-moves.js"></script>
+  <script defer src="assets/baseline.js"></script>
+  <script defer blocking="render" src="before-after.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="previous" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.5q0-1.6 1.5-.7l12 7.3q1.5.9 0 1.8L8 20.2q-1.5.9-1.5-.7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 1 1 11 3.1a7.4 7.4 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand"><img src="assets/pose.svg" width="36" height="36" alt="">Posable</div>
+      <span class="section-name">Before and after</span>
+      <a href="demo.html">Move library <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </header>
+    <main>
+      <div class="introduction">
+        <div>
+          <h1>See what stays planted.</h1>
+          <p>All 20 moves from the timer and two foot exercises, playing in sync.</p>
+        </div>
+        <div class="appearance">
+          <div class="choice" role="group" aria-label="Figure">
+            <button type="button" aria-pressed="true" data-look="round">Round</button>
+            <button type="button" aria-pressed="false" data-look="blocky">Blocky</button>
+          </div>
+          <button type="button" class="icon" id="theme" aria-label="Dark palette" aria-pressed="false" title="Dark palette">
+            <svg aria-hidden="true"><use href="#moon"/></svg>
+          </button>
+        </div>
+      </div>
+      <section class="review" aria-label="Compare the same move">
+        <div class="stage">
+          <div class="pair">
+            <figure><figcaption>Before</figcaption><canvas id="before" role="img"></canvas></figure>
+            <figure><figcaption>After</figcaption><canvas id="after" role="img"></canvas></figure>
+          </div>
+          <div class="transport">
+            <button type="button" class="primary" id="toggle" aria-label="Pause" aria-keyshortcuts="Space" title="Play or pause (space)">
+              <svg aria-hidden="true"><use href="#pause"/></svg><span>Pause</span>
+            </button>
+            <input id="scrub" aria-label="Position in both moves" type="range" min="0" max="1000" value="0">
+            <button type="button" id="speed" aria-label="Half speed" title="Switch to half speed" aria-pressed="false">1×</button>
+            <button type="button" id="playlist" aria-pressed="false" title="Play each move in order">
+              <svg aria-hidden="true"><use href="#play"/></svg>Play all
+            </button>
+          </div>
+        </div>
+        <div class="selection">
+          <div class="navigator">
+            <button type="button" id="back" class="icon" aria-label="Previous move" aria-keyshortcuts="ArrowLeft" title="Previous move (←)"><svg aria-hidden="true"><use href="#previous"/></svg></button>
+            <span id="position"></span>
+            <button type="button" id="forward" class="icon" aria-label="Next move" aria-keyshortcuts="ArrowRight" title="Next move (→)"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+          <label class="picker">
+            <select id="move" aria-label="Choose a move"></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+          <p id="cue" aria-live="polite"></p>
+          <div class="shortcuts" aria-label="Highlights" role="group">
+            <button type="button" data-id="couch-figure-four">Palms on the seat</button>
+            <button type="button" data-id="knee-rolls">Steadier shoulders</button>
+            <button type="button" data-id="cat-cow">A bending back</button>
+            <button type="button" data-id="toe-raise">Toes that lift</button>
+          </div>
+        </div>
+      </section>
+      <section class="more" aria-labelledby="more">
+        <h2 id="more">Six new moves fill the gaps.</h2>
+        <p>These are ready to add to the timer. Pick one to play it here.</p>
+        <div id="additions"></div>
+      </section>
+      <section class="summary" aria-labelledby="summary">
+        <h2 id="summary">The page can keep its own clock.</h2>
+        <ul>
+          <li>One script still runs offline. The timer can use the same poses, holds and repetitions as before.</li>
+          <li>Both figures have a more flexible back, steadier framing and shadows where they touch the ground.</li>
+          <li>The checker flags frozen moves and hands that miss a support. Authors can record a silent video to check the whole motion.</li>
+          <li>Posable now ships TypeScript types. Pages using plain JavaScript can keep doing so.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <span>Before uses the original player and moves from <code>e4175d9</code>, timed to reach each pose together.</span>
+      <a href="../docs/run-log.md">Run log <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -13,6 +13,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 
 ## Pages to open
 
+- [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub or change figures on both at once. The original side follows the new pose timing. The six additions play separately.
 - [`pages/palettes.html`](pages/palettes.html) — Compare six distinct non-blue colour palettes (including portfolio aubergine) across both **blocky** and **round** in four poses.
 - [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side by side in the same palette.
 - [`pages/demo.html`](pages/demo.html) — Interactive player covering the custom stretching moves plus all 435 Desk Break moves, with live look, palette, view, and speed controls and checker status.
