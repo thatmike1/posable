@@ -479,3 +479,11 @@ The rear ankle moved almost 14 cm sideways in heel-to-toe stand, and the heel an
 Side step now holds the new position for two seconds with the hips over the new footprint and the other foot more than 9 cm off the floor. The figure plants that foot before stepping back. The in-place weight shift keeps all four sole edges planted. All five moves pass at 15, 30 and 60 Hz. `npm test` passed 163/163 and the final balance and loop seam checks passed 9/9. No change in audit counts.
 
 Next five balance exercises with instructions to hold a support. Check the swing clears both the chair and the standing leg.
+
+## 12 December · A visible handhold for the balances
+
+Five cues call for a steady support. The figure now holds a chair back while shifting onto one leg. That makes 18 standing moves with a visible handhold. In the first video, the chair hid one of the held feet. I tried five views and rewatched both looks against main after changing the angle. Tests guard the palm, both planted shoe edges, clearance from the near chair post and standing shoe on each swing, and the prescribed three-second holds. The hinge folds from the hips and the free arm hangs down.
+
+All 26 balance moves are clean at 30 Hz. The five changes also pass at 15 and 60 Hz. `npm test` passed 164/164.
+
+Next the wide squat, goddess, inner thigh and standing toe tap, then the warrior family. Check knee direction, the path of a turning foot, fixed footprints and the contact point of each reaching arm. A straight side bend can also overtax the spine in the model. Use the pelvis to distribute the bend.

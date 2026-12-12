@@ -177,3 +177,42 @@ test('the side step holds the new footprint until the other foot has returned to
   planted(rock, 'R');
   assert.ok(key(rock, 1).hips[0] - key(rock, 3).hips[0] > 0.24);
 });
+
+test('supported swings and balances keep one palm on the chair throughout the transfer', () => {
+  for (const id of ['balance-leg-swing-front-back', 'balance-leg-swing-side', 'single-leg-mini-hinge',
+    'balance-side-leg-raise-hold', 'balance-back-leg-raise-hold']) {
+    const s = solve(id);
+    assert.equal(s.move.support, 'chair-back');
+    const start = key(s, 0), reach = key(s, 1);
+    for (const f of s.frames) {
+      const { points, lowestY } = measure(f);
+      assert.ok(v3Dist(points.palmR, start.palmR) < 0.001 && Math.abs(points.palmR[1] - 1.05) < 0.001);
+      if (id.includes('swing')) {
+        for (const b of ['neck', 'hips', 'kneeR']) assert.ok(v3Dist(points[b], start[b]) < 0.001);
+        assert.ok(lowestY.footL > 0.015);
+        // check the crossing foot against the standing shoe and the near chair post.
+        for (const p of [points.toeL, points.footL, points.heelL]) {
+          assert.ok(Math.hypot(p[0] + 0.24, p[2] - 0.41) > 0.08);
+          for (const q of [points.toeR, points.footR, points.heelR]) assert.ok(v3Dist(p, q) > 0.075);
+        }
+      }
+    }
+    if (s.poseTimes.length === 4) {
+      for (const [i, base, raised] of sides) {
+        planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 2]?.time);
+        const { time, holdEnd } = s.poseTimes[i + 1];
+        assert.ok(Math.abs(holdEnd - time - 3) < 0.001);
+        assert.ok(measure(s.sampleAt(time)).lowestY['foot' + raised] > 0.05);
+      }
+    } else {
+      planted(s, 'R');
+      if (id.endsWith('hinge')) {
+        assert.ok(reach.hips[2] < -0.06 && reach.neck[2] > 0.13);
+      } else if (id.endsWith('side')) {
+        assert.ok(start.footL[0] > 0.35 && reach.footL[0] < reach.footR[0] && reach.footL[2] > 0.2);
+      } else {
+        assert.ok(start.footL[2] > 0.35 && reach.footL[2] < -0.35);
+      }
+    }
+  }
+});
