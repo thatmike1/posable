@@ -153,7 +153,7 @@
       "category": "back-spine",
       "view": "full",
       "seated": false,
-      "poseCount": 8,
+      "poseCount": 4,
       "file": "back-spine.json"
     },
     {
@@ -943,9 +943,9 @@
       "id": "chair-ankle-circles",
       "name": "Seated ankle circles",
       "category": "chair",
-      "view": "floor",
+      "view": "feet",
       "seated": true,
-      "poseCount": 4,
+      "poseCount": 12,
       "file": "chair.json"
     },
     {
@@ -1339,7 +1339,7 @@
       "id": "chair-wrist-circles",
       "name": "Seated wrist circles",
       "category": "chair",
-      "view": "upper",
+      "view": "hands",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"
@@ -3535,7 +3535,7 @@
       "id": "wrist-circles",
       "name": "Wrist circles",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "hands",
       "seated": false,
       "poseCount": 8,
       "file": "neck-shoulders-arms.json"
@@ -3571,7 +3571,7 @@
       "id": "elbow-circles",
       "name": "Elbow circles",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 8,
       "file": "neck-shoulders-arms.json"
