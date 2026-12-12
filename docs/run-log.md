@@ -297,3 +297,11 @@ Next come the remaining floor contacts, beginning face down. The risk in each ca
 I watched all nine against main in both looks. The sphinx now starts on the forearms and rises with the palms still and the elbows under the shoulders. Cobra uses bent elbows and a different hand position beside the chest. The diagonal lifts alternate opposite limbs, the Y points the thumbs up and the W draws the shoulders back. The two exercises whose cues specify two-second holds now show those holds. The leg lift keeps a long leg. The heel curl keeps the knee down.
 
 All nine are clean at 15, 30 and 60 Hz. In the 30 Hz tests the pelvis stayed within 2 mm of the mat through every frame, including sphinx, where it had lifted over 20 cm. The head volume stayed clear and the supporting palms stayed within 1 mm of their starting positions on the two chest lifts. The importer changed exactly nine entries. Node passed 127/127. The full audit has 51 errors on 20 moves and 50 warnings on 36. Next I will check side lying, especially whether the feet actually stay together in the clamshell and whether the hand reaches the shoe in the quad stretch.
+
+## 12 December · Let the top leg work on its own
+
+I watched all six side-lying moves against main in both looks. The old clamshell opened the feet to 37 cm apart. The ankles now stay 9.1 cm apart while the knees separate from 10 to 36 cm. The top heel and toe stay within 2 mm of their starting points. The quad stretch brings the palm within 8.2 cm of the ankle. Open book turns the head with the top arm, leaves the lower palm still and keeps both knees in place. The side swing stays level, the lift goes up and the inner-thigh exercise raises the lower leg.
+
+The new angles show which leg moves and the grip behind the body. All six held the lower hand and pelvis within 2 mm of the floor. All six passed at 15, 30 and 60 Hz. The importer changed exactly six records. Node passed 131/131 and the full 30 Hz audit gave 51 errors on 20 moves and 45 warnings on 31.
+
+In open book the mat sometimes runs across the body because the spread arms set the longest dimension. Before moving on to all fours I will check how the mat is placed in other floor moves. A risk is rotating it under a seated straddle or moving it as a pose changes. Check static placement in both looks.
