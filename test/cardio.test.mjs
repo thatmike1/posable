@@ -49,3 +49,53 @@ test('the side crunch brings the same elbow down, the cross crunch and bicycle b
     });
   }
 });
+
+const marches = ['march-in-place', 'knee-lift-march', 'high-knee-march', 'twist-march', 'standing-climber', 'power-walk-arms-up'];
+
+test('each march passes through two flat feet and stays over its supporting shoe at the peak', () => {
+  for (const id of marches) {
+    const s = solve(id);
+    assert.equal(s.poseTimes.length, 2);
+    let touch = 0;
+    for (const f of s.frames) {
+      const { points: p } = measure(f);
+      const heights = ['L', 'R'].map(side => Math.max(Math.abs(p['heel' + side][1]), Math.abs(p['toe' + side][1])));
+      assert.ok(Math.min(...heights) < 0.001, id);
+      if (Math.max(...heights) < 0.001) touch++;
+    }
+    assert.ok(touch >= 2, id);
+    for (const [i, lift, land] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+      // the climber opens with the right knee up.
+      const p = key(s, id === 'standing-climber' ? 1 - i : i), foot = p['foot' + land];
+      assert.ok(Math.abs(p.balance[0] - foot[0]) < 0.035, id);
+      assert.ok(p['heel' + lift][1] > 0.07 && Math.abs(p['heel' + land][1]) < 0.001, id);
+    }
+  }
+});
+
+test('the first three marches raise the knee progressively higher and pump the opposite arm', () => {
+  let last = -Infinity;
+  for (const id of marches.slice(0, 3)) {
+    const s = solve(id), p = key(s, 0), other = key(s, 1);
+    assert.ok(p.palmR[2] > p.palmL[2] + 0.44 && other.palmL[2] > other.palmR[2] + 0.44);
+    const height = p.kneeL[1] - p.hips[1];
+    assert.ok(height > last + 0.08 && height < 0.04);
+    last = height;
+  }
+  assert.ok(last > -0.02);
+});
+
+test('the twist turns toward the knee, the climber reaches across sides and the power walk presses both fists', () => {
+  const turn = solve('twist-march'), climb = solve('standing-climber'), press = solve('power-walk-arms-up');
+  for (const [i, side, opposite, sign] of [[0, 'L', 'R', 1], [1, 'R', 'L', -1]]) {
+    const twist = key(turn, i), ladder = key(climb, 1 - i);
+    for (const palm of [twist.palmL, twist.palmR]) {
+      assert.ok((palm[0] - twist.hips[0]) * sign > 0.09 && palm[2] > twist.hips[2] + 0.25);
+    }
+    assert.ok(ladder['palm' + opposite][1] > ladder.head[1] + 0.3);
+    assert.ok(ladder['palm' + side][1] < ladder.head[1] - 0.2 && ladder['knee' + side][1] > ladder.hips[1] - 0.13);
+    const rest = key(press, 0), high = key(press, 1);
+    assert.ok(v3Dist(rest['palm' + side], rest['arm' + side]) < 0.175);
+    assert.ok(high['palm' + side][1] > high.head[1] + 0.35);
+  }
+});

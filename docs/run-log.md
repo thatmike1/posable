@@ -942,6 +942,14 @@ The high-knee march showed a bright fist on a dark forearm when the camera looke
 
 ## 12 December · Match the wrist on either side
 
-A new Chromium test sampled a red palm on a green forearm before the fix. All 16 combinations of side, focus, camera direction and look now match. The hand close-up keeps its lighter palms. I compared 2,736 rendered frames against the previous commit. Only 14 exercises with detailed hands changed. Samples from all 20 stretching moves matched, as did the two close-up moves. I watched both looks on the band pull, hammer curl and fist pump. The wrists now continue the highlighted arm right up to the grip.
+A new Chromium test sampled a red palm on a green forearm before the fix. All 16 combinations of side, focus, camera direction and look now match. The hand close-up keeps its lighter palms. I compared 2,736 rendered frames against the previous commit. Only 14 exercises with detailed hands changed. Samples from all 20 stretching moves matched, as did the tendon glide close-up in both looks. I watched both looks on the band pull, hammer curl and fist pump. The wrists now continue the highlighted arm right up to the grip.
 
 All 38 browser and 297 Node tests passed. The script is now 109,955 bytes, 44,655 gzip. Next finish the marches, where the feet, arm swings and turning torso need to agree.
+
+## 12 December · Six marches
+
+I watched the marching, walking and climbing loops in both looks alongside main. Now both soles come down between lifts. The support leg takes the weight while the other knee rises. The three basic marches have progressively higher steps. The twist turns toward the knee, the climber leads with the right knee as before and the power walk presses both fists overhead. I watched the climber again after restoring the starting side.
+
+The new tests check foot heights, the approximate balance point at each lift, arm direction and knee height. All 300 Node tests passed. The six moves had no findings at 15, 30, 60 or 120 Hz.
+
+Next check the seated march and the knee lifts with hands at the waist or pulling down from overhead.
