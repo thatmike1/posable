@@ -85,3 +85,45 @@ test('the drawn back visibly rounds and arches in profile in both looks', async 
     }
   });
 });
+
+test('a detailed fist takes the same side and focus colours as its forearm when the camera turns', async () => {
+  await inPlayerPage(async page => {
+    const rows = await page.evaluate(() => {
+      const canvas = document.createElement('canvas'), width = 660, height = 560;
+      const c = canvas.getContext('2d', { willReadFrequently: true });
+      const result = [];
+      const palette = { nearLower: '#f22b24', farLower: '#27bd58', accentNearLower: '#2644e2', accentFarLower: '#ed25bc' };
+      const sample = point => {
+        const image = c.getImageData(Math.round(point.x) - 2, Math.round(point.y) - 2, 5, 5).data;
+        const colour = [0, 0, 0];
+        for (let i = 0; i < image.length; i += 4) {
+          for (let ch = 0; ch < 3; ch++) colour[ch] += image[i + ch];
+        }
+        // compare hue independently of lighting and dark edges.
+        return colour.map(value => Math.round(100 * value / Math.max(...colour)));
+      };
+      for (const style of ['round', 'blocky']) for (const angle of [-38, 38]) for (const focus of [[], ['arms']]) {
+        const raw = { camera: { azimDeg: angle, elevDeg: 8 }, focus, poses: [{ arm: [0, 0, 35], fingers: 'fist' }] };
+        const solved = Posable.solveMove(Posable.normalizeMove(raw));
+        const look = {
+          id: 'check',
+          render(ctx, state) {
+            Posable.getLook(style).render(ctx, state);
+            const { fk, camera } = state;
+            for (const side of ['L', 'R']) {
+              const wrist = fk.worldPos['hand' + side], elbow = fk.worldPos['elbow' + side];
+              const down = fk.worldRot['hand' + side];
+              const palm = wrist.map((v, i) => v - 0.045 * down[i * 3 + 1]);
+              const arm = wrist.map((v, i) => (v + elbow[i]) / 2);
+              result.push({ style, side, angle, focus, palm: sample(camera.project(palm)), arm: sample(camera.project(arm)) });
+            }
+          },
+        };
+        Posable.renderFrameToCanvas(canvas, solved, { look, width, height, dpr: 1, palette });
+      }
+      return result;
+    });
+    assert.equal(rows.length, 16);
+    for (const r of rows) assert.ok(Math.max(...r.arm.map((v, i) => Math.abs(v - r.palm[i]))) < 25, JSON.stringify(r));
+  });
+});

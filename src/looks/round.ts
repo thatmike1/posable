@@ -179,7 +179,7 @@ export const roundLook: Required<Look> = {
       }, {
         depth: (d.depth + toe.depth) / 2 - 0.003, span: span(d, toe, leg ? 0.058 : 0.045),
         draw(c) {
-          if (detailed) return drawHand(c, state, side, P, true);
+          if (detailed) return drawHand(c, state, side, P, true, colE);
           ink(c, tip, [v], 0.18);
           c.fillStyle = softLight(c, hull, colE);
           c.fill(tip);

@@ -114,7 +114,8 @@ export const blockyLook: Required<Look> = {
       v.around.push(u.shape);
       if (!leg && state.frame.fingers?.[side]) {
         const p = point(w[end]);
-        layers.push({ depth: p.depth, span: span(p, p, 0.077), draw: c => drawHand(c, state, side, P, false) });
+        const skin = colour(end, side, true);
+        layers.push({ depth: p.depth, span: span(p, p, 0.077), draw: c => drawHand(c, state, side, P, false, skin) });
       } else {
         const tip = at(fk, end, leg ? [0, -0.055, 0.128] : [0, -0.131, 0]);
         const t = part(end, leg ? foot : hands[side], colour(end, side, true), w[end], tip, leg ? 0.058 : 0.045);

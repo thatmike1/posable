@@ -935,3 +935,13 @@ The original standing cross crunch kept the opposite elbow and knee centres 72 c
 I watched both looks against main, compared front and side views, then watched the three revised camera choices. All four passed at 15 through 120 Hz, with 297/297 Node tests. The test checks the approximate balance point over the loaded foot at the standing holds. It does not model human stability.
 
 Next review the marches and knee pulls. Check that the feet alternate through a flat-footed step and that the hands work with the opposite leg.
+
+## 12 December · A colour mismatch during march review
+
+The high-knee march showed a bright fist on a dark forearm when the camera looked from the other side. The hand renderer assumes a fixed side and blends the accent only part way. Before the next motion review, match the full-body palm and fingers to the hand colour in each look. The risks are losing finger contrast in the close-up and changing an existing timer move. Preserve close-up shading and compare old and new rendered frames of the timer.
+
+## 12 December · Match the wrist on either side
+
+A new Chromium test sampled a red palm on a green forearm before the fix. All 16 combinations of side, focus, camera direction and look now match. The hand close-up keeps its lighter palms. I compared 2,736 rendered frames against the previous commit. Only 14 exercises with detailed hands changed. Samples from all 20 stretching moves matched, as did the two close-up moves. I watched both looks on the band pull, hammer curl and fist pump. The wrists now continue the highlighted arm right up to the grip.
+
+All 38 browser and 297 Node tests passed. The script is now 109,955 bytes, 44,655 gzip. Next finish the marches, where the feet, arm swings and turning torso need to agree.

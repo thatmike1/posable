@@ -13,18 +13,20 @@ import type { Context, Drawable, Mesh, RenderState } from './types.js';
 const palm = buildBoxMesh([0.044, 0.045, 0.016], { topScaleX: 0.68, botScaleZ: 0.82 });
 const forearm = buildBoxMesh([0.039, 0.125, 0.032], { botScaleX: 0.69, botScaleZ: 0.7 });
 
-export function drawHand(ctx: Context, state: RenderState, side: Side, P: Palette, round: boolean) {
+export function drawHand(
+  ctx: Context, state: RenderState, side: Side, P: Palette, round: boolean, bodyColour?: string,
+) {
   const { camera, frame, fk } = state;
   const hand = `hand${side}` as const;
   const elbow = `elbow${side}` as const;
   const { wrist, rotation, digits } = handGeometry(fk, side, frame.fingers?.[side]);
   const scale = camera.project(wrist).scale;
-  const line = Math.min(2.4, scale * 0.002, state.width * 0.005);
   const close = camera.view === 'hands';
-  const base = close ? P.nearLower : side === 'L' ? P.nearLower : P.farLower;
-  const accent = close || side === 'L' ? P.accentNearLower : P.accentFarLower;
+  const line = Math.min(2.4, scale * (close ? 0.002 : 0.0045), state.width * 0.005);
+  // use the same camera and focus shading as a simple hand. in close-up,
+  // keep both palms light so the finger bends and thumb remain distinct.
   const focus = boneFocusWeight(hand, state);
-  const skin = lerpHexColor(base, accent, focus * 0.28);
+  const skin = bodyColour ?? lerpHexColor(P.nearLower, P.accentNearLower, focus * 0.28);
   const parts: Drawable[] = [];
 
   function part(center: Vec3, orientation: Mat3, mesh: Mesh, colour: string, curve: number) {
@@ -60,7 +62,7 @@ export function drawHand(ctx: Context, state: RenderState, side: Side, P: Palett
     } });
   }
 
-  if (close) part(v3Lerp(fk.worldPos[elbow], wrist, 0.5), fk.worldRot[elbow], forearm, base, 0.01);
+  if (close) part(v3Lerp(fk.worldPos[elbow], wrist, 0.5), fk.worldRot[elbow], forearm, P.nearLower, 0.01);
   part(v3Add(wrist, m3MulVec(rotation, [0, -0.039, 0])), rotation, palm, skin, 0.021);
   for (const digit of digits) {
     const projected = digit.joints.map(camera.project);
@@ -72,7 +74,7 @@ export function drawHand(ctx: Context, state: RenderState, side: Side, P: Palett
     // a thumb wrapping over the palm must not disappear behind the palm's centre.
     const depth = digit.name === 'thumb' ? projected[3].depth :
       projected.reduce((d, p) => d + p.depth, 0) / projected.length;
-    const colour = lerpHexColor(base, accent, focus * (digit.name === 'thumb' ? 0.47 : 1));
+    const colour = bodyColour ?? lerpHexColor(P.nearLower, P.accentNearLower, focus * (digit.name === 'thumb' ? 0.47 : 1));
     const thumb = digit.name === 'thumb';
     if (thumb) {
       // the base stays attached even as the last two joints cross in front of the palm.
