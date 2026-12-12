@@ -905,3 +905,11 @@ I watched both new looks alongside main. In the chair hug, the right palm used t
 I ran the timer's unmodified vendor script from a scratch copy at `ae5396a`. With its original 20 moves there were 1,596 successful draws across both looks and reduced motion, no clock differences and no failures. A separate copy with the six optional data mappings covered 29 of 29 exercises with 26 moves and 1,890 successful draws.
 
 Next look at chair exercises where the heel should touch down or the foot should trace a circle. Check each contact across the transition, since a locked heel can turn a tap into a slide.
+
+## 12 December · Four ways to extend a seated leg
+
+The knee extension and straight-leg raise now hold for the two seconds in their cues. The raise starts with the heel on the floor, lifts it 17 cm with the knee still long and lowers slowly. The alternating taps move a heel 29 cm forward, land on it and return. In the hamstring stretch the hands rest on the thighs and the heel stays still through the fold. A first pass put too much bend in the wrists by leaving both hands behind on the seat. I changed the hand targets and watched all four moves alongside main, including revised taps from a higher angle.
+
+The importer changed exactly those four entries. They passed at 15, 30, 60 and 120 Hz. All four new movement tests and all 291 Node tests passed.
+
+Next compare opening the knees with stepping the whole foot out. Make the seated pedal loop follow opposing circles and check which surfaces carry the hands and back.
