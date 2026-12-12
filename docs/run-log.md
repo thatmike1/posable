@@ -561,3 +561,11 @@ A hand shape can now set individual fingers on top of a shared bend. The thumb h
 All 451 earlier motions and reports matched. In Chromium every pixel matched the prior build on all 385 frames of the tendon glides in each look. `npm test` passed 191/191 and `npm run test:browser` passed 19/19. The script is 94,192 bytes, 37,943 gzip.
 
 The close-up exposed an earlier mistake. When an upright palm faces the viewer the thumb belongs towards the centre of the body. The earlier geometry put both on the outside. Correct the handedness next. There is a risk of opposite thumbs meeting or overlapping once they face inwards. Check the entire glide, the full figure and the small ordinary hands.
+
+## 12 December · Which way the thumb faces
+
+The small round hands and detailed hands now agree on the thumb side. The bevelled hand has a thumb in its silhouette as well. I lowered and separated the wrists in the glides, kept them in line with the forearms and turned the palms inward enough to see the knuckle bends. The thumb now wraps across a closed fist after clearing the fingers. The first path went through the index finger while the hand was closing. I changed the arc and tested the gap in every transition between the five shapes.
+
+I watched the finger roll and a full left and right glide in both looks. The pause lengths and indices are unchanged. A pixel test locates each thumb in the full figure. All 451 moves fit in both looks at three sizes on every numbered pose, allowing the close-ups to cut off the rest of the body. `npm test` passed 193/193 and `npm run test:browser` passed 20/20. The script is 94,469 bytes, 38,036 gzip.
+
+Next check the point across to the other hip and the front and back arm paths in the two floss dances. A hand that cuts through the ribs can force a large correction and make the on-screen point miss. Measure the direction and position of the fingertip.

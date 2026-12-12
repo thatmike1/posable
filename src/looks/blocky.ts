@@ -1,10 +1,11 @@
-import { LIMBS, type Bone } from '../figure.js';
+import { LIMBS, type Bone, type Side } from '../figure.js';
+import { thumbSide } from '../hands.js';
 import { clamp, type Vec3 } from '../math.js';
 import { paint, span, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
 import { drawHand } from './hands.js';
 import { boneFocusWeight, lerpHexColor, projectMesh, resolvePalette, tracePoly, WARM_PALETTE } from './primitives.js';
-import { at, bevel, chest, colours, fitShirt, palm, pelvis, pen, shoe, shirtPath, silhouette } from './solids.js';
+import { at, bevel, chest, colours, fitShirt, palm, pelvis, pen, shoe, sectionPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
 import type { Look, Mesh } from './types.js';
 
@@ -26,9 +27,15 @@ const forearm = bevel([
   [-0.262, 0.032, 0.030], [-0.218, 0.038, 0.036],
   [-0.066, 0.047, 0.047], [0.015, 0.044, 0.045], [0.039, 0.032, 0.033],
 ]);
-const hand = bevel([
-  [-0.137, 0.035, 0.017], [-0.103, 0.045, 0.022], palm[2], palm[3], palm[4],
-], 0.2);
+function mitten(side: Side) {
+  const s = thumbSide(side);
+  return bevel([
+    [-0.137, 0.035, 0.017], [-0.103, 0.045, 0.022], [-0.095, 0.046, 0.022],
+    [-0.086, 0.057, 0.023, -0.002, s * 0.011], [-0.065, 0.058, 0.024, -0.001, s * 0.011],
+    palm[3], palm[4],
+  ], 0.2);
+}
+const hands = { L: mitten('L'), R: mitten('R') };
 const thigh = bevel([
   [-0.434, 0.049, 0.046], [-0.393, 0.058, 0.058],
   [-0.085, 0.078, 0.076], [0.019, 0.075, 0.071], [0.044, 0.050, 0.047],
@@ -62,7 +69,7 @@ export const blockyLook: Required<Look> = {
       const { faces, hull, projVerts } = projectMesh(origin, fk.worldRot[bone], mesh.verts, mesh.faces, camera, colour);
       const pa = point(a), pb = point(b);
       const outer = silhouette(hull);
-      const shape = bone === 'spine' ? shirtPath(projVerts, 8) : outer;
+      const shape = bone === 'spine' || bone === 'handL' || bone === 'handR' ? sectionPath(projVerts, 8) : outer;
       const around: Path2D[] = [];
       layers.push({
         joint, depth: (pa.depth + pb.depth) / 2 + bias, span: span(pa, pb, r),
@@ -110,7 +117,7 @@ export const blockyLook: Required<Look> = {
         layers.push({ depth: p.depth, span: span(p, p, 0.077), draw: c => drawHand(c, state, side, P, false) });
       } else {
         const tip = at(fk, end, leg ? [0, -0.055, 0.128] : [0, -0.131, 0]);
-        const t = part(end, leg ? foot : hand, colour(end, side, true), w[end], tip, leg ? 0.058 : 0.045);
+        const t = part(end, leg ? foot : hands[side], colour(end, side, true), w[end], tip, leg ? 0.058 : 0.045);
         t.around.push(v.shape);
         v.around.push(t.shape);
       }

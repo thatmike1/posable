@@ -28,6 +28,7 @@ export type Digit = {
 export declare function fingerAngles(value: unknown): HandAngles | string;
 export declare function interpolateFingers(a: Fingers | undefined, b: Fingers | undefined, u: number): Partial<Record<"L" | "R", HandAngles>> | undefined;
 export declare function curlChange(a: Fingers | undefined, b: Fingers | undefined, side: Side): number;
+export declare const thumbSide: (side: Side) => -1 | 1;
 export declare function handGeometry(fk: FK, side: Side, pose?: HandAngles): {
     wrist: Vec3;
     rotation: import("./math.js").Mat3;

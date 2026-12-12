@@ -1,10 +1,11 @@
 import { LIMBS } from '../figure.js';
+import { thumbSide } from '../hands.js';
 import { clamp, m3ToEulerYZX, smoothstep } from '../math.js';
 import { paint, span } from './depth.js';
 import { drawFace } from './faces.js';
 import { drawHand } from './hands.js';
 import { boneFocusWeight, convexHull2D, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
-import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, shirtPath, silhouette } from './solids.js';
+import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, sectionPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
 const torso = ellipses(chest);
 const shorts = ellipses(pelvis);
@@ -81,7 +82,7 @@ export const roundLook = {
         const headColour = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
         const lower = convexHull2D(projectRings(state, shorts, 'hips'));
         const upper = projectRings(state, torso, 'spine');
-        const belt = silhouette(lower), shirt = shirtPath(upper, torso[0].length);
+        const belt = silhouette(lower), shirt = sectionPath(upper, torso[0].length);
         const mask = silhouette(convexHull2D(upper));
         layers.push({
             joint: 'pelvis', depth: hip.depth + 0.008, span: span(hip, body, 0.145),
@@ -142,7 +143,7 @@ export const roundLook = {
             const hull = convexHull2D(rings);
             const tip = silhouette(hull);
             if (!leg) {
-                const s = side === 'L' ? 1 : -1;
+                const s = thumbSide(side);
                 const thumb = segment(point(at(fk, end, [s * 0.023, -0.024, 0])), point(at(fk, end, [s * 0.06, -0.079, -0.012])), 0.021, 0.014, 0);
                 tip.addPath(thumb);
             }

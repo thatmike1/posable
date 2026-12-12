@@ -21,7 +21,7 @@ export function colours(state: RenderState, P: Palette) {
   };
 }
 
-type Ring = [y: number, xRadius: number, zRadius: number, z?: number];
+type Ring = [y: number, xRadius: number, zRadius: number, z?: number, x?: number];
 export const shoe: Ring[] = [
   [-0.080, 0.050, 0.100, 0.055],
   [-0.064, 0.058, 0.112, 0.055],
@@ -55,10 +55,10 @@ export const chest: Ring[] = [
   [ 0.419, 0.098, 0.058],
 ];
 export function ellipses(sections: Ring[], count = 16) {
-  return sections.map(([y, x, z, offset = 0]) =>
+  return sections.map(([y, x, z, offset = 0, dx = 0]) =>
     Array.from({ length: count }, (_, i): Vec3 => {
       const t = i * 2 * Math.PI / count;
-      return [Math.cos(t) * x, y, Math.sin(t) * z + offset];
+      return [Math.cos(t) * x + dx, y, Math.sin(t) * z + offset];
     }));
 }
 
@@ -109,10 +109,10 @@ export function fitShirt(fk: FK, mesh: Mesh) {
 export function bevel(sections: Ring[], cut = 0.26): Mesh {
   const corner = 1 - cut;
   const verts: Vec3[] = [];
-  for (const [y, a, b, z = 0] of sections) {
+  for (const [y, a, b, z = 0, dx = 0] of sections) {
     for (const [x, v] of [[1, corner], [corner, 1], [-corner, 1], [-1, corner],
       [-1, -corner], [-corner, -1], [corner, -1], [1, -corner]]) {
-      verts.push([a * x, y, b * v + z]);
+      verts.push([a * x + dx, y, b * v + z]);
     }
   }
   const faces: MeshFace[] = [];
@@ -141,7 +141,7 @@ export function silhouette(hull: Projection[]) {
 
 // use the union of adjacent projected cross-sections. the convex hull of
 // the whole shirt would draw a straight line across an arch in the back.
-export function shirtPath(points: Projection[], count: number) {
+export function sectionPath(points: Projection[], count: number) {
   const shape = new Path2D();
   for (let i = count; i < points.length; i += count) {
     shape.addPath(silhouette(convexHull2D(points.slice(i - count, i + count))));

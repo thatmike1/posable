@@ -161,3 +161,45 @@ test('a whole hand and the same shape given as the default bend have identical g
     assert.deepEqual(digits(common.frames[i]), digits(individual.frames[i]));
   }
 });
+
+test('thumbs point inward when raised palms face the viewer, with space to close either hand', () => {
+  const { frames: [open] } = solveMove(normalizeMove({ poses: [
+    { arm: [-48, 0, 0], elbow: [-132, 0, 0], fingers: 'open' },
+  ] }));
+  const points = measure(open).points;
+  for (const [side, sign] of [['L', 1], ['R', -1]]) {
+    let last = 0;
+    for (const name of ['thumb', 'index', 'middle', 'ring', 'little']) {
+      const x = sign * points[name + side][0];
+      assert.ok(x > last, name + side);
+      last = x;
+    }
+  }
+  for (const frame of glides.frames) {
+    for (const side of ['L', 'R']) {
+      const hand = handGeometry(frame.fk, side, frame.fingers[side]);
+      for (const { joints, radius } of hand.digits) for (const point of joints) {
+        assert.ok(Math.abs(point[0]) > radius + 0.015, 'digits clear the centre line');
+      }
+    }
+  }
+});
+
+test('the thumb wraps across a fist after clearing the index, including on the way back', () => {
+  const fk = glides.frames[0].fk;
+  const { digits } = handGeometry(fk, 'L', HAND_SHAPES.fist);
+  const extended = handGeometry(fk, 'L', HAND_SHAPES.open).digits;
+  const tip = d => d.joints.at(-1);
+  assert.ok(v3Dist(tip(digits[4]), tip(extended[4])) > 0.07);
+  assert.ok(v3Dist(tip(digits[4]), digits[1].joints[2]) < 0.05);
+  for (const start of Object.values(HAND_SHAPES)) for (const end of Object.values(HAND_SHAPES)) {
+    for (let i = 0; i <= 25; i++) {
+      const { digits } = handGeometry(fk, 'R', v3Lerp(start, end, i / 25));
+      const [index, , , , thumb] = digits;
+      const points = samples(index);
+      for (const p of samples(thumb)) for (const q of points) {
+        assert.ok(v3Dist(p, q) >= thumb.radius + index.radius - 0.0001);
+      }
+    }
+  }
+});

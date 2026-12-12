@@ -34,3 +34,43 @@ test('both looks draw five different hand shapes without moving the resting half
     assert.deepEqual(results, Array(4).fill([5, 1]));
   });
 });
+
+test('ordinary hands have a thumb on the same side as the detailed palm in both looks', async () => {
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(() => {
+      const solved = Posable.solveMove(Posable.normalizeMove({
+        view: 'front', camera: { azimDeg: 0, elevDeg: 0 },
+        poses: [{ arm: [-48, 0, 0], elbow: [-132, 0, 0], 'arm.pos': [0.066, 0, 0] }],
+      }));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const result = [];
+      for (const style of ['blocky', 'round']) {
+        let project;
+        const look = {
+          id: 'raised-palms',
+          render(c, state) {
+            project = state.camera.project;
+            Posable.getLook(style).render(c, state);
+          },
+        };
+        Posable.renderFrameToCanvas(canvas, solved, {
+          width: 640, height: 900, look, dpr: 1,
+          palette: { bgTop: '#ffffff', bgBottom: '#ffffff', nearLower: '#222222', farLower: '#222222' },
+        });
+        const w = solved.frames[0].fk.worldPos;
+        for (const [p, sign] of [[w.handR, 1], [w.handL, -1]]) {
+          const pixel = offset => {
+            const { x, y } = project([p[0] + offset * sign, p[1] + 0.075, p[2]]);
+            return ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data[0];
+          };
+          result.push([style, pixel(0.06), pixel(-0.06)]);
+        }
+      }
+      return result;
+    });
+    for (const [look, inside, outside] of samples) {
+      assert.ok(inside < 90 && outside > 245, look + ' thumb ' + [inside, outside]);
+    }
+  });
+});

@@ -4,7 +4,7 @@
   "beat": 0.36,
   "view": "hands",
   "camera": {
-    "azimDeg": 24,
+    "azimDeg": -24,
     "elevDeg": 12
   },
   "contacts": ["footL", "footR"],

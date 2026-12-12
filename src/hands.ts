@@ -37,6 +37,17 @@ function thumbFor({ all: angles, thumb }: Individual): Thumb {
   return [close, Math.min(close, angles[2] / 60)];
 }
 
+// length, spread and bend for each thumb bone. sweep around the index
+// before bringing the tip across the closed fingers.
+function thumbBones([close, curl]: Thumb) {
+  const wrap = curl ** 4;
+  return [
+    [0.043, 53 + 17 * close - 14 * wrap, 15 + 20 * close + 11 * wrap],
+    [0.032, 34 - 13 * close - 41 * wrap, 9 + 52 * close + 4 * wrap],
+    [0.023, 20 - 16 * close - 64 * wrap, 3 + 9 * close + 6 * wrap],
+  ];
+}
+
 function individual(a: HandAngles): Individual {
   if (!Array.isArray(a)) return a;
   return { all: a, index: a, middle: a, ring: a, little: a };
@@ -93,10 +104,11 @@ export function curlChange(a: Fingers | undefined, b: Fingers | undefined, side:
   const first = a?.[side], second = b?.[side];
   if (!first || !second) return 0;
   const x = individual(first), y = individual(second);
-  const [p, q] = thumbFor(x), [r, s] = thumbFor(y);
-  const close = p - r, curl = q - s;
-  // the largest thumb rotations are at the middle joint and the tip.
-  let max = Math.max(Math.abs(44 * close), Math.abs(39 * close + 11 * curl));
+  const before = thumbBones(thumbFor(x)), after = thumbBones(thumbFor(y));
+  let max = 0;
+  for (let i = 0; i < before.length; i++) {
+    max = Math.max(max, Math.abs(before[i][1] - after[i][1]), Math.abs(before[i][2] - after[i][2]));
+  }
   for (const name of names) {
     for (let i = 0; i < 3; i++) max = Math.max(max, Math.abs(x[name][i] - y[name][i]));
   }
@@ -104,7 +116,10 @@ export function curlChange(a: Fingers | undefined, b: Fingers | undefined, side:
 }
 
 // from the wrist, -Y points along the fingers and -Z out of the palm.
-// the left thumb is on +X. each phalanx has constant length throughout the curl.
+// when the upright palms face the viewer, the thumbs face each other.
+export const thumbSide = (side: Side) => side === 'L' ? -1 : 1;
+
+// each phalanx has constant length throughout the curl.
 const lengths = [
   ['index',   0.031, 0.087, 0.0093,  4, [0.039, 0.023, 0.017]],
   ['middle',  0.010, 0.091, 0.0095,  1, [0.042, 0.027, 0.018]],
@@ -116,7 +131,7 @@ export function handGeometry(fk: FK, side: Side, pose: HandAngles = HAND_SHAPES.
   const bone = `hand${side}` as const;
   const wrist = fk.worldPos[bone];
   const rotation = fk.worldRot[bone];
-  const sign = side === 'L' ? 1 : -1;
+  const sign = thumbSide(side);
   const at = (x: number, y: number, z: number) => v3Add(wrist, m3MulVec(rotation, [sign * x, y, z]));
   const digits: Digit[] = [];
   const fingers = individual(pose);
@@ -136,11 +151,9 @@ export function handGeometry(fk: FK, side: Side, pose: HandAngles = HAND_SHAPES.
   }
 
   // opposition moves the thumb across the palm, outside the closing fingers.
-  const [close, curl] = thumbFor(fingers);
   let x = 0.022, y = -0.021, z = -0.006;
   const thumb = [at(x, y, z)];
-  for (const [length, angle, depth] of [[0.033, 55 + 10 * close, 17 + 8 * close],
-    [0.027, 37 - 3 * close, 12 + 44 * close], [0.021, 27 - 39 * close - 11 * curl, 5 + 11 * close]]) {
+  for (const [length, angle, depth] of thumbBones(thumbFor(fingers))) {
     x += length * Math.sin(angle * DEG) * Math.cos(depth * DEG);
     y -= length * Math.cos(angle * DEG) * Math.cos(depth * DEG);
     z -= length * Math.sin(depth * DEG);

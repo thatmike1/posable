@@ -47,9 +47,9 @@ export const chest = [
     [0.419, 0.098, 0.058],
 ];
 export function ellipses(sections, count = 16) {
-    return sections.map(([y, x, z, offset = 0]) => Array.from({ length: count }, (_, i) => {
+    return sections.map(([y, x, z, offset = 0, dx = 0]) => Array.from({ length: count }, (_, i) => {
         const t = i * 2 * Math.PI / count;
-        return [Math.cos(t) * x, y, Math.sin(t) * z + offset];
+        return [Math.cos(t) * x + dx, y, Math.sin(t) * z + offset];
     }));
 }
 export function shirtFit(fk) {
@@ -92,10 +92,10 @@ export function fitShirt(fk, mesh) {
 export function bevel(sections, cut = 0.26) {
     const corner = 1 - cut;
     const verts = [];
-    for (const [y, a, b, z = 0] of sections) {
+    for (const [y, a, b, z = 0, dx = 0] of sections) {
         for (const [x, v] of [[1, corner], [corner, 1], [-corner, 1], [-1, corner],
             [-1, -corner], [-corner, -1], [corner, -1], [1, -corner]]) {
-            verts.push([a * x, y, b * v + z]);
+            verts.push([a * x + dx, y, b * v + z]);
         }
     }
     const faces = [];
@@ -121,7 +121,7 @@ export function silhouette(hull) {
     path.closePath();
     return path;
 }
-export function shirtPath(points, count) {
+export function sectionPath(points, count) {
     const shape = new Path2D();
     for (let i = count; i < points.length; i += count) {
         shape.addPath(silhouette(convexHull2D(points.slice(i - count, i + count))));
