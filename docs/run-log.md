@@ -223,3 +223,11 @@ I watched seven paired videos and adjusted the boat leg extension so the feet se
 Node passed 97/97. Browser tests passed 10/10. The full audit has 67 errors and 55 warnings, with all 40 entries in the floor-seated category clean.
 
 I am moving the rendering work ahead of the remaining catalog repairs. In the videos a hand can meet a knee in 3D yet disappear behind it on screen. Correcting more grips against that drawing order would make the angle choices unreliable. A change to framing or shared drawing affects every move and both looks. I will freeze a visual sample and the current solved paths, compare phone and desktop sizes and check for cropping, moving mats, flicker, clarity and frame cost. Keep the two existing silhouettes, palette choices, face options and default look.
+
+## 12 December · Fit the camera to the whole gesture
+
+The head and upper views now use the actual shoulders, head and hands at any height. Full views also fit the supports. Each camera angle and canvas size fits the projected paths once. The existing box-only camera API still works. The first attempt clipped five blocky poses at 128 × 92. I added a pixel allowance for the ink and corrected the foot and palm extents.
+
+I compared eight upper and eight floor poses visually. A black silhouette against white at 128 × 92 and 124 × 420 covered the key poses of all 451 moves in both looks. No full-body silhouette touched the edge after the fix. Expected crops in the detail views are checked separately, including shoe corners and fingertips. All per-entry trajectory hashes and diagnostic reports matched the pre-rendering snapshot. Node passed 100/100, browser tests 11/11. Laptop Chromium measured 60.0 fps in both looks before the drawing changes on the 656 × 492 device check.
+
+Next, fix the floor moving with the hips, use the actual contact points for shadows and keep the grid from competing with the figure. Risks are losing references for foot sliding and making a grounded shape look like it floats. Check a static patch of mat while the pelvis moves, shoe rolls, palm supports and light and dark palettes.

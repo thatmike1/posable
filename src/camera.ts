@@ -1,7 +1,7 @@
-import { getWorldContactPoints, type Bounds } from './figure.js';
+import { fitEnvelope, type ViewBounds } from './framing.js';
+export { boundsForView, type ViewBounds } from './framing.js';
 import type { Vec3 } from './math.js';
 import type { SolvedMove } from './solver.js';
-import { handGeometry } from './hands.js';
 
 // perspective camera presets and stable whole-move framing.
 // right-handed Y-up, figure faces +Z, +X is figure's left.
@@ -29,53 +29,12 @@ export interface CameraAngles {
 export type Camera = ReturnType<typeof createCamera>;
 export type Projection = ReturnType<Camera['project']>;
 export type CameraOptions = {
-  view?: View; angles?: CameraAngles; bounds: Bounds; width: number; height: number;
+  view?: View; angles?: CameraAngles; bounds: ViewBounds; width: number; height: number;
   azimuthOffsetDeg?: number; elevOffsetDeg?: number;
 };
 
 export function isView(value: unknown): value is View {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(VIEW_PRESETS, value);
-}
-
-// fit the whole gesture once. a closing fist or pointing foot must not change the zoom.
-const detailBounds = {
-  hands: new WeakMap<SolvedMove, Bounds>(),
-  feet: new WeakMap<SolvedMove, Bounds>(),
-};
-export function boundsForView(solved: SolvedMove, view: View): Bounds {
-  if (view !== 'hands' && view !== 'feet') return solved.overallBounds;
-  const cached = detailBounds[view].get(solved);
-  if (cached) return cached;
-  const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
-  const include = (p: Vec3, radius: number) => {
-    for (let i = 0; i < 3; i++) {
-      min[i] = Math.min(min[i], p[i] - radius);
-      max[i] = Math.max(max[i], p[i] + radius);
-    }
-  };
-  for (const { fk, fingers } of solved.frames) {
-    if (view === 'feet') {
-      for (const { pos } of getWorldContactPoints(fk, ['footL', 'footR'])) include(pos, 0.02);
-      for (const side of ['L', 'R'] as const) {
-        const ankle = fk.worldPos[`foot${side}`];
-        include(ankle, 0.056);
-        const shin = v3Sub(fk.worldPos[`knee${side}`], ankle);
-        include(v3Add(ankle, v3Scale(shin, 0.4)), 0.06);
-      }
-      continue;
-    }
-    for (const side of ['L', 'R'] as const) {
-      if (fingers && !fingers[side]) continue;
-      const { wrist, digits } = handGeometry(fk, side, fingers?.[side]);
-      include(wrist, 0.036);
-      const forearm = v3Sub(fk.worldPos[`elbow${side}`], wrist);
-      include(v3Add(wrist, v3Scale(forearm, 0.22)), 0.027);
-      for (const { joints, radius } of digits) for (const p of joints) include(p, radius);
-    }
-  }
-  const bounds = { min, max, center: v3Scale(v3Add(min, max), 0.5) };
-  detailBounds[view].set(solved, bounds);
-  return bounds;
 }
 
 /**
@@ -97,27 +56,12 @@ export function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'
  * so the viewport never jumps or zooms mid-animation.
  */
 export function createCamera({ view = 'full', angles, bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }: CameraOptions) {
-  const preset = VIEW_PRESETS[view] || VIEW_PRESETS.full;
+  const preset = isView(view) ? VIEW_PRESETS[view] : VIEW_PRESETS.full;
   const { azimDeg, elevDeg } = angles ?? preset;
   const azim = ((azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
   // keep world up and the line of sight independent even at the poles.
   const elev = (Math.max(-89.99, Math.min(89.99, elevDeg + elevOffsetDeg)) * Math.PI) / 180;
   const fov = (preset.fovDeg * Math.PI) / 180;
-
-  let minY = bounds.min[1];
-  let maxY = bounds.max[1];
-  if ('cropY' in preset) {
-    minY = Math.max(minY, preset.cropY[0]);
-    maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
-  } else if (view !== 'hands' && view !== 'feet') {
-    minY = Math.min(minY, 0);
-  }
-
-  const target: Vec3 = [
-    bounds.center[0],
-    (minY + maxY) * 0.5,
-    bounds.center[2],
-  ];
 
   const dir: Vec3 = [
     Math.sin(azim) * Math.cos(elev),
@@ -130,33 +74,17 @@ export function createCamera({ view = 'full', angles, bounds, width, height, azi
   const right = v3Norm(v3Cross(forward, worldUp));
   const up = v3Cross(right, forward);
 
-  const aspect = Math.max(0.4, width / Math.max(1, height));
+  const aspect = Math.max(1, width) / Math.max(1, height);
   const halfTanV = Math.tan(fov * 0.5);
   const halfTanH = halfTanV * aspect;
 
-  const detail = view === 'hands' || view === 'feet';
-  const margin = detail ? 0.006 : 0.08;
-  const xs = [bounds.min[0] - margin, bounds.max[0] + margin];
-  const ys = [minY - margin / 2, maxY + margin];
-  const zs = [bounds.min[2] - margin, bounds.max[2] + margin];
+  // leave a little room for ink at thumbnail sizes as well as a percentage margin.
+  const inset = (pixels: number) => Math.max(0.6, 0.9 - 5 / Math.max(1, pixels));
+  const { target: center, distance: reqDist } = bounds.envelope?.length
+    ? fitEnvelope(bounds.envelope, bounds.center, dir, right, up, halfTanH * inset(width), halfTanV * inset(height))
+    : fitBox(bounds, view, dir, right, up, halfTanH, halfTanV);
 
-  let reqDist = detail ? 0.36 : 1.45;
-  const pad = 1.09;
-  for (const x of xs) {
-    for (const y of ys) {
-      for (const z of zs) {
-        const rel = v3Sub([x, y, z], target);
-        const rx = Math.abs(v3Dot(rel, right));
-        const ry = Math.abs(v3Dot(rel, up));
-        const rz = v3Dot(rel, dir);
-        const dH = (rx * pad) / halfTanH + rz;
-        const dV = (ry * pad) / halfTanV + rz;
-        if (dH > reqDist) reqDist = dH;
-        if (dV > reqDist) reqDist = dV;
-      }
-    }
-  }
-
+  const target: Vec3 = [...center];
   const pos = v3Add(target, v3Scale(dir, reqDist));
   const focal = (height * 0.5) / halfTanV;
   const cx = width * 0.5;
@@ -196,6 +124,49 @@ export function createCamera({ view = 'full', angles, bounds, width, height, azi
     project,
     worldToCam,
   };
+}
+
+// preserve the original box-only API for callers without a solved motion.
+function fitBox(bounds: ViewBounds, view: View, dir: Vec3, right: Vec3, up: Vec3, halfTanH: number, halfTanV: number) {
+  let minY = bounds.min[1];
+  let maxY = bounds.max[1];
+  if (view === 'head' || view === 'upper') {
+    const preset = VIEW_PRESETS[view];
+    minY = Math.max(minY, preset.cropY[0]);
+    maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
+  } else if (view !== 'hands' && view !== 'feet') {
+    minY = Math.min(minY, 0);
+  }
+
+  const target: Vec3 = [
+    bounds.center[0],
+    (minY + maxY) * 0.5,
+    bounds.center[2],
+  ];
+
+  const detail = view === 'hands' || view === 'feet';
+  const margin = detail ? 0.006 : 0.08;
+  const xs = [bounds.min[0] - margin, bounds.max[0] + margin];
+  const ys = [minY - margin / 2, maxY + margin];
+  const zs = [bounds.min[2] - margin, bounds.max[2] + margin];
+
+  let reqDist = detail ? 0.36 : 1.45;
+  const pad = 1.09;
+  for (const x of xs) {
+    for (const y of ys) {
+      for (const z of zs) {
+        const rel = v3Sub([x, y, z], target);
+        const rx = Math.abs(v3Dot(rel, right));
+        const ry = Math.abs(v3Dot(rel, up));
+        const rz = v3Dot(rel, dir);
+        const dH = (rx * pad) / halfTanH + rz;
+        const dV = (ry * pad) / halfTanV + rz;
+        if (dH > reqDist) reqDist = dH;
+        if (dV > reqDist) reqDist = dV;
+      }
+    }
+  }
+  return { target, distance: reqDist };
 }
 
 export function secondaryViewFor(primaryView: View): View {

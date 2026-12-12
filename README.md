@@ -42,6 +42,8 @@ The element accepts its `move` before or after it connects. The `look`, `palette
 
 A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. An explicit player view overrides that angle. Use `player.setView('auto')` to follow the move again.
 
+The player fits the whole motion once so a reaching hand stays in view and a stationary foot stays at the same spot on screen. `head` and `upper` follow the figure's anatomy, including when seated or lying down. For the same framing in a custom renderer, pass `boundsForView(solved, view)` as the `bounds` option to `createCamera`. Passing `solved.overallBounds` still gives a simple box fit.
+
 `mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
 
 ## TypeScript and ES modules

@@ -1,4 +1,5 @@
-import { type Bounds } from './figure.js';
+import { type ViewBounds } from './framing.js';
+export { boundsForView, type ViewBounds } from './framing.js';
 import type { Vec3 } from './math.js';
 import type { SolvedMove } from './solver.js';
 export declare const VIEW_PRESETS: {
@@ -65,14 +66,13 @@ export type Projection = ReturnType<Camera['project']>;
 export type CameraOptions = {
     view?: View;
     angles?: CameraAngles;
-    bounds: Bounds;
+    bounds: ViewBounds;
     width: number;
     height: number;
     azimuthOffsetDeg?: number;
     elevOffsetDeg?: number;
 };
 export declare function isView(value: unknown): value is View;
-export declare function boundsForView(solved: SolvedMove, view: View): Bounds;
 export declare function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'>): View;
 export declare function createCamera({ view, angles, bounds, width, height, azimuthOffsetDeg, elevOffsetDeg }: CameraOptions): {
     view: "feet" | "floor" | "front" | "full" | "hands" | "head" | "overhead" | "side" | "three-quarter" | "upper";
