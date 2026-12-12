@@ -1019,3 +1019,11 @@ The local importer now understands `"via": {"reverse": 0}` inside a replacement 
 Converted 125 paths in 104 moves, removing 262 repeated poses and 3,684 lines. I compared the complete expanded JSON for each, reimported all 435 originals and rebuilt. Git saw no changes to any generated move, index, script or type. All nine importer tests and 315 Node tests passed.
 
 Next watch heel kicks and the standing hamstring curl and measure floor travel through the handover between feet.
+
+## 12 December · Three ways to bring a heel back
+
+Watched heel kicks, the walking version and the sideways curl beside main with both looks. The first keeps hands at the waist, the second swings the arms and the last pulls both elbows behind the body. An early attempt dragged the toes across the ground before lifting. I added a short lift and a clean landing, then turned the view so I could see the heel behind the standing leg.
+
+At 30 Hz the longest floor travel now rounds to zero on the two kicks and 0.6 cm on the curl. All 12 targeted and 317 Node tests passed. The three changed exercises had zero findings at 15, 30, 60 and 120 Hz.
+
+Next make the method used to place feet available to other authors. Computing hip height and aiming each knee by hand is repetitive. Keep it separate from the player, test against the actual solver and put it to work on the travelling steps.

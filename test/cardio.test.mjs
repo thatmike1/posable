@@ -198,3 +198,33 @@ test('the jack lands flat, the raise keeps the leg off the ground and the half j
   }
   assert.ok(key(half, 0).hips[1] > key(half, 1).hips[1] + 0.015);
 });
+
+test('heel kicks pass through a flat stance without scuffing the toes', () => {
+  for (const id of ['heel-kicks', 'butt-kick-walk']) {
+    const s = stepping(id, 0.045);
+    for (const [i, lift, land] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+      const p = key(s, i), heel = p['heel' + lift];
+      assert.ok(heel[1] > 0.75 && heel[2] < p.hips[2] - 0.3);
+      assert.ok(Math.abs(p['heel' + land][1]) < 0.001);
+      assert.ok(Math.abs(p.balance[0] - p['foot' + land][0]) < 0.025);
+      if (id === 'heel-kicks') assert.ok(v3Dist(p['palm' + lift], p.hips) < 0.18);
+      else assert.ok(p['palm' + lift][2] > p['palm' + land][2] + 0.48);
+    }
+    const half = measure(s.sampleAt(s.poseTimes[1].time / 2)).points;
+    for (const point of ['heelL', 'heelR', 'toeL', 'toeR']) assert.ok(Math.abs(half[point][1]) < 0.001);
+  }
+});
+
+test('each sideways hamstring curl rows both elbows back as the trailing heel rises', () => {
+  const s = stepping('hamstring-curl-arm-pull');
+  for (const [i, lift, land] of [[1, 'R', 'L'], [3, 'L', 'R']]) {
+    const open = key(s, i - 1), pull = key(s, i);
+    assert.ok(open.footL[0] - open.footR[0] > 0.45);
+    assert.ok(Math.abs(open.hips[0] - pull.hips[0]) > 0.2);
+    assert.ok(pull['heel' + lift][1] > 0.8 && Math.abs(pull['toe' + land][1]) < 0.001);
+    for (const side of ['L', 'R']) {
+      assert.ok(open['palm' + side][2] > open.hips[2] + 0.6);
+      assert.ok(pull['elbow' + side][2] < pull.hips[2] - 0.12);
+    }
+  }
+});
