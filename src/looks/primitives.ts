@@ -1,4 +1,10 @@
-// Shared 3D-to-2D projection primitives & palettes used by Look adapters:
+import type { Camera, Projection } from '../camera.js';
+import type { Bone, FK, Side } from '../figure.js';
+import type { Vec3, Mat3 } from '../math.js';
+import type { Focus } from '../move.js';
+import type { Context, Drawable, Mesh, MeshFace, RenderState } from './types.js';
+
+// shared 3D-to-2D projection primitives & palettes used by Look adapters:
 // perspective studio floor grid, contact shadows, chair prop, oriented 3D boxes,
 // tapered prisms, chamfered polyhedra, octagonal joint drums, and shading helpers.
 
@@ -7,11 +13,11 @@ import { SEAT_HEIGHT } from '../figure.js';
 
 export const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
 
-// Shared warm stone & terracotta palette (blocky's current default until Mike picks from palettes.html)
+// shared warm stone & terracotta palette (blocky's current default until Mike picks from palettes.html)
 export const WARM_PALETTE = {
   id: 'warm',
   name: 'Warm stone & terracotta',
-  mode: 'light',
+  mode: 'light' as const,
   summary: 'Current blocky default — warm cream ground, stone neutral body, terracotta focus.',
   bgTop: '#faf8f4',
   bgBottom: '#efeae0',
@@ -39,8 +45,13 @@ export const WARM_PALETTE = {
   matBorder: 'rgba(43, 38, 34, 0.16)',
 };
 
-// Round's current default botanical-mineral studio palette
-export const SAGE_PALETTE = {
+export type Palette = Omit<typeof WARM_PALETTE, 'mode'> & { mode: 'light' | 'dark' };
+export type PaletteOverrides = Partial<Palette> & { base?: string };
+export type PaletteInput = string | PaletteOverrides | null;
+export type PaletteKey = Exclude<keyof Palette, 'id' | 'mode' | 'name' | 'summary'>;
+
+// round's current default botanical-mineral studio palette
+export const SAGE_PALETTE: Palette = {
   id: 'sage',
   name: 'Sage & amber-coral',
   mode: 'light',
@@ -71,9 +82,9 @@ export const SAGE_PALETTE = {
   matBorder: 'rgba(43, 51, 47, 0.15)',
 };
 
-// Portfolio Aubergine — derived from job-stuff/portfolio/src/styles.css :root[data-ground='aubergine']
-// Black-plum ink (--bg / --surface), eggshell body (--ink / --ink-2 / --muted), electric raspberry accent (--rasp)
-export const AUBERGINE_PALETTE = {
+// portfolio Aubergine — derived from job-stuff/portfolio/src/styles.css :root[data-ground='aubergine']
+// black-plum ink (--bg / --surface), eggshell body (--ink / --ink-2 / --muted), electric raspberry accent (--rasp)
+export const AUBERGINE_PALETTE: Palette = {
   id: 'aubergine',
   name: 'Aubergine & raspberry',
   mode: 'dark',
@@ -104,8 +115,8 @@ export const AUBERGINE_PALETTE = {
   matBorder: 'rgba(251, 248, 236, 0.22)',
 };
 
-// Pine ink & marigold — calm dark evergreen studio with sunlit marigold focus
-export const FOREST_PALETTE = {
+// pine ink & marigold — calm dark evergreen studio with sunlit marigold focus
+export const FOREST_PALETTE: Palette = {
   id: 'forest',
   name: 'Pine ink & marigold',
   mode: 'dark',
@@ -136,8 +147,8 @@ export const FOREST_PALETTE = {
   matBorder: 'rgba(246, 242, 232, 0.20)',
 };
 
-// Charcoal & coral-rose — neutral gallery-dark studio with vivid coral-rose focus
-export const INK_PALETTE = {
+// charcoal & coral-rose — neutral gallery-dark studio with vivid coral-rose focus
+export const INK_PALETTE: Palette = {
   id: 'ink',
   name: 'Charcoal & coral-rose',
   mode: 'dark',
@@ -168,8 +179,8 @@ export const INK_PALETTE = {
   matBorder: 'rgba(247, 245, 240, 0.19)',
 };
 
-// Newsprint & crimson — crisp achromatic drafting manual with surgical crimson focus
-export const GRAPHITE_PALETTE = {
+// newsprint & crimson — crisp achromatic drafting manual with surgical crimson focus
+export const GRAPHITE_PALETTE: Palette = {
   id: 'graphite',
   name: 'Newsprint & crimson',
   mode: 'light',
@@ -200,8 +211,8 @@ export const GRAPHITE_PALETTE = {
   matBorder: 'rgba(24, 25, 26, 0.16)',
 };
 
-// Botanical mist & emerald — soft sage-tinted paper, eucalyptus-stone figure, vivid emerald focus
-export const LINEN_PALETTE = {
+// botanical mist & emerald — soft sage-tinted paper, eucalyptus-stone figure, vivid emerald focus
+export const LINEN_PALETTE: Palette = {
   id: 'linen',
   name: 'Botanical mist & emerald',
   mode: 'light',
@@ -232,8 +243,8 @@ export const LINEN_PALETTE = {
   matBorder: 'rgba(26, 39, 31, 0.16)',
 };
 
-// Blush chalk & mulberry — pale dusty-lilac studio paper, warm plum-taupe figure, rich mulberry focus
-export const SANDSTONE_PALETTE = {
+// blush chalk & mulberry — pale dusty-lilac studio paper, warm plum-taupe figure, rich mulberry focus
+export const SANDSTONE_PALETTE: Palette = {
   id: 'sandstone',
   name: 'Blush chalk & mulberry',
   mode: 'light',
@@ -264,7 +275,7 @@ export const SANDSTONE_PALETTE = {
   matBorder: 'rgba(39, 23, 36, 0.16)',
 };
 
-export const PALETTES = {
+export const PALETTES: Record<string, Palette> = {
   warm: WARM_PALETTE,
   sage: SAGE_PALETTE,
   aubergine: AUBERGINE_PALETTE,
@@ -277,36 +288,39 @@ export const PALETTES = {
 
 // every colour a look reads from a palette; a custom palette may give any subset and
 // inherits the rest from its `base` palette (default: warm)
-export const PALETTE_KEYS = Object.keys(WARM_PALETTE).filter((k) => !['id', 'name', 'mode', 'summary'].includes(k));
+export const PALETTE_KEYS = Object.keys(WARM_PALETTE).filter((k): k is PaletteKey => !['id', 'name', 'mode', 'summary'].includes(k));
 
-const resolvedCache = new WeakMap();
+const resolvedCache = new WeakMap<PaletteOverrides, Palette>();
 
 /**
- * Resolve a palette id or palette object to a complete palette.
- * Objects are filled from `PALETTES[obj.base]` (or warm) for any key they leave out,
+ * resolve a palette id or palette object to a complete palette.
+ * objects are filled from `PALETTES[obj.base]` (or warm) for any key they leave out,
  * so `{ base: 'sandstone', accentNear: '#c2410c' }` is a valid palette.
  */
-export function getPalette(id) {
+export function getPalette(id: PaletteOverrides): Palette;
+export function getPalette(id?: PaletteInput): Palette | null;
+export function getPalette(id?: PaletteInput): Palette | null {
   if (id && typeof id === 'object') {
-    if (resolvedCache.has(id)) return resolvedCache.get(id);
-    const base = PALETTES[id.base] || WARM_PALETTE;
+    const cached = resolvedCache.get(id);
+    if (cached) return cached;
+    const base = (id.base && getPalette(id.base)) || WARM_PALETTE;
     const full = { ...base, id: id.id || `${base.id}-custom`, name: id.name || id.id || `${base.name} (custom)`, summary: '', ...id };
     resolvedCache.set(id, full);
     return full;
   }
-  return PALETTES[id] || null;
+  return id && Object.hasOwn(PALETTES, id) ? PALETTES[id] : null;
 }
 
 /**
- * Add a palette to the registry so looks, players and `<posable-player palette="...">` can use it by id.
- * Missing colours come from `palette.base` (or warm). Returns the completed palette.
+ * add a palette to the registry so looks, players and `<posable-player palette="...">` can use it by id.
+ * missing colours come from `palette.base` (or warm). Returns the completed palette.
  */
-export function registerPalette(palette) {
+export function registerPalette(palette: PaletteOverrides & { id: string }) {
   if (!palette || typeof palette !== 'object' || !palette.id) {
     throw new Error('Palette must be an object with an id');
   }
   const full = getPalette({ ...palette });
-  PALETTES[palette.id] = full;
+  Object.defineProperty(PALETTES, palette.id, { value: full, enumerable: true, writable: true, configurable: true });
   return full;
 }
 
@@ -314,16 +328,16 @@ export function listPalettes() {
   return Object.values(PALETTES);
 }
 
-export function resolvePalette(paletteOrId, fallback = WARM_PALETTE) {
+export function resolvePalette(paletteOrId: PaletteInput, fallback: Palette = WARM_PALETTE) {
   return getPalette(paletteOrId) || fallback;
 }
 
-export const BOX_CORNERS = [
+export const BOX_CORNERS: Vec3[] = [
   [-1, -1, -1], [ 1, -1, -1], [ 1,  1, -1], [-1,  1, -1],
   [-1, -1,  1], [ 1, -1,  1], [ 1,  1,  1], [-1,  1,  1],
 ];
 
-const BOX_FACES = [
+const BOX_FACES: MeshFace[] = [
   { idx: [4, 5, 6, 7], n: [ 0,  0,  1] }, // +Z front
   { idx: [1, 0, 3, 2], n: [ 0,  0, -1] }, // -Z back
   { idx: [5, 1, 2, 6], n: [ 1,  0,  0] }, // +X left
@@ -333,10 +347,13 @@ const BOX_FACES = [
 ];
 
 /**
- * Project a generic convex mesh ({ verts, faces }) into camera-culled, Lambert-shaded 2D polygons.
- * Each face is { idx: number[], n: [nx, ny, nz] }.
+ * project a generic convex mesh ({ verts, faces }) into camera-culled, Lambert-shaded 2D polygons.
+ * each face is { idx: number[], n: [nx, ny, nz] }.
  */
-export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, shadeRange = [0.74, 1.12]) {
+export function projectMesh(
+  center: Vec3, rot: Mat3, verts: Vec3[], faceDefs: MeshFace[], camera: Camera, baseColor: string,
+  shadeRange = [0.74, 1.12],
+) {
   const worldVerts = verts.map((v) => v3Add(center, m3MulVec(rot, v)));
   const projVerts = worldVerts.map((w) => camera.project(w));
 
@@ -350,7 +367,7 @@ export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, sha
       const w = worldVerts[f.idx[i]];
       cx += w[0]; cy += w[1]; cz += w[2];
     }
-    const faceCenter = [cx / nIdx, cy / nIdx, cz / nIdx];
+    const faceCenter: Vec3 = [cx / nIdx, cy / nIdx, cz / nIdx];
     const toCam = v3Sub(camera.pos, faceCenter);
     if (v3Dot(wNormal, toCam) <= 0) continue;
 
@@ -377,10 +394,10 @@ export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, sha
 }
 
 /**
- * Build a 3D oriented box (optionally tapered wider at top than bottom via `topScaleX`, `topScaleZ`).
+ * build a 3D oriented box (optionally tapered wider at top than bottom via `topScaleX`, `topScaleZ`).
  */
-export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}) {
-  const verts = BOX_CORNERS.map(([sx, sy, sz]) => {
+export function buildBoxMesh(half: Vec3, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}): Mesh {
+  const verts = BOX_CORNERS.map(([sx, sy, sz]): Vec3 => {
     const fx = sy > 0 ? topScaleX : botScaleX;
     const fz = sy > 0 ? topScaleZ : botScaleZ;
     return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
@@ -389,12 +406,12 @@ export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1
 }
 
 /**
- * Build an 8-sided (octagonal) prism along local X, Y, or Z — ideal for clean joint drums & chamfered limbs.
+ * build an 8-sided (octagonal) prism along local X, Y, or Z — ideal for clean joint drums & chamfered limbs.
  */
-export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
+export function buildOctagonPrismMesh(radiusA: number, radiusB: number, halfLen: number, axis: 'x' | 'y' | 'z' = 'x'): Mesh {
   const N = 8;
-  const ringPos = [];
-  const ringNeg = [];
+  const ringPos: Vec3[] = [];
+  const ringNeg: Vec3[] = [];
   for (let i = 0; i < N; i++) {
     const a = ((i + 0.5) / N) * Math.PI * 2;
     const ca = Math.cos(a) * radiusA;
@@ -411,18 +428,18 @@ export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
     }
   }
   const verts = [...ringNeg, ...ringPos]; // 0..7 neg, 8..15 pos
-  const faces = [];
+  const faces: MeshFace[] = [];
 
   for (let i = 0; i < N; i++) {
     const j = (i + 1) % N;
     const a = ((i + 1) / N) * Math.PI * 2;
     const nx = Math.cos(a);
     const ny = Math.sin(a);
-    let n;
+    let n: Vec3;
     if (axis === 'x') n = [0, nx, ny];
     else if (axis === 'y') n = [nx, 0, ny];
     else n = [nx, ny, 0];
-    // Outward winding
+    // outward winding
     if (axis === 'y') {
       faces.push({ idx: [i, j, N + j, N + i], n });
     } else if (axis === 'x') {
@@ -431,7 +448,7 @@ export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
       faces.push({ idx: [i, j, N + j, N + i], n });
     }
   }
-  // End caps
+  // end caps
   if (axis === 'x') {
     faces.push({ idx: [0, 1, 2, 3, 4, 5, 6, 7], n: [-1, 0, 0] });
     faces.push({ idx: [15, 14, 13, 12, 11, 10, 9, 8], n: [1, 0, 0] });
@@ -446,10 +463,10 @@ export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
 }
 
 /**
- * Build a sculpted 26-face chamfered head polyhedron (octagonal crown + mid band + tapered jaw).
- * Reads as an intentional carved architectural head from every angle, never a loose cube.
+ * build a sculpted 26-face chamfered head polyhedron (octagonal crown + mid band + tapered jaw).
+ * reads as an intentional carved architectural head from every angle, never a loose cube.
  */
-export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
+export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124): Mesh {
   const N = 8;
   const rings = [
     { y: -ry,        s: 0.56 }, // chin/jaw cap
@@ -458,7 +475,7 @@ export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
     { y:  ry,        s: 0.62 }, // crown cap
   ];
 
-  const verts = [];
+  const verts: Vec3[] = [];
   for (const r of rings) {
     for (let i = 0; i < N; i++) {
       const a = ((i + 0.5) / N) * Math.PI * 2;
@@ -466,7 +483,7 @@ export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
     }
   }
 
-  const faces = [];
+  const faces: MeshFace[] = [];
   const ringNormalY = [-0.62, 0.0, 0.58];
   for (let band = 0; band < 3; band++) {
     const r0 = band * N;
@@ -478,24 +495,26 @@ export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
       faces.push({ idx: [r0 + i, r0 + j, r1 + j, r1 + i], n });
     }
   }
-  // Bottom cap & top cap
+  // bottom cap & top cap
   faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
   faces.push({ idx: [24, 25, 26, 27, 28, 29, 30, 31], n: [0, 1, 0] });
   return { verts, faces };
 }
 
 /**
- * Project a plain oriented box (convenience helper for chair & simple parts).
+ * project a plain oriented box (convenience helper for chair & simple parts).
  */
-export function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
+export function buildBoxFaces(center: Vec3, rot: Mat3, halfSize: Vec3, camera: Camera, baseColor: string, shadeRange = [0.76, 1.08]) {
   const mesh = buildBoxMesh(halfSize);
   return projectMesh(center, rot, mesh.verts, mesh.faces, camera, baseColor, shadeRange).faces;
 }
 
 /**
- * Draw a perspective studio floor grid & soft ground shadows directly on y = 0.
+ * draw a perspective studio floor grid & soft ground shadows directly on y = 0.
  */
-export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
+export function drawFloorAndShadows(ctx: Context, fk: FK, camera: Camera, opts: {
+  gridColor?: string; axisColor?: string; shadowColor?: string; matColor?: string | null; matBorder?: string | null;
+} = {}) {
   const {
     gridColor = 'rgba(20, 28, 40, 0.08)',
     axisColor = 'rgba(20, 28, 40, 0.14)',
@@ -508,12 +527,13 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
   const cz = fk.worldPos.hips[2];
 
   if (matColor) {
-    const corners = [
+    const plane: Vec3[] = [
       [cx - 0.56, 0.001, cz - 0.96],
       [cx + 0.56, 0.001, cz - 0.96],
       [cx + 0.56, 0.001, cz + 0.96],
       [cx - 0.56, 0.001, cz + 0.96],
-    ].map((p) => camera.project(p));
+    ];
+    const corners = plane.map((p) => camera.project(p));
 
     ctx.save();
     ctx.beginPath();
@@ -558,7 +578,7 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
     ctx.stroke();
   }
 
-  const shadowBones = [
+  const shadowBones: { bone: Bone; r: number; maxH: number }[] = [
     { bone: 'footL', r: 0.14, maxH: 0.55 },
     { bone: 'footR', r: 0.14, maxH: 0.55 },
     { bone: 'kneeL', r: 0.11, maxH: 0.25 },
@@ -589,11 +609,11 @@ export function drawFloorAndShadows(ctx, fk, camera, opts = {}) {
 }
 
 /**
- * Draw a simple geometric chair for `seated: true` moves (seat top at SEAT_HEIGHT = 0.45m).
+ * draw a simple geometric chair for `seated: true` moves (seat top at SEAT_HEIGHT = 0.45m).
  */
-export function buildChairPrimitives(camera, color = '#d8d0c4', outline = '#2b2622') {
-  const id = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  const parts = [
+export function buildChairPrimitives(camera: Camera, color = '#d8d0c4', outline = '#2b2622'): Drawable[] {
+  const id: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  const parts: { c: Vec3; h: Vec3 }[] = [
     { c: [0, SEAT_HEIGHT - 0.02, -0.10], h: [0.25, 0.022, 0.23] },
     { c: [0, SEAT_HEIGHT + 0.25, -0.32], h: [0.24, 0.24, 0.02] },
     { c: [-0.21, (SEAT_HEIGHT - 0.04) * 0.5, -0.29], h: [0.019, (SEAT_HEIGHT - 0.04) * 0.5, 0.019] },
@@ -607,7 +627,7 @@ export function buildChairPrimitives(camera, color = '#d8d0c4', outline = '#2b26
     const depth = camera.project(p.c).depth + 0.05;
     return {
       depth,
-      draw(ctx) {
+      draw(ctx: Context) {
         ctx.save();
         ctx.lineJoin = 'round';
         ctx.lineWidth = 1.5;
@@ -627,18 +647,18 @@ export function buildChairPrimitives(camera, color = '#d8d0c4', outline = '#2b26
   });
 }
 
-export function convexHull2D(points) {
+export function convexHull2D(points: Projection[]) {
   if (points.length <= 3) return points;
   const pts = [...points].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
-  const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
-  const lower = [];
+  const cross = (o: Projection, a: Projection, b: Projection) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lower: Projection[] = [];
   for (const p of pts) {
     while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
       lower.pop();
     }
     lower.push(p);
   }
-  const upper = [];
+  const upper: Projection[] = [];
   for (let i = pts.length - 1; i >= 0; i--) {
     const p = pts[i];
     while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
@@ -651,7 +671,7 @@ export function convexHull2D(points) {
   return lower.concat(upper);
 }
 
-export function tracePoly(ctx, pts) {
+export function tracePoly(ctx: Context, pts: Projection[]) {
   if (pts.length < 3) return;
   ctx.beginPath();
   ctx.moveTo(pts[0].x, pts[0].y);
@@ -659,7 +679,7 @@ export function tracePoly(ctx, pts) {
   ctx.closePath();
 }
 
-export function traceRoundedPoly(ctx, pts, r) {
+export function traceRoundedPoly(ctx: Context, pts: Projection[], r: number) {
   const n = pts.length;
   if (n < 3) return;
   ctx.beginPath();
@@ -681,7 +701,7 @@ export function traceRoundedPoly(ctx, pts, r) {
   ctx.closePath();
 }
 
-export function scaleHexColor(hex, factor) {
+export function scaleHexColor(hex: string, factor: number) {
   const clean = hex.replace('#', '');
   const r = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor)));
   const g = Math.min(255, Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor)));
@@ -689,7 +709,7 @@ export function scaleHexColor(hex, factor) {
   return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
 }
 
-export function lerpHexColor(hexA, hexB, t) {
+export function lerpHexColor(hexA: string, hexB: string, t: number) {
   if (t <= 0.001) return hexA;
   if (t >= 0.999) return hexB;
   const a = hexA.replace('#', '');
@@ -700,13 +720,13 @@ export function lerpHexColor(hexA, hexB, t) {
   return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${bl.toString(16).padStart(2, '0')}`;
 }
 
-export function boneFocusWeight(bone, state) {
+export function boneFocusWeight(bone: Bone, state: RenderState) {
   const fw = state.frame && state.frame.focusWeights;
   if (fw) return fw[bone] || 0;
   return isBoneFocused(bone, state.focus) ? 1 : 0;
 }
 
-export function isBoneFocused(bone, focusList) {
+export function isBoneFocused(bone: Bone, focusList: Focus[] | null) {
   if (!focusList || focusList.length === 0) return false;
   for (const f of focusList) {
     if (f === bone) return true;
@@ -722,15 +742,15 @@ export function isBoneFocused(bone, focusList) {
 }
 
 /**
- * Visual lateral offset for hip/leg attachment so legs read with natural, sturdy stance width
+ * visual lateral offset for hip/leg attachment so legs read with natural, sturdy stance width
  * without altering the underlying 15-bone Desk Break skeleton.
  */
-export function visualHipOffset(fk, side) {
+export function visualHipOffset(fk: FK, side: Side) {
   const sx = side === 'L' ? 0.022 : -0.022;
   return m3MulVec(fk.worldRot.hips, [sx, 0, 0]);
 }
 
-export function visualShoulderOffset(fk, side) {
+export function visualShoulderOffset(fk: FK, side: Side) {
   const sx = side === 'L' ? 0.015 : -0.015;
   return m3MulVec(fk.worldRot.spine, [sx, 0, 0]);
 }

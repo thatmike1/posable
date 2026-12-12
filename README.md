@@ -7,7 +7,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 - **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player:** one 110.6 KiB raw (30.5 KiB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
+- **Drop-in static player:** one 63.1 KiB raw (24.4 KiB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
 - **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
 - **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/posable.js` and the moves it uses through its own `figure/vendor.mjs`.
 
@@ -37,6 +37,23 @@ const player = Posable.mountPlayer(containerEl, {
   controls: true,
 });
 ```
+
+## TypeScript and ES modules
+
+The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.
+
+```ts
+import { mountPlayer, type Move } from 'posable';
+
+const reach: Move = {
+  id: 'reach',
+  contacts: ['footL', 'footR'],
+  poses: [{}, { arm: [-90, 0, 0], hold: 1 }],
+};
+const player = mountPlayer(document.body, { move: reach, look: 'round' });
+```
+
+`posable/looks` shares the same registry. `normalizeMove` accepts unknown JSON and returns a `NormalizedMove`. Check its `schemaErrors` before using it. `solveMove` returns a `SolvedMove` with typed pose times, frames and camera bounds. `npm run typecheck` also compiles a consumer of both entry points and the global declarations.
 
 ## Colours
 

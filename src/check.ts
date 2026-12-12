@@ -1,11 +1,12 @@
-// Programmatic move checker for the agent-first authoring loop.
-// Detects schema errors, bone stretching, anatomical ROM violations, floor penetration,
+// programmatic move checker for the agent-first authoring loop.
+// detects schema errors, bone stretching, anatomical ROM violations, floor penetration,
 // planted-contact sliding/lifting, hands and knees hovering on floor poses, torso/head self-clipping, sudden joint flips, and loop seams.
 
 import {
   BONE_NAMES,
   BONE_PARENTS,
-  CONTACT_POINTS,
+  SIDES,
+  boneLowestY,
   JOINT_LIMITS,
   SEGMENT_LENGTHS,
   baseBoneName,
@@ -14,6 +15,30 @@ import {
 } from './figure.js';
 import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist } from './math.js';
+
+import type { Bone, FK } from './figure.js';
+import { CONTACTS, type Contact } from './move.js';
+import type { SolvedMove } from './solver.js';
+import type { Vec3 } from './math.js';
+
+type Axis = 'x' | 'y' | 'z';
+type JointLimit = { bone: Bone; axis: Axis; value: number; limit: [number, number]; time: number };
+export type Diagnostic = { message: string } & (
+  | { code: 'schema' | 'bone-stretch' | 'loop-seam' }
+  | { code: 'floor-penetration'; time: number; depthCm: number }
+  | ({ code: 'joint-limit' } & JointLimit)
+  | { code: 'sudden-jump' | 'self-collision' | 'contact-hover'; bone: Bone; time: number }
+  | { code: 'loop-seam-world'; bone: Bone }
+  | { code: 'contact-slide'; bone: Contact; time: number; slideCm: number }
+  | { code: 'contact-lift'; bone: Contact; time: number; liftCm: number }
+);
+export type CheckReport = ReturnType<typeof checkSolvedMove>;
+type ContactMetrics = Partial<Record<Contact, { maxSlideCm: number; maxLiftCm: number }>>;
+type ContactWindow = {
+  startPos: [number, number]; startTime: number;
+  maxSlide: number; maxSlideTime: number; maxLift: number; maxLiftTime: number;
+};
+type HoverRun = { start: number; end: number; maxY: number; maxTime: number };
 
 const FLOOR_TOLERANCE = -0.018;      // metres below y = 0
 const SLIDE_TOLERANCE = 0.035;       // metres XZ drift while declared planted
@@ -31,32 +56,15 @@ const HOVER_PARKED_SPEED = 0.12;     // metres per second; faster than this the 
 const HOVER_MIN_S = 0.4;             // parked that long, not passing through
 const FRAME_DT = 1 / 30;
 
-function wrapDeg(a) {
+function wrapDeg(a: number) {
   let x = ((a + 180) % 360 + 360) % 360 - 180;
   return x === -180 ? 180 : x;
 }
 
-function boneMinY(fk, boneName) {
-  const pts = CONTACT_POINTS[boneName];
-  if (!pts) return fk.worldPos[boneName][1];
-  const p = fk.worldPos[boneName];
-  const R = fk.worldRot[boneName];
-  let minY = Infinity;
-  for (let i = 0; i < pts.length; i++) {
-    const y = p[1] + R[3] * pts[i][0] + R[4] * pts[i][1] + R[5] * pts[i][2];
-    if (y < minY) minY = y;
-  }
-  return minY;
-}
-
-/**
- * Run all automated physical and structural checks on a solved move.
- * Returns { ok, errors, warnings, summary, metrics }.
- */
-export function checkSolvedMove(solved) {
+export function checkSolvedMove(solved: SolvedMove) {
   const { move, frames } = solved;
-  const errors = [];
-  const warnings = [];
+  const errors: Diagnostic[] = [];
+  const warnings: Diagnostic[] = [];
 
   // 1. Schema errors
   for (const msg of move.schemaErrors || []) {
@@ -66,9 +74,9 @@ export function checkSolvedMove(solved) {
   let maxStretch = 0;
   let worstFloorY = 0;
   let worstFloorTime = 0;
-  const romWorst = new Map();
-  let maxStepJump = { deg: 0, bone: null, time: 0 };
-  const selfClipWorst = new Map();
+  const romWorst = new Map<string, JointLimit & { over: number; poseLabel: string }>();
+  let maxStepJump: { deg: number; bone: Bone; time: number } = { deg: 0, bone: 'hips', time: 0 };
+  const selfClipWorst = new Map<string, { endBone: Bone; part: string; target: string; depth: number; time: number }>();
 
   for (let f = 0; f < frames.length; f++) {
     const frame = frames[f];
@@ -95,8 +103,8 @@ export function checkSolvedMove(solved) {
     // 4. Anatomical ROM limits (check solved local rotation in left-side convention,
     // evaluating both equivalent Euler-YZX triplets so >90° overhead abduction isn't misread as 180° aliasing)
     for (const bone of BONE_NAMES) {
-      if (bone === 'hips') continue;
       const base = baseBoneName(bone);
+      if (base === 'hips') continue;
       const limits = JOINT_LIMITS[base];
       if (!limits) continue;
 
@@ -105,9 +113,9 @@ export function checkSolvedMove(solved) {
       const primary = mirror ? [euler[0], -euler[1], -euler[2]] : euler;
       const altZ = primary[2] >= 0 ? 180 - primary[2] : -180 - primary[2];
       const alt = [wrapDeg(primary[0] + 180), wrapDeg(primary[1] + 180), altZ];
-      const axes = ['x', 'y', 'z'];
+      const axes = ['x', 'y', 'z'] as const;
 
-      const scoreTriplet = (trip) => {
+      const scoreTriplet = (trip: number[]) => {
         let total = 0;
         const violations = [];
         for (let a = 0; a < 3; a++) {
@@ -156,10 +164,10 @@ export function checkSolvedMove(solved) {
     }
 
     // 6. Self-intersection. Arms: elbow, forearm and hand against the head, torso and legs, with
-    // the body volumes the solver pushes them out of (src/body.js), so anything left inside is a
+    // the body volumes the solver pushes them out of (src/body.ts), so anything left inside is a
     // pose the solver could not fix. Feet: tip against the chest and head centres.
     const vols = bodyVolumes(fk);
-    for (const side of ['L', 'R']) {
+    for (const side of SIDES) {
       const hit = armPenetration(fk, side, { vols });
       if (hit && hit.depth > SELF_CLIP_DEPTH) {
         const k = `arm${side}->${hit.against}`;
@@ -169,11 +177,11 @@ export function checkSolvedMove(solved) {
         }
       }
     }
-    const chestCenter = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
+    const chestCenter: Vec3 = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.24, 0]));
     const headCenter = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.165, 0.01]));
-    for (const endBone of ['footL', 'footR']) {
+    for (const endBone of ['footL', 'footR'] as const) {
       const tip = v3Add(fk.worldPos[endBone], m3MulVec(fk.worldRot[endBone], [0, -0.07, 0]));
-      for (const [target, center, limit] of [['torso', chestCenter, 0.085], ['head', headCenter, 0.08]]) {
+      for (const [target, center, limit] of [['torso', chestCenter, 0.085], ['head', headCenter, 0.08]] as const) {
         const d = v3Dist(tip, center);
         if (d >= limit) continue;
         const k = `${endBone}->${target}`;
@@ -202,8 +210,8 @@ export function checkSolvedMove(solved) {
   }
 
   for (const item of romWorst.values()) {
-    // Minor overshoot (< 12 deg) is a warning (flexible stretch); major overshoot is an error
-    const entry = {
+    // minor overshoot (< 15 deg) is a warning (flexible stretch); major overshoot is an error
+    const entry: Diagnostic = {
       code: 'joint-limit',
       bone: item.bone,
       axis: item.axis,
@@ -238,20 +246,20 @@ export function checkSolvedMove(solved) {
   }
 
   // 7. Declared planted contact drift & lift checks
-  // Track each continuous window where a bone is declared in `contacts`
-  const contactWindows = new Map();
-  const contactMetrics = {};
+  // track each continuous window where a bone is declared in `contacts`
+  const contactWindows = new Map<Contact, ContactWindow>();
+  const contactMetrics: ContactMetrics = {};
 
   for (let f = 0; f < frames.length; f++) {
     const frame = frames[f];
     const declared = frame.declaredContacts || move.contacts || [];
     const declaredSet = new Set(declared);
 
-    for (const bone of ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR']) {
+    for (const bone of CONTACTS) {
       const win = contactWindows.get(bone);
       if (declaredSet.has(bone)) {
         const pos = frame.fk.worldPos[bone];
-        const minY = boneMinY(frame.fk, bone);
+        const minY = boneLowestY(frame.fk, bone);
         if (!win) {
           contactWindows.set(bone, {
             startPos: [pos[0], pos[2]],
@@ -273,13 +281,13 @@ export function checkSolvedMove(solved) {
           }
         }
       } else if (win) {
-        recordContactWindow(bone, win, contactMetrics, errors, warnings);
+        recordContactWindow(bone, win, contactMetrics, errors);
         contactWindows.delete(bone);
       }
     }
   }
   for (const [bone, win] of contactWindows) {
-    recordContactWindow(bone, win, contactMetrics, errors, warnings);
+    recordContactWindow(bone, win, contactMetrics, errors);
   }
 
   // 7b. Hands and knees that hover just above the floor while placed to bear weight. Grounding
@@ -288,20 +296,20 @@ export function checkSolvedMove(solved) {
   // count: a knee under a hanging thigh (kneeling, all fours), a hand at the end of an arm that
   // points at the floor from low shoulders, or an arm lying along the floor beside a body that lies
   // down. A deliberate lift is higher than HOVER_HI or the limb points elsewhere.
-  const hoverRuns = new Map();
-  const hoverWorst = new Map();
-  const closeHover = (bone, run) => {
+  const hoverRuns = new Map<Contact, HoverRun>();
+  const hoverWorst = new Map<Contact, HoverRun>();
+  const closeHover = (bone: Contact, run: HoverRun) => {
     if (run.end - run.start + FRAME_DT / 2 < HOVER_MIN_S) return;
     const prev = hoverWorst.get(bone);
     if (!prev || run.maxY > prev.maxY) hoverWorst.set(bone, run);
   };
-  const dirY = (fk, a, b) => {
+  const dirY = (fk: FK, a: Bone, b: Bone) => {
     const pa = fk.worldPos[a];
     const pb = fk.worldPos[b];
     const d = v3Dist(pa, pb);
     return d > 1e-6 ? (pb[1] - pa[1]) / d : 0;
   };
-  const supporting = (fk, bone) => {
+  const supporting = (fk: FK, bone: Contact) => {
     const side = bone.endsWith('L') ? 'L' : 'R';
     if (bone.startsWith('knee')) return dirY(fk, `leg${side}`, `knee${side}`) < -0.7;
     const shoulderY = fk.worldPos[`arm${side}`][1];
@@ -312,8 +320,8 @@ export function checkSolvedMove(solved) {
     const frame = frames[f];
     const prevFrame = frames[Math.max(0, f - 1)];
     const declared = new Set(frame.declaredContacts || move.contacts || []);
-    for (const bone of ['handL', 'handR', 'kneeL', 'kneeR']) {
-      const y = boneMinY(frame.fk, bone);
+    for (const bone of ['handL', 'handR', 'kneeL', 'kneeR'] as const) {
+      const y = boneLowestY(frame.fk, bone);
       const run = hoverRuns.get(bone);
       // parked, not on its way somewhere: a hand reaching for a knee passes through the band
       const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / FRAME_DT < HOVER_PARKED_SPEED;
@@ -366,7 +374,7 @@ export function checkSolvedMove(solved) {
         worstBone = bone;
       }
     }
-    if (loopSeamWorld > LOOP_SEAM_WORLD) {
+    if (worstBone && loopSeamWorld > LOOP_SEAM_WORLD) {
       warnings.push({
         code: 'loop-seam-world',
         bone: worstBone,
@@ -393,7 +401,7 @@ export function checkSolvedMove(solved) {
   };
 }
 
-function recordContactWindow(bone, win, metrics, errors, warnings) {
+function recordContactWindow(bone: Contact, win: ContactWindow, metrics: ContactMetrics, errors: Diagnostic[]) {
   const prev = metrics[bone] || { maxSlideCm: 0, maxLiftCm: 0 };
   const slideCm = Number((win.maxSlide * 100).toFixed(1));
   const liftCm = Number((win.maxLift * 100).toFixed(1));

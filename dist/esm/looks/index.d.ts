@@ -1,0 +1,12 @@
+import type { Look, LookInput } from './types.js';
+import { blockyLook } from './blocky.js';
+import { roundLook } from './round.js';
+import { PALETTES, PALETTE_KEYS, getPalette, listPalettes, registerPalette } from './primitives.js';
+export declare const DEFAULT_LOOK = "blocky";
+export declare function registerLook(look: Look): Look;
+export declare function getLook(id?: LookInput | null): Look;
+export declare function listLooks(): Look[];
+export { DEFAULT_FACE, getFace, listFaces, registerFace } from './faces.js';
+export { blockyLook, roundLook, PALETTES, PALETTE_KEYS, getPalette, listPalettes, registerPalette };
+export type { Look, LookInput, Face, FaceInput, RenderState } from './types.js';
+export type { Palette, PaletteInput, PaletteOverrides, PaletteKey } from './primitives.js';

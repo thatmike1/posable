@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { VIEW_PRESETS, defaultViewFor } from '../src/camera.js';
-import { DEFAULT_LOOK, PALETTES, blockyLook, getPalette, listLooks, listPalettes, roundLook } from '../src/looks/index.js';
-import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../src/math.js';
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
+import { VIEW_PRESETS, defaultViewFor } from '../dist/esm/camera.js';
+import { DEFAULT_LOOK, PALETTES, blockyLook, getPalette, listLooks, listPalettes, roundLook } from '../dist/esm/looks/index.js';
+import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../dist/esm/math.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 

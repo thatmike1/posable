@@ -1,0 +1,100 @@
+import { type Bone, type Offsets, type PairedBone } from './figure.js';
+import { type View } from './camera.js';
+import type { Vec3 } from './math.js';
+export declare const DEFAULT_REST_POSE: {
+    arm: [number, number, number];
+    elbow: [number, number, number];
+};
+export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'];
+export type Contact = typeof CONTACTS[number];
+export type Focus = Bone | 'arms' | 'legs' | 'torso';
+export type Curve = 'ease' | 'linear' | 'smooth';
+type BoneInput = Partial<Record<Bone | PairedBone | `${Bone | PairedBone}.pos`, Vec3>>;
+type PoseOptions = {
+    label?: string;
+    hold?: number;
+    lift?: number;
+    pos?: Vec3;
+    contacts?: Contact[];
+    focus?: Focus[];
+    curve?: Curve | 'arc';
+    prop?: string;
+    propRot?: Vec3;
+};
+export type Pose = PoseOptions & (BoneInput | {
+    bones: BoneInput;
+});
+type MoveOptions = {
+    id?: string;
+    name?: string;
+    source?: string;
+    category?: string;
+    beat?: number;
+    bpm?: number;
+    amount?: string;
+    loop?: boolean;
+    seated?: boolean;
+    view?: View;
+    linear?: boolean;
+    curve?: Curve | 'arc';
+    restPose?: 'zero' | 'default';
+    definingPose?: number;
+    steps?: string[];
+    focus?: Focus[];
+    contacts?: Contact[];
+};
+export type Move = MoveOptions & {
+    poses: [Pose, ...Pose[]];
+};
+export type DeskBreakMove = MoveOptions & {
+    keys: [Pose, ...Pose[]];
+    en?: string;
+    he?: string;
+    once?: boolean;
+    steps_en?: string[];
+};
+export type MoveInput = Move | DeskBreakMove;
+export interface NormalizedPose {
+    index: number;
+    label: string;
+    hold: number;
+    lift: number;
+    contacts: Contact[] | null;
+    focus: Focus[] | null;
+    rotDeg: Offsets;
+    posOffsets: Offsets;
+    curve: Curve | null;
+}
+export interface NormalizedMove {
+    id: string;
+    name: string;
+    category: string | null;
+    source: string;
+    steps: string[];
+    beat: number;
+    loop: boolean;
+    linear: boolean;
+    curve: Curve;
+    seated: boolean;
+    view: View;
+    explicitView: boolean;
+    contacts: Contact[] | null;
+    focus: Focus[] | null;
+    definingPose: number;
+    poses: NormalizedPose[];
+    schemaErrors: string[];
+}
+export declare function expandPose(value: unknown, { useRestPose }?: {
+    useRestPose?: boolean | undefined;
+}): {
+    label: string | null;
+    hold: number;
+    lift: number;
+    contacts: ("footL" | "footR" | "handL" | "handR" | "kneeL" | "kneeR")[] | null;
+    focus: Focus[] | null;
+    rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
+    posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;
+    errors: string[];
+};
+export declare function normalizeMove(raw: unknown): NormalizedMove;
+export {};

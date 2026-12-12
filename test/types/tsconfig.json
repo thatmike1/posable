@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2020",
+    "lib": ["ES2022", "DOM"],
+    "module": "NodeNext",
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["*.ts", "../../dist/posable.d.ts", "../../dist/demo-moves.d.ts"]
+}

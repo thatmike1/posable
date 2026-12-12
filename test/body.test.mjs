@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
-import { evaluateFK } from '../src/figure.js';
-import { armPenetration } from '../src/body.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
+import { evaluateFK } from '../dist/esm/figure.js';
+import { armPenetration } from '../dist/esm/body.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readMove = (file, id) => {

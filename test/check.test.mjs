@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
 
 test('checker catches impossible joint hyperextension (ROM violation)', () => {
   const bad = normalizeMove({
@@ -66,4 +66,15 @@ test('checker catches floor penetration when seated feet sink below floor', () =
   const report = checkSolvedMove(solveMove(bad));
   assert.equal(report.ok, false);
   assert.ok(report.errors.some((e) => e.code === 'floor-penetration'));
+});
+
+test('a contact typo at either level names the field, index and bad value', () => {
+  for (const [move, path] of [
+    [{ contacts: ['footl'], poses: [{}] }, 'move.contacts[0]'],
+    [{ poses: [{}, { contacts: ['footR', 'FootL'] }] }, 'pose[1]: contacts[1]'],
+  ]) {
+    const report = checkSolvedMove(solveMove(normalizeMove(move)));
+    assert.equal(report.ok, false);
+    assert.ok(report.errors.some((e) => e.code === 'schema' && e.message.includes(path) && /footl/i.test(e.message)));
+  }
 });

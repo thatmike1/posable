@@ -1,5 +1,11 @@
-// Look: "round" — soft sculptural studio figure with its own botanical-mineral identity.
-// Distinct from Repio: warm ivory studio ground, sage-stone neutral body, readable
+import type { Camera, Projection } from '../camera.js';
+import type { Vec3, Mat3 } from '../math.js';
+import { SIDES, type Bone, type Side } from '../figure.js';
+import type { Palette } from './primitives.js';
+import type { Look, Context, Drawable, Mesh } from './types.js';
+
+// look: "round" — soft sculptural studio figure with its own botanical-mineral identity.
+// distinct from Repio: warm ivory studio ground, sage-stone neutral body, readable
 // eucalyptus far-side tones (never near-black fighting the contour), amber-coral focus,
 // broad shouldered tapered torso, cylindrical shading, seamless straight joints,
 // and clean subtle bend creases when elbows or knees flex.
@@ -26,14 +32,14 @@ const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92,
 const ROUND_HAND_MESH = buildBoxMesh([0.053, 0.058, 0.032], { topScaleX: 0.92, botScaleX: 1.06 });
 const ROUND_FOOT_MESH = buildBoxMesh([0.060, 0.039, 0.114], { topScaleX: 0.88, topScaleZ: 0.86, botScaleX: 1.05, botScaleZ: 1.04 });
 
-function roundProjectMeshHull(center, rot, mesh, camera) {
+function roundProjectMeshHull(center: Vec3, rot: Mat3, mesh: Mesh, camera: Camera) {
   const pts = mesh.verts.map((v) => camera.project(v3Add(center, m3MulVec(rot, v))));
   let depth = 0;
   for (const p of pts) depth += p.depth;
   return { hull: convexHull2D(pts), depth: depth / pts.length, scale: pts[0].scale };
 }
 
-function roundCylindricalGrad(ctx, a, b, radiusPx, baseColor) {
+function roundCylindricalGrad(ctx: Context, a: Projection, b: Projection, radiusPx: number, baseColor: string) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy);
@@ -51,7 +57,7 @@ function roundCylindricalGrad(ctx, a, b, radiusPx, baseColor) {
   return grad;
 }
 
-function roundStrokeSegment(ctx, a, b, width, style, cap = 'round') {
+function roundStrokeSegment(ctx: Context, a: Projection, b: Projection, width: number, style: string | CanvasGradient, cap: CanvasLineCap = 'round') {
   ctx.beginPath();
   ctx.moveTo(a.x, a.y);
   ctx.lineTo(b.x, b.y);
@@ -62,7 +68,7 @@ function roundStrokeSegment(ctx, a, b, width, style, cap = 'round') {
   ctx.stroke();
 }
 
-function roundDrawShadedHull(ctx, hull, cornerR, baseColor, outlineColor, outlinePx) {
+function roundDrawShadedHull(ctx: Context, hull: Projection[], cornerR: number, baseColor: string, outlineColor: string, outlinePx: number) {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const p of hull) {
     if (p.x < minX) minX = p.x;
@@ -87,15 +93,18 @@ function roundDrawShadedHull(ctx, hull, cornerR, baseColor, outlineColor, outlin
 }
 
 /**
- * Draw a 2-segment rounded limb cleanly:
+ * draw a 2-segment rounded limb cleanly:
  * - Outer contour drawn continuously behind both segments + end block (no hard black cut across straight knees/elbows!)
  * - Soft cylindrical shading on upper & lower segments with subtle tonal shift between thigh/shin
  * - Delicate inner-fold joint contour only when the joint actually bends (> 20 deg), so bent floor limbs
  *   (glute bridge, knee to chest, squat) read thigh vs shin effortlessly!
  */
-function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower, colU, colL, bendDeg, P, outlinePx) {
+function roundDrawLimbChain(
+  ctx: Context, pU: Projection, pM: Projection, pE: Projection, endHull: Projection[], endCornerR: number,
+  rUpper: number, rLower: number, colU: string, colL: string, bendDeg: number, P: Palette, outlinePx: number,
+) {
   ctx.save();
-  // Pass 1: unified silhouette outline
+  // pass 1: unified silhouette outline
   roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 2, P.outline);
   roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 2, P.outline);
   ctx.lineJoin = 'round';
@@ -104,14 +113,14 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
   traceRoundedPoly(ctx, endHull, endCornerR);
   ctx.stroke();
 
-  // Pass 2: softly shaded upper & lower segments (order closer segment second when bent!)
+  // pass 2: softly shaded upper & lower segments (order closer segment second when bent!)
   const upperFirst = pU.depth >= pE.depth;
   const drawUpper = () => {
     const g = roundCylindricalGrad(ctx, pU, pM, rUpper, colU);
     roundStrokeSegment(ctx, pU, pM, rUpper * 2, g);
   };
   const drawLower = () => {
-    // When bent substantially, draw a subtle inner contour shadow before the closer segment
+    // when bent substantially, draw a subtle inner contour shadow before the closer segment
     // so thigh vs shin separation is crisp in lying/squat poses without cutting straight legs
     if (bendDeg > 20) {
       const creaseAlpha = Math.min(0.62, (bendDeg - 20) / 70);
@@ -139,7 +148,7 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
     drawUpper();
   }
 
-  // Pass 3: foot/hand fill merged cleanly onto wrist/ankle
+  // pass 3: foot/hand fill merged cleanly onto wrist/ankle
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   for (const p of endHull) {
     if (p.x < minX) minX = p.x;
@@ -182,13 +191,13 @@ export const roundLook = {
     });
 
     const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
-    const drawables = [];
+    const drawables: Drawable[] = [];
 
     if (seated) {
       drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
     }
 
-    const segColor = (side, bone, isLower) => {
+    const segColor = (side: Side, bone: Bone, isLower: boolean) => {
       const w = boneFocusWeight(bone, state);
       const neutral = side === 'L'
         ? (isLower ? P.nearLower : P.nearSide)
@@ -216,12 +225,12 @@ export const roundLook = {
         const rChest = Math.max(6, chestHull.scale * 0.052);
         c.save();
         c.lineJoin = 'round';
-        // Unified outer contour across waist so torso reads as one sculpted body
+        // unified outer contour across waist so torso reads as one sculpted body
         c.lineWidth = outlinePx * 2;
         c.strokeStyle = P.outline;
         traceRoundedPoly(c, pelvisHull.hull, rPelv); c.stroke();
         traceRoundedPoly(c, chestHull.hull, rChest); c.stroke();
-        // Distinct tonal fill for pelvis (shorts) and chest (broad shoulder line)
+        // distinct tonal fill for pelvis (shorts) and chest (broad shoulder line)
         roundDrawShadedHull(c, pelvisHull.hull, rPelv, pelvisFill, 'rgba(0,0,0,0)', 0);
         roundDrawShadedHull(c, chestHull.hull, rChest, chestFill, P.innerEdge, Math.max(0.9, outlinePx * 0.55));
         c.restore();
@@ -233,17 +242,17 @@ export const roundLook = {
     const neckBase = camera.project(fk.worldPos.neck);
     const headProj = camera.project(headWorld);
     const headR = Math.max(9, headProj.scale * 0.132);
-    // the face (smiley by default, see faces.js) shows where a sphere head faces: it slides across
+    // the face (smiley by default, see faces.ts) shows where a sphere head faces: it slides across
     // the head as it turns or nods, and fades out as the face turns away from the camera
     const HEAD_R = 0.132;
-    const onFace = (x, y) => {
+    const onFace = (x: number, y: number) => {
       const z = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - x * x - y * y));
       return camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [x, y, z])));
     };
     const facing = v3Dot(m3MulVec(fk.worldRot.neck, [0, 0, 1]), v3Norm(v3Sub(camera.pos, headWorld)));
     const faceAlpha = Math.max(0, Math.min(1, (facing - 0.05) / 0.3));
     const faceFn = getFace(state.face);
-    const drawFace = (c) => {
+    const drawFace = (c: Context) => {
       if (!faceFn || faceAlpha <= 0) return;
       c.save();
       c.globalAlpha = faceAlpha;
@@ -277,8 +286,8 @@ export const roundLook = {
     });
 
     // --- Arms ---
-    for (const side of ['L', 'R']) {
-      const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
+    for (const side of SIDES) {
+      const u = `arm${side}` as const, m = `elbow${side}` as const, e = `hand${side}` as const;
       const off = visualShoulderOffset(fk, side);
       const wU = v3Add(fk.worldPos[u], off);
       const wM = v3Add(fk.worldPos[m], off);
@@ -309,8 +318,8 @@ export const roundLook = {
     }
 
     // --- Legs ---
-    for (const side of ['L', 'R']) {
-      const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;
+    for (const side of SIDES) {
+      const u = `leg${side}` as const, m = `knee${side}` as const, e = `foot${side}` as const;
       const off = visualHipOffset(fk, side);
       const wU = v3Add(fk.worldPos[u], off);
       const wM = v3Add(fk.worldPos[m], off);
@@ -345,4 +354,4 @@ export const roundLook = {
       item.draw(ctx);
     }
   },
-};
+} satisfies Look;

@@ -5,14 +5,14 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 ## From Sol's review (`REVIEW-sol.md`), still open
 
 - **#6 detached limbs pass the checker.** Any known bone accepts a `.pos` offset, FK adds it and the checker skips that joint, so a translated elbow reads `PASS, stretch=0cm` with the arm visibly split. Limit offsets to the root and the bounded shoulder and neck translations the imported library uses, and reject the rest as a schema error.
-- **#7 a misspelt contact silently disables the planted check** (`"footl"` exits 0 with no contact metrics). Validate contact names at move and pose level and name the field that failed.
+- **#7 covered.** Contact names are checked in both places. The diagnostic identifies the field, index and value.
 - **#8 the contact sheet hides transitions.** Crowded schedules drop the midpoints, the loop's return is never drawn and the depth row stops before the second side. Wrap tiles onto more rows, include the return, show both sides in the depth row.
-- **#9 re-importing Desk Break reverts the local knee-hug angles.** Keep local adaptations as explicit importer overrides.
+- **#9 has overrides in the importer.** Verify that re-importing keeps the adapted poses.
 
 ## Licence
 
-- `posable` has no `LICENSE` file, while the bundle header says MIT. Pick a licence and make the header match.
-- `dist/demo-moves.js` carries Desk Break's copyright line but not its permission notice. Ship `THIRD_PARTY_NOTICES.md` with any redistributed catalog, or put the full notice in the generated data script, as the stretching page's `figure/moves.js` now does.
+- Mike still needs to choose a project licence. There is no `LICENSE` file. The player header now makes no licence claim.
+- The generated demo data script includes the full Desk Break notice from `THIRD_PARTY_NOTICES.md`. Keep that notice in downstream catalogs.
 
 ## Found while dogfooding
 

@@ -1,6 +1,8 @@
-// The Figure: fixed-length 15-bone human skeleton, anatomical joint limits,
+import type { Mat3, Quat, Vec3 } from './math.js';
+
+// the Figure: fixed-length 15-bone human skeleton, anatomical joint limits,
 // contact-surface hulls, and forward kinematics.
-// Joint coordinates match Desk Break's rig (metres, Y up, Z forward, X figure's left).
+// joint coordinates match Desk Break's rig (metres, Y up, Z forward, X figure's left).
 
 import { m3FromEulerYZX, m3FromQuat, m3Identity, m3Mul, m3MulVec, v3Add, v3Dist, v3Sub } from './math.js';
 
@@ -10,17 +12,42 @@ export const BONE_NAMES = [
   'armR', 'elbowR', 'handR',
   'legL', 'kneeL', 'footL',
   'legR', 'kneeR', 'footR',
-];
+] as const;
 
-export const SIDED_BASES = ['arm', 'elbow', 'hand', 'leg', 'knee', 'foot'];
+export const SIDED_BASES = ['arm', 'elbow', 'hand', 'leg', 'knee', 'foot'] as const;
+export const SIDES = ['L', 'R'] as const;
+export type Bone = typeof BONE_NAMES[number];
+export type PairedBone = typeof SIDED_BASES[number];
+export type Side = typeof SIDES[number];
+export type BoneMap<T> = Record<Bone, T>;
+export type Offsets = Partial<BoneMap<Vec3>>;
+export type Bounds = { min: Vec3; max: Vec3; center: Vec3 };
+export type FK = { worldPos: BoneMap<Vec3>; worldRot: BoneMap<Mat3>; localRot: BoneMap<Mat3> };
+
+export function isBone(name: string): name is Bone {
+  return BONE_NAMES.some((bone) => bone === name);
+}
+
+export function isPaired(name: string): name is PairedBone {
+  return SIDED_BASES.some((bone) => bone === name);
+}
+
+// all entries are replaced during forward kinematics, in parent-first order.
+export function filledBones<T>(value: T): BoneMap<T> {
+  return {
+    hips: value, spine: value, neck: value,
+    armL: value, elbowL: value, handL: value, armR: value, elbowR: value, handR: value,
+    legL: value, kneeL: value, footL: value, legR: value, kneeR: value, footR: value,
+  };
+}
 
 export const SEAT_HEIGHT = 0.45;
 export const FIGURE_HEIGHT = 1.75;
 
 /**
- * Rest joint positions in figure-space metres (standing upright, sole at y = 0).
+ * rest joint positions in figure-space metres (standing upright, sole at y = 0).
  */
-export const REST_JOINTS = {
+export const REST_JOINTS: BoneMap<Vec3> = {
   hips:   [0, 0.95, 0],
   spine:  [0, 1.06, 0],
   neck:   [0, 1.47, 0],
@@ -54,44 +81,43 @@ export const BONE_PARENTS = {
   legR: 'hips',
   kneeR: 'legR',
   footR: 'kneeR',
-};
+} as const satisfies BoneMap<Bone | null>;
 
 /**
- * Fixed local offsets from parent joint to child joint.
+ * fixed local offsets from parent joint to child joint.
  * A limb cannot stretch because FK and IK only rotate around these offsets.
  */
-export const BONE_OFFSETS = Object.fromEntries(
-  BONE_NAMES.map((name) => {
-    const parent = BONE_PARENTS[name];
-    return [name, parent ? v3Sub(REST_JOINTS[name], REST_JOINTS[parent]) : [0, 0, 0]];
-  })
-);
+export const BONE_OFFSETS = filledBones<Vec3>([0, 0, 0]);
+for (const name of BONE_NAMES) {
+  const parent = BONE_PARENTS[name];
+  if (parent) BONE_OFFSETS[name] = v3Sub(REST_JOINTS[name], REST_JOINTS[parent]);
+}
 
 /**
- * Fixed lengths of every anatomical segment (parent -> child), for invariant checks.
+ * fixed lengths of every anatomical segment (parent -> child), for invariant checks.
  */
-export const SEGMENT_LENGTHS = Object.fromEntries(
-  BONE_NAMES.filter((n) => BONE_PARENTS[n]).map((n) => [
-    `${BONE_PARENTS[n]}->${n}`,
-    v3Dist(REST_JOINTS[BONE_PARENTS[n]], REST_JOINTS[n]),
-  ])
-);
+export const SEGMENT_LENGTHS: Record<string, number> = {};
+for (const bone of BONE_NAMES) {
+  const parent = BONE_PARENTS[bone];
+  if (parent) SEGMENT_LENGTHS[`${parent}->${bone}`] = v3Dist(REST_JOINTS[parent], REST_JOINTS[bone]);
+}
 
 /**
- * Four 2-bone IK limbs: upper, middle, end, hinge sign (+1 for knee, -1 for elbow).
+ * four 2-bone IK limbs: upper, middle, end, hinge sign (+1 for knee, -1 for elbow).
  */
 export const LIMBS = [
   { id: 'legL', side: 'L', kind: 'leg', upper: 'legL', mid: 'kneeL', end: 'footL', sign: 1 },
   { id: 'legR', side: 'R', kind: 'leg', upper: 'legR', mid: 'kneeR', end: 'footR', sign: 1 },
   { id: 'armL', side: 'L', kind: 'arm', upper: 'armL', mid: 'elbowL', end: 'handL', sign: -1 },
   { id: 'armR', side: 'R', kind: 'arm', upper: 'armR', mid: 'elbowR', end: 'handR', sign: -1 },
-];
+] as const;
+export type Limb = typeof LIMBS[number];
 
 /**
- * Contact surface sample points in each bone's local frame (metres).
- * Used for automatic grounding, seated pelvis height, contact anchoring, and floor checks.
+ * contact surface sample points in each bone's local frame (metres).
+ * used for automatic grounding, seated pelvis height, contact anchoring, and floor checks.
  */
-export const CONTACT_POINTS = {
+export const CONTACT_POINTS: BoneMap<Vec3[]> = {
   hips: [
     [ 0.12, -0.09, -0.08],
     [-0.12, -0.09, -0.08],
@@ -190,10 +216,10 @@ export const CONTACT_POINTS = {
 };
 
 /**
- * Anatomical range-of-motion limits (in unmirrored / left-side degrees).
- * Generous enough for real stretches and yoga poses; catches impossible bends.
+ * anatomical range-of-motion limits (in unmirrored / left-side degrees).
+ * generous enough for real stretches and yoga poses; catches impossible bends.
  */
-export const JOINT_LIMITS = {
+export const JOINT_LIMITS: Record<'spine' | 'neck' | PairedBone, Record<'x' | 'y' | 'z', [number, number]>> = {
   spine: { x: [-50, 105], y: [-75, 75], z: [-55, 55] },
   neck:  { x: [-65, 70],  y: [-90, 90], z: [-60, 60] },
   arm:   { x: [-185, 85], y: [-130, 130], z: [-75, 180] },
@@ -204,27 +230,31 @@ export const JOINT_LIMITS = {
   foot:  { x: [-60, 90],  y: [-45, 45], z: [-45, 45] },
 };
 
-export function baseBoneName(bone) {
-  if (bone.endsWith('L') || bone.endsWith('R')) {
-    const base = bone.slice(0, -1);
-    if (SIDED_BASES.includes(base)) return base;
-  }
-  return bone;
+export function baseBoneName(bone: Bone) {
+  if (bone === 'hips' || bone === 'spine' || bone === 'neck') return bone;
+  const base = bone.slice(0, -1);
+  if (!isPaired(base)) throw new Error(`Missing base for ${bone}`);
+  return base;
 }
 
-export function isRightBone(bone) {
-  return bone.endsWith('R') && SIDED_BASES.includes(bone.slice(0, -1));
+export function isRightBone(bone: Bone) {
+  return bone.endsWith('R') && isPaired(bone.slice(0, -1));
 }
 
 /**
- * Evaluate forward kinematics for all 15 bones.
- * Accepts local rotations as either Euler YZX degrees (`rotDeg`) or quaternions (`quats`),
+ * evaluate forward kinematics for all 15 bones.
+ * accepts local rotations as either Euler YZX degrees (`rotDeg`) or quaternions (`quats`),
  * plus optional local bone position offsets (`posOffsets`) and root world translation (`rootOffset`).
  */
-export function evaluateFK({ rotDeg = {}, quats = null, posOffsets = {}, rootOffset = [0, 0, 0] }) {
-  const worldPos = {};
-  const worldRot = {};
-  const localRot = {};
+export function evaluateFK({ rotDeg = {}, quats = null, posOffsets = {}, rootOffset = [0, 0, 0] }: {
+  rotDeg?: Offsets;
+  quats?: Partial<BoneMap<Quat>> | null;
+  posOffsets?: Offsets;
+  rootOffset?: Vec3;
+}): FK {
+  const worldPos = filledBones<Vec3>([0, 0, 0]);
+  const worldRot = filledBones(m3Identity());
+  const localRot = filledBones(m3Identity());
 
   for (const name of BONE_NAMES) {
     const parent = BONE_PARENTS[name];
@@ -256,9 +286,9 @@ export function evaluateFK({ rotDeg = {}, quats = null, posOffsets = {}, rootOff
 }
 
 /**
- * Compute world-space contact sample points for a subset (or all) of bones.
+ * compute world-space contact sample points for a subset (or all) of bones.
  */
-export function getWorldContactPoints(fk, boneList = BONE_NAMES) {
+export function getWorldContactPoints(fk: FK, boneList: readonly Bone[] = BONE_NAMES) {
   const out = [];
   for (const name of boneList) {
     const pts = CONTACT_POINTS[name];
@@ -274,10 +304,10 @@ export function getWorldContactPoints(fk, boneList = BONE_NAMES) {
 }
 
 /**
- * Minimum Y across all body contact points (or only pelvis when `onlyPelvis` is true).
+ * minimum Y across all body contact points (or only pelvis when `onlyPelvis` is true).
  */
-export function lowestContactY(fk, onlyPelvis = false) {
-  const list = onlyPelvis ? ['hips'] : BONE_NAMES;
+export function lowestContactY(fk: FK, onlyPelvis = false) {
+  const list: readonly Bone[] = onlyPelvis ? ['hips'] : BONE_NAMES;
   let minY = Infinity;
   for (const name of list) {
     const pts = CONTACT_POINTS[name];
@@ -293,9 +323,9 @@ export function lowestContactY(fk, onlyPelvis = false) {
 }
 
 /**
- * Axis-aligned bounding box of all body contact points.
+ * axis-aligned bounding box of all body contact points.
  */
-export function figureBounds(fk) {
+export function figureBounds(fk: FK): Bounds {
   let minX = Infinity, minY = Infinity, minZ = Infinity;
   let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
   for (const name of BONE_NAMES) {
@@ -319,4 +349,20 @@ export function figureBounds(fk) {
     max: [maxX, maxY, maxZ],
     center: [(minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5],
   };
+}
+
+/**
+ * compute world-space lowest Y of a single bone's contact points.
+ */
+export function boneLowestY(fk: FK, boneName: Bone) {
+  const pts = CONTACT_POINTS[boneName];
+  if (!pts) return fk.worldPos[boneName][1];
+  const p = fk.worldPos[boneName];
+  const R = fk.worldRot[boneName];
+  let minY = Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const y = p[1] + R[3] * pts[i][0] + R[4] * pts[i][1] + R[5] * pts[i][2];
+    if (y < minY) minY = y;
+  }
+  return minY;
 }

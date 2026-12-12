@@ -1,5 +1,11 @@
-// Look: "blocky" — architectural faceted 3D figure.
-// Sculpted chamfered head (calm minimal edge lines, never a loose cube),
+import type { Camera } from '../camera.js';
+import type { Vec3, Mat3 } from '../math.js';
+import { SIDES, type Bone, type Side } from '../figure.js';
+import type { Palette } from './primitives.js';
+import type { Look, Drawable, Mesh } from './types.js';
+
+// look: "blocky" — architectural faceted 3D figure.
+// sculpted chamfered head (calm minimal edge lines, never a loose cube),
 // tapered shoulder-to-waist torso, limb-matched octagonal joint drums at elbows/knees
 // so bends stay seamless without jarring bands on straight limbs, substantial flat-sole
 // feet & blocky hands, and smooth focus-colour transitions in motion.
@@ -31,7 +37,10 @@ const BLOCKY_CHEST_MESH = buildBoxMesh([0.208, 0.196, 0.105], { topScaleX: 1.05,
 const BLOCKY_PELVIS_MESH = buildBoxMesh([0.176, 0.096, 0.096], { topScaleX: 0.94, botScaleX: 1.02 });
 const BLOCKY_WAIST_MESH = buildOctagonPrismMesh(0.148, 0.088, 0.056, 'y');
 
-function blockyPushMesh(list, center, rot, mesh, camera, color, palette, outlinePx, opts = {}) {
+function blockyPushMesh(
+  list: Drawable[], center: Vec3, rot: Mat3, mesh: Mesh, camera: Camera,
+  color: string, palette: Palette, outlinePx: number, opts: { depthBias?: number; innerEdgeAlpha?: number } = {},
+) {
   const { depthBias = 0, innerEdgeAlpha = 1 } = opts;
   const proj = projectMesh(center, rot, mesh.verts, mesh.faces, camera, color, [0.75, 1.12]);
   if (proj.faces.length === 0) return;
@@ -42,13 +51,13 @@ function blockyPushMesh(list, center, rot, mesh, camera, color, palette, outline
       proj.faces.sort((a, b) => b.depth - a.depth);
       c.save();
       c.lineJoin = 'round';
-      // Crisp outer silhouette contour separates overlapping limbs cleanly
+      // crisp outer silhouette contour separates overlapping limbs cleanly
       tracePoly(c, proj.hull);
       c.lineWidth = outlinePx * 2.05;
       c.strokeStyle = palette.outline;
       c.stroke();
 
-      // Lit 3D facets with subtle internal edge creases
+      // lit 3D facets with subtle internal edge creases
       c.lineWidth = Math.max(0.75, outlinePx * 0.50);
       c.strokeStyle = palette.innerEdge;
       for (const f of proj.faces) {
@@ -93,13 +102,13 @@ export const blockyLook = {
     });
 
     const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
-    const drawables = [];
+    const drawables: Drawable[] = [];
 
     if (seated) {
       drawables.push(...buildChairPrimitives(camera, P.chair, P.outline));
     }
 
-    const segColor = (side, bone, isLower) => {
+    const segColor = (side: Side, bone: Bone, isLower: boolean) => {
       const w = boneFocusWeight(bone, state);
       const neutral = side === 'L'
         ? (isLower ? P.nearLower : P.nearSide)
@@ -134,8 +143,8 @@ export const blockyLook = {
     const forearmMesh = buildBoxMesh([0.048, 0.114, 0.048], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.95, botScaleZ: 0.95 });
     const handMesh = buildBoxMesh([0.053, 0.062, 0.032], { topScaleX: 0.94, botScaleX: 1.06 });
 
-    for (const side of ['L', 'R']) {
-      const u = `arm${side}`, m = `elbow${side}`, e = `hand${side}`;
+    for (const side of SIDES) {
+      const u = `arm${side}` as const, m = `elbow${side}` as const, e = `hand${side}` as const;
       const off = visualShoulderOffset(fk, side);
       const pU = v3Add(fk.worldPos[u], off);
       const pM = v3Add(fk.worldPos[m], off);
@@ -161,8 +170,8 @@ export const blockyLook = {
     const shinMesh = buildBoxMesh([0.058, 0.184, 0.060], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.93, botScaleZ: 0.93 });
     const footMesh = buildBoxMesh([0.062, 0.041, 0.116], { topScaleX: 0.90, topScaleZ: 0.86, botScaleX: 1.04, botScaleZ: 1.04 });
 
-    for (const side of ['L', 'R']) {
-      const u = `leg${side}`, m = `knee${side}`, e = `foot${side}`;
+    for (const side of SIDES) {
+      const u = `leg${side}` as const, m = `knee${side}` as const, e = `foot${side}` as const;
       const off = visualHipOffset(fk, side);
       const pU = v3Add(fk.worldPos[u], off);
       const pM = v3Add(fk.worldPos[m], off);
@@ -188,4 +197,4 @@ export const blockyLook = {
       item.draw(ctx);
     }
   },
-};
+} satisfies Look;

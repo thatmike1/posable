@@ -1,0 +1,60 @@
+import type { Bone } from './figure.js';
+import { type Contact } from './move.js';
+import type { SolvedMove } from './solver.js';
+type Axis = 'x' | 'y' | 'z';
+type JointLimit = {
+    bone: Bone;
+    axis: Axis;
+    value: number;
+    limit: [number, number];
+    time: number;
+};
+export type Diagnostic = {
+    message: string;
+} & ({
+    code: 'schema' | 'bone-stretch' | 'loop-seam';
+} | {
+    code: 'floor-penetration';
+    time: number;
+    depthCm: number;
+} | ({
+    code: 'joint-limit';
+} & JointLimit) | {
+    code: 'sudden-jump' | 'self-collision' | 'contact-hover';
+    bone: Bone;
+    time: number;
+} | {
+    code: 'loop-seam-world';
+    bone: Bone;
+} | {
+    code: 'contact-slide';
+    bone: Contact;
+    time: number;
+    slideCm: number;
+} | {
+    code: 'contact-lift';
+    bone: Contact;
+    time: number;
+    liftCm: number;
+});
+export type CheckReport = ReturnType<typeof checkSolvedMove>;
+export declare function checkSolvedMove(solved: SolvedMove): {
+    ok: boolean;
+    moveId: string;
+    duration: number;
+    poseCount: number;
+    errors: Diagnostic[];
+    warnings: Diagnostic[];
+    metrics: {
+        maxBoneStretchCm: number;
+        lowestFloorCm: number;
+        maxStepJumpDeg: number;
+        loopSeamDeg: number;
+        loopSeamCm: number;
+        contacts: Partial<Record<"footL" | "footR" | "handL" | "handR" | "kneeL" | "kneeR", {
+            maxSlideCm: number;
+            maxLiftCm: number;
+        }>>;
+    };
+};
+export {};

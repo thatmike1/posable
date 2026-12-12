@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
-import { getWorldContactPoints } from '../src/figure.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
+import { getWorldContactPoints } from '../dist/esm/figure.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CUSTOM_DIR = path.join(ROOT, 'moves', 'custom');

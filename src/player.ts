@@ -1,11 +1,53 @@
-// The Player: embeddable widget and <posable-player> custom element.
-// Zero dependencies, works offline from file://, crisp at 360px and desktop widths,
+// the Player: embeddable widget and <posable-player> custom element.
+// zero dependencies, works offline from file://, crisp at 360px and desktop widths,
 // honours prefers-reduced-motion, and exposes deterministic time/pose stepping.
 
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
-import { createCamera, defaultViewFor } from './camera.js';
+import { createCamera, defaultViewFor, isView, type View } from './camera.js';
 import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
+
+import type { FaceInput, LookInput, PaletteInput } from './looks/index.js';
+import type { MoveInput } from './move.js';
+import type { Frame, SolvedMove } from './solver.js';
+
+export interface RenderOptions {
+  time?: number;
+  look?: LookInput;
+  palette?: PaletteInput;
+  face?: FaceInput;
+  view?: View | 'auto' | null;
+  azimuthOffsetDeg?: number;
+  elevOffsetDeg?: number;
+  width?: number | null;
+  height?: number | null;
+  dpr?: number | null;
+}
+export interface PlayerOptions extends Omit<RenderOptions, 'width' | 'height' | 'dpr'> {
+  move?: MoveInput;
+  speed?: number;
+  autoplay?: boolean;
+  controls?: boolean;
+  showLabel?: boolean;
+  aspectRatio?: string;
+}
+export type Player = ReturnType<typeof mountPlayer>;
+
+export interface PlayerElement extends HTMLElement {
+  get move(): MoveInput | null;
+  set move(m: MoveInput);
+  set look(value: LookInput);
+  set palette(value: PaletteInput);
+  set face(value: FaceInput);
+  set view(value: View | 'auto' | null);
+  readonly player: Player | null;
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'posable-player': PlayerElement;
+  }
+}
 
 const STYLES = `
 .fp-root {
@@ -104,10 +146,10 @@ function ensureStyles() {
 }
 
 /**
- * Render a single frame of a solved move directly onto a canvas context.
- * Useful for both live playback and deterministic contact-sheet / thumbnail generation.
+ * render a single frame of a solved move directly onto a canvas context.
+ * useful for both live playback and deterministic contact-sheet / thumbnail generation.
  */
-export function renderFrameToCanvas(canvas, solved, {
+export function renderFrameToCanvas(canvas: HTMLCanvasElement, solved: SolvedMove, {
   time = 0,
   look = DEFAULT_LOOK,
   palette = null,
@@ -118,7 +160,7 @@ export function renderFrameToCanvas(canvas, solved, {
   width = null,
   height = null,
   dpr = null,
-} = {}) {
+}: RenderOptions = {}) {
   const ratio = dpr || (typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1);
   // backing dimensions are already in device pixels when there is no layout size
   const w = width || canvas.clientWidth || canvas.width / ratio || 360;
@@ -132,11 +174,12 @@ export function renderFrameToCanvas(canvas, solved, {
   }
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Posable needs a 2D canvas');
   ctx.save();
   ctx.scale(ratio, ratio);
 
   const frame = solved.sampleAt(time);
-  const activeView = view || defaultViewFor(solved);
+  const activeView = view && view !== 'auto' ? view : defaultViewFor(solved);
   const camera = createCamera({
     view: activeView,
     bounds: solved.overallBounds,
@@ -167,9 +210,9 @@ export function renderFrameToCanvas(canvas, solved, {
 }
 
 /**
- * Mount an interactive figure player inside `container`.
+ * mount an interactive figure player inside `container`.
  */
-export function mountPlayer(container, options = {}) {
+export function mountPlayer(container: HTMLElement, options: PlayerOptions = {}) {
   ensureStyles();
 
   const prefersReduced =
@@ -177,11 +220,11 @@ export function mountPlayer(container, options = {}) {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let currentLook = options.look || DEFAULT_LOOK;
-  let currentPalette = options.palette || null;
-  let currentFace = options.face || null;
+  let currentLook: LookInput = options.look || DEFAULT_LOOK;
+  let currentPalette: PaletteInput = options.palette || null;
+  let currentFace: FaceInput = options.face || null;
   // 'auto' (or nothing) means: let the move pick its camera, the same rule setView('auto') uses
-  let currentView = options.view && options.view !== 'auto' ? options.view : null;
+  let currentView: View | null = options.view && options.view !== 'auto' ? options.view : null;
   let speed = typeof options.speed === 'number' ? options.speed : 1;
   let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
   let elevOffsetDeg = options.elevOffsetDeg || 0;
@@ -194,8 +237,8 @@ export function mountPlayer(container, options = {}) {
   let wantPlay = playing;
   let showControls = options.controls !== false;
   let showLabel = options.showLabel !== false;
-  let rafId = null;
-  let lastTs = null;
+  let rafId: number | null = null;
+  let lastTs: number | null = null;
 
   container.innerHTML = '';
   const root = document.createElement('div');
@@ -217,7 +260,9 @@ export function mountPlayer(container, options = {}) {
   stage.appendChild(poseTag);
   root.appendChild(stage);
 
-  let playBtn, prevBtn, nextBtn, scrubber, timeLabel;
+  let playBtn: HTMLButtonElement | undefined;
+  let scrubber: HTMLInputElement | undefined;
+  let timeLabel: HTMLSpanElement | undefined;
   if (showControls) {
     const bar = document.createElement('div');
     bar.className = 'fp-controls';
@@ -227,13 +272,13 @@ export function mountPlayer(container, options = {}) {
     playBtn.className = 'fp-btn';
     playBtn.setAttribute('aria-label', 'Play or pause');
 
-    prevBtn = document.createElement('button');
+    const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'fp-btn';
     prevBtn.textContent = 'Prev';
     prevBtn.setAttribute('aria-label', 'Previous pose');
 
-    nextBtn = document.createElement('button');
+    const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'fp-btn';
     nextBtn.textContent = 'Next';
@@ -257,7 +302,7 @@ export function mountPlayer(container, options = {}) {
     prevBtn.addEventListener('click', () => stepPose(-1));
     nextBtn.addEventListener('click', () => stepPose(1));
     scrubber.addEventListener('input', () => {
-      if (!solved) return;
+      if (!solved || !scrubber) return;
       pause();
       time = (Number(scrubber.value) / 1000) * solved.duration;
       draw();
@@ -269,12 +314,12 @@ export function mountPlayer(container, options = {}) {
 
   container.appendChild(root);
 
-  function getDefiningTime(s) {
+  function getDefiningTime(s: SolvedMove) {
     const idx = Math.min(s.poseTimes.length - 1, Math.max(0, s.move.definingPose || 0));
     return s.poseTimes[idx] ? s.poseTimes[idx].time : 0;
   }
 
-  function syncUI(frame) {
+  function syncUI(frame?: Frame) {
     if (showLabel && frame) {
       poseTag.textContent = frame.label || '';
       poseTag.style.display = frame.label ? '' : 'none';
@@ -316,7 +361,7 @@ export function mountPlayer(container, options = {}) {
     syncUI(frame);
   }
 
-  function tick(ts) {
+  function tick(ts: number) {
     if (!playing) {
       rafId = null;
       return;
@@ -362,7 +407,7 @@ export function mountPlayer(container, options = {}) {
     syncUI();
   }
 
-  function stepPose(delta) {
+  function stepPose(delta: number) {
     if (!solved || solved.poseTimes.length === 0) return;
     pause();
     const list = solved.poseTimes;
@@ -380,7 +425,7 @@ export function mountPlayer(container, options = {}) {
     draw();
   }
 
-  function setMove(rawMove, { keepTime = false } = {}) {
+  function setMove(rawMove: MoveInput, { keepTime = false } = {}) {
     solved = solveMove(normalizeMove(rawMove));
     if (!keepTime) {
       time = prefersReduced ? getDefiningTime(solved) : 0;
@@ -389,37 +434,37 @@ export function mountPlayer(container, options = {}) {
     if (wantPlay) play();
   }
 
-  function setLook(lookId) {
+  function setLook(lookId: LookInput) {
     currentLook = lookId;
     draw();
   }
 
-  function setPalette(p) {
+  function setPalette(p: PaletteInput) {
     currentPalette = p || null;
     draw();
   }
 
-  function setFace(f) {
+  function setFace(f: FaceInput) {
     currentFace = f || null;
     draw();
   }
 
-  function setView(viewName) {
+  function setView(viewName: View | 'auto' | null) {
     currentView = viewName === 'auto' ? null : viewName;
     draw();
   }
 
-  function setTime(t) {
+  function setTime(t: number) {
     time = t;
     draw();
   }
 
-  function setSpeed(s) {
+  function setSpeed(s: number) {
     speed = s;
   }
 
-  // Keep canvas crisp on container resize
-  let resizeObserver = null;
+  // keep canvas crisp on container resize
+  let resizeObserver: ResizeObserver | null = null;
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(() => draw());
     resizeObserver.observe(stage);
@@ -453,15 +498,19 @@ export function mountPlayer(container, options = {}) {
   };
 }
 
-// Register <posable-player> custom element when running in a browser
+// register <posable-player> custom element when running in a browser
 if (typeof customElements !== 'undefined' && !customElements.get('posable-player')) {
-  class PosablePlayerElement extends HTMLElement {
+  class PosablePlayerElement extends HTMLElement implements PlayerElement {
+    private _move: MoveInput | null = null;
+    private _player: Player | null = null;
+
     connectedCallback() {
       if (this._player) return;
       const look = this.getAttribute('look') || DEFAULT_LOOK;
       const palette = this.getAttribute('palette') || null;
       const face = this.getAttribute('face') || null;
-      const view = this.getAttribute('view') || null;
+      const value = this.getAttribute('view');
+      const view = isView(value) ? value : null;
       const controls = this.getAttribute('controls') !== 'false';
       const autoplay = this.hasAttribute('paused') ? false : undefined;
       const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
@@ -475,23 +524,23 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         this._player = null;
       }
     }
-    set move(m) {
+    set move(m: MoveInput) {
       this._move = m;
       if (this._player) this._player.setMove(m);
     }
-    get move() {
+    get move(): MoveInput | null {
       return this._move || null;
     }
-    set look(l) {
+    set look(l: LookInput) {
       if (this._player) this._player.setLook(l);
     }
-    set palette(p) {
+    set palette(p: PaletteInput) {
       if (this._player) this._player.setPalette(p);
     }
-    set face(f) {
+    set face(f: FaceInput) {
       if (this._player) this._player.setFace(f);
     }
-    set view(v) {
+    set view(v: View | 'auto' | null) {
       if (this._player) this._player.setView(v);
     }
     get player() {

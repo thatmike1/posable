@@ -1,146 +1,57 @@
 #!/usr/bin/env node
-// Zero-dependency deterministic bundler: compiles src/*.js into a single-file
-// classic script `dist/posable.js` that works from file:// with no server.
-
-import fs from 'node:fs';
-import path from 'node:path';
-import zlib from 'node:zlib';
+// the vendor script runs this file directly from the consuming project's directory.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { build } from 'esbuild';
+import { ROOT, loadLibrary } from './library.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const compiler = fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url));
+execFileSync(process.execPath, [compiler, '-p', 'tsconfig.json'], { cwd: ROOT, stdio: 'inherit' });
 
-// Ordered dependency graph (topological)
-const MODULE_FILES = [
-  'src/math.js',
-  'src/figure.js',
-  'src/body.js',
-  'src/move.js',
-  'src/solver.js',
-  'src/camera.js',
-  'src/check.js',
-  'src/looks/primitives.js',
-  'src/looks/faces.js',
-  'src/looks/blocky.js',
-  'src/looks/round.js',
-  'src/looks/index.js',
-  'src/player.js',
-];
+const { outputFiles } = await build({
+  absWorkingDir: ROOT,
+  entryPoints: ['src/index.ts'],
+  bundle: true,
+  write: false,
+  format: 'iife',
+  globalName: 'Posable',
+  platform: 'browser',
+  target: 'es2020',
+  minify: true,
+  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */` },
+  footer: { js: 'if(typeof window!=="undefined")window.Posable=Posable;' },
+});
 
-function stripModuleSyntax(code) {
-  return code
-    .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
-    .replace(/^\s*export\s*\{[\s\S]*?\};?\s*$/gm, '')
-    .replace(/^export\s+(const|let|var|function|class)\s+/gm, '$1 ')
-    // Strip pure comment lines and blank lines for lean static bundle weight
-    .replace(/^\s*\/\/.*$/gm, '')
-    .replace(/\/\*\*[\s\S]*?\*\//g, '')
-    .replace(/\n{2,}/g, '\n')
-    .replace(/^[ \t]+/gm, ' ');
-}
-
-const chunks = [];
-for (const rel of MODULE_FILES) {
-  const abs = path.join(ROOT, rel);
-  if (!fs.existsSync(abs)) continue;
-  const raw = fs.readFileSync(abs, 'utf8');
-  chunks.push(`// --- ${rel} ---\n${stripModuleSyntax(raw).trim()}`);
-}
-
-const exportedApi = `
-  return {
-    BONE_NAMES,
-    BONE_OFFSETS,
-    BONE_PARENTS,
-    FIGURE_HEIGHT,
-    JOINT_LIMITS,
-    REST_JOINTS,
-    SEAT_HEIGHT,
-    SEGMENT_LENGTHS,
-    DEFAULT_REST_POSE,
-    BAKE_FPS,
-    VIEW_PRESETS,
-    evaluateFK,
-    figureBounds,
-    expandPose,
-    normalizeMove,
-    solveMove,
-    solveTwoBoneIK,
-    checkSolvedMove,
-    createCamera,
-    defaultViewFor,
-    secondaryViewFor,
-    DEFAULT_LOOK,
-    PALETTES,
-    PALETTE_KEYS,
-    getPalette,
-    listPalettes,
-    registerPalette,
-    DEFAULT_FACE,
-    getFace,
-    listFaces,
-    registerFace,
-    registerLook,
-    getLook,
-    listLooks,
-    mountPlayer,
-    renderFrameToCanvas,
-  };
-`;
-
-const bundle = `/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */
-(function (global) {
-  'use strict';
-
-${chunks.join('\n\n')}
-
-${exportedApi}
-})(typeof window !== 'undefined' ? window : globalThis);
-`;
-
-// Attach cleanly to global.Posable
-const finalCode = bundle.replace(
-  '/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */\n(function (global) {',
-  '/* posable v0.1.0 — zero-dependency static browser bundle (MIT) */\nvar Posable = (function (global) {'
-).replace(
-  '})(typeof window !== \'undefined\' ? window : globalThis);',
-  '})(typeof window !== \'undefined\' ? window : globalThis);\nif (typeof window !== \'undefined\') window.Posable = Posable;\nif (typeof globalThis !== \'undefined\') globalThis.Posable = Posable;'
-);
-
-const distDir = path.join(ROOT, 'dist');
-fs.mkdirSync(distDir, { recursive: true });
-const outFile = path.join(distDir, 'posable.js');
-fs.writeFileSync(outFile, finalCode, 'utf8');
-
-const rawBytes = Buffer.byteLength(finalCode, 'utf8');
-const gzBytes = zlib.gzipSync(finalCode).length;
-console.log(`Built ${path.relative(ROOT, outFile)}: ${(rawBytes / 1024).toFixed(1)} KB raw / ${(gzBytes / 1024).toFixed(1)} KB gzip`);
-
-// Also build static file:// data bundle for pages/demo.html (3 custom + 435 Desk Break moves)
-const customDir = path.join(ROOT, 'moves', 'custom');
-const dbDir = path.join(ROOT, 'moves', 'desk-break');
-if (fs.existsSync(customDir) && fs.existsSync(path.join(dbDir, 'catalog.json'))) {
-  const customMoves = fs
-    .readdirSync(customDir)
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(customDir, f), 'utf8')));
-
-  const catalog = JSON.parse(fs.readFileSync(path.join(dbDir, 'catalog.json'), 'utf8'));
-  const deskBreakMoves = [];
-  for (const cat of catalog.categories) {
-    const d = JSON.parse(fs.readFileSync(path.join(dbDir, cat.file), 'utf8'));
-    for (const m of d.moves) deskBreakMoves.push(m);
+function emit(name, text) {
+  writeFileSync(join(ROOT, 'dist', name), text);
+  if (name.endsWith('.js')) {
+    console.log(`dist/${name}: ${Buffer.byteLength(text)} bytes raw, ${gzipSync(text).length} gzip`);
   }
-
-  const payload = {
-    attribution: catalog.attribution,
-    categories: [{ id: 'custom', name: 'Custom (Mike’s stretching)' }, ...catalog.categories.map((c) => ({ id: c.id, name: c.name }))],
-    moves: [...customMoves.map((m) => ({ ...m, category: 'custom' })), ...deskBreakMoves],
-  };
-  const dataJs = `/* Generated move library bundle for static file:// demo pages */\nwindow.POSABLE_MOVES = ${JSON.stringify(payload)};\n`;
-  const dataOut = path.join(distDir, 'demo-moves.js');
-  fs.writeFileSync(dataOut, dataJs, 'utf8');
-  const dRaw = Buffer.byteLength(dataJs, 'utf8');
-  const dGz = zlib.gzipSync(dataJs).length;
-  console.log(`Built ${path.relative(ROOT, dataOut)} (${payload.moves.length} moves): ${(dRaw / 1024).toFixed(1)} KB raw / ${(dGz / 1024).toFixed(1)} KB gzip`);
 }
+
+emit('posable.js', outputFiles[0].text);
+emit('posable.d.ts', `declare global {
+  var Posable: typeof import('./esm/index.js');
+}
+export {};
+`);
+
+const data = loadLibrary();
+const notices = readFileSync(join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8');
+const notice = notices.match(/\x60{3}text\n([\s\S]*?)\x60{3}/)?.[1];
+if (!notice) throw new Error('Missing Desk Break permission notice');
+emit('demo-moves.js', `/* generated demo catalog. Desk Break data from ${data.attribution.upstream}\n\n${notice}*/\nwindow.POSABLE_MOVES = ${JSON.stringify(data)};\n`);
+emit('demo-moves.d.ts', `import type { Move } from './esm/index.js';
+declare global {
+  var POSABLE_MOVES: {
+    attribution: { source: string; upstream: string; license: string; copyright: string };
+    categories: { id: string; name: string }[];
+    moves: (Move & { id: string; name: string; category: string })[];
+  };
+}
+`);
+console.log(`${data.moves.length} moves, ${data.categories.length} categories`);

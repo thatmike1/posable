@@ -8,14 +8,14 @@ import {
   SEGMENT_LENGTHS,
   evaluateFK,
   lowestContactY,
-} from '../src/figure.js';
+} from '../dist/esm/figure.js';
 import {
   m3FromEulerYZX,
   m3MulVec,
   m3ToEulerYZX,
   v3Dist,
-} from '../src/math.js';
-import { expandPose } from '../src/move.js';
+} from '../dist/esm/math.js';
+import { expandPose } from '../dist/esm/move.js';
 
 test('YZX Euler round-trip preserves rotation matrices', () => {
   const cases = [

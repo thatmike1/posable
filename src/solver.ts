@@ -1,9 +1,13 @@
-// Move solver: timeline interpolation, automatic grounding, resting-part anchoring,
+// move solver: timeline interpolation, automatic grounding, resting-part anchoring,
 // and closed-form 2-bone IK contact holding.
-// Pre-bakes a deterministic 30 Hz trajectory for fast O(1) playback and exact checking.
+// pre-bakes a deterministic 30 Hz trajectory for fast O(1) playback and exact checking.
 
 import {
   BONE_NAMES,
+  boneLowestY,
+  SIDES,
+  filledBones,
+  isBone,
   BONE_OFFSETS,
   BONE_PARENTS,
   CONTACT_POINTS,
@@ -18,7 +22,6 @@ import {
   clamp,
   m3FromEulerYZX,
   m3FromQuat,
-  m3Identity,
   m3Mul,
   m3MulVec,
   m3RotX,
@@ -39,10 +42,55 @@ import {
   v3Sub,
 } from './math.js';
 
+import type { Bone, BoneMap, Bounds, FK, Limb, Offsets, Side } from './figure.js';
+import type { Vec3, Mat3, Quat } from './math.js';
+import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
+
+export type PoseTime = { index: number; label: string; time: number; holdEnd: number };
+type FocusWeights = Partial<BoneMap<number>>;
+type Sample = {
+  poseIndex: number;
+  label: string;
+  quats: BoneMap<Quat>;
+  posOffsets: Offsets;
+  rootOffset: Vec3;
+  focus: Focus[] | null;
+};
+type Key = Sample & {
+  time: number; lift: number; contacts: Contact[] | null; curve: Curve;
+  held: boolean; holdStart?: boolean;
+};
+type RawSample = Sample & { lift: number; contacts: Contact[] | null; focusWeights: FocusWeights };
+type Timeline = { keyframes: Key[]; poseTimes: PoseTime[]; duration: number; loop: boolean };
+
+export type Frame = Sample & {
+  time: number;
+  fk: FK;
+  bounds: Bounds;
+  planted: Contact[];
+  focusWeights: FocusWeights;
+  declaredContacts?: Contact[];
+};
+export interface SolvedMove {
+  move: NormalizedMove;
+  fps: number;
+  duration: number;
+  poseTimes: PoseTime[];
+  frames: Frame[];
+  overallBounds: Bounds;
+  sampleAt(seconds: number): Frame;
+}
+
+type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
+  | { mode: 'free' }
+  | { mode: 'fade'; fadeStep: number; dp: Vec3; dq: Quat }
+  | { mode: 'plant'; anchorWorld: Vec3; anchorLocal: Vec3; anchorRot: Mat3; fk0: Vec3; rel0: Vec3; lifted: number }
+);
+
 export const ARM_SKIN = 0.012;    // metres an arm may sink into the body before it is pushed out (a hand resting on it)
 const ARM_PUSH_ITERS = 8;
 const ARM_MAX_BEND_STEP = 20; // degrees the push-out may change the elbow bend by in one frame
-const BAKE_FPS = 30;
+export const BAKE_FPS = 30;
 
 const TOUCH_Y = 0.02;
 const LIFT_LO = 0.018;
@@ -53,25 +101,9 @@ const FADE_FRAMES = 7;
 const MAX_PELVIS_DROP = 0.06;
 
 /**
- * Compute world-space lowest Y of a single bone's contact points.
+ * find the contact point of `boneName` that sits lowest in world space.
  */
-function boneLowestY(fk, boneName) {
-  const pts = CONTACT_POINTS[boneName];
-  if (!pts) return fk.worldPos[boneName][1];
-  const p = fk.worldPos[boneName];
-  const R = fk.worldRot[boneName];
-  let minY = Infinity;
-  for (let i = 0; i < pts.length; i++) {
-    const y = p[1] + R[3] * pts[i][0] + R[4] * pts[i][1] + R[5] * pts[i][2];
-    if (y < minY) minY = y;
-  }
-  return minY;
-}
-
-/**
- * Find the contact point of `boneName` that sits lowest in world space.
- */
-function boneLowestContact(fk, boneName) {
+function boneLowestContact(fk: FK, boneName: Bone) {
   const pts = CONTACT_POINTS[boneName] || [[0, 0, 0]];
   const p = fk.worldPos[boneName];
   const R = fk.worldRot[boneName];
@@ -90,11 +122,11 @@ function boneLowestContact(fk, boneName) {
 }
 
 /**
- * Closed-form 2-bone IK: bends the middle joint around local X (never stretching bones)
+ * closed-form 2-bone IK: bends the middle joint around local X (never stretching bones)
  * and swings the upper bone so the end joint reaches target `targetWorld`.
- * Returns updated local rotation matrices for upper & mid bones and achieved end position.
+ * returns updated local rotation matrices for upper & mid bones and achieved end position.
  */
-export function solveTwoBoneIK(fk, limb, targetWorld) {
+export function solveTwoBoneIK(fk: FK, limb: Limb, targetWorld: Vec3) {
   const { upper, mid, end, sign } = limb;
   const parentName = BONE_PARENTS[upper];
   const parentRot = fk.worldRot[parentName];
@@ -109,17 +141,17 @@ export function solveTwoBoneIK(fk, limb, targetWorld) {
   const minReach = Math.abs(L1 - L2) + 0.04;
   const clampedWant = clamp(want, minReach, maxReach);
 
-  // Law of cosines for bend angle theta at middle joint (0 = straight, +/- pi = folded)
+  // law of cosines for bend angle theta at middle joint (0 = straight, +/- pi = folded)
   const cosTheta = clamp((clampedWant * clampedWant - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1);
   const bendMag = clamp(Math.acos(cosTheta), 0, 2.75);
   const theta = sign * bendMag;
 
-  // Preserve existing twist/side components of mid joint, replace only its X bend
+  // preserve existing twist/side components of mid joint, replace only its X bend
   const curMidEuler = m3ToEulerYZX(fk.localRot[mid]);
   const midRest = m3Mul(m3RotX((-curMidEuler[0] * Math.PI) / 180), fk.localRot[mid]);
   const newMidLocal = m3Mul(m3RotX(theta), midRest);
 
-  // Current end vector in upper-bone space after new mid bend
+  // current end vector in upper-bone space after new mid bend
   const endInUpper = v3Add(offM, m3MulVec(newMidLocal, offE));
   const curWorldVec = m3MulVec(fk.worldRot[upper], endInUpper);
   const desiredVec = v3Sub(targetWorld, H);
@@ -142,21 +174,21 @@ export function solveTwoBoneIK(fk, limb, targetWorld) {
 }
 
 /**
- * Build grounded keyframe sequence from a normalized move.
+ * build grounded keyframe sequence from a normalized move.
  */
-function buildTimeline(move) {
-  const poseList = move.loop ? [...move.poses, { ...move.poses[0], hold: 0, isLoopClose: true }] : [...move.poses];
+function buildTimeline(move: NormalizedMove): Timeline {
+  const poseList: (NormalizedPose & { isLoopClose?: boolean })[] = move.loop ? [...move.poses, { ...move.poses[0], hold: 0, isLoopClose: true }] : [...move.poses];
 
-  const keyframes = [];
-  const poseTimes = [];
+  const keyframes: Key[] = [];
+  const poseTimes: PoseTime[] = [];
   let t = 0;
 
-  // Pre-compute grounded keyframe quaternions and root offsets
-  const prevQuats = {};
+  // pre-compute grounded keyframe quaternions and root offsets
+  const prevQuats: Partial<BoneMap<Quat>> = {};
 
   for (let i = 0; i < poseList.length; i++) {
     const pose = poseList[i];
-    const quats = {};
+    const quats = filledBones(quatIdentity());
     for (const bone of BONE_NAMES) {
       const deg = pose.rotDeg[bone];
       let q = deg ? quatFromM3(m3FromEulerYZX(deg[0], deg[1], deg[2])) : quatIdentity();
@@ -167,7 +199,7 @@ function buildTimeline(move) {
       quats[bone] = q;
     }
 
-    // Ground the keyframe
+    // ground the keyframe
     const rawFk = evaluateFK({ quats, posOffsets: pose.posOffsets });
     let rootY = 0;
     if (move.seated) {
@@ -177,7 +209,7 @@ function buildTimeline(move) {
     }
     rootY += pose.lift || 0;
 
-    const rootOffset = [0, rootY, 0];
+    const rootOffset: Vec3 = [0, rootY, 0];
     const activeContacts = pose.contacts || move.contacts || null;
     const activeFocus = pose.focus || move.focus || null;
 
@@ -232,8 +264,8 @@ function buildTimeline(move) {
   return { keyframes, poseTimes, duration, loop: move.loop };
 }
 
-function focusListToWeights(list) {
-  const w = {};
+function focusListToWeights(list: Focus[] | null) {
+  const w: FocusWeights = {};
   if (!list || list.length === 0) return w;
   for (const f of list) {
     if (f === 'armL') { w.armL = 1; w.elbowL = 1; w.handL = 1; }
@@ -252,10 +284,11 @@ function focusListToWeights(list) {
   return w;
 }
 
-function lerpFocusWeights(wa, wb, u) {
-  const out = {};
+function lerpFocusWeights(wa: FocusWeights, wb: FocusWeights, u: number) {
+  const out: FocusWeights = {};
   const keys = new Set([...Object.keys(wa), ...Object.keys(wb)]);
   for (const k of keys) {
+    if (!isBone(k)) continue;
     const val = (wa[k] || 0) * (1 - u) + (wb[k] || 0) * u;
     if (val > 0.005) out[k] = val;
   }
@@ -263,9 +296,9 @@ function lerpFocusWeights(wa, wb, u) {
 }
 
 /**
- * Sample raw interpolated FK at time `t` from the keyframe timeline (before contact settling).
+ * sample raw interpolated FK at time `t` from the keyframe timeline (before contact settling).
  */
-function sampleRawAt(timeline, t, linear) {
+function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample {
   const { keyframes } = timeline;
   if (keyframes.length === 1 || t <= keyframes[0].time) {
     const k = keyframes[0];
@@ -310,10 +343,10 @@ function sampleRawAt(timeline, t, linear) {
   const curve = linear && a.curve === 'ease' ? 'linear' : a.curve;
   const u = curve === 'ease' ? smoothstep(rawU) : rawU;
 
-  const quats = {};
-  const posOffsets = {};
+  const quats = filledBones(quatIdentity());
+  const posOffsets: Offsets = {};
   if (curve === 'smooth') {
-    // Catmull-Rom through the neighbouring keyframes; a neighbour across a hold (or past the end of
+    // catmull-Rom through the neighbouring keyframes; a neighbour across a hold (or past the end of
     // a one-shot) is the keyframe itself, which gives that end a zero tangent so it arrives at rest
     const n = keyframes.length;
     let p0 = keyframes[idx - 1];
@@ -327,7 +360,7 @@ function sampleRawAt(timeline, t, linear) {
       const pa = a.posOffsets[bone];
       const pb = b.posOffsets[bone];
       if (pa || pb) {
-        const z = [0, 0, 0];
+        const z: Vec3 = [0, 0, 0];
         posOffsets[bone] = v3CatmullRom(p0.posOffsets[bone] || z, pa || z, pb || z, p3.posOffsets[bone] || z, u);
       }
     }
@@ -344,30 +377,33 @@ function sampleRawAt(timeline, t, linear) {
   return finishRaw(a, b, rawU, u, quats, posOffsets, v3Lerp(a.rootOffset, b.rootOffset, u));
 }
 
-function catmullRom(p0, p1, p2, p3, u) {
+function catmullRom(p0: number, p1: number, p2: number, p3: number, u: number) {
   const u2 = u * u;
   const u3 = u2 * u;
   return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3);
 }
 
-function v3CatmullRom(p0, p1, p2, p3, u) {
-  return [0, 1, 2].map((i) => catmullRom(p0[i], p1[i], p2[i], p3[i], u));
+function v3CatmullRom(p0: Vec3, p1: Vec3, p2: Vec3, p3: Vec3, u: number): Vec3 {
+  const component = (i: number) => catmullRom(p0[i], p1[i], p2[i], p3[i], u);
+  return [component(0), component(1), component(2)];
 }
 
 // componentwise Catmull-Rom on sign-aligned unit quaternions, renormalised: close to a spherical
 // spline for the joint ranges a body has, and it passes exactly through every keyframe
-function quatCatmullRom(q0, q1, q2, q3, u) {
-  const align = (q, ref) => (quatDot(q, ref) < 0 ? quatNeg(q) : q);
+function quatCatmullRom(q0: Quat, q1: Quat, q2: Quat, q3: Quat, u: number): Quat {
+  const align = (q: Quat, ref: Quat) => (quatDot(q, ref) < 0 ? quatNeg(q) : q);
   const b1 = q1;
   const b2 = align(q2, b1);
   const b0 = align(q0, b1);
   const b3 = align(q3, b2);
   const out = [0, 1, 2, 3].map((i) => catmullRom(b0[i], b1[i], b2[i], b3[i], u));
   const len = Math.hypot(out[0], out[1], out[2], out[3]) || 1;
-  return out.map((x) => x / len);
+  return [out[0] / len, out[1] / len, out[2] / len, out[3] / len];
 }
 
-function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
+function finishRaw(
+  a: Key, b: Key, rawU: number, u: number, quats: BoneMap<Quat>, posOffsets: Offsets, rootOffset: Vec3,
+): RawSample {
 
   let contacts = null;
   if (a.contacts && b.contacts) {
@@ -391,11 +427,11 @@ function finishRaw(a, b, rawU, u, quats, posOffsets, rootOffset) {
 }
 
 /**
- * Compile and settle a Move into a ready-to-play BakedMove (30 Hz frames).
- * Applies re-grounding, resting-body anti-skid, and 2-bone IK contact holding.
+ * compile and settle a Move into a ready-to-play BakedMove (30 Hz frames).
+ * applies re-grounding, resting-body anti-skid, and 2-bone IK contact holding.
  */
 // two baked frames show the same body to within half a millimetre at every joint
-function framesMatch(a, b) {
+function framesMatch(a: Frame, b: Frame) {
   for (const name of BONE_NAMES) {
     const p = a.fk.worldPos[name];
     const q = b.fk.worldPos[name];
@@ -404,15 +440,15 @@ function framesMatch(a, b) {
   return true;
 }
 
-export function solveMove(move, { fps = BAKE_FPS } = {}) {
+export function solveMove(move: NormalizedMove, { fps = BAKE_FPS } = {}): SolvedMove {
   const timeline = buildTimeline(move);
   const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
 
-  // Pass 1: evaluate raw FK, push up out of floor between keys, anchor non-IK resting parts in XZ
+  // pass 1: evaluate raw FK, push up out of floor between keys, anchor non-IK resting parts in XZ
   const rawSamples = [];
-  const shifts = [];
-  const stillBones = ['hips', 'spine', 'neck', 'kneeL', 'kneeR', 'elbowL', 'elbowR'];
-  let prevAnchorPts = null;
+  const shifts: Vec3[] = [];
+  const stillBones: Bone[] = ['hips', 'spine', 'neck', 'kneeL', 'kneeR', 'elbowL', 'elbowR'];
+  let prevAnchorPts: Map<string, [number, number]> | null = null;
   let accumXZ = [0, 0];
 
   for (let f = 0; f < numFrames; f++) {
@@ -424,7 +460,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
       rootOffset: raw.rootOffset,
     });
 
-    // Only push up out of floor between keys (never pull down to chase a swinging foot)
+    // only push up out of floor between keys (never pull down to chase a swinging foot)
     let dy = 0;
     if (move.seated) {
       dy = Math.max(0, SEAT_HEIGHT - lowestContactY(fk, true));
@@ -433,9 +469,9 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
       dy = Math.max(0, targetFloor - lowestContactY(fk, false));
     }
 
-    // Track non-IK parts resting on the floor (knees on all fours, back lying down, pelvis seated)
-    const restingPts = new Map();
-    const checkBones = move.seated ? ['hips'] : stillBones;
+    // track non-IK parts resting on the floor (knees on all fours, back lying down, pelvis seated)
+    const restingPts = new Map<string, [number, number]>();
+    const checkBones: Bone[] = move.seated ? ['hips'] : stillBones;
     const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
     for (const bName of checkBones) {
       const pts = CONTACT_POINTS[bName];
@@ -453,7 +489,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     if (prevAnchorPts && restingPts.size > 0) {
       // follow the resting bone that moved least: a knee lifting off or a leg swinging pivots its
       // contact points round the hip, and averaging it in would drag the whole body along
-      const perBone = new Map();
+      const perBone = new Map<string, Vec3>();
       for (const [key, curXZ] of restingPts) {
         const prevXZ = prevAnchorPts.get(key);
         if (!prevXZ) continue;
@@ -473,7 +509,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
       if (best) accumXZ = best.d;
     }
 
-    const shiftedPts = new Map();
+    const shiftedPts = new Map<string, [number, number]>();
     for (const [key, xz] of restingPts) {
       shiftedPts.set(key, [xz[0] + accumXZ[0], xz[1] + accumXZ[1]]);
     }
@@ -489,7 +525,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     shifts.push([accumXZ[0], dy, accumXZ[1]]);
   }
 
-  // Close XZ drift over the loop cleanly
+  // close XZ drift over the loop cleanly
   if (move.loop && numFrames > 1) {
     const endDx = shifts[numFrames - 1][0] - shifts[0][0];
     const endDz = shifts[numFrames - 1][2] - shifts[0][2];
@@ -500,7 +536,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     }
   }
 
-  // Compute FK end-joint velocities for settled touchdown detection
+  // compute FK end-joint velocities for settled touchdown detection
   const fkEnds = rawSamples.map((s, f) =>
     LIMBS.map((limb) => v3Add(s.fk.worldPos[limb.end], shifts[f]))
   );
@@ -508,14 +544,14 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     row.map((pos, li) => (f === 0 ? 0 : v3Dist(pos, fkEnds[f - 1][li]) * fps))
   );
 
-  // Pass 2: contact-holding 2-bone IK (run twice for seamless loop continuity)
+  // pass 2: contact-holding 2-bone IK (run twice for seamless loop continuity)
   // A loop's last sample is the same instant as its first, so the cycle is frames 0..N-2 and the
   // last frame is a copy of the first: playback then wraps exactly onto the frame it left. The
   // contact state is carried round the cycle until it repeats (it is periodic), so planted feet
   // sit in the same place on both sides of the wrap instead of snapping back to the first pass.
-  const limbState = LIMBS.map(() => ({ mode: 'free' }));
-  const armPrev = { L: null, R: null };
-  let bakedFrames = [];
+  const limbState: LimbState[] = LIMBS.map(() => ({ mode: 'free' }));
+  const armPrev: Record<Side, ReturnType<typeof armSpheres> | null> = { L: null, R: null };
+  let bakedFrames: Frame[] = [];
   const cyclic = move.loop && numFrames > 2;
   const cycleFrames = cyclic ? numFrames - 1 : numFrames;
   const maxPasses = cyclic ? 6 : 1;
@@ -532,12 +568,12 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
       let fk = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: baseRoot });
 
       const declared = sample.raw.contacts ? new Set(sample.raw.contacts) : null;
-      const goals = new Map();
-      const plantedNow = new Set();
+      const goals = new Map<number, { pos: Vec3; rot: Mat3 }>();
+      const plantedNow = new Set<Contact>();
 
       for (let li = 0; li < LIMBS.length; li++) {
         const limb = LIMBS[li];
-        const st = limbState[li];
+        let st = limbState[li];
         const hfk = fk.worldPos[limb.end];
         const Rfk = fk.worldRot[limb.end];
         const low = boneLowestContact(fk, limb.end);
@@ -547,7 +583,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         const explicitlyPlanted = declared ? declared.has(limb.end) : false;
         const explicitlyFree = declared ? !declared.has(limb.end) : false;
 
-        // Relative position of end joint seen from hips
+        // relative position of end joint seen from hips
         const hipsInv = m3Transpose(fk.worldRot.hips);
         const rel = m3MulVec(hipsInv, v3Sub(hfk, fk.worldPos.hips));
 
@@ -566,12 +602,13 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
           const lifted = explicitlyPlanted ? 0 : Math.min(yMin, yMin - byBody[1]);
 
           if (explicitlyFree || lifted > LIFT_HI) {
-            st.mode = 'free';
+            st = { mode: 'free' };
           } else if (sample.restingLimb[li] || slid) {
-            st.mode = 'fade';
-            st.fadeStep = 0;
-            st.dp = v3Sub(st.lastEndPos || hfk, hfk);
-            st.dq = quatFromM3(m3Mul(st.lastEndRot || Rfk, m3Transpose(Rfk)));
+            st = {
+              mode: 'fade', fadeStep: 0,
+              dp: v3Sub(st.lastEndPos || hfk, hfk),
+              dq: quatFromM3(m3Mul(st.lastEndRot || Rfk, m3Transpose(Rfk))),
+            };
           } else {
             st.lifted = lifted;
           }
@@ -583,7 +620,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         if (st.mode === 'fade') {
           st.fadeStep++;
           if (st.fadeStep > FADE_FRAMES) {
-            st.mode = 'free';
+            st = { mode: 'free' };
           } else {
             const w = 1 - smoothstep(st.fadeStep / FADE_FRAMES);
             targetPos = v3Add(hfk, [st.dp[0] * w, st.dp[1] * w, st.dp[2] * w]);
@@ -601,19 +638,17 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         const shouldExplicitPlant = explicitlyPlanted && st.mode !== 'plant';
 
         if (shouldExplicitPlant || shouldAutoPlant) {
-          // Anchor the lowest contact point on the floor at y = 0
-          const anchorWorld = [low.world[0], Math.max(0, Math.min(low.world[1], 0.002)), low.world[2]];
-          st.mode = 'plant';
-          st.anchorWorld = anchorWorld;
-          st.anchorLocal = low.local;
-          st.anchorRot = Rfk;
-          st.fk0 = hfk;
-          st.rel0 = rel;
-          st.lifted = 0;
+          // anchor the lowest contact point on the floor at y = 0
+          st = {
+            mode: 'plant',
+            anchorWorld: [low.world[0], Math.max(0, Math.min(low.world[1], 0.002)), low.world[2]],
+            anchorLocal: low.local, anchorRot: Rfk, fk0: hfk, rel0: rel, lifted: 0,
+          };
         }
+        limbState[li] = st;
 
         if (st.mode === 'plant') {
-          // Keep the end joint positioned so anchorLocal sits right on anchorWorld (y = 0)
+          // keep the end joint positioned so anchorLocal sits right on anchorWorld (y = 0)
           const plantedRot = st.anchorRot;
           const plantedEndPos = v3Sub(st.anchorWorld, m3MulVec(plantedRot, st.anchorLocal));
           const s = explicitlyPlanted
@@ -630,7 +665,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         }
       }
 
-      // Standing pelvis micro-drop so planted legs can reach cleanly without over-extending
+      // standing pelvis micro-drop so planted legs can reach cleanly without over-extending
       let drop = 0;
       if (!sample.anchored && !move.seated) {
         for (const [li, goal] of goals) {
@@ -654,13 +689,13 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         }
       }
 
-      // Apply 2-bone IK for each active limb goal
+      // apply 2-bone IK for each active limb goal
       for (const [li, goal] of goals) {
         const limb = LIMBS[li];
         const solved = solveTwoBoneIK(fk, limb, goal.pos);
         quats[limb.upper] = quatFromM3(solved.upperLocal);
         quats[limb.mid] = quatFromM3(solved.midLocal);
-        // Keep planted foot/hand orientation flat
+        // keep planted foot/hand orientation flat
         const endLocal = m3Mul(m3Transpose(solved.midWorld), goal.rot);
         quats[limb.end] = quatFromM3(endLocal);
 
@@ -669,15 +704,15 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         st.lastEndRot = goal.rot;
       }
 
-      // Re-evaluate final clean FK from resulting quaternions (guarantees exact bone lengths!)
-      let finalRoot = [baseRoot[0], baseRoot[1] - drop, baseRoot[2]];
+      // re-evaluate final clean FK from resulting quaternions (guarantees exact bone lengths!)
+      let finalRoot: Vec3 = [baseRoot[0], baseRoot[1] - drop, baseRoot[2]];
       let finalFk = evaluateFK({
         quats,
         posOffsets: sample.raw.posOffsets,
         rootOffset: finalRoot,
       });
 
-      // Safety floor clamp: if IK pushed any part below y = -0.003, lift slightly
+      // safety floor clamp: if IK pushed any part below y = -0.003, lift slightly
       if (!move.seated) {
         const minY = lowestContactY(finalFk, false);
         if (minY < -0.003 && (sample.raw.lift || 0) === 0) {
@@ -690,15 +725,15 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         }
       }
 
-      // Keep free arms out of the body: swing the arm about the shoulder until its elbow, forearm
+      // keep free arms out of the body: swing the arm about the shoulder until its elbow, forearm
       // and hand clear the head, torso and legs, pushing back out on the side it was on a frame ago
-      for (const side of ['L', 'R']) {
+      for (const side of SIDES) {
         const li = LIMBS.findIndex((l) => l.kind === 'arm' && l.side === side);
         if (goals.has(li)) {
           armPrev[side] = null;
           continue;
         }
-        const upper = `arm${side}`;
+        const upper = `arm${side}` as const;
         const vols = bodyVolumes(finalFk);
         const limb = LIMBS[li];
         for (let it = 0; it < ARM_PUSH_ITERS; it++) {
@@ -720,8 +755,8 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
             gentle = Math.abs(bendAfter - bendBefore) <= ARM_MAX_BEND_STEP && v3Dist(solved.endPos, H) > 0.5 * push;
           }
           const swing = gentle ? null : swingAbout(S, hit.point, hit.normal, push);
-          if (!gentle && !swing && !solved) break;
-          if (gentle || !swing) {
+          if (!swing) {
+            if (!solved) break;
             quats[upper] = quatFromM3(solved.upperLocal);
             quats[limb.mid] = quatFromM3(solved.midLocal);
             quats[limb.end] = quatFromM3(m3Mul(m3Transpose(solved.midWorld), finalFk.worldRot[limb.end]));
@@ -744,7 +779,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         armPrev[side] = armSpheres(finalFk, side);
       }
 
-      // Update free limb tracking
+      // update free limb tracking
       for (let li = 0; li < LIMBS.length; li++) {
         if (!goals.has(li)) {
           const limb = LIMBS[li];
@@ -753,8 +788,8 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
         }
       }
 
-      // Also detect knees/back resting on floor for contact reporting
-      for (const b of ['kneeL', 'kneeR']) {
+      // also detect knees/back resting on floor for contact reporting
+      for (const b of ['kneeL', 'kneeR'] as const) {
         if (boneLowestY(finalFk, b) < 0.025) plantedNow.add(b);
       }
 
@@ -785,8 +820,9 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     bakedFrames.push({ ...bakedFrames[0], time: last.t });
   }
 
-  // Compute overall bounding box across the whole move so the camera stays rock-still (no jitter!)
-  const overallBounds = {
+  // compute overall bounding box across the whole move so the camera stays rock-still (no jitter!)
+  const overallBounds: Bounds = {
+    center: [0, 0, 0],
     min: [Infinity, Infinity, Infinity],
     max: [-Infinity, -Infinity, -Infinity],
   };
@@ -802,7 +838,7 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
     (overallBounds.min[2] + overallBounds.max[2]) * 0.5,
   ];
 
-  function sampleAt(timeSec) {
+  function sampleAt(timeSec: number): Frame {
     const dur = timeline.duration;
     let t = timeSec;
     if (move.loop && dur > 0) {
@@ -822,8 +858,8 @@ export function solveMove(move, { fps = BAKE_FPS } = {}) {
 
     const f0 = bakedFrames[i0];
     const f1 = bakedFrames[i1];
-    const quats = {};
-    const posOffsets = {};
+    const quats = filledBones(quatIdentity());
+    const posOffsets: Offsets = {};
     for (const b of BONE_NAMES) {
       quats[b] = quatSlerp(f0.quats[b], f1.quats[b], alpha);
       if (f0.posOffsets[b] || f1.posOffsets[b]) {

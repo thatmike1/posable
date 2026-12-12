@@ -11,10 +11,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
-import { defaultViewFor, secondaryViewFor } from '../src/camera.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
+import { defaultViewFor, secondaryViewFor } from '../dist/esm/camera.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 

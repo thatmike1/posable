@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { renderFrameToCanvas } from '../src/player.js';
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
+import { renderFrameToCanvas } from '../dist/esm/player.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
 
 test('a canvas without a layout keeps its backing size across high-DPR draws', () => {
   const ctx = { save() {}, restore() {}, scale() {} };

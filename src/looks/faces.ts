@@ -1,4 +1,6 @@
-// Faces: what a look draws on the front of a plain head so it shows where the head faces.
+import type { Face, FaceInput } from './types.js';
+
+// faces: what a look draws on the front of a plain head so it shows where the head faces.
 // A face is an id ('smiley', 'dot', 'none') or a function, set the same way as a palette:
 // `face` option on mountPlayer / renderFrameToCanvas, player.setFace(), <posable-player face="...">,
 // and registerFace(id, fn) to use a custom one by id.
@@ -11,7 +13,7 @@
 
 export const DEFAULT_FACE = 'smiley';
 
-function smiley(c, { onFace, headR, palette }) {
+const smiley: Face = (c, { onFace, headR, palette }) => {
   c.fillStyle = palette.outline;
   c.strokeStyle = palette.outline;
   for (const e of [onFace(-0.042, 0.022), onFace(0.042, 0.022)]) {
@@ -30,9 +32,9 @@ function smiley(c, { onFace, headR, palette }) {
   c.lineCap = 'round';
   c.lineJoin = 'round';
   c.stroke();
-}
+};
 
-function dot(c, { onFace, headR, palette, outlinePx }) {
+const dot: Face = (c, { onFace, headR, palette, outlinePx }) => {
   const p = onFace(0, -0.012);
   c.beginPath();
   c.arc(p.x, p.y, Math.max(2.5, headR * 0.2), 0, Math.PI * 2);
@@ -41,25 +43,25 @@ function dot(c, { onFace, headR, palette, outlinePx }) {
   c.lineWidth = outlinePx * 0.85;
   c.strokeStyle = palette.outline;
   c.stroke();
-}
+};
 
-const FACE_REGISTRY = new Map([
+const FACE_REGISTRY = new Map<string, Face | null>([
   ['smiley', smiley],
   ['dot', dot],
   ['none', null],
 ]);
 
-export function registerFace(id, draw) {
+export function registerFace(id: string, draw: Face | null) {
   if (!id || (draw !== null && typeof draw !== 'function')) throw new Error('Face must be registerFace(id, fn) or registerFace(id, null)');
   FACE_REGISTRY.set(id, draw);
   return draw;
 }
 
 /** Resolve a face id or function to a draw function, or null for no face. */
-export function getFace(idOrFn) {
+export function getFace(idOrFn?: FaceInput): Face | null {
   if (typeof idOrFn === 'function') return idOrFn;
-  if (idOrFn === null || idOrFn === undefined) return FACE_REGISTRY.get(DEFAULT_FACE);
-  return FACE_REGISTRY.has(idOrFn) ? FACE_REGISTRY.get(idOrFn) : FACE_REGISTRY.get(DEFAULT_FACE);
+  const id = idOrFn != null && FACE_REGISTRY.has(idOrFn) ? idOrFn : DEFAULT_FACE;
+  return FACE_REGISTRY.get(id) ?? null;
 }
 
 export function listFaces() {

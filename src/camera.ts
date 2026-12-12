@@ -1,5 +1,9 @@
-// Perspective camera presets and stable whole-move framing.
-// Right-handed Y-up, figure faces +Z, +X is figure's left.
+import type { Bounds } from './figure.js';
+import type { Vec3 } from './math.js';
+import type { SolvedMove } from './solver.js';
+
+// perspective camera presets and stable whole-move framing.
+// right-handed Y-up, figure faces +Z, +X is figure's left.
 
 import { v3Add, v3Cross, v3Dot, v3Norm, v3Scale, v3Sub } from './math.js';
 
@@ -13,12 +17,24 @@ export const VIEW_PRESETS = {
   head:            { azimDeg: 16, elevDeg: 5,  fovDeg: 27, cropY: [1.32, 1.82] },
 };
 
+export type View = keyof typeof VIEW_PRESETS;
+export type Camera = ReturnType<typeof createCamera>;
+export type Projection = ReturnType<Camera['project']>;
+export type CameraOptions = {
+  view?: View; bounds: Bounds; width: number; height: number;
+  azimuthOffsetDeg?: number; elevOffsetDeg?: number;
+};
+
+export function isView(value: unknown): value is View {
+  return typeof value === 'string' && Object.hasOwn(VIEW_PRESETS, value);
+}
+
 /**
- * Pick the default camera view for a solved move.
- * Uses the move's declared view when present; if omitted on a low floor move,
+ * pick the default camera view for a solved move.
+ * uses the move's declared view when present; if omitted on a low floor move,
  * automatically selects the side-on `floor` view so thigh, shin, and torso separate.
  */
-export function defaultViewFor(solved) {
+export function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'>): View {
   const move = solved && solved.move;
   if (move && move.explicitView && move.view) return move.view;
   if (move && !move.seated && solved.overallBounds && solved.overallBounds.max[1] < 1.35) {
@@ -28,10 +44,10 @@ export function defaultViewFor(solved) {
 }
 
 /**
- * Create a perspective camera framed stably around the move's overall bounding box,
+ * create a perspective camera framed stably around the move's overall bounding box,
  * so the viewport never jumps or zooms mid-animation.
  */
-export function createCamera({ view = 'full', bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }) {
+export function createCamera({ view = 'full', bounds, width, height, azimuthOffsetDeg = 0, elevOffsetDeg = 0 }: CameraOptions) {
   const preset = VIEW_PRESETS[view] || VIEW_PRESETS.full;
   const azim = ((preset.azimDeg + azimuthOffsetDeg) * Math.PI) / 180;
   const elev = ((preset.elevDeg + elevOffsetDeg) * Math.PI) / 180;
@@ -39,27 +55,27 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
 
   let minY = bounds.min[1];
   let maxY = bounds.max[1];
-  if (preset.cropY) {
+  if ('cropY' in preset) {
     minY = Math.max(minY, preset.cropY[0]);
     maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
   } else {
     minY = Math.min(minY, 0);
   }
 
-  const target = [
+  const target: Vec3 = [
     bounds.center[0],
     (minY + maxY) * 0.5,
     bounds.center[2],
   ];
 
-  const dir = [
+  const dir: Vec3 = [
     Math.sin(azim) * Math.cos(elev),
     Math.sin(elev),
     Math.cos(azim) * Math.cos(elev),
   ];
 
   const forward = v3Norm(v3Scale(dir, -1));
-  const worldUp = [0, 1, 0];
+  const worldUp: Vec3 = [0, 1, 0];
   const right = v3Norm(v3Cross(forward, worldUp));
   const up = v3Cross(right, forward);
 
@@ -93,7 +109,7 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
   const cx = width * 0.5;
   const cy = height * 0.5;
 
-  function project(worldPt) {
+  function project(worldPt: Vec3) {
     const rel = v3Sub(worldPt, pos);
     const x = v3Dot(rel, right);
     const y = v3Dot(rel, up);
@@ -108,7 +124,7 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
     };
   }
 
-  function worldToCam(worldPt) {
+  function worldToCam(worldPt: Vec3): Vec3 {
     const rel = v3Sub(worldPt, pos);
     return [v3Dot(rel, right), v3Dot(rel, up), v3Dot(rel, forward)];
   }
@@ -129,7 +145,7 @@ export function createCamera({ view = 'full', bounds, width, height, azimuthOffs
   };
 }
 
-export function secondaryViewFor(primaryView) {
+export function secondaryViewFor(primaryView: View): View {
   if (primaryView === 'side') return 'front';
   if (primaryView === 'front') return 'three-quarter';
   if (primaryView === 'floor') return 'front';

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // count diagnostic lines and affected moves separately, at normal playback speed.
 import { parseArgs } from 'node:util';
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
-import { checkSolvedMove } from '../src/check.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
+import { checkSolvedMove } from '../dist/esm/check.js';
 import { loadLibrary } from './library.mjs';
 
 const { values } = parseArgs({ options: { json: { type: 'boolean' }, details: { type: 'boolean' } } });

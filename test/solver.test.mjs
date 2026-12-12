@@ -7,10 +7,10 @@ import {
   SEAT_HEIGHT,
   SEGMENT_LENGTHS,
   lowestContactY,
-} from '../src/figure.js';
-import { v3Dist } from '../src/math.js';
-import { normalizeMove } from '../src/move.js';
-import { solveMove } from '../src/solver.js';
+} from '../dist/esm/figure.js';
+import { v3Dist } from '../dist/esm/math.js';
+import { normalizeMove } from '../dist/esm/move.js';
+import { solveMove } from '../dist/esm/solver.js';
 
 test('solver keeps standing feet grounded, closes loops, and never stretches bones', () => {
   const move = normalizeMove({

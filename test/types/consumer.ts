@@ -1,0 +1,35 @@
+import { BAKE_FPS, checkSolvedMove, normalizeMove, solveMove, type Move, type Frame } from 'posable';
+import { registerLook, roundLook, type PaletteOverrides } from 'posable/looks';
+
+const move: Move = {
+  id: 'reach',
+  view: 'front',
+  contacts: ['footL', 'footR'],
+  poses: [{}, { arm: [-90, 0, 0], hold: 1 }],
+};
+const solved = solveMove(normalizeMove(move), { fps: BAKE_FPS });
+const sample: Frame = solved.sampleAt(0.5);
+const palette: PaletteOverrides = { base: 'sandstone', head: '#cabbbe' };
+registerLook({ id: 'custom', render(ctx, state) { roundLook.render(ctx, { ...state, palette }); } });
+const element = document.createElement('posable-player');
+element.move = move;
+element.player?.setMove(window.POSABLE_MOVES.moves[0]);
+const player = Posable.mountPlayer(document.body, { move, view: 'auto', palette });
+player.setTime(sample.time);
+const check = checkSolvedMove(solved);
+for (const issue of check.errors) if (issue.code === 'joint-limit') console.log(issue.axis);
+Posable.registerFace('test', (ctx, { onFace }) => {
+  const { x, y } = onFace(0, 0);
+  ctx.lineTo(x, y);
+});
+
+// @ts-expect-error a contact is a supported part, with case-sensitive sides
+move.contacts = ['footl'];
+// @ts-expect-error angles are triples
+const wrongAngle: Move = { poses: [{ spine: [90] }] };
+// @ts-expect-error a move must contain a pose
+const empty: Move = { poses: [] };
+// @ts-expect-error the raw move has not been normalized
+solveMove(move);
+// @ts-expect-error view names are checked
+player.setView('quarter');

@@ -1,0 +1,213 @@
+// read both native moves and the compact keys from Desk Break.
+import { isBone, isPaired, type Bone, type Offsets, type PairedBone } from './figure.js';
+import { isView, type View } from './camera.js';
+import type { Vec3 } from './math.js';
+
+export const DEFAULT_REST_POSE = {
+  arm: [0, 0, 6],
+  elbow: [-6, 0, 0],
+} satisfies Record<string, Vec3>;
+
+export const CONTACTS = ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'] as const;
+export type Contact = typeof CONTACTS[number];
+export type Focus = Bone | 'arms' | 'legs' | 'torso';
+export type Curve = 'ease' | 'linear' | 'smooth';
+type BoneInput = Partial<Record<Bone | PairedBone | `${Bone | PairedBone}.pos`, Vec3>>;
+type PoseOptions = {
+  label?: string;
+  hold?: number;
+  lift?: number;
+  pos?: Vec3;
+  contacts?: Contact[];
+  focus?: Focus[];
+  curve?: Curve | 'arc';
+  prop?: string;
+  propRot?: Vec3;
+};
+export type Pose = PoseOptions & (BoneInput | { bones: BoneInput });
+
+type MoveOptions = {
+  id?: string;
+  name?: string;
+  source?: string;
+  category?: string;
+  beat?: number;
+  bpm?: number;
+  amount?: string;
+  loop?: boolean;
+  seated?: boolean;
+  view?: View;
+  linear?: boolean;
+  curve?: Curve | 'arc';
+  restPose?: 'zero' | 'default';
+  definingPose?: number;
+  steps?: string[];
+  focus?: Focus[];
+  contacts?: Contact[];
+};
+export type Move = MoveOptions & { poses: [Pose, ...Pose[]] };
+export type DeskBreakMove = MoveOptions & {
+  keys: [Pose, ...Pose[]]; en?: string; he?: string; once?: boolean; steps_en?: string[];
+};
+export type MoveInput = Move | DeskBreakMove;
+
+export interface NormalizedPose {
+  index: number;
+  label: string;
+  hold: number;
+  lift: number;
+  contacts: Contact[] | null;
+  focus: Focus[] | null;
+  rotDeg: Offsets;
+  posOffsets: Offsets;
+  curve: Curve | null;
+}
+
+export interface NormalizedMove {
+  id: string;
+  name: string;
+  category: string | null;
+  source: string;
+  steps: string[];
+  beat: number;
+  loop: boolean;
+  linear: boolean;
+  curve: Curve;
+  seated: boolean;
+  view: View;
+  explicitView: boolean;
+  contacts: Contact[] | null;
+  focus: Focus[] | null;
+  definingPose: number;
+  poses: NormalizedPose[];
+  schemaErrors: string[];
+}
+
+const RESERVED_POSE_KEYS = new Set([
+  'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
+]);
+
+function record(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function vector(value: unknown): value is Vec3 {
+  return Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+}
+
+function list<T extends string>(
+  value: unknown, key: string, valid: (item: string) => item is T, errors: string[],
+): T[] | null {
+  if (value == null) return null;
+  if (!Array.isArray(value)) {
+    errors.push(`${key} must be an array`);
+    return null;
+  }
+  const result: T[] = [];
+  for (const [i, item] of value.entries()) {
+    if (typeof item === 'string' && valid(item)) result.push(item);
+    else errors.push(`${key}[${i}]: unknown value ${JSON.stringify(item)}`);
+  }
+  return result;
+}
+
+const isContact = (s: string): s is Contact => CONTACTS.some((c) => s === c);
+const isFocus = (s: string): s is Focus => isBone(s) || s === 'arms' || s === 'legs' || s === 'torso';
+
+function curveOf(value: unknown, where: string, errors: string[]): Curve | null {
+  if (value == null) return null;
+  if (value === 'ease' || value === 'linear' || value === 'smooth') return value;
+  if (value === 'arc') return 'smooth';
+  errors.push(`${where}: curve must be one of ease, linear, smooth, arc, got "${value}"`);
+  return null;
+}
+
+// right-side rotations mirror y and z. translations mirror x.
+export function expandPose(value: unknown, { useRestPose = true } = {}) {
+  const rotDeg: Offsets = {};
+  const posOffsets: Offsets = {};
+  const errors: string[] = [];
+  const raw = record(value) ? value : {};
+  if (raw !== value) errors.push('expected a pose object');
+  const source = record(raw.bones) ? raw.bones : raw;
+  const merged = useRestPose ? { ...DEFAULT_REST_POSE, ...source } : source;
+
+  function apply(key: string, val: unknown) {
+    if (RESERVED_POSE_KEYS.has(key)) return;
+    const isPos = key.endsWith('.pos');
+    const name = isPos ? key.slice(0, -4) : key;
+    if (!vector(val)) {
+      errors.push(`Invalid 3-number tuple for "${key}"`);
+      return;
+    }
+    const [x, y, z] = val;
+    function write(bone: Bone) {
+      const mirror = bone.endsWith('R');
+      if (isPos) posOffsets[bone] = mirror ? [-x || 0, y, z] : [x, y, z];
+      else rotDeg[bone] = mirror ? [x, -y || 0, -z || 0] : [x, y, z];
+    }
+    if (isPaired(name)) {
+      write(`${name}L`);
+      write(`${name}R`);
+    } else if (isBone(name)) {
+      write(name);
+    } else {
+      errors.push(`Unknown bone "${name}" (from key "${key}")`);
+    }
+  }
+
+  // paired values first, so a specific side wins regardless of property order.
+  const sided = (key: string) => /[LR](?:\.pos)?$/.test(key);
+  for (const [key, val] of Object.entries(merged)) if (!sided(key)) apply(key, val);
+  for (const [key, val] of Object.entries(source)) if (sided(key)) apply(key, val);
+  if (raw.pos !== undefined && !posOffsets.hips) {
+    if (vector(raw.pos)) posOffsets.hips = [...raw.pos];
+    else errors.push('Invalid pose.pos (expected [x, y, z])');
+  }
+
+  return {
+    label: typeof raw.label === 'string' ? raw.label : null,
+    hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
+    lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
+    contacts: list(raw.contacts, 'contacts', isContact, errors),
+    focus: list(raw.focus, 'focus', isFocus, errors),
+    rotDeg, posOffsets, errors,
+  };
+}
+
+export function normalizeMove(raw: unknown): NormalizedMove {
+  if (!record(raw)) throw new Error('Move must be a JSON object');
+  const source: unknown = Array.isArray(raw.poses) ? raw.poses : raw.keys;
+  if (!Array.isArray(source) || source.length === 0) {
+    throw new Error(`Move "${raw.id || 'unnamed'}" must have a non-empty "poses" or "keys" array`);
+  }
+  const errors: string[] = [];
+  const poses: NormalizedPose[] = source.map((pose: unknown, index: number) => {
+    const { errors: problems, label, ...data } = expandPose(pose, { useRestPose: raw.restPose !== 'zero' });
+    const where = `pose[${index}]`;
+    for (const error of problems) errors.push(`${where}: ${error}`);
+    const curve = curveOf(record(pose) ? pose.curve : undefined, where, errors);
+    return { index, ...data, label: label || `Pose ${index + 1}`, curve };
+  });
+  const steps = Array.isArray(raw.steps_en) ? raw.steps_en : raw.steps;
+  const linear = Boolean(raw.linear);
+  return {
+    id: String(raw.id || 'untitled-move'),
+    name: String(raw.name || raw.en || raw.id || 'Untitled Move'),
+    category: typeof raw.category === 'string' ? raw.category : null,
+    source: typeof raw.source === 'string' ? raw.source : raw.he ? 'desk-break' : 'custom',
+    steps: Array.isArray(steps) ? steps.filter((s): s is string => typeof s === 'string') : [],
+    beat: typeof raw.beat === 'number' && raw.beat > 0 && Number.isFinite(raw.beat) ? raw.beat : 1.2,
+    loop: raw.loop !== undefined ? Boolean(raw.loop) : !raw.once,
+    linear,
+    curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
+    seated: Boolean(raw.seated),
+    view: isView(raw.view) ? raw.view : 'full',
+    explicitView: isView(raw.view),
+    contacts: list(raw.contacts, 'move.contacts', isContact, errors),
+    focus: list(raw.focus, 'move.focus', isFocus, errors),
+    definingPose: typeof raw.definingPose === 'number' ? raw.definingPose : poses.length > 1 ? 1 : 0,
+    poses,
+    schemaErrors: errors,
+  };
+}

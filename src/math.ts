@@ -1,37 +1,41 @@
-// Pure 3D math helpers: vectors, 3x3 rotation matrices, quaternions, and YZX Euler angles.
-// Coordinate system: right-handed, +X = figure's left, +Y = up, +Z = forward (metres).
+export type Vec3 = [number, number, number];
+export type Mat3 = [number, number, number, number, number, number, number, number, number];
+export type Quat = [number, number, number, number];
+
+// pure 3D math helpers: vectors, 3x3 rotation matrices, quaternions, and YZX Euler angles.
+// coordinate system: right-handed, +X = figure's left, +Y = up, +Z = forward (metres).
 
 export const DEG = Math.PI / 180;
 export const RAD = 180 / Math.PI;
 
-export function clamp(v, lo, hi) {
+export function clamp(v: number, lo: number, hi: number): number {
   return v < lo ? lo : v > hi ? hi : v;
 }
 
-export function smoothstep(t) {
+export function smoothstep(t: number): number {
   const x = clamp(t, 0, 1);
   return x * x * (3 - 2 * x);
 }
 
 // --- 3D Vectors ---
 
-export function v3(x = 0, y = 0, z = 0) {
+export function v3(x = 0, y = 0, z = 0): Vec3 {
   return [x, y, z];
 }
 
-export function v3Add(a, b) {
+export function v3Add(a: Vec3, b: Vec3): Vec3 {
   return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 }
 
-export function v3Sub(a, b) {
+export function v3Sub(a: Vec3, b: Vec3): Vec3 {
   return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 }
 
-export function v3Scale(a, s) {
+export function v3Scale(a: Vec3, s: number): Vec3 {
   return [a[0] * s, a[1] * s, a[2] * s];
 }
 
-export function v3Lerp(a, b, t) {
+export function v3Lerp(a: Vec3, b: Vec3, t: number): Vec3 {
   return [
     a[0] + (b[0] - a[0]) * t,
     a[1] + (b[1] - a[1]) * t,
@@ -39,11 +43,11 @@ export function v3Lerp(a, b, t) {
   ];
 }
 
-export function v3Dot(a, b) {
+export function v3Dot(a: Vec3, b: Vec3): number {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-export function v3Cross(a, b) {
+export function v3Cross(a: Vec3, b: Vec3): Vec3 {
   return [
     a[1] * b[2] - a[2] * b[1],
     a[2] * b[0] - a[0] * b[2],
@@ -51,15 +55,15 @@ export function v3Cross(a, b) {
   ];
 }
 
-export function v3Len(a) {
+export function v3Len(a: Vec3): number {
   return Math.hypot(a[0], a[1], a[2]);
 }
 
-export function v3Dist(a, b) {
+export function v3Dist(a: Vec3, b: Vec3): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
-export function v3Norm(a) {
+export function v3Norm(a: Vec3): Vec3 {
   const l = v3Len(a);
   if (l < 1e-12) return [0, 0, 0];
   return [a[0] / l, a[1] / l, a[2] / l];
@@ -67,11 +71,11 @@ export function v3Norm(a) {
 
 // --- 3x3 Rotation Matrices (row-major flat 9-element arrays) ---
 
-export function m3Identity() {
+export function m3Identity(): Mat3 {
   return [1, 0, 0, 0, 1, 0, 0, 0, 1];
 }
 
-export function m3Mul(a, b) {
+export function m3Mul(a: Mat3, b: Mat3): Mat3 {
   return [
     a[0] * b[0] + a[1] * b[3] + a[2] * b[6],
     a[0] * b[1] + a[1] * b[4] + a[2] * b[7],
@@ -87,7 +91,7 @@ export function m3Mul(a, b) {
   ];
 }
 
-export function m3MulVec(m, v) {
+export function m3MulVec(m: Mat3, v: Vec3): Vec3 {
   return [
     m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
     m[3] * v[0] + m[4] * v[1] + m[5] * v[2],
@@ -95,7 +99,7 @@ export function m3MulVec(m, v) {
   ];
 }
 
-export function m3Transpose(m) {
+export function m3Transpose(m: Mat3): Mat3 {
   return [
     m[0], m[3], m[6],
     m[1], m[4], m[7],
@@ -103,7 +107,7 @@ export function m3Transpose(m) {
   ];
 }
 
-export function m3RotX(rad) {
+export function m3RotX(rad: number): Mat3 {
   const c = Math.cos(rad);
   const s = Math.sin(rad);
   return [
@@ -113,7 +117,7 @@ export function m3RotX(rad) {
   ];
 }
 
-export function m3RotY(rad) {
+export function m3RotY(rad: number): Mat3 {
   const c = Math.cos(rad);
   const s = Math.sin(rad);
   return [
@@ -123,7 +127,7 @@ export function m3RotY(rad) {
   ];
 }
 
-export function m3RotZ(rad) {
+export function m3RotZ(rad: number): Mat3 {
   const c = Math.cos(rad);
   const s = Math.sin(rad);
   return [
@@ -134,10 +138,10 @@ export function m3RotZ(rad) {
 }
 
 /**
- * Euler angles [rxDeg, ryDeg, rzDeg] applied in Desk Break's YZX order:
+ * euler angles [rxDeg, ryDeg, rzDeg] applied in Desk Break's YZX order:
  * Y first (twist), then Z (sideways), then X (forward/back) => R = Rx * Rz * Ry.
  */
-export function m3FromEulerYZX(rxDeg, ryDeg, rzDeg) {
+export function m3FromEulerYZX(rxDeg: number, ryDeg: number, rzDeg: number): Mat3 {
   const rx = rxDeg * DEG;
   const ry = ryDeg * DEG;
   const rz = rzDeg * DEG;
@@ -153,9 +157,9 @@ export function m3FromEulerYZX(rxDeg, ryDeg, rzDeg) {
 }
 
 /**
- * Inverse of m3FromEulerYZX: extracts [rxDeg, ryDeg, rzDeg].
+ * inverse of m3FromEulerYZX: extracts [rxDeg, ryDeg, rzDeg].
  */
-export function m3ToEulerYZX(m) {
+export function m3ToEulerYZX(m: Mat3): Vec3 {
   const sz = clamp(-m[1], -1, 1);
   const rz = Math.asin(sz);
   const cz = Math.cos(rz);
@@ -171,9 +175,9 @@ export function m3ToEulerYZX(m) {
 }
 
 /**
- * Smallest 3x3 rotation matrix mapping direction a onto direction b.
+ * smallest 3x3 rotation matrix mapping direction a onto direction b.
  */
-export function m3Swing(a, b) {
+export function m3Swing(a: Vec3, b: Vec3): Mat3 {
   const u = v3Norm(a);
   const v = v3Norm(b);
   const c = clamp(v3Dot(u, v), -1, 1);
@@ -203,11 +207,11 @@ export function m3Swing(a, b) {
 
 // --- Quaternions [w, x, y, z] ---
 
-export function quatIdentity() {
+export function quatIdentity(): Quat {
   return [1, 0, 0, 0];
 }
 
-export function quatFromM3(m) {
+export function quatFromM3(m: Mat3): Quat {
   const trace = m[0] + m[4] + m[8];
   let w, x, y, z;
   if (trace > 0) {
@@ -238,7 +242,7 @@ export function quatFromM3(m) {
   return quatNorm([w, x, y, z]);
 }
 
-export function m3FromQuat(q) {
+export function m3FromQuat(q: Quat): Mat3 {
   const [w, x, y, z] = q;
   const xx = x * x, yy = y * y, zz = z * z;
   const xy = x * y, xz = x * z, yz = y * z;
@@ -250,21 +254,21 @@ export function m3FromQuat(q) {
   ];
 }
 
-export function quatNorm(q) {
+export function quatNorm(q: Quat): Quat {
   const l = Math.hypot(q[0], q[1], q[2], q[3]);
   if (l < 1e-12) return [1, 0, 0, 0];
   return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
 }
 
-export function quatDot(a, b) {
+export function quatDot(a: Quat, b: Quat): number {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 }
 
-export function quatNeg(q) {
+export function quatNeg(q: Quat): Quat {
   return [-q[0], -q[1], -q[2], -q[3]];
 }
 
-export function quatSlerp(a, b, t) {
+export function quatSlerp(a: Quat, b: Quat, t: number): Quat {
   let dot = quatDot(a, b);
   let bx = b[1], by = b[2], bz = b[3], bw = b[0];
   if (dot < 0) {
@@ -291,7 +295,7 @@ export function quatSlerp(a, b, t) {
   ];
 }
 
-export function quatAngleDeg(a, b) {
+export function quatAngleDeg(a: Quat, b: Quat): number {
   const d = Math.abs(clamp(quatDot(a, b), -1, 1));
   return 2 * Math.acos(d) * RAD;
 }
