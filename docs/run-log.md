@@ -609,3 +609,15 @@ The kneeling drop used to finish with both knees 11 cm in the air. It now rolls 
 I watched all three against main in both looks, including the contact changes at slower speed. Adjusted the angles to keep the near knee out of the way and spread the arms so the far hand is visible. `npm test` passed 206/206. A repeat of the eight gesture tests also passed with a tighter check for the hand flap. At 15, 30 and 60 Hz the full run found no errors and 9, 8 and 6 warnings respectively.
 
 Next the theatrical faint. The original plant stays active as a foot turns over onto its side, beyond its range of motion. The risk in releasing it is a slide across the ground. Check the switch to knees and side, the hand reaching the forehead and the final low arm under the head.
+
+## 12 December · Before changing knee support
+
+With the toe release fixed, a new motion turned up a solver fault. Even with the knee centre authored to stay in the same place, the floor pass follows a changing patch on the rotating shin. That pushed the knee 6.6 cm sideways and failed the checker. The checker uses the joint centre. Next use the same point to keep a declared grounded knee in place. The risk is shifting a foot or hand on earlier kneeling moves. Compare every existing trajectory before accepting the change and check the supports through each transition.
+
+## 12 December · A turn on a planted knee
+
+A declared knee now anchors at its centre once it touches down. In an isolated left or right roll the old solver moved the knee 48 mm sideways. It now stays within 1 mm. Before adapting any moves, 437 of 451 trajectory hashes stayed identical and 13 more changed by less than half a millimetre. The exception was the sun salutation. Removing the old 15 mm knee drift put its wrists just outside their range and altered an elbow by 53 mm.
+
+A 13 mm adjustment to the shoulders as the chest lowers and rises kept the wrists in range. The palms stay within 1 mm and the knees within 2 mm on the forward axis through this change at 15, 30 and 60 Hz. I watched it and the shorter flow in both looks. `npm test` passed 208/208, `npm run test:browser` passed 20/20. No new issues in the audit. The script is 94,547 bytes, 38,066 gzip.
+
+Next finish the faint with the stable knee and check that avoiding the head does not push the lower hand through the floor.

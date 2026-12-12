@@ -265,3 +265,40 @@ test('kneeling reaches shift over the supporting shin before planting the other 
     }
   }
 });
+
+test('a rolling shin turns around the declared knee joint', () => {
+  const base = { leg: [-38, 0, 0], knee: [148, 0, 0], arm: [-140, 0, 4] };
+  for (const [knee, tilt] of [['kneeL', -68], ['kneeR', 68]]) {
+    const s = solveMove(normalizeMove({
+      loop: false, contacts: [knee],
+      poses: [
+        { ...base, foot: [-25, 0, 0] },
+        { ...base, hips: [0, 0, tilt], foot: [-4, 0, 0] },
+      ],
+    }));
+    const first = key(s, 0);
+    assert.ok(Math.abs(key(s, 1).hips[0] - first.hips[0]) > 0.35);
+    for (const f of s.frames) {
+      const { points, lowestY } = measure(f);
+      assert.ok(Math.abs(lowestY[knee]) < 0.001);
+      assert.ok(Math.hypot(points[knee][0] - first[knee][0], points[knee][2] - first[knee][2]) < 0.001);
+    }
+  }
+});
+
+test('the shins turn from toes to instep in the salutation without dragging knees or palms', () => {
+  const m = normalizeMove(byId(moves, 'sun-salutation-floor'));
+  for (const fps of [15, 30, 60]) {
+    const s = solveMove(m, { fps });
+    const first = key(s, 0), kneeling = key(s, 1);
+    for (const f of s.frames) {
+      const { points, declared } = measure(f);
+      if (!declared.includes('kneeL')) continue;
+      for (const side of ['L', 'R']) {
+        const joint = 'knee' + side, palm = 'palm' + side;
+        assert.ok(v3Dist(points[palm], first[palm]) < 0.001);
+        assert.ok(Math.abs(points[joint][2] - kneeling[joint][2]) < 0.002);
+      }
+    }
+  }
+});

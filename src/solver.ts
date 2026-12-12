@@ -526,7 +526,16 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     for (const bName of checkBones) {
       // a planted toe can take over from a resting shin. pinning both would
       // drag the pelvis back as the knee leaves the mat.
-      if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
+      if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts) {
+        if (raw.contacts.includes(bName)) {
+          // the shin can roll around the planted knee. follow the same joint
+          // centre as the slide check, only while the knee is actually down.
+          if (boneLowestY(fk, bName) + dy < floorRef) {
+            const [x, , z] = fk.worldPos[bName];
+            restingPts.set(`${bName}:centre`, [x, z]);
+          }
+          continue;
+        }
         const side = bName === 'kneeL' ? 'L' : 'R';
         if (raw.contacts.some(c => contactBone(c) === `foot${side}`)) continue;
       }

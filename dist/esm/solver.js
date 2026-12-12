@@ -398,7 +398,14 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         const checkBones = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
         const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
         for (const bName of checkBones) {
-            if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
+            if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts) {
+                if (raw.contacts.includes(bName)) {
+                    if (boneLowestY(fk, bName) + dy < floorRef) {
+                        const [x, , z] = fk.worldPos[bName];
+                        restingPts.set(`${bName}:centre`, [x, z]);
+                    }
+                    continue;
+                }
                 const side = bName === 'kneeL' ? 'L' : 'R';
                 if (raw.contacts.some(c => contactBone(c) === `foot${side}`))
                     continue;
