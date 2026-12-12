@@ -1,0 +1,6 @@
+{
+  "couch-knee-drop": { "move": "couch-knee-drop", "rep": [[0, 2], [3, 5]] },
+  "couch-hip-lift": { "move": "couch-hip-lift", "rep": [[0, 2]] },
+  "couch-frog": { "move": "couch-frog", "rep": [[0, 2]] },
+  "couch-knee-drives": { "move": "couch-knee-drives", "rep": [[0, 4]], "repsPerLoop": 2 }
+}

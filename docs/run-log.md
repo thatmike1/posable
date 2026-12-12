@@ -87,3 +87,11 @@ In the couch prototype, the 9.5 cm hip lift works, but interpolating directly fr
 ## 12 December · A path between timed poses
 
 A pose can now give a transition length and a list of waypoints to the next numbered pose. The player and timer keep the same pose numbers. The checker sees the extra contacts and the sheet shows every waypoint twice, plus the midpoints on either side. `npm test` passed 58/58 including the loop return, a one-pose loop, a hold, both hands reaching in turn, invalid fields and precise timer ranges. Browser tests passed 9/9. I compared the complete audit JSON before and after this change with `cmp`. All 445 reports were identical. Next, put the couch transitions through those checks and watch them.
+
+## 12 December · Six moves on the couch edge
+
+I used the existing page's instructions to add a supported hip lift, frog, alternating knee drives and a folded knee drop. I also reworked its figure four and hip rotations. The existing timer ranges are unchanged. The four optional figure mappings are in `examples/stretching.json`. The real stretching checkout stays unchanged.
+
+I watched a four-move reel and the two old and new moves side by side. The hip lift carries the pelvis 11.5 cm forward and 9.5 cm up. The frog rises 7.3 cm. In the knee drop the knee moves from 50.2 to 28.5 cm high while the outer shoe stays at 45 cm on the cushion. Tests follow the knees, ankles, feet and palms. They check the two figure-four ranges return to the same pose and the feet take turns on the floor. The far shoe can merge visually with the thigh in round. I will check it again after changing the outlines and depth order. `npm test` passed 62/62. Browser tests passed 9/9. The 449-move audit has 69 errors and 121 warnings, none on these six.
+
+Next are finger glides and a shake-out, the two remaining gaps on the page. A close-up risks clipping tips, hiding the wrist or showing a different hand than the timer asks for. Keep hand detail optional on the same wrists and test joint lengths, hand shapes, framing and the mappings in a separate scratch copy.

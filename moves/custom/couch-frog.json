@@ -1,0 +1,51 @@
+{
+  "id": "couch-frog",
+  "name": "Couch-supported frog position",
+  "source": "Mike's stretching page",
+  "steps": [
+    "Brace on both hands and lean back.",
+    "Lift your hips off the seat with knees flared out and feet drawn close together, then lower."
+  ],
+  "seated": true,
+  "support": "couch",
+  "view": "full",
+  "contacts": [
+    "footL",
+    "footR",
+    "supportHandL",
+    "supportHandR"
+  ],
+  "beat": 1.05,
+  "loop": true,
+  "definingPose": 1,
+  "focus": ["hips"],
+  "poses": [
+    {
+      "label": "Feet close, knees wide",
+      "leg": [-72.6, 42.4, 33.7],
+      "knee": [95.7, 0, 0],
+      "arm": [32, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-16, 0, 0],
+      "neck": [9.9, 0, 0],
+      "foot": [-22.6, -24, 31.3]
+    },
+    {
+      "label": "Keep the knees open",
+      "leg": [-72.6, 42.4, 33.7],
+      "knee": [95.7, 0, 0],
+      "arm": [58, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.06, 0],
+      "spine": [-42, 0, 0],
+      "neck": [26, 0, 0],
+      "lift": 0.073,
+      "pos": [0, 0, 0.095],
+      "foot": [-22.6, -24, 31.3],
+      "hold": 0.2
+    }
+  ]
+}

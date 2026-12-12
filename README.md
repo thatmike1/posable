@@ -59,6 +59,8 @@ const player = mountPlayer(document.body, { move: reach, look: 'round' });
 
 `posable/looks` shares the same registry. `normalizeMove` accepts unknown JSON and returns a `NormalizedMove`. Check its `schemaErrors` before using it. `solveMove` returns a `SolvedMove` with typed pose times, frames and camera bounds. `npm run typecheck` also compiles browser and Node consumers, including a solver import without DOM types.
 
+The stretching timer can keep all its current mappings. [Extra figures](examples/stretching.json) maps exercise IDs to optional `figure` values for the page's missing couch demonstrations. Add the values to the exercise data only if the page should start using them.
+
 ## Colours
 
 A palette is plain data: pass its id (`aubergine`, `sandstone`, `ink`, `graphite`, `linen`, `forest`, `warm`, `sage`) or a palette object anywhere a palette goes (`mountPlayer` options, `player.setPalette()`, `renderFrameToCanvas`, `<posable-player palette="...">` by id). An object only needs the colours it changes; the rest come from its `base` palette (warm when there is none):

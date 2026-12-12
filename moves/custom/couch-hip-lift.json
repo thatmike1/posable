@@ -1,0 +1,49 @@
+{
+  "id": "couch-hip-lift",
+  "name": "Couch-supported hip lift",
+  "source": "Mike's stretching page",
+  "steps": [
+    "Plant both feet with knees bent and your hands behind you on the couch.",
+    "Lift the pelvis forward and up briefly, then lower back to the seat."
+  ],
+  "seated": true,
+  "support": "couch",
+  "view": "side",
+  "contacts": [
+    "footL",
+    "footR",
+    "supportHandL",
+    "supportHandR"
+  ],
+  "beat": 1.05,
+  "loop": true,
+  "definingPose": 1,
+  "focus": ["hips"],
+  "poses": [
+    {
+      "label": "Hands behind hips",
+      "leg": [-87.27, 0, 0],
+      "knee": [87.27, 0, 0],
+      "arm": [32, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-16, 0, 0],
+      "neck": [9.9, 0, 0]
+    },
+    {
+      "label": "Hips forward and up",
+      "leg": [-87.27, 0, 0],
+      "knee": [87.27, 0, 0],
+      "arm": [58, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.06, 0],
+      "spine": [-42, 0, 0],
+      "neck": [26, 0, 0],
+      "lift": 0.095,
+      "pos": [0, 0, 0.115],
+      "hold": 0.18
+    }
+  ]
+}

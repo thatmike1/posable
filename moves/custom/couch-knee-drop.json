@@ -1,0 +1,286 @@
+{
+  "id": "couch-knee-drop",
+  "name": "Couch-supported knee drop",
+  "source": "Mike's stretching page",
+  "steps": [
+    "Sit on the front edge of the couch with one foot planted and the other leg folded back on the cushion.",
+    "Brace both hands on the cushion. Lower the folded knee towards the floor beside the couch.",
+    "Bring it back up to seat level and repeat, then switch legs."
+  ],
+  "seated": true,
+  "support": "couch",
+  "view": "full",
+  "contacts": [
+    "supportHandL",
+    "supportHandR"
+  ],
+  "beat": 1,
+  "loop": true,
+  "definingPose": 1,
+  "poses": [
+    {
+      "label": "Left leg folded",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, 18.1, -11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, -15, 15],
+      "legR": [-89.4, -19.7, -4.4],
+      "kneeR": [81.4, 0, 0],
+      "footR": [5.3, -1.8, -4.9],
+      "legL": [-79.91, -62.53, 25.61],
+      "kneeL": [135.73, 0, 0],
+      "footL": [43.68, 8.28, -5.95],
+      "contacts": [
+        "footR",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legL"]
+    },
+    {
+      "label": "Left knee down",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, 18.1, -11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, -15, 15],
+      "legR": [-89.4, -19.7, -4.4],
+      "kneeR": [81.4, 0, 0],
+      "footR": [5.3, -1.8, -4.9],
+      "legL": [-48.87, -68.26, 11.77],
+      "kneeL": [135.73, 0, 0],
+      "footL": [50.84, -10.04, -37.87],
+      "contacts": [
+        "footR",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legL"]
+    },
+    {
+      "label": "Left leg folded",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, 18.1, -11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, -15, 15],
+      "legR": [-89.4, -19.7, -4.4],
+      "kneeR": [81.4, 0, 0],
+      "footR": [5.3, -1.8, -4.9],
+      "legL": [-79.91, -62.53, 25.61],
+      "kneeL": [135.73, 0, 0],
+      "footL": [43.68, 8.28, -5.95],
+      "contacts": [
+        "footR",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legL"],
+      "transition": 2.4,
+      "via": [
+        {
+          "label": "Lift clear",
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.064, -0.005],
+          "spine": [-15.7, 18.1, -11],
+          "neck": [7.4, 0, 0],
+          "hips": [0, -15, 15],
+          "legR": [-89.4, -19.7, -4.4],
+          "kneeR": [81.4, 0, 0],
+          "footR": [5.3, -1.8, -4.9],
+          "legL": [-130.5, -67.7, 14.8],
+          "kneeL": [117.6, 0, 0],
+          "footL": [42, 0, -14],
+          "contacts": [
+            "footR",
+            "supportHandL",
+            "supportHandR"
+          ],
+          "focus": ["legL"]
+        },
+        {
+          "leg": [-85.5, -1.7, 10.3],
+          "knee": [83.9, 0, 0],
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.052, 0],
+          "spine": [-12, 0, 0],
+          "neck": [7.4, 0, 0],
+          "label": "Both feet down",
+          "lift": 0.012,
+          "foot": [1.6, -2.1, -2.5],
+          "contacts": [
+            "footL",
+            "footR",
+            "supportHandL",
+            "supportHandR"
+          ]
+        },
+        {
+          "label": "Lift clear",
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.064, -0.005],
+          "spine": [-15.7, -18.1, 11],
+          "neck": [7.4, 0, 0],
+          "hips": [0, 15, -15],
+          "legL": [-89.4, -19.7, -4.4],
+          "kneeL": [81.4, 0, 0],
+          "footL": [5.3, -1.8, -4.9],
+          "legR": [-130.5, -67.7, 14.8],
+          "kneeR": [117.6, 0, 0],
+          "footR": [42, 0, -14],
+          "contacts": [
+            "footL",
+            "supportHandL",
+            "supportHandR"
+          ],
+          "focus": ["legR"]
+        }
+      ]
+    },
+    {
+      "label": "Right leg folded",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, -18.1, 11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, 15, -15],
+      "legL": [-89.4, -19.7, -4.4],
+      "kneeL": [81.4, 0, 0],
+      "footL": [5.3, -1.8, -4.9],
+      "legR": [-79.91, -62.53, 25.61],
+      "kneeR": [135.73, 0, 0],
+      "footR": [43.68, 8.28, -5.95],
+      "contacts": [
+        "footL",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legR"]
+    },
+    {
+      "label": "Right knee down",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, -18.1, 11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, 15, -15],
+      "legL": [-89.4, -19.7, -4.4],
+      "kneeL": [81.4, 0, 0],
+      "footL": [5.3, -1.8, -4.9],
+      "legR": [-48.87, -68.26, 11.77],
+      "kneeR": [135.73, 0, 0],
+      "footR": [50.84, -10.04, -37.87],
+      "contacts": [
+        "footL",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legR"]
+    },
+    {
+      "label": "Right leg folded",
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.064, -0.005],
+      "spine": [-15.7, -18.1, 11],
+      "neck": [7.4, 0, 0],
+      "hips": [0, 15, -15],
+      "legL": [-89.4, -19.7, -4.4],
+      "kneeL": [81.4, 0, 0],
+      "footL": [5.3, -1.8, -4.9],
+      "legR": [-79.91, -62.53, 25.61],
+      "kneeR": [135.73, 0, 0],
+      "footR": [43.68, 8.28, -5.95],
+      "contacts": [
+        "footL",
+        "supportHandL",
+        "supportHandR"
+      ],
+      "focus": ["legR"],
+      "transition": 2.4,
+      "via": [
+        {
+          "label": "Lift clear",
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.064, -0.005],
+          "spine": [-15.7, -18.1, 11],
+          "neck": [7.4, 0, 0],
+          "hips": [0, 15, -15],
+          "legL": [-89.4, -19.7, -4.4],
+          "kneeL": [81.4, 0, 0],
+          "footL": [5.3, -1.8, -4.9],
+          "legR": [-130.5, -67.7, 14.8],
+          "kneeR": [117.6, 0, 0],
+          "footR": [42, 0, -14],
+          "contacts": [
+            "footL",
+            "supportHandL",
+            "supportHandR"
+          ],
+          "focus": ["legR"]
+        },
+        {
+          "leg": [-85.5, -1.7, 10.3],
+          "knee": [83.9, 0, 0],
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.052, 0],
+          "spine": [-12, 0, 0],
+          "neck": [7.4, 0, 0],
+          "label": "Both feet down",
+          "lift": 0.012,
+          "foot": [1.6, -2.1, -2.5],
+          "contacts": [
+            "footL",
+            "footR",
+            "supportHandL",
+            "supportHandR"
+          ]
+        },
+        {
+          "label": "Lift clear",
+          "arm": [28, 0, 9],
+          "elbow": [-11, 0, 0],
+          "hand": [-95, 0, 0],
+          "arm.pos": [0, -0.064, -0.005],
+          "spine": [-15.7, 18.1, -11],
+          "neck": [7.4, 0, 0],
+          "hips": [0, -15, 15],
+          "legR": [-89.4, -19.7, -4.4],
+          "kneeR": [81.4, 0, 0],
+          "footR": [5.3, -1.8, -4.9],
+          "legL": [-130.5, -67.7, 14.8],
+          "kneeL": [117.6, 0, 0],
+          "footL": [42, 0, -14],
+          "contacts": [
+            "footR",
+            "supportHandL",
+            "supportHandR"
+          ],
+          "focus": ["legL"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,154 +1,79 @@
 {
   "id": "couch-hip-rotations",
   "name": "Seated alternating hip rotations",
-  "source": "Mike's stretching page (couch hips): feet apart, hands down on the couch, one knee drops inward as its foot pivots, back to centre, then the other",
+  "source": "Mike's stretching page",
+  "steps": [
+    "Sit with your feet apart and your hands down on the couch.",
+    "Drop one knee inward as its foot pivots, return to centre, then do the other side."
+  ],
   "seated": true,
+  "support": "couch",
   "view": "front",
-  "beat": 0.5,
+  "contacts": [
+    "footPivotL",
+    "footPivotR",
+    "supportHandL",
+    "supportHandR"
+  ],
+  "beat": 0.7,
   "loop": true,
   "definingPose": 1,
-  "contacts": [
-    "footL",
-    "footR"
-  ],
   "poses": [
     {
       "label": "Feet apart",
-      "leg": [
-        -90,
-        0,
-        16
-      ],
-      "knee": [
-        90,
-        0,
-        0
-      ],
-      "foot": [
-        0,
-        0,
-        0
-      ],
-      "arm": [
-        18,
-        0,
-        16
-      ],
-      "elbow": [
-        -4,
-        0,
-        0
-      ]
+      "leg": [-86, -9.8, 18.7],
+      "knee": [84.7, 0, 0],
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-12, 0, 0],
+      "neck": [7.4, 0, 0],
+      "foot": [1.4, -11, -11]
     },
     {
       "label": "Left knee in",
-      "leg": [
-        -90,
-        0,
-        16
-      ],
-      "knee": [
-        90,
-        0,
-        0
-      ],
-      "foot": [
-        0,
-        0,
-        0
-      ],
-      "arm": [
-        18,
-        0,
-        16
-      ],
-      "elbow": [
-        -4,
-        0,
-        0
-      ],
-      "legL": [
-        -86,
-        -30,
-        -14
-      ],
-      "footL": [
-        0,
-        26,
-        0
-      ],
-      "focus": [
-        "legL"
-      ]
+      "leg": [-86, -9.8, 18.7],
+      "knee": [84.7, 0, 0],
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-12, 0, 0],
+      "neck": [7.4, 0, 0],
+      "foot": [1.4, -11, -11],
+      "legL": [-73.1, -43.1, -7.5],
+      "kneeL": [84.7, 0, 0],
+      "footL": [-19.5, 10.9, -44.3],
+      "focus": ["legL"]
     },
     {
       "label": "Feet apart",
-      "leg": [
-        -90,
-        0,
-        16
-      ],
-      "knee": [
-        90,
-        0,
-        0
-      ],
-      "foot": [
-        0,
-        0,
-        0
-      ],
-      "arm": [
-        18,
-        0,
-        16
-      ],
-      "elbow": [
-        -4,
-        0,
-        0
-      ]
+      "leg": [-86, -9.8, 18.7],
+      "knee": [84.7, 0, 0],
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-12, 0, 0],
+      "neck": [7.4, 0, 0],
+      "foot": [1.4, -11, -11]
     },
     {
       "label": "Right knee in",
-      "leg": [
-        -90,
-        0,
-        16
-      ],
-      "knee": [
-        90,
-        0,
-        0
-      ],
-      "foot": [
-        0,
-        0,
-        0
-      ],
-      "arm": [
-        18,
-        0,
-        16
-      ],
-      "elbow": [
-        -4,
-        0,
-        0
-      ],
-      "legR": [
-        -86,
-        -30,
-        -14
-      ],
-      "footR": [
-        0,
-        26,
-        0
-      ],
-      "focus": [
-        "legR"
-      ]
+      "leg": [-86, -9.8, 18.7],
+      "knee": [84.7, 0, 0],
+      "arm": [28, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-12, 0, 0],
+      "neck": [7.4, 0, 0],
+      "foot": [1.4, -11, -11],
+      "legR": [-73.1, -43.1, -7.5],
+      "kneeR": [84.7, 0, 0],
+      "footR": [-19.5, 10.9, -44.3],
+      "focus": ["legR"]
     }
   ]
 }

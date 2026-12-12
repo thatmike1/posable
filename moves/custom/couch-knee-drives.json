@@ -1,0 +1,85 @@
+{
+  "id": "couch-knee-drives",
+  "name": "Supported alternating knee drives",
+  "source": "Mike's stretching page",
+  "steps": [
+    "Lean back on both hands.",
+    "Bring one bent knee towards your chest, put the foot back down, then lift the other."
+  ],
+  "seated": true,
+  "support": "couch",
+  "view": "three-quarter",
+  "contacts": [
+    "footL",
+    "footR",
+    "supportHandL",
+    "supportHandR"
+  ],
+  "beat": 0.8,
+  "loop": true,
+  "definingPose": 1,
+  "poses": [
+    {
+      "label": "Feet down",
+      "leg": [-87, 0, 3],
+      "knee": [87, 0, 0],
+      "arm": [39, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-23, 0, 0],
+      "neck": [14.3, 0, 0]
+    },
+    {
+      "label": "Left knee up",
+      "leg": [-87, 0, 3],
+      "knee": [87, 0, 0],
+      "arm": [39, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-23, 0, 0],
+      "neck": [14.3, 0, 0],
+      "legL": [-137, 0, 6],
+      "kneeL": [112, 0, 0],
+      "footL": [24, 0, 0],
+      "contacts": [
+        "supportHandL",
+        "supportHandR",
+        "footR"
+      ],
+      "focus": ["legL"]
+    },
+    {
+      "label": "Feet down",
+      "leg": [-87, 0, 3],
+      "knee": [87, 0, 0],
+      "arm": [39, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-23, 0, 0],
+      "neck": [14.3, 0, 0]
+    },
+    {
+      "label": "Right knee up",
+      "leg": [-87, 0, 3],
+      "knee": [87, 0, 0],
+      "arm": [39, 0, 9],
+      "elbow": [-11, 0, 0],
+      "hand": [-95, 0, 0],
+      "arm.pos": [0, -0.043, 0],
+      "spine": [-23, 0, 0],
+      "neck": [14.3, 0, 0],
+      "legR": [-137, 0, 6],
+      "kneeR": [112, 0, 0],
+      "footR": [24, 0, 0],
+      "contacts": [
+        "supportHandL",
+        "supportHandR",
+        "footL"
+      ],
+      "focus": ["legR"]
+    }
+  ]
+}

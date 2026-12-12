@@ -63,3 +63,70 @@ test('bracing outside a stool or too high for the arms to reach fails', () => {
   misses({ arm: [0, 0, 35] }, 'support-miss');
   misses({ lift: 0.2 }, 'contact-lift');
 });
+
+const couchMove = (name) => solveMove(normalizeMove(moves.find((m) => m.id === 'couch-' + name)));
+
+test('all six couch moves plant the hands and leave at least one foot on the floor', () => {
+  const couch = moves.filter((m) => m.id.startsWith('couch-'));
+  assert.ok(couch.length >= 6);
+  for (const raw of couch) {
+    const solved = solveMove(normalizeMove(raw));
+    assert.equal(solved.move.support, 'couch');
+    checkBraced(solved);
+    for (const { time, fk } of solved.frames) {
+      const lowest = Math.min(boneLowestY(fk, 'footL'), boneLowestY(fk, 'footR'));
+      assert.ok(Math.abs(lowest) < 0.001, raw.id + ' at ' + time);
+    }
+  }
+});
+
+test('the hip lift carries weight forward, the frog keeps its knees wide and its feet close', () => {
+  for (const id of ['hip-lift', 'frog']) {
+    const { frames } = couchMove(id);
+    const first = frames[0].fk.worldPos;
+    assert.ok(Math.max(...frames.map((f) => f.fk.worldPos.hips[1])) > first.hips[1] + 0.07);
+    assert.ok(Math.max(...frames.map((f) => f.fk.worldPos.hips[2])) > first.hips[2] + 0.09);
+    for (const { fk } of frames) {
+      const { kneeL, kneeR, footL, footR } = fk.worldPos;
+      if (id === 'frog') {
+        assert.ok(v3Dist(kneeL, kneeR) > 0.56);
+        assert.ok(v3Dist(footL, footR) < 0.16);
+      }
+      assert.ok(v3Dist(first.footL, footL) < 0.001 && v3Dist(first.footR, footR) < 0.001);
+    }
+  }
+});
+
+test('folded knee drops keep the other end of the shin on the couch', () => {
+  const { frames, poseTimes } = couchMove('knee-drop');
+  const same = (time, t) => time >= poseTimes[t].time - 1e-6 && time <= poseTimes[t + 2].time + 1e-6;
+  for (const [side, from] of [['L', 0], ['R', 3]]) {
+    const part = frames.filter((f) => same(f.time, from));
+    const ankle = 'foot' + side;
+    const knees = part.map((f) => f.fk.worldPos['knee' + side][1]);
+    assert.ok(Math.max(...knees) > 0.49 && Math.min(...knees) < 0.30);
+    for (const { fk } of part) {
+      assert.ok(v3Dist(part[0].fk.worldPos[ankle], fk.worldPos[ankle]) < 0.001);
+      assert.ok(Math.abs(boneLowestY(fk, ankle) - 0.45) < 0.001);
+    }
+  }
+});
+
+test('the figure-four ankle stays over the thigh and both timer ranges close without crossing the shins', () => {
+  const { frames, poseTimes, sampleAt } = couchMove('figure-four');
+  assert.equal(poseTimes.length, 8);
+  for (const [side, down, from] of [['L', 'R', 0], ['R', 'L', 4]]) {
+    const start = sampleAt(poseTimes[from].time).fk.worldPos;
+    const end = sampleAt(poseTimes[from + 3].time).fk.worldPos;
+    for (const bone of Object.keys(start)) assert.ok(v3Dist(start[bone], end[bone]) < 0.001, bone);
+    for (const { time, fk } of frames) {
+      const { worldPos: p } = fk;
+      const ankle = p['foot' + side];
+      const knee = p['knee' + down];
+      assert.ok(v3Dist(ankle, knee) > 0.095);
+      if (time < poseTimes[from].time || time > poseTimes[from + 3].time) continue;
+      assert.ok(Math.abs(ankle[0] - knee[0]) < 0.025 && ankle[2] < knee[2]);
+      assert.ok(ankle[1] - knee[1] > 0.08 && ankle[1] - knee[1] < 0.12);
+    }
+  }
+});
