@@ -1521,7 +1521,7 @@
       "category": "dance",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 32,
       "file": "dance.json"
     },
     {
@@ -2682,7 +2682,7 @@
       "category": "funny",
       "view": "full",
       "seated": false,
-      "poseCount": 4,
+      "poseCount": 6,
       "file": "funny.json"
     },
     {

@@ -569,3 +569,11 @@ The small round hands and detailed hands now agree on the thumb side. The bevell
 I watched the finger roll and a full left and right glide in both looks. The pause lengths and indices are unchanged. A pixel test locates each thumb in the full figure. All 451 moves fit in both looks at three sizes on every numbered pose, allowing the close-ups to cut off the rest of the body. `npm test` passed 193/193 and `npm run test:browser` passed 20/20. The script is 94,469 bytes, 38,036 gzip.
 
 Next check the point across to the other hip and the front and back arm paths in the two floss dances. A hand that cuts through the ribs can force a large correction and make the on-screen point miss. Measure the direction and position of the fingertip.
+
+## 12 December · Four dances
+
+The pointing index finger now reaches up on a diagonal and down past the opposite hip while the other hand rests on the waist. The 104 bpm move does eight on each side as its cue asks. The one-arm version keeps its one-second loop. The largest wrist correction in the longer point was 5.3 cm. In the two floss dances the arms now swing against the hips with a path past the front and back of the waist. I watched both looks against main, including the switch. In the fast version the first trial hid an arm for half a beat. I changed the route to swing the arms forward together, then alternate which passes behind, and gave it six swings in 2.4 seconds.
+
+Only those four of 435 imported moves changed. The new tests measure the direction of the fingertip, the number of cycles on each hand, straight arms and stationary soles. `npm test` passed 195/195. At 30 Hz 442 of 451 are clean with two errors and 14 warnings on the remaining nine.
+
+The long dance illustrates a maintenance problem. The editable overrides have grown to 22,550 lines. Repeated and opposite-side poses should have a single editable source. Next let the importer expand a reference to an earlier pose. The risk is copying the wrong side, inheriting a hold or changing some unrelated movement. Keep the player data fully expanded and compare the entire import with the current one.

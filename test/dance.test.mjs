@@ -58,3 +58,52 @@ test('one swimming arm reaches forward while the other recovers at the side', ()
     }
   }
 });
+
+function fixedShoes(solved) {
+  const start = measure(solved.frames[0]).points;
+  for (const frame of solved.frames) {
+    const p = measure(frame).points;
+    for (const key of ['heelL', 'heelR', 'toeL', 'toeR']) assert.ok(v3Dist(start[key], p[key]) < 0.001);
+  }
+}
+
+test('the disco point goes from an overhead diagonal across to the other hip, switching after eight', () => {
+  for (const [id, reps] of [['dance-disco-point', 16], ['funny-disco-point', 1]]) {
+    const s = solve(id);
+    fixedShoes(s);
+    assert.equal(s.poseTimes.length, 2 * reps);
+    assert.ok(Math.abs(s.duration - 2 * reps * 60 / byId(moves, id).bpm) < 0.01);
+    for (const [i, pose] of s.poseTimes.entries()) {
+      const p = measure(s.sampleAt(pose.time)).points;
+      const [active, rest, sign] = i < 16 ? ['R', 'L', -1] : ['L', 'R', 1];
+      const tip = p['index' + active];
+      const [x, y] = v3Sub(tip, p['hand' + active]);
+      const direction = i % 2 ? -1 : 1;
+      assert.ok(direction * x * sign > 0.08 && direction * y > 0.12);
+      assert.ok(v3Dist(tip, p['middle' + active]) > 0.1);
+      assert.ok(i % 2 ? tip[1] < p.hips[1] - 0.08 : tip[1] > p.head[1] + 0.24);
+      assert.ok(p.hips[0] * direction * sign > 0.05);
+      assert.ok(v3Dist(v3Sub(p['palm' + rest], p.hips), [-sign * 0.17, 0.04, 0.01]) < 0.04);
+    }
+  }
+});
+
+test('both floss dances send straight arms against the hips and pass on both sides of the waist', () => {
+  for (const id of ['dance-floss-gentle', 'funny-floss']) {
+    const s = solve(id);
+    fixedShoes(s);
+    const behind = new Set();
+    for (const { time } of s.poseTimes) {
+      const p = measure(s.sampleAt(time)).points;
+      if (Math.abs(p.hips[0]) < 0.01) continue;
+      const sway = Math.sign(p.hips[0]);
+      for (const side of ['L', 'R']) {
+        const [x, , z] = v3Sub(p['palm' + side], p.hips);
+        assert.ok(x * sway < -0.05 && Math.abs(z) > 0.25);
+        assert.ok(v3Dist(p['arm' + side], p['hand' + side]) > 0.53);
+        if (z < 0) behind.add(side);
+      }
+    }
+    assert.equal(behind.size, 2);
+  }
+});
