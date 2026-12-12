@@ -215,3 +215,11 @@ Next, check the eight exercises that lean on the hands. Holding both palms in pl
 I watched all eight pairs. The first camera made one side of the open-close scissors look like one leg. I changed the view, adjusted the chin on the chest opener and the emphasis on the figure four, then watched the three in blocky as well. In the straight leg lift the ankle now reaches the other knee’s height. The heel slide travels more than 40 cm with less than 2 mm of clearance. The wipers roll on both feet, and the ankle settles above the other knee before the seated figure four leans forward.
 
 The tests require two steady wrists, a grounded pelvis and the different sole paths. All eight passed at 15, 30 and 60 Hz. The other 427 imports stayed unchanged. Node passed 94/94. The audit has 67 errors and 60 warnings. Next come the last seated balances and knee hugs. A rigid roll can pivot on the neck or drift across the mat, so I will check where it lands and what the arms hold throughout.
+
+## 12 December · The roll reaches the upper back
+
+I watched seven paired videos and adjusted the boat leg extension so the feet separate in projection. The easy boats now hold both shins level. The single knee hug slides a heel while both hands reach the same shin. A rolling knee hug prototype passed the checker but lifted the whole body 45 mm as it rolled from the hips onto the back. Intermediate poses now carry it through that change of support with less than 1 mm clearance at 30 Hz and over 5 cm under the head. All seven passed at 15, 30 and 60 Hz. The other 428 imports stayed unchanged.
+
+Node passed 97/97. Browser tests passed 10/10. The full audit has 67 errors and 55 warnings, with all 40 entries in the floor-seated category clean.
+
+I am moving the rendering work ahead of the remaining catalog repairs. In the videos a hand can meet a knee in 3D yet disappear behind it on screen. Correcting more grips against that drawing order would make the angle choices unreliable. A change to framing or shared drawing affects every move and both looks. I will freeze a visual sample and the current solved paths, compare phone and desktop sizes and check for cropping, moving mats, flicker, clarity and frame cost. Keep the two existing silhouettes, palette choices, face options and default look.
