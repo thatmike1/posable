@@ -593,3 +593,11 @@ On main the arm had to move 31.2 cm out of the body's way in the bow. It now swe
 I watched all four alongside main in both looks. The first low keyboard pose and the fastest twist failed the low-rate motion check. The new versions pass at 15, 30 and 60 Hz. `npm test` passed 202/202. The 30 Hz audit found one error and 11 warnings on six moves with 445 entirely clean.
 
 Next the moonwalk, the last joint error. The planted toe must carry the body while the other sole deliberately slides. The risk is accidentally pinning the sliding shoe or leaving it above the floor. Measure both sole edges through each transfer.
+
+## 12 December · Four steps back
+
+The moonwalk was the final joint error. The first replacement passed the checker but let the toe skid almost 2 cm during the handover. I changed the contact timing to hold both toes while the heels exchange heights. The straight leg now glides back 40 cm in each of four steps. The heel and toe stay within 1 mm of the floor, and the supporting toe stays within 1 mm of its starting point at 15, 30 and 60 Hz. The raised hand at the end no longer covers the face.
+
+I watched both looks against main including a slower pass over a single step. `npm test` passed 203/203. At 30 Hz the whole library now has **zero errors** with 446 clean moves and 10 warnings on the other five.
+
+Next the kneeling drop, the floor kicks and the quick alternating hops. A leg straight through the mat can make the pelvis pop up. Watch the supporting knee and the back on the ground, and test at the lower sample rate too.

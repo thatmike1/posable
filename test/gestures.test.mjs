@@ -66,3 +66,29 @@ test('the hands lag behind the shoulders during the loose shake', () => {
     assert.ok(sign * reach(neutral, 'hand') > 0.12);
   }
 });
+
+test('the moonwalk slides one flat foot back past the weighted toe and swaps without drifting', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('moonwalk', fps);
+    for (let step = 0; step < 4; step++) {
+      const standing = step % 2 ? 'R' : 'L', moving = step % 2 ? 'L' : 'R';
+      const first = points(at(s, step)), last = points(at(s, step + 1));
+      const { time, via } = s.poseTimes[step];
+      const end = s.poseTimes[step + 1].time;
+      assert.ok(first['heel' + standing][1] > 0.15 && last['heel' + moving][1] > 0.15);
+      assert.ok(last['toe' + moving][0] < first['toe' + moving][0] - 0.39);
+      let previous = first['toe' + moving][0];
+      for (const f of s.frames.filter(f => f.time >= time - 1e-6 && f.time <= end + 1e-6)) {
+        const p = points(f);
+        const toe = p['toe' + moving];
+        assert.ok(v3Dist(first['toe' + standing], p['toe' + standing]) < 0.001);
+        assert.ok(toe[0] <= previous + 0.001 && Math.abs(toe[1]) < 0.001);
+        if (f.time <= via[1].time + 1e-6) assert.ok(Math.abs(p['heel' + moving][1]) < 0.001);
+        else assert.ok(v3Dist(last['toe' + moving], toe) < 0.001);
+        previous = toe[0];
+      }
+    }
+    const finish = points(at(s, 5));
+    assert.ok(finish.heelR[1] > 0.12 && finish.heelL[1] > 0.12 && finish.palmL[1] > finish.head[1]);
+  }
+});
