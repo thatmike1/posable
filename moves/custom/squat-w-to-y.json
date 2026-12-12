@@ -7,16 +7,67 @@
   "loop": true,
   "definingPose": 1,
   "contacts": ["footL", "footR"],
-  "focus": ["arms"],
+  "focus": ["elbowL", "elbowR", "handL", "handR"],
   "steps": [
     "Sit into a comfortable shallow squat. Bring your elbows out at about shoulder height, bent at 90 degrees, with your forearms pointing forward.",
     "Keep your upper arms roughly in line with your torso as you turn your forearms up into a goalpost shape.",
     "Reach up and slightly out into a Y. Lower back to goalpost, then turn your forearms forward again."
   ],
   "poses": [
-    { "label": "Squat, forearms forward", "hips": [0, -25, 0], "leg": [-38, 0, 8], "knee": [62, 0, 0], "foot": [-24, 0, 0], "spine": [16, 0, 0], "pos": [0, 0, -0.03], "arm": [0, 0, 86], "elbow": [-90, 0, 0] },
-    { "label": "Goalpost", "hips": [0, -25, 0], "leg": [-38, 0, 8], "knee": [62, 0, 0], "foot": [-24, 0, 0], "spine": [16, 0, 0], "pos": [0, 0, -0.03], "arm": [0, 90, 86], "elbow": [-90, 0, 0] },
-    { "label": "Reach into a Y", "hips": [0, -25, 0], "leg": [-38, 0, 8], "knee": [62, 0, 0], "foot": [-24, 0, 0], "spine": [16, 0, 0], "pos": [0, 0, -0.03], "arm": [0, 90, 148], "elbow": [-6, 0, 0], "hold": 0.8 },
-    { "label": "Goalpost", "hips": [0, -25, 0], "leg": [-38, 0, 8], "knee": [62, 0, 0], "foot": [-24, 0, 0], "spine": [16, 0, 0], "pos": [0, 0, -0.03], "arm": [0, 90, 86], "elbow": [-90, 0, 0] }
-  ]
+    {
+      "label": "Squat, forearms forward",
+      "hips": [10, 0, 0],
+      "pos": [0, 0, -0.111],
+      "leg": [-49.38, 3.13, 12.16],
+      "knee": [58, 0, 0],
+      "foot": [-17.63, 0.8, -7.35],
+      "spine": [8, 0, 0],
+      "neck": [-17, 0, 0],
+      "arm": [-18, 0, 90],
+      "elbow": [-90, 0, 0]
+    },
+    {
+      "label": "Goalpost",
+      "hips": [10, 0, 0],
+      "pos": [0, 0, -0.111],
+      "leg": [-49.38, 3.13, 12.16],
+      "knee": [58, 0, 0],
+      "foot": [-17.63, 0.8, -7.35],
+      "spine": [8, 0, 0],
+      "neck": [-17, 0, 0],
+      "arm": [-18, 90, 90],
+      "elbow": [-90, 0, 0]
+    },
+    {
+      "label": "Reach into a Y",
+      "hips": [10, 0, 0],
+      "pos": [0, 0, -0.111],
+      "leg": [-49.38, 3.13, 12.16],
+      "knee": [58, 0, 0],
+      "foot": [-17.63, 0.8, -7.35],
+      "spine": [8, 0, 0],
+      "neck": [-17, 0, 0],
+      "arm": [-14, 90, 147],
+      "elbow": [-7, 0, 0],
+      "arm.pos": [0, 0.014, 0],
+      "hold": 0.8,
+      "focus": ["arms"]
+    },
+    {
+      "label": "Goalpost",
+      "hips": [10, 0, 0],
+      "pos": [0, 0, -0.111],
+      "leg": [-49.38, 3.13, 12.16],
+      "knee": [58, 0, 0],
+      "foot": [-17.63, 0.8, -7.35],
+      "spine": [8, 0, 0],
+      "neck": [-17, 0, 0],
+      "arm": [-18, 90, 90],
+      "elbow": [-90, 0, 0]
+    }
+  ],
+  "camera": {
+    "azimDeg": 38,
+    "elevDeg": 22
+  }
 }

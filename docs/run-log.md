@@ -419,3 +419,11 @@ In the side stretch the resting palm used to drop 9.2 cm relative to the hip. No
 I watched both looks against main through the switch and both returns. I tried side, rear and three-quarter views of the back extension. A close rear angle keeps both hands visible on a small screen. The timer still uses the original six and two pose indices. Node passed 151/151 and Chromium 18/18. The two moves passed at 15, 30 and 60 Hz. The audit still reports 51 errors and 25 warnings.
 
 Next the roll-down and squat. A bent torso can make the arms point the wrong way. Measure gravity against the hanging forearms, the order the head and hips move and the direction of the forearms during the squat.
+
+## 12 December · Gravity gives the cue
+
+I bent the hips and knees as well as the spine for the roll-down. The chin dips before the pelvis travels and comes up last, with the wrists within a centimetre of the shoulders front to back. At the fold the hips are 14.2 cm farther back and the palms are 24.8 cm above the floor. In the shallow squat the forearms start horizontal and forward and turn straight up before the Y. The elbows stay at shoulder height for that quarter turn and the bent knees stay put. Both moves keep all four heel and toe centres on the floor.
+
+I watched both looks against main and checked five angles for each. The two moves passed at 15, 30 and 60 Hz. Only the roll-down changed on import. Node passed 153/153 and the audit still reports 51 errors and 25 warnings.
+
+Next the small hop. In the old data the toe moved about 8 cm both sideways and backwards on takeoff. The timer gives the figure 1.5 seconds per rep. The risk is extending the hang time while it waits for the next rep. I will put the extra time on the ground and measure the flight and both toe positions.

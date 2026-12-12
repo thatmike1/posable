@@ -153,3 +153,53 @@ test('back extension keeps the gaze level and both palms on the lower back', () 
     }
   }
 });
+
+test('the roll-down starts and finishes with a nod, arms hanging as the hips move back', () => {
+  const s = solve('standing-roll-down');
+  plantedFeet(s);
+  assert.equal(s.armCorrection, undefined);
+  const start = key(s, 0), fold = key(s, 2);
+  assert.ok(fold.hips[2] < start.hips[2] - 0.13);
+  assert.ok(fold.head[1] < fold.hips[1] - 0.14);
+  assert.ok(fold.palmL[1] > 0.18 && fold.palmL[1] < 0.30);
+  for (const i of [0, 3]) {
+    const { points } = measure(s.sampleAt(s.poseTimes[i].via[0].time));
+    assert.ok(points.head[2] > points.neck[2] + 0.1);
+    assert.ok(Math.abs(points.neck[2] - points.hips[2]) < 0.04);
+  }
+  for (const f of s.frames) {
+    const { points } = measure(f);
+    for (const side of ['L', 'R']) {
+      const shoulder = points['arm' + side], wrist = points['hand' + side];
+      assert.ok(shoulder[1] - wrist[1] > 0.53);
+      assert.ok(Math.abs(shoulder[2] - wrist[2]) < 0.01);
+    }
+  }
+});
+
+test('the squat stays still as forearms turn forward to vertical and the elbows extend', () => {
+  const s = solve('squat-w-to-y');
+  plantedFeet(s);
+  const start = key(s, 0), high = key(s, 2);
+  assert.ok(start.hips[2] < start.heelL[2] - 0.06);
+  for (const side of ['L', 'R']) {
+    const elbow = 'elbow' + side, hand = 'hand' + side;
+    assert.ok(start[hand][2] > start[elbow][2] + 0.249);
+    assert.ok(Math.abs(start[elbow][1] - start['arm' + side][1]) < 0.001);
+    for (const i of [1, 3]) {
+      const p = key(s, i);
+      assert.ok(v3Dist(start[elbow], p[elbow]) < 0.001);
+      assert.ok(p[hand][1] > p[elbow][1] + 0.249);
+    }
+    assert.ok(high[hand][1] > high.head[1] + 0.2 && Math.abs(high[hand][0]) > 0.44);
+    for (const f of s.frames) {
+      const { points } = measure(f);
+      assert.ok(v3Dist(points.hips, start.hips) < 0.001);
+      const knee = 'knee' + side;
+      assert.ok(v3Dist(points[knee], start[knee]) < 0.001);
+      if (f.time <= s.poseTimes[1].time || f.time >= s.poseTimes[3].time) {
+        assert.ok(v3Dist(points[elbow], start[elbow]) < 0.001);
+      }
+    }
+  }
+});
