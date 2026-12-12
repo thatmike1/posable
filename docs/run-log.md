@@ -1503,3 +1503,11 @@ The README now points to the library, the authoring workflow and the release che
 I checked 52 local links including section anchors and ran all five complete JSON moves and all four JavaScript examples in the guide. All the moves checked clean. The reach example put the palms at ±0.24, 1.05, 0.36 metres. Bird dog at 2.71 s planted the right hand and left knee. I ran the guide's checker and renderer, inspected its two-angle sheet including the return, watched the 235-frame movie in both looks and removed it. All nine author tests passed, including a new regression for the five JSON examples. The rebuild did not change dist.
 
 Next verify the branch from a fresh archive with no dependencies or build products, the whole library in the browser, the comparison against the archived main and the stretching page in scratch with its unchanged code. Use separate copies so a vendor rebuild cannot affect the original. Record the results and any decisions still open here and on the bead.
+
+## 12 December · Fresh checkout verification
+
+I made a fresh archive of 99d97c2 in scratch without dist or node_modules. `npm ci --no-fund --no-audit` added five packages. npm warned that its allowScripts list does not cover esbuild's postinstall. No permission change or extra step was needed on this machine. `npm run build` reproduced every tracked dist file byte for byte, including declarations, the two standalone scripts for the demo, the player and the single-file phone check.
+
+`npm run typecheck` checked the browser, Node, all 456 moves and 435 upstream inputs. `npm test` passed **445/445**, and `npm run test:browser` passed **54/54**. Neither skipped a test. The browser run used headless Chromium and FFmpeg, with the wait for Godot also applied before Playwright starts its launch timer. A second recursive comparison of dist after the tests found no differences.
+
+Next compare the audit with main and replay the whole catalog. Recheck the stretching page and both figures at the same build.
