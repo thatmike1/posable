@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, checkSolvedMove, contactOrigin } from 'posable';
+import { trackPoint } from 'posable/author';
 import { bodyVolumes } from '../dist/esm/body.js';
 import { boneLowestY, getWorldContactPoints } from '../dist/esm/figure.js';
 import { v3Add, v3Dist, m3MulVec } from '../dist/esm/math.js';
@@ -60,6 +61,42 @@ test('a chin nod tips the head forward without shrugging or moving the hands', (
   for (const { fk } of s.frames) {
     for (const b of ['armL', 'armR', 'handL', 'handR']) {
       assert.ok(v3Dist(fk.worldPos[b], s.frames[0].fk.worldPos[b]) < 0.001);
+    }
+  }
+});
+
+test('seated cat-cow keeps the palms steady on top of the knees through both bends', () => {
+  for (const id of ['seated-cat-cow', 'chair-cat-cow']) {
+    for (const fps of [15, 30, 60]) {
+      const { frames } = seated(id, fps);
+      const head = trackPoint(frames, 'head');
+      assert.ok(head.y.max.metres - head.y.min.metres > 0.16);
+      assert.ok(head.z.max.metres - head.z.min.metres > 0.45);
+      for (const side of ['L', 'R']) {
+        const palm = 'palm' + side;
+        const grip = trackPoint(frames, palm, 'knee' + side);
+        assert.ok(grip.y.min.metres > 0.07 && grip.distance.max.metres < 0.085);
+        assert.ok(trackPoint(frames, palm).distance.max.metres < 0.0025);
+      }
+    }
+  }
+});
+
+test('standing cat-cow rolls the pelvis under the spine with the palms just above the knees', () => {
+  const move = normalizeMove(moves.find(m => m.id === 'standing-cat-cow'));
+  for (const fps of [15, 30, 60]) {
+    const s = solveMove(move, { fps });
+    const check = checkSolvedMove(s);
+    assert.deepEqual([...check.errors, ...check.warnings], []);
+    const head = trackPoint(s.frames, 'head');
+    assert.ok(head.y.max.metres - head.y.min.metres > 0.23);
+    for (const side of ['L', 'R']) {
+      const thigh = ['leg' + side, 'knee' + side];
+      const grip = trackPoint(s.frames, 'palm' + side, thigh);
+      const knee = trackPoint(s.frames, 'palm' + side, thigh[1]);
+      assert.ok(grip.distance.min.metres > 0.074 && grip.distance.max.metres < 0.08);
+      assert.ok(knee.y.min.metres > 0.12 && knee.distance.max.metres < 0.13);
+      assert.ok(trackPoint(s.frames, 'foot' + side).distance.max.metres < 0.001);
     }
   }
 });

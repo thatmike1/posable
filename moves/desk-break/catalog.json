@@ -1096,7 +1096,7 @@
       "id": "chair-cat-cow",
       "name": "Seated cat-cow",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"

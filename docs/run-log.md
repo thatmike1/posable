@@ -709,3 +709,11 @@ Next check the gallery exercises and the other library variants against their wr
 `npm run typecheck` passed including the new Node examples and 451 moves. `npm test` passed 222/222, including a known path, a moving reference, a segment with coincident ends, invalid points and the JSON and exit status of the CLI. The classic script is unchanged.
 
 Next bring the palms onto the knees in the seated bends. A target at the joint centre would bury a hand in the thigh. Check the direction of the offset and watch the contact through the whole loop.
+
+## 12 December · Cat-cow at a chair or standing
+
+On both seated versions the palms now stay within 2.5 mm of their starting point, 7 to 7.5 cm above each knee centre. The standing version places them on the thighs about 10 cm up the leg from the knee. Each bend turns the gaze and changes the spine curve, with both shoes still. I watched all three beside main in both looks. The gallery uses the focus from the seated move itself.
+
+Only these three of the 435 imports changed. `npm test` passed 224/224, including the grips, feet and head paths at 15, 30 and 60 Hz. Both gallery browser tests passed.
+
+Next line up the knees and toes in the shallower squats. A partly sideways camera can hide a narrow stance or a heel moving under the figure. Check actual spacing on the floor, then the view from the side.

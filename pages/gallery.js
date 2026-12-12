@@ -7,7 +7,7 @@
     ['custom/bird-dog', 'Bird dog', 'The palm and opposite knee stay grounded.'],
     ['custom/glute-bridge', 'Glute bridge', 'Both heels stay down as the hips rise.'],
     ['floor-lying/knee-to-chest-single', 'Knee to chest', 'The hands meet the shin from opposite sides.'],
-    ['back-spine/seated-cat-cow', 'Seated cat-cow', 'The back rounds above a fixed seat.', 0, 'torso'],
+    ['back-spine/seated-cat-cow', 'Seated cat-cow', 'The back rounds above a fixed seat.', 0],
     ['hips-legs/mini-squat', 'Mini squat', 'The knees bend over planted feet.', 1, 'legs'],
     ['custom/tendon-glides', 'Finger glides', 'The wrists stay still through five hand shapes.'],
     ['custom/couch-knee-drives', 'Seated knee drives', 'The hands stay on the cushion as the knees alternate.'],
