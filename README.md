@@ -22,26 +22,36 @@ Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look
 
 ## Quick embed on any static page
 
+Load the catalog once. Pick a move by ID, or use `category/id` to choose between variations. A bare ID prefers the custom move.
+
 ```html
+<script src="dist/demo-moves.js"></script>
 <script src="dist/posable.js"></script>
-<posable-player id="fp" look="blocky" controls></posable-player>
-<script>
-  document.getElementById('fp').move = myMoveJson;
-</script>
+<posable-player move="custom/bird-dog" look="round" palette="sandstone"></posable-player>
 ```
 
-Or mount programmatically:
+For a single exercise, put the JSON directly in the tag and skip the catalog. Escape `&`, `<` and single quotes in data as HTML entities.
+
+```html
+<script src="dist/posable.js"></script>
+<posable-player move='{"name":"Reach","poses":[{},{"arm":[-90,0,0],"hold":1}]}'></posable-player>
+```
+
+In JavaScript, assign a move to the element’s `.move` property or mount a player inside any container.
 
 ```js
+const containerEl = document.body.appendChild(document.createElement('div'));
 const player = Posable.mountPlayer(containerEl, {
-  move: myMoveJson,
+  move: { name: 'Reach', poses: [{}, { arm: [-90, 0, 0], hold: 1 }] },
   look: 'blocky',   // 'blocky' | 'round'
   view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands', 'feet'
   controls: true,
 });
 ```
 
-The element accepts its `move` before or after it connects. The `look`, `palette`, `face`, `view`, `paused` and `controls` attributes also update a running player. Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
+The element accepts its `move` before or after it connects. The `move`, `look`, `palette`, `face`, `view`, `paused`, `controls`, `turn` (degrees around the figure) and `speed` (playback multiplier) attributes update a running player. Use `controls="false"` to hide the controls. An unknown ID or invalid JSON clears the old exercise and shows a message. The element reads the catalog from `window.POSABLE_MOVES.moves` and never fetches a URL.
+
+Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
 
 A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. An explicit player view overrides that angle. Use `player.setView('auto')` to follow the move again.
 

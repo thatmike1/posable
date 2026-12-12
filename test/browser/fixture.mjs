@@ -20,24 +20,25 @@ export async function inStaticPage(file, testFn, options = {}) {
     });
     await page.goto(url.href);
     await page.evaluate(() => document.fonts.ready);
-    await testFn(page);
+    const result = await testFn(page);
     assert.deepEqual(failures, []);
+    return result;
   }, options);
 }
 
-export async function inPlayerPage(testFn, { body = '', head = '', reducedMotion, contextOptions } = {}) {
+export async function inHTML(content, testFn, options = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'posable-element-'));
   const html = join(dir, 'index.html');
-  const js = pathToFileURL(join(ROOT, 'dist/posable.js')).href;
   try {
-    writeFileSync(html, `<!doctype html><meta charset="utf-8">${head}<body>${body}<script src="${js}"></script>`);
-    return await inBrowser(async (context) => {
-      const page = await context.newPage();
-      if (reducedMotion) await page.emulateMedia({ reducedMotion });
-      await page.goto(pathToFileURL(html).href);
-      return await testFn(page);
-    }, contextOptions);
+    writeFileSync(html, content);
+    return await inStaticPage(pathToFileURL(html), testFn, options);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+}
+
+export async function inPlayerPage(testFn, { body = '', head = '', reducedMotion, contextOptions } = {}) {
+  const js = pathToFileURL(join(ROOT, 'dist/posable.js')).href;
+  return inHTML(`<!doctype html><meta charset="utf-8">${head}<body>${body}<script src="${js}"></script>`,
+    testFn, { reducedMotion, ...contextOptions });
 }

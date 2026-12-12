@@ -265,6 +265,14 @@ export function mountPlayer(container: Container, options: PlayerOptions = {}) {
     sync();
     draw();
   }
+  function clearMove(message = '') {
+    if (destroyed) return;
+    solved = null;
+    ended = false;
+    time = 0;
+    sync();
+    ui.clear(message);
+  }
   function setTime(seconds: number) {
     time = clockTime(seconds, solved);
     last = null;
@@ -341,7 +349,7 @@ export function mountPlayer(container: Container, options: PlayerOptions = {}) {
   }
 
   return {
-    play, pause, isPlaying, stepPose, setMove, setTime, setSpeed, setLook, setPalette, setFace, setView, setAngle, setControls,
+    play, pause, isPlaying, stepPose, setMove, clearMove, setTime, setSpeed, setLook, setPalette, setFace, setView, setAngle, setControls,
     getTime: () => time, getSolved: () => solved, getCanvas: (): Canvas => canvas, destroy,
   };
 }
@@ -349,7 +357,7 @@ export function mountPlayer(container: Container, options: PlayerOptions = {}) {
 // register <posable-player> custom element when running in a browser
 if (typeof customElements !== 'undefined' && !customElements.get('posable-player')) {
   class PosablePlayerElement extends HTMLElement implements PlayerElement {
-    static observedAttributes = ['look', 'palette', 'face', 'view', 'paused', 'controls'];
+    static observedAttributes = ['move', 'look', 'palette', 'face', 'view', 'paused', 'controls', 'turn', 'speed'];
     private _move: MoveInput | SolvedMove | null = null;
     private _player: Player | null = null;
 
@@ -357,6 +365,43 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
     private _palette?: PaletteInput;
     private _face?: FaceInput;
     private _view?: View | 'auto' | null;
+
+    private numberAttribute(name: string, fallback: number) {
+      const value = this.getAttribute(name)?.trim();
+      return value && Number.isFinite(+value) ? +value : fallback;
+    }
+
+    // a catalog script later in the same document can still supply an id.
+    private readMove = () => {
+      const player = this._player;
+      if (!player || this._move) return;
+      const key = this.getAttribute('move')?.trim();
+      if (!key) return player.clearMove();
+      try {
+        let input: MoveInput | undefined;
+        if (key.startsWith('{')) input = JSON.parse(key);
+        else {
+          const catalog = (window as Window & { POSABLE_MOVES?: { moves: MoveInput[] } }).POSABLE_MOVES;
+          const moves = catalog?.moves;
+          input = moves?.find(m => m.category && m.category + '/' + m.id === key)
+            ?? moves?.find(m => m.category === 'custom' && m.id === key)
+            ?? moves?.find(m => m.id === key);
+        }
+        if (!input) {
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', this.readMove, { once: true });
+            return player.clearMove();
+          }
+          return player.clearMove('Unknown move “' + key + '”');
+        }
+        const move = normalizeMove(input);
+        if (move.schemaErrors.length) return player.clearMove(move.schemaErrors[0]);
+        player.setMove(solveMove(move));
+        this._move = input;
+      } catch (error) {
+        player.clearMove(error instanceof Error ? error.message : 'Invalid move');
+      }
+    };
 
     connectedCallback() {
       if (this._player) return;
@@ -371,12 +416,25 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         move: this._move ?? undefined, look: this.look, palette: this.palette,
         face: this.face, view: this.view, controls: this.getAttribute('controls') !== 'false',
         autoplay: this.hasAttribute('paused') ? false : undefined,
+        speed: this.numberAttribute('speed', 1),
+        azimuthOffsetDeg: this.numberAttribute('turn', 0),
         aspectRatio: this.getAttribute('aspect-ratio') || undefined,
       });
+      if (this.hasAttribute('move')) this.readMove();
     }
     attributeChangedCallback(name: string, before: string | null, after: string | null) {
       if (before === after) return;
       switch (name) {
+        case 'move':
+          this._move = null;
+          this.readMove();
+          break;
+        case 'turn':
+          this._player?.setAngle(this.numberAttribute('turn', 0));
+          break;
+        case 'speed':
+          this._player?.setSpeed(this.numberAttribute('speed', 1));
+          break;
         case 'look':
           this._look = undefined;
           this._player?.setLook(this.look);
@@ -402,6 +460,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
       }
     }
     disconnectedCallback() {
+      document.removeEventListener('DOMContentLoaded', this.readMove);
       if (this._player) {
         this._player.destroy();
         this._player = null;

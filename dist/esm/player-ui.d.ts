@@ -13,4 +13,5 @@ export declare function createPlayerUI(container: HTMLElement, actions: {
     frame: (solved: SolvedMove, sample: Frame, seconds: number) => void;
     controls: (show: boolean) => void;
     palette: (p?: Palette) => void;
+    clear: (message: string) => void;
 };

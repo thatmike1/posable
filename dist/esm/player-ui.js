@@ -82,6 +82,14 @@ export function createPlayerUI(container, actions) {
         else
             bar.remove();
     }
+    function clear(message) {
+        canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+        tag.textContent = message;
+        canvas.setAttribute('aria-label', message || 'Exercise preview');
+        range.value = '0';
+        range.removeAttribute('aria-valuetext');
+        time.textContent = '0.0s';
+    }
     function status(solved, playing) {
         const verb = playing ? 'Pause' : 'Play';
         play.textContent = verb;
@@ -114,5 +122,5 @@ export function createPlayerUI(container, actions) {
         root.style.setProperty('--fp-accent', p?.accentNear ?? '');
         stage.style.background = p?.bgBottom ?? '';
     }
-    return { root, stage, canvas, tag, status, frame, controls, palette };
+    return { root, stage, canvas, tag, status, frame, controls, palette, clear };
 }

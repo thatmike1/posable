@@ -741,3 +741,11 @@ The snow angel now sweeps both hands and elbows within 1 mm of the floor from on
 I watched all six in both looks against main. After two camera trials the far arm in dead bug extends visibly past the head. All 46 floor-lying records have now had individual attention. `npm test` passed 234/234, including the trajectories and the bridge alignment. Only the six named records changed in the import.
 
 Next make the drop-in example runnable without any missing variables. Then make it possible to take only the selected move or small set of moves to another static page. Local move text must remain pure data even if it contains a closing script tag, quotes or an HTML fragment. Test that boundary on disk and preserve third-party notices.
+
+## 12 December · A complete example in two tags
+
+The element reads an ID from the local moves catalog or a JSON object from the move attribute. It waits until the document is ready for a late catalog, resolves duplicate IDs the same way as the timer, and clears both the old canvas and controls if a selection fails. Turn and playback speed can be set in markup too. Existing property assignments still work.
+
+I ran the two examples straight from the README in offline Chromium, then tried both script orders, both bird dogs, angle changes, bad JSON, an HTML fragment and a replacement on reconnect. `npm run typecheck` passed, `npm test` passed 234/234 and `npm run test:browser` passed 29/29.
+
+Next export small selections as a script or complete offline page. The notice in the repo also covers the joint layout. Include a scoped third-party notice in the standalone script so it travels with the player, with no choice of project licence implied. Check script and HTML escaping, including a literal __proto__ field and local filenames. Keep export writes away from source files.

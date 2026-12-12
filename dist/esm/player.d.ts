@@ -53,6 +53,7 @@ export declare function mountPlayer(container: Container, options?: PlayerOption
     setMove: (move: MoveInput | SolvedMove, { keepTime }?: {
         keepTime?: boolean | undefined;
     }) => void;
+    clearMove: (message?: string) => void;
     setTime: (seconds: number) => void;
     setSpeed: (value: number) => void;
     setLook: (value: LookInput) => void;
