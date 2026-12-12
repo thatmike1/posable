@@ -435,3 +435,11 @@ The heels rise first. Both toes stay on the ground until takeoff and touch first
 I watched a 30 fps recording against main in both looks. The move is clean at 15, 30 and 60 Hz. Node passed 154/154, browser 18/18. The 451-move audit stays at 51 errors and 25 warnings. The largest isolated pixel change for this hop in a 24 fps screen scan fell substantially.
 
 Next inspect the biggest remaining change in that scan, at 4.158 seconds into the single knee hug. A large pixel difference might mean a layer changed order or a colour changed, even where joints travel smoothly. Isolate that first. Avoid changing the general drawing order for a single exercise without a reproducible case.
+
+## 12 December · The timer passes and the hold arrives abruptly
+
+At 9ff99d7 I ran the archived stretching page's own vendor command against the clean branch. It copied 20 moves, including 10 from Desk Break. In the unchanged app over file URLs, all 76 mapped timed segments rendered at seven sample times in three configurations. All 1,596 helper results matched the page clock, with no rendering or lifecycle failures. Adding just the six optional mappings to a separate copy yielded 29 of 29 exercises with a figure, 26 distinct moves, 90 segments and 1,890 matches with zero failures.
+
+The frames on either side of 4.158 s in the single knee hug show no layer swap. The moving wrist was still covering 20 mm in the last 1/30 s before the pause at 4.2 s, followed by no movement. In moves that use smooth curves, 77 of 172 arrivals and departures I measured at holds or one-shot ends had a joint travel over 10 mm on that nearest step. The median was 8.75 mm. The reason is in the interpolation. Repeating the end pose on one side of a Catmull–Rom segment halves its tangent. It does not give a zero tangent as the comment says.
+
+Next prototype an actual stop. The risk is higher peak speed elsewhere in the segment or losing a grip as two joints travel different paths. I saved the 451 pre-change hashes and measurements before editing. Compare hold speeds, time codes, contacts, diagnostic counts, paired videos and tests. Keep the public timer boundaries intact.
