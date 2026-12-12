@@ -1,12 +1,12 @@
 import { type Bone, type Offsets, type PairedBone } from './figure.js';
 import { type View } from './camera.js';
 import type { Vec3 } from './math.js';
+import { type Contact } from './contacts.js';
+export { CONTACTS, type Contact } from './contacts.js';
 export declare const DEFAULT_REST_POSE: {
     arm: [number, number, number];
     elbow: [number, number, number];
 };
-export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'];
-export type Contact = typeof CONTACTS[number];
 export type Focus = Bone | 'arms' | 'legs' | 'torso';
 export type Curve = 'ease' | 'linear' | 'smooth';
 type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
@@ -93,11 +93,10 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     label: string | null;
     hold: number;
     lift: number;
-    contacts: ("footL" | "footR" | "handL" | "handR" | "kneeL" | "kneeR")[] | null;
+    contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR")[] | null;
     focus: Focus[] | null;
     rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
     posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;
     errors: string[];
 };
 export declare function normalizeMove(raw: unknown): NormalizedMove;
-export {};

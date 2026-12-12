@@ -1,5 +1,5 @@
 {
-  "_about": "Local changes to imported Desk Break moves. cli/import-desk-break.mjs merges each entry over the converted move, so a re-import keeps them. Keys replace the imported field (poses replace all poses).",
+  "_about": "Local adaptations keyed by Desk Break id. Ordinary keys replace the imported field. A poses array replaces all poses. poseChanges.all edits every pose, then numbered keys edit individual poses (zero-based). A null edit removes a field.",
   "knee-to-chest-single": {
     "poses": [
       {
@@ -611,6 +611,482 @@
           -25,
           0,
           0
+        ]
+      }
+    ]
+  },
+  "tall-reach-tiptoes": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR",
+      "arms"
+    ],
+    "view": "three-quarter"
+  },
+  "balance-toe-heel-rock": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ]
+  },
+  "balance-heel-raise-hold": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ]
+  },
+  "calf-raise-arm-swing": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR",
+      "arms"
+    ],
+    "poses": [
+      {
+        "arm": [
+          20,
+          0,
+          8
+        ],
+        "leg": [
+          -6,
+          0,
+          0
+        ],
+        "knee": [
+          10,
+          0,
+          0
+        ],
+        "foot": [
+          -4,
+          0,
+          0
+        ]
+      },
+      {
+        "arm": [
+          -145,
+          0,
+          10
+        ],
+        "elbow": [
+          -6,
+          0,
+          0
+        ],
+        "foot": [
+          36,
+          0,
+          0
+        ]
+      }
+    ],
+    "view": "three-quarter"
+  },
+  "chair-ankle-pumps": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ],
+    "poses": [
+      {
+        "label": "Toes up",
+        "leg": [
+          -75,
+          0,
+          0
+        ],
+        "knee": [
+          48,
+          0,
+          0
+        ],
+        "foot": [
+          -11,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Toes up",
+        "leg": [
+          -75,
+          0,
+          0
+        ],
+        "knee": [
+          48,
+          0,
+          0
+        ],
+        "foot": [
+          23,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "chair-heel-raises": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ],
+    "poses": [
+      {
+        "label": "Feet flat",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          0,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Heels up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          32,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ],
+        "hold": 0.4
+      }
+    ]
+  },
+  "chair-toe-raises": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ],
+    "poses": [
+      {
+        "label": "Feet flat",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          0,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Toes up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          -27,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ],
+        "hold": 0.4
+      }
+    ]
+  },
+  "chair-heel-toe-rock": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ],
+    "poses": [
+      {
+        "label": "Heels up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          30,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Toes up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "foot": [
+          -25,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "squat-to-calf-raise": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ],
+    "poseChanges": {
+      "1": {
+        "leg": [
+          -35,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "calf-raise": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ]
+  },
+  "toe-raise": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "focus": [
+      "footL",
+      "footR"
+    ]
+  },
+  "single-calf-raise-supported": {
+    "contacts": [
+      "footPivotL"
+    ],
+    "focus": [
+      "footL"
+    ]
+  },
+  "chair-fast-feet": {
+    "contacts": [
+      "footPivotL",
+      "footPivotR"
+    ],
+    "poses": [
+      {
+        "label": "Left heel up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "footL": [
+          28,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ],
+        "focus": [
+          "footL"
+        ]
+      },
+      {
+        "label": "Right heel up",
+        "leg": [
+          -90,
+          0,
+          0
+        ],
+        "knee": [
+          90,
+          0,
+          0
+        ],
+        "footR": [
+          28,
+          0,
+          0
+        ],
+        "arm": [
+          -20,
+          0,
+          6
+        ],
+        "elbow": [
+          -45,
+          0,
+          0
+        ],
+        "focus": [
+          "footR"
         ]
       }
     ]

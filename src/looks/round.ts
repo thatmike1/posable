@@ -101,7 +101,7 @@ function roundDrawShadedHull(ctx: Context, hull: Projection[], cornerR: number, 
  */
 function roundDrawLimbChain(
   ctx: Context, pU: Projection, pM: Projection, pE: Projection, endHull: Projection[], endCornerR: number,
-  rUpper: number, rLower: number, colU: string, colL: string, bendDeg: number, P: Palette, outlinePx: number,
+  rUpper: number, rLower: number, colU: string, colL: string, colE: string, bendDeg: number, P: Palette, outlinePx: number,
 ) {
   ctx.save();
   // pass 1: unified silhouette outline
@@ -157,8 +157,8 @@ function roundDrawLimbChain(
     if (p.y > maxY) maxY = p.y;
   }
   const eg = ctx.createLinearGradient(minX, minY, maxX, maxY);
-  eg.addColorStop(0, scaleHexColor(colL, 1.08));
-  eg.addColorStop(1, scaleHexColor(colL, 0.88));
+  eg.addColorStop(0, scaleHexColor(colE, 1.08));
+  eg.addColorStop(1, scaleHexColor(colE, 0.88));
   traceRoundedPoly(ctx, endHull, endCornerR);
   ctx.fillStyle = eg;
   ctx.fill();
@@ -301,7 +301,8 @@ export const roundLook: Required<Look> = {
       const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
 
       const colU = segColor(side, u, false);
-      const colL = segColor(side, u, true);
+      const colL = segColor(side, m, true);
+      const colE = segColor(side, e, true);
       const rUpper = Math.max(5, ((pU.scale + pM.scale) * 0.5) * 0.052);
       const rLower = Math.max(4.5, ((pM.scale + pE.scale) * 0.5) * 0.048);
       const depth = pU.depth * 0.28 + pM.depth * 0.42 + pE.depth * 0.30;
@@ -311,7 +312,7 @@ export const roundLook: Required<Look> = {
         draw(c) {
           roundDrawLimbChain(
             c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024),
-            rUpper, rLower, colU, colL, bendDeg, P, outlinePx
+            rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx
           );
         },
       });
@@ -333,7 +334,8 @@ export const roundLook: Required<Look> = {
       const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
 
       const colU = segColor(side, u, false);
-      const colL = segColor(side, u, true);
+      const colL = segColor(side, m, true);
+      const colE = segColor(side, e, true);
       const rThigh = Math.max(6, ((pU.scale + pM.scale) * 0.5) * 0.063);
       const rShin = Math.max(5.5, ((pM.scale + pE.scale) * 0.5) * 0.057);
       const depth = pU.depth * 0.30 + pM.depth * 0.40 + pE.depth * 0.30;
@@ -343,7 +345,7 @@ export const roundLook: Required<Look> = {
         draw(c) {
           roundDrawLimbChain(
             c, pU, pM, pE, footHull.hull, Math.max(4, footHull.scale * 0.020),
-            rThigh, rShin, colU, colL, bendDeg, P, outlinePx
+            rThigh, rShin, colU, colL, colE, bendDeg, P, outlinePx
           );
         },
       });

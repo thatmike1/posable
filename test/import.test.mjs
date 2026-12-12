@@ -42,3 +42,16 @@ test('bad categories stop the import before writing even the valid files', (t) =
   assert.throws(f.run, /Invalid or duplicate category/);
   assert.throws(() => readFileSync(join(f.out, 'good.json')), { code: 'ENOENT' });
 });
+
+test('pose changes keep unrelated keys and reject drift in the original sequence', (t) => {
+  const f = fixture(t);
+  const id = 'squat-to-calf-raise';
+  const original = { leg: [-35, 0, 4], hold: 0.6, arm: [-80, 0, 0] };
+  f.add('legs', 'legs', [{ id, keys: [{}, original, {}, {}] }]);
+  f.run();
+  const imported = readMove(join(f.out, 'legs.json'), id);
+  assert.deepEqual(imported.poses[1], { ...original, leg: [-35, 0, 0] });
+  assert.equal(imported.poseChanges, undefined);
+  f.add('legs', 'legs', [{ id, keys: [{}] }]);
+  assert.throws(f.run, /Invalid override index 1/);
+});

@@ -8,6 +8,7 @@ import {
   BONE_PARENTS,
   SIDES,
   boneLowestY,
+  getWorldContactPoints,
   JOINT_LIMITS,
   SEGMENT_LENGTHS,
   baseBoneName,
@@ -18,14 +19,15 @@ import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 
 import type { Bone, FK } from './figure.js';
-import { CONTACTS, offsetLimit, type Contact } from './move.js';
+import { offsetLimit } from './move.js';
+import { CONTACTS, contactBone, contactOrigin, type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
-import type { Vec3 } from './math.js';
+import type { Mat3, Vec3 } from './math.js';
 
 type Axis = 'x' | 'y' | 'z';
 type JointLimit = { bone: Bone; axis: Axis; value: number; limit: [number, number]; time: number };
 export type Diagnostic = { message: string } & (
-  | { code: 'schema' | 'bone-stretch' | 'loop-seam' }
+  | { code: 'schema' | 'bone-stretch' | 'loop-seam' | 'motion-locked' }
   | { code: 'floor-penetration'; time: number; depthCm: number }
   | ({ code: 'joint-limit' } & JointLimit)
   | { code: 'sudden-jump' | 'self-collision' | 'contact-hover'; bone: Bone; time: number }
@@ -36,7 +38,7 @@ export type Diagnostic = { message: string } & (
 export type CheckReport = ReturnType<typeof checkSolvedMove>;
 type ContactMetrics = Partial<Record<Contact, { maxSlideCm: number; maxLiftCm: number }>>;
 type ContactWindow = {
-  startPos: [number, number]; startTime: number;
+  startPos: [number, number]; startTime: number; original: Mat3;
   maxSlide: number; maxSlideTime: number; maxLift: number; maxLiftTime: number;
 };
 type HoverRun = { start: number; end: number; maxY: number; maxTime: number };
@@ -61,6 +63,19 @@ function wrapDeg(a: number) {
   return x === -180 ? 180 : x;
 }
 
+// a planted foot can erase the entire motion of an otherwise valid toe raise.
+// measure surface points as well as joints, since a rotating ankle can stay in place.
+function motionLocked({ move, frames }: SolvedMove) {
+  const first = move.poses[0];
+  const zero: Vec3 = [0, 0, 0];
+  const intended = move.poses.some((p) => Math.abs(p.lift - first.lift) > 0.01 || BONE_NAMES.some((bone) =>
+    v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
+    v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
+  if (!intended) return false;
+  const start = getWorldContactPoints(frames[0].fk);
+  return frames.every((frame) => getWorldContactPoints(frame.fk).every((p, i) => v3Dist(p.pos, start[i].pos) < 0.005));
+}
+
 export function checkSolvedMove(solved: SolvedMove) {
   const { move, frames } = solved;
   const frameDt = solved.duration / (frames.length - 1);
@@ -70,6 +85,13 @@ export function checkSolvedMove(solved: SolvedMove) {
   // 1. Schema errors
   for (const msg of move.schemaErrors || []) {
     errors.push({ code: 'schema', message: msg });
+  }
+
+  if (motionLocked(solved)) {
+    warnings.push({
+      code: 'motion-locked',
+      message: 'The poses change, but no body point travels 5 mm. Check automatic planting or use a foot pivot.',
+    });
   }
 
   let maxStretch = 0;
@@ -261,11 +283,12 @@ export function checkSolvedMove(solved: SolvedMove) {
     for (const bone of CONTACTS) {
       const win = contactWindows.get(bone);
       if (declaredSet.has(bone)) {
-        const pos = frame.fk.worldPos[bone];
-        const minY = boneLowestY(frame.fk, bone);
+        const target = contactBone(bone);
+        const pos = contactOrigin(frame.fk, bone, win?.original);
+        const minY = boneLowestY(frame.fk, target);
         if (!win) {
           contactWindows.set(bone, {
-            startPos: [pos[0], pos[2]],
+            startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
             startTime: frame.time,
             maxSlide: 0,
             maxSlideTime: frame.time,
@@ -299,9 +322,9 @@ export function checkSolvedMove(solved: SolvedMove) {
   // count: a knee under a hanging thigh (kneeling, all fours), a hand at the end of an arm that
   // points at the floor from low shoulders, or an arm lying along the floor beside a body that lies
   // down. A deliberate lift is higher than HOVER_HI or the limb points elsewhere.
-  const hoverRuns = new Map<Contact, HoverRun>();
-  const hoverWorst = new Map<Contact, HoverRun>();
-  const closeHover = (bone: Contact, run: HoverRun) => {
+  const hoverRuns = new Map<Contact & Bone, HoverRun>();
+  const hoverWorst = new Map<Contact & Bone, HoverRun>();
+  const closeHover = (bone: Contact & Bone, run: HoverRun) => {
     if (run.end - run.start + frameDt / 2 < HOVER_MIN_S) return;
     const prev = hoverWorst.get(bone);
     if (!prev || run.maxY > prev.maxY) hoverWorst.set(bone, run);

@@ -2,14 +2,14 @@
 import { isBone, isPaired, type Bone, type Offsets, type PairedBone } from './figure.js';
 import { isView, type View } from './camera.js';
 import type { Vec3 } from './math.js';
+import { CONTACTS, type Contact } from './contacts.js';
+export { CONTACTS, type Contact } from './contacts.js';
 
 export const DEFAULT_REST_POSE = {
   arm: [0, 0, 6],
   elbow: [-6, 0, 0],
 } satisfies Record<string, Vec3>;
 
-export const CONTACTS = ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'] as const;
-export type Contact = typeof CONTACTS[number];
 export type Focus = Bone | 'arms' | 'legs' | 'torso';
 export type Curve = 'ease' | 'linear' | 'smooth';
 type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
@@ -124,6 +124,17 @@ function list<T extends string>(
 const isContact = (s: string): s is Contact => CONTACTS.some((c) => s === c);
 const isFocus = (s: string): s is Focus => isBone(s) || s === 'arms' || s === 'legs' || s === 'torso';
 
+function contactsOf(value: unknown, key: string, errors: string[]) {
+  const contacts = list(value, key, isContact, errors);
+  if (!contacts) return null;
+  for (const side of ['L', 'R'] as const) {
+    if (contacts.includes(`foot${side}`) && contacts.includes(`footPivot${side}`)) {
+      errors.push(`${key}: choose foot${side} or footPivot${side} for the same foot`);
+    }
+  }
+  return contacts;
+}
+
 function curveOf(value: unknown, where: string, errors: string[]): Curve | null {
   if (value == null) return null;
   if (value === 'ease' || value === 'linear' || value === 'smooth') return value;
@@ -204,7 +215,7 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
     label: typeof raw.label === 'string' ? raw.label : null,
     hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
     lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
-    contacts: list(raw.contacts, 'contacts', isContact, errors),
+    contacts: contactsOf(raw.contacts, 'contacts', errors),
     focus: list(raw.focus, 'focus', isFocus, errors),
     rotDeg, posOffsets, errors,
   };
@@ -252,7 +263,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     seated: Boolean(raw.seated),
     view: isView(raw.view) ? raw.view : 'full',
     explicitView: isView(raw.view),
-    contacts: list(raw.contacts, 'move.contacts', isContact, errors),
+    contacts: contactsOf(raw.contacts, 'move.contacts', errors),
     focus: list(raw.focus, 'move.focus', isFocus, errors),
     definingPose: validIndex ? defining : poses.length > 1 ? 1 : 0,
     poses,

@@ -1,7 +1,8 @@
-import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
+import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldContactPoints, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
 import { armPenetration, bodyVolumes } from './body.js';
 import { m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
-import { CONTACTS, offsetLimit } from './move.js';
+import { offsetLimit } from './move.js';
+import { CONTACTS, contactBone, contactOrigin } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
 const SLIDE_TOLERANCE = 0.035;
 const SELF_CLIP_DEPTH = 0.025;
@@ -20,6 +21,16 @@ function wrapDeg(a) {
     let x = ((a + 180) % 360 + 360) % 360 - 180;
     return x === -180 ? 180 : x;
 }
+function motionLocked({ move, frames }) {
+    const first = move.poses[0];
+    const zero = [0, 0, 0];
+    const intended = move.poses.some((p) => Math.abs(p.lift - first.lift) > 0.01 || BONE_NAMES.some((bone) => v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
+        v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
+    if (!intended)
+        return false;
+    const start = getWorldContactPoints(frames[0].fk);
+    return frames.every((frame) => getWorldContactPoints(frame.fk).every((p, i) => v3Dist(p.pos, start[i].pos) < 0.005));
+}
 export function checkSolvedMove(solved) {
     const { move, frames } = solved;
     const frameDt = solved.duration / (frames.length - 1);
@@ -27,6 +38,12 @@ export function checkSolvedMove(solved) {
     const warnings = [];
     for (const msg of move.schemaErrors || []) {
         errors.push({ code: 'schema', message: msg });
+    }
+    if (motionLocked(solved)) {
+        warnings.push({
+            code: 'motion-locked',
+            message: 'The poses change, but no body point travels 5 mm. Check automatic planting or use a foot pivot.',
+        });
     }
     let maxStretch = 0;
     let worstFloorY = 0;
@@ -194,11 +211,12 @@ export function checkSolvedMove(solved) {
         for (const bone of CONTACTS) {
             const win = contactWindows.get(bone);
             if (declaredSet.has(bone)) {
-                const pos = frame.fk.worldPos[bone];
-                const minY = boneLowestY(frame.fk, bone);
+                const target = contactBone(bone);
+                const pos = contactOrigin(frame.fk, bone, win?.original);
+                const minY = boneLowestY(frame.fk, target);
                 if (!win) {
                     contactWindows.set(bone, {
-                        startPos: [pos[0], pos[2]],
+                        startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
                         startTime: frame.time,
                         maxSlide: 0,
                         maxSlideTime: frame.time,

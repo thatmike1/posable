@@ -2,6 +2,7 @@ import { BONE_NAMES, boneLowestY, SIDES, filledBones, isBone, BONE_OFFSETS, BONE
 import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
+import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock } from './timing.js';
 export const ARM_SKIN = 0.012;
 const ARM_PUSH_ITERS = 8;
@@ -457,6 +458,20 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 let st = limbState[li];
                 const hfk = fk.worldPos[limb.end];
                 const Rfk = fk.worldRot[limb.end];
+                if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
+                    const contact = `footPivot${limb.side}`;
+                    if (st.mode !== 'pivot') {
+                        const origin = contactOrigin(fk, contact);
+                        st = { mode: 'pivot', footprint: [origin[0], 0, origin[2]], original: Rfk };
+                        limbState[li] = st;
+                    }
+                    const pos = v3Sub(st.footprint, pivotOffset(limb.end, Rfk, st.original));
+                    goals.set(li, { pos, rot: Rfk });
+                    plantedNow.add(contact);
+                    continue;
+                }
+                if (st.mode === 'pivot')
+                    st = { mode: 'free' };
                 const low = boneLowestContact(fk, limb.end);
                 const yMin = low.y;
                 const speed = endSpeeds[f][li];

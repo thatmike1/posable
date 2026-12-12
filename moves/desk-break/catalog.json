@@ -340,7 +340,7 @@
       "id": "tall-reach-tiptoes",
       "name": "Tiptoe tall reach",
       "category": "back-spine",
-      "view": "full",
+      "view": "three-quarter",
       "seated": false,
       "poseCount": 2,
       "file": "back-spine.json"
@@ -808,7 +808,7 @@
       "id": "calf-raise-arm-swing",
       "name": "Calf raise with arm swing",
       "category": "cardio-low-impact",
-      "view": "full",
+      "view": "three-quarter",
       "seated": false,
       "poseCount": 2,
       "file": "cardio-low-impact.json"

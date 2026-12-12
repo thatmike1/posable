@@ -46,6 +46,7 @@ import type { Bone, BoneMap, Bounds, FK, Limb, Offsets, Side } from './figure.js
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
 import { offsetLimit } from './move.js';
+import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
 
 export type PoseTime = { index: number; label: string; time: number; holdEnd: number };
@@ -86,6 +87,7 @@ export interface SolvedMove {
 
 type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
   | { mode: 'free' }
+  | { mode: 'pivot'; footprint: Vec3; original: Mat3 }
   | { mode: 'fade'; fadeStep: number; dp: Vec3; dq: Quat }
   | { mode: 'plant'; anchorWorld: Vec3; anchorLocal: Vec3; anchorRot: Mat3; fk0: Vec3; rel0: Vec3; lifted: number }
 );
@@ -591,6 +593,20 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         let st = limbState[li];
         const hfk = fk.worldPos[limb.end];
         const Rfk = fk.worldRot[limb.end];
+        if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
+          const contact = `footPivot${limb.side}` as const;
+          if (st.mode !== 'pivot') {
+            const origin = contactOrigin(fk, contact);
+            st = { mode: 'pivot', footprint: [origin[0], 0, origin[2]], original: Rfk };
+            limbState[li] = st;
+          }
+          // permit the authored pitch while keeping the supporting edge in place.
+          const pos = v3Sub(st.footprint, pivotOffset(limb.end, Rfk, st.original));
+          goals.set(li, { pos, rot: Rfk });
+          plantedNow.add(contact);
+          continue;
+        }
+        if (st.mode === 'pivot') st = { mode: 'free' };
         const low = boneLowestContact(fk, limb.end);
         const yMin = low.y;
         const speed = endSpeeds[f][li];

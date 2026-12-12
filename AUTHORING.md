@@ -49,7 +49,8 @@ Use this guide when turning a written exercise description into a verified `move
 - `curve`: how the figure travels between poses. `"ease"` (default) eases in and out of every pose, so a path through several poses turns sharp corners; `"smooth"` (alias `"arc"`) runs one curve through all the poses, so a circle drawn as four poses comes out round instead of as a diamond of V shapes. Use `"smooth"` for every circling move (neck, shoulder, arm, wrist, ankle, hip, torso circles). `"linear"` is constant speed. Can be set per pose for the segment leaving that pose. Holds still come to a stop.
 - `seated`: `true` places the pelvis on the 0.45 m chair and draws the chair prop.
 - `contacts`: array of bones pinned to the floor (`"footL"`, `"footR"`, `"handL"`, `"handR"`, `"kneeL"`, `"kneeR"`). Can be set at move level or overridden per pose (e.g., changing planted hand/knee across sides in bird dog). Hands and feet are held by IK; knees are not, so the pose itself has to bring them down. The solver only grounds the body by its lowest point, so on all fours make the hips tilt put hands and knees at the same height (the all-fours row below does), and declare every hand and knee that bears weight: the checker then measures them.
-- `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
+- Use `"footPivotL"` or `"footPivotR"` **instead of** the fixed foot on that side for a heel raise, toe raise or rock. They keep the supporting edge of the shoe on the floor while the ankle moves. A two-pose toe raise can be as short as `{"contacts":["footPivotL","footPivotR"],"focus":["footL","footR"],"poses":[{},{"foot":[-30,0,0]}]}`. Inspect the toe and heel separately. A `motion-locked` warning means different poses produced less than 5 mm of movement at every body surface sample.
+- `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"footL"`, `"handR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
 - `definingPose`: 0-based index shown when paused under `prefers-reduced-motion`.
 
 ## Skeleton & angle reference
@@ -95,3 +96,8 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
 - **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
 - **Depth illusion on contact sheet**: always read all the depth checks. If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.
+
+
+## Editing imported moves
+
+Keep durable local edits in `moves/desk-break-overrides.json` under the exact upstream id. A `poses` array replaces the whole sequence. To keep upstream edits to other fields, use `"poseChanges": {"all": {"arm": [10, 0, 14]}, "1": {"armL": null}}`. The importer applies `all` first, then zero-based pose numbers. A null edit removes a field. Check a fresh import with `node cli/import-desk-break.mjs /path/to/desk-break --out .check/import` and inspect the diff before replacing the catalog.

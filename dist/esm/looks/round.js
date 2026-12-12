@@ -63,7 +63,7 @@ function roundDrawShadedHull(ctx, hull, cornerR, baseColor, outlineColor, outlin
     ctx.stroke();
     ctx.restore();
 }
-function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower, colU, colL, bendDeg, P, outlinePx) {
+function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx) {
     ctx.save();
     roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 2, P.outline);
     roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 2, P.outline);
@@ -115,8 +115,8 @@ function roundDrawLimbChain(ctx, pU, pM, pE, endHull, endCornerR, rUpper, rLower
             maxY = p.y;
     }
     const eg = ctx.createLinearGradient(minX, minY, maxX, maxY);
-    eg.addColorStop(0, scaleHexColor(colL, 1.08));
-    eg.addColorStop(1, scaleHexColor(colL, 0.88));
+    eg.addColorStop(0, scaleHexColor(colE, 1.08));
+    eg.addColorStop(1, scaleHexColor(colE, 0.88));
     traceRoundedPoly(ctx, endHull, endCornerR);
     ctx.fillStyle = eg;
     ctx.fill();
@@ -237,14 +237,15 @@ export const roundLook = {
             const handHull = roundProjectMeshHull(handC, fk.worldRot[e], ROUND_HAND_MESH, camera);
             const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
             const colU = segColor(side, u, false);
-            const colL = segColor(side, u, true);
+            const colL = segColor(side, m, true);
+            const colE = segColor(side, e, true);
             const rUpper = Math.max(5, ((pU.scale + pM.scale) * 0.5) * 0.052);
             const rLower = Math.max(4.5, ((pM.scale + pE.scale) * 0.5) * 0.048);
             const depth = pU.depth * 0.28 + pM.depth * 0.42 + pE.depth * 0.30;
             drawables.push({
                 depth,
                 draw(c) {
-                    roundDrawLimbChain(c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024), rUpper, rLower, colU, colL, bendDeg, P, outlinePx);
+                    roundDrawLimbChain(c, pU, pM, pE, handHull.hull, Math.max(4, handHull.scale * 0.024), rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx);
                 },
             });
         }
@@ -261,14 +262,15 @@ export const roundLook = {
             const footHull = roundProjectMeshHull(footC, fk.worldRot[e], ROUND_FOOT_MESH, camera);
             const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
             const colU = segColor(side, u, false);
-            const colL = segColor(side, u, true);
+            const colL = segColor(side, m, true);
+            const colE = segColor(side, e, true);
             const rThigh = Math.max(6, ((pU.scale + pM.scale) * 0.5) * 0.063);
             const rShin = Math.max(5.5, ((pM.scale + pE.scale) * 0.5) * 0.057);
             const depth = pU.depth * 0.30 + pM.depth * 0.40 + pE.depth * 0.30;
             drawables.push({
                 depth,
                 draw(c) {
-                    roundDrawLimbChain(c, pU, pM, pE, footHull.hull, Math.max(4, footHull.scale * 0.020), rThigh, rShin, colU, colL, bendDeg, P, outlinePx);
+                    roundDrawLimbChain(c, pU, pM, pE, footHull.hull, Math.max(4, footHull.scale * 0.020), rThigh, rShin, colU, colL, colE, bendDeg, P, outlinePx);
                 },
             });
         }

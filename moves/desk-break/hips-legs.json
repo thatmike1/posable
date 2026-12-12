@@ -1733,7 +1733,7 @@
           "leg": [
             -35,
             0,
-            4
+            0
           ],
           "knee": [
             55,
@@ -1791,6 +1791,14 @@
           ],
           "hold": 0.3
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -2086,6 +2094,14 @@
           ],
           "hold": 0.6
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -2141,6 +2157,14 @@
           ],
           "hold": 0.5
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -2216,6 +2240,12 @@
           ],
           "hold": 0.5
         }
+      ],
+      "contacts": [
+        "footPivotL"
+      ],
+      "focus": [
+        "footL"
       ]
     },
     {

@@ -1,5 +1,5 @@
 import type { Bone } from './figure.js';
-import { type Contact } from './move.js';
+import { type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
 type Axis = 'x' | 'y' | 'z';
 type JointLimit = {
@@ -12,7 +12,7 @@ type JointLimit = {
 export type Diagnostic = {
     message: string;
 } & ({
-    code: 'schema' | 'bone-stretch' | 'loop-seam';
+    code: 'schema' | 'bone-stretch' | 'loop-seam' | 'motion-locked';
 } | {
     code: 'floor-penetration';
     time: number;
@@ -51,7 +51,7 @@ export declare function checkSolvedMove(solved: SolvedMove): {
         maxStepJumpDeg: number;
         loopSeamDeg: number;
         loopSeamCm: number;
-        contacts: Partial<Record<"footL" | "footR" | "handL" | "handR" | "kneeL" | "kneeR", {
+        contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR", {
             maxSlideCm: number;
             maxLiftCm: number;
         }>>;

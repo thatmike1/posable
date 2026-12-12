@@ -1,4 +1,5 @@
 export { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, FIGURE_HEIGHT, JOINT_LIMITS, REST_JOINTS, SEAT_HEIGHT, SEGMENT_LENGTHS, evaluateFK, figureBounds, } from './figure.js';
+export { CONTACTS, contactBone, contactOrigin } from './contacts.js';
 export { DEFAULT_REST_POSE, expandPose, normalizeMove } from './move.js';
 export { BAKE_FPS, solveMove, solveTwoBoneIK } from './solver.js';
 export { checkSolvedMove } from './check.js';

@@ -1775,29 +1775,29 @@
       "poses": [
         {
           "arm": [
-            30,
+            20,
             0,
             8
+          ],
+          "leg": [
+            -6,
+            0,
+            0
           ],
           "knee": [
             10,
             0,
             0
           ],
-          "leg": [
-            -6,
+          "foot": [
+            -4,
             0,
             0
           ]
         },
         {
-          "foot": [
-            40,
-            0,
-            0
-          ],
           "arm": [
-            -150,
+            -145,
             0,
             10
           ],
@@ -1805,9 +1805,24 @@
             -6,
             0,
             0
+          ],
+          "foot": [
+            36,
+            0,
+            0
           ]
         }
-      ]
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR",
+        "arms"
+      ],
+      "view": "three-quarter"
     },
     {
       "id": "lateral-shuffle-low",

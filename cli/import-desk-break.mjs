@@ -43,8 +43,22 @@ const outputs = new Map();
 // local changes that survive a re-import (review #9): merged over each converted move by id
 const OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'moves', 'desk-break-overrides.json'), 'utf8'));
 const applyOverrides = (move) => {
-  for (const [k, v] of Object.entries(OVERRIDES[move.id] || {})) {
+  const { poseChanges, ...fields } = OVERRIDES[move.id] || {};
+  for (const [k, v] of Object.entries(fields)) {
     if (!k.startsWith('_')) move[k] = v;
+  }
+  if (poseChanges) {
+    for (const key of Object.keys(poseChanges)) {
+      if (key !== 'all' && (!/^(0|[1-9]\d*)$/.test(key) || !move.poses[key])) {
+        throw new Error(`Invalid override index ${key} for "${move.id}"`);
+      }
+    }
+    move.poses = move.poses.map((pose, i) => {
+      const next = { ...pose, ...poseChanges.all, ...poseChanges[i] };
+      // null removes a now-obsolete side-specific angle or contact.
+      for (const key of Object.keys(next)) if (next[key] === null) delete next[key];
+      return next;
+    });
   }
   return move;
 };

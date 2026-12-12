@@ -341,39 +341,69 @@
       ],
       "poses": [
         {
+          "label": "Toes up",
           "leg": [
-            -82,
+            -75,
             0,
-            6
+            0
           ],
           "knee": [
-            35,
+            48,
             0,
             0
           ],
           "foot": [
-            -30,
+            -11,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         },
         {
+          "label": "Toes up",
           "leg": [
-            -82,
+            -75,
             0,
-            6
+            0
           ],
           "knee": [
-            35,
+            48,
             0,
             0
           ],
           "foot": [
-            35,
+            23,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -519,40 +549,42 @@
       ],
       "poses": [
         {
-          "legL": [
+          "label": "Feet flat",
+          "leg": [
             -90,
             0,
-            4
+            0
           ],
-          "legR": [
-            -90,
-            0,
-            4
-          ],
-          "kneeL": [
+          "knee": [
             90,
             0,
             0
           ],
-          "kneeR": [
-            90,
+          "foot": [
+            0,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         },
         {
-          "legL": [
+          "label": "Heels up",
+          "leg": [
             -90,
             0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
+            0
           ],
           "knee": [
-            74,
+            90,
             0,
             0
           ],
@@ -561,8 +593,26 @@
             0,
             0
           ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
+            0,
+            0
+          ],
           "hold": 0.4
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -581,45 +631,70 @@
       ],
       "poses": [
         {
-          "legL": [
+          "label": "Feet flat",
+          "leg": [
             -90,
             0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
+            0
           ],
           "knee": [
-            80,
+            90,
+            0,
+            0
+          ],
+          "foot": [
+            0,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         },
         {
-          "legL": [
+          "label": "Toes up",
+          "leg": [
             -90,
             0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
+            0
           ],
           "knee": [
-            80,
+            90,
             0,
             0
           ],
           "foot": [
-            -30,
+            -27,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ],
           "hold": 0.4
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -638,49 +713,69 @@
       ],
       "poses": [
         {
-          "legL": [
+          "label": "Heels up",
+          "leg": [
             -90,
             0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
+            0
           ],
           "knee": [
-            74,
+            90,
             0,
             0
           ],
           "foot": [
-            32,
+            30,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         },
         {
-          "legL": [
+          "label": "Toes up",
+          "leg": [
             -90,
             0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
+            0
           ],
           "knee": [
-            80,
+            90,
             0,
             0
           ],
           "foot": [
-            -30,
+            -25,
+            0,
+            0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
           ]
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR"
       ]
     },
     {
@@ -814,59 +909,71 @@
       ],
       "poses": [
         {
-          "legL": [
+          "label": "Left heel up",
+          "leg": [
             -90,
-            0,
-            4
-          ],
-          "legR": [
-            -90,
-            0,
-            4
-          ],
-          "kneeL": [
-            74,
             0,
             0
           ],
-          "kneeR": [
+          "knee": [
             90,
             0,
             0
           ],
           "footL": [
-            32,
+            28,
             0,
             0
+          ],
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
+            0,
+            0
+          ],
+          "focus": [
+            "footL"
           ]
         },
         {
-          "legL": [
+          "label": "Right heel up",
+          "leg": [
             -90,
             0,
-            4
+            0
           ],
-          "legR": [
-            -90,
-            0,
-            4
-          ],
-          "kneeL": [
+          "knee": [
             90,
             0,
             0
           ],
-          "kneeR": [
-            74,
+          "footR": [
+            28,
             0,
             0
           ],
-          "footR": [
-            32,
+          "arm": [
+            -20,
+            0,
+            6
+          ],
+          "elbow": [
+            -45,
             0,
             0
+          ],
+          "focus": [
+            "footR"
           ]
         }
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
       ]
     },
     {

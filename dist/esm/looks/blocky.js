@@ -104,13 +104,14 @@ export const blockyLook = {
             const lowerC = v3Lerp(pM, pE, 0.5);
             const handC = v3Add(pE, m3MulVec(fk.worldRot[e], [0, -0.062, 0.012]));
             const colU = segColor(side, u, false);
-            const colL = segColor(side, u, true);
+            const colL = segColor(side, m, true);
+            const colE = segColor(side, e, true);
             const colJ = scaleHexColor(colU, 0.80);
             blockyPushMesh(drawables, pU, fk.worldRot[u], BLOCKY_SHOULDER_DRUM, camera, colJ, P, outlinePx, { depthBias: 0.006, innerEdgeAlpha: 0.35 });
             blockyPushMesh(drawables, upperC, fk.worldRot[u], upperArmMesh, camera, colU, P, outlinePx);
             blockyPushMesh(drawables, pM, fk.worldRot[m], BLOCKY_ELBOW_DRUM, camera, colJ, P, outlinePx, { depthBias: -0.003, innerEdgeAlpha: 0.35 });
             blockyPushMesh(drawables, lowerC, fk.worldRot[m], forearmMesh, camera, colL, P, outlinePx);
-            blockyPushMesh(drawables, handC, fk.worldRot[e], handMesh, camera, colL, P, outlinePx);
+            blockyPushMesh(drawables, handC, fk.worldRot[e], handMesh, camera, colE, P, outlinePx);
         }
         const thighMesh = buildBoxMesh([0.064, 0.192, 0.066], { topScaleX: 1.05, topScaleZ: 1.04, botScaleX: 0.96, botScaleZ: 0.96 });
         const shinMesh = buildBoxMesh([0.058, 0.184, 0.060], { topScaleX: 1.02, topScaleZ: 1.02, botScaleX: 0.93, botScaleZ: 0.93 });
@@ -125,13 +126,14 @@ export const blockyLook = {
             const shinC = v3Lerp(pM, pE, 0.5);
             const footC = v3Add(pE, m3MulVec(fk.worldRot[e], [0, -0.040, 0.056]));
             const colU = segColor(side, u, false);
-            const colL = segColor(side, u, true);
+            const colL = segColor(side, m, true);
+            const colE = segColor(side, e, true);
             const colJ = scaleHexColor(colU, 0.80);
             blockyPushMesh(drawables, pU, fk.worldRot[u], BLOCKY_HIP_DRUM, camera, colJ, P, outlinePx, { depthBias: 0.008, innerEdgeAlpha: 0.35 });
             blockyPushMesh(drawables, thighC, fk.worldRot[u], thighMesh, camera, colU, P, outlinePx);
             blockyPushMesh(drawables, pM, fk.worldRot[m], BLOCKY_KNEE_DRUM, camera, colJ, P, outlinePx, { depthBias: -0.004, innerEdgeAlpha: 0.35 });
             blockyPushMesh(drawables, shinC, fk.worldRot[m], shinMesh, camera, colL, P, outlinePx);
-            blockyPushMesh(drawables, footC, fk.worldRot[e], footMesh, camera, colL, P, outlinePx);
+            blockyPushMesh(drawables, footC, fk.worldRot[e], footMesh, camera, colE, P, outlinePx);
         }
         drawables.sort((a, b) => b.depth - a.depth);
         for (const item of drawables) {

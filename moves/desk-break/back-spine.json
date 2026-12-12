@@ -2497,7 +2497,17 @@
           ],
           "hold": 1
         }
-      ]
+      ],
+      "contacts": [
+        "footPivotL",
+        "footPivotR"
+      ],
+      "focus": [
+        "footL",
+        "footR",
+        "arms"
+      ],
+      "view": "three-quarter"
     },
     {
       "id": "seated-cat-cow",

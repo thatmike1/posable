@@ -1,10 +1,11 @@
 import { isBone, isPaired } from './figure.js';
 import { isView } from './camera.js';
+import { CONTACTS } from './contacts.js';
+export { CONTACTS } from './contacts.js';
 export const DEFAULT_REST_POSE = {
     arm: [0, 0, 6],
     elbow: [-6, 0, 0],
 };
-export const CONTACTS = ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR'];
 const RESERVED_POSE_KEYS = new Set([
     'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
 ]);
@@ -42,6 +43,17 @@ function list(value, key, valid, errors) {
 }
 const isContact = (s) => CONTACTS.some((c) => s === c);
 const isFocus = (s) => isBone(s) || s === 'arms' || s === 'legs' || s === 'torso';
+function contactsOf(value, key, errors) {
+    const contacts = list(value, key, isContact, errors);
+    if (!contacts)
+        return null;
+    for (const side of ['L', 'R']) {
+        if (contacts.includes(`foot${side}`) && contacts.includes(`footPivot${side}`)) {
+            errors.push(`${key}: choose foot${side} or footPivot${side} for the same foot`);
+        }
+    }
+    return contacts;
+}
 function curveOf(value, where, errors) {
     if (value == null)
         return null;
@@ -136,7 +148,7 @@ export function expandPose(value, { useRestPose = true } = {}) {
         label: typeof raw.label === 'string' ? raw.label : null,
         hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
         lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
-        contacts: list(raw.contacts, 'contacts', isContact, errors),
+        contacts: contactsOf(raw.contacts, 'contacts', errors),
         focus: list(raw.focus, 'focus', isFocus, errors),
         rotDeg, posOffsets, errors,
     };
@@ -188,7 +200,7 @@ export function normalizeMove(raw) {
         seated: Boolean(raw.seated),
         view: isView(raw.view) ? raw.view : 'full',
         explicitView: isView(raw.view),
-        contacts: list(raw.contacts, 'move.contacts', isContact, errors),
+        contacts: contactsOf(raw.contacts, 'move.contacts', errors),
         focus: list(raw.focus, 'move.focus', isFocus, errors),
         definingPose: validIndex ? defining : poses.length > 1 ? 1 : 0,
         poses,
