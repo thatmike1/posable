@@ -919,3 +919,11 @@ Next compare opening the knees with stepping the whole foot out. Make the seated
 I spotted four updated chair views left out of the previous commit's generated index. The exercises and demo already used the right view. The checked-in index now agrees. A test compares the name, category, view, seated flag, file and pose count of every imported exercise with its index entry and checks all counts. Both corpus tests passed. A fresh import into scratch was byte-for-byte identical to the whole imported directory.
 
 Next finish the seated leg circles and side movements.
+
+## 12 December · Pedals and side movements
+
+I watched four more chair exercises in both looks against main. The seated pedal now traces circles with the hands on the seat, the upper back at the backrest and the ankles half a turn apart. I compared three camera angles to keep the feet distinct. The radii stayed between 10.6 and 10.9 cm through the loop. Each sole clears the floor by at least 2 cm.
+
+Opening the knees leaves both feet flat. The sideways tap lifts one shoe. Chair jacks lift both shoes and land with arms overhead. All four passed at 15, 30, 60 and 120 Hz. The eight leg tests and all 296 Node tests passed.
+
+Next work on marches, knee pulls and crunches. Check the hands behind the head, which knee rises toward which elbow and whether the support foot stays put.
