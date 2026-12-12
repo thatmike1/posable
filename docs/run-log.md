@@ -1397,3 +1397,11 @@ The new test reproduced a sliding foot in the one-leg balances. I watched the re
 The maximum sole travel per contact on the 30 Hz path with four subdivisions stays under 10 mm on all nine. Each has a supporting foot throughout. All 32 balance, support and yoga tests passed. The nine had no findings at 15, 30, 60 or 120 Hz, or between the 30 Hz samples.
 
 Next check the sideways step and the three clock taps. In the step, the estimated centre of mass gets 16 cm outside the sole footprint before the new foot lands. A premature transfer can read as a fall. In the tap, too much lift might hide the intended toe touch. Keep the two-second balance and all three floor contacts.
+
+## 12 December · A side step lands before the weight crosses
+
+I watched the two movements against the previous take in both looks. The lead foot now reaches sideways while the body stays over its support. The arms open through the transfer and the two-second balance still reads on each side. The three clock taps keep their original targets, with cleaner lift into and out of each one. Removed the comparison film.
+
+At 30 Hz, the largest gap between the estimated balance point and the shoes dropped from 162 to 21 mm in the side step. The clock foot used to travel 113 mm close to the floor in one contact. Now the maximum is 2 mm. The new regression failed before the change, then all 15 balance tests passed. Both moves were clean at 15, 30, 60 and 120 Hz and with four subdivisions on the 30 Hz path.
+
+Next inspect the standing hip circle, where both feet drift, and the step between lunges. Fixing a foot without adjusting the knee can distort the arc. Check hands, knees and shoulders through the whole turn, and preserve the original holds.

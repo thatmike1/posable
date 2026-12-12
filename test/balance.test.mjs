@@ -349,3 +349,17 @@ test('lifting into a balance does not sweep the sole across the floor', () => {
     assert.ok(Math.max(...steps) < 2.75 * average, id + ' rushes into the hold');
   }
 });
+
+test('the side step takes the weight on landing and the clock taps lift between contacts', () => {
+  for (const id of ['side-step-and-hold', 'clock-reach-foot']) {
+    const { footL, footR, maxGap, offFloor } = trackFeet(playbackFrames(solve(id)));
+    assert.equal(offFloor, 0, id);
+    assert.ok(maxGap.metres < 0.03, id + ' moves past the supporting foot');
+    assert.ok(footL.maxSlide.travel < 0.01 && footR.maxSlide.travel < 0.01, id + ' drags a shoe');
+    if (id === 'clock-reach-foot') {
+      assert.equal(footR.contacts.length, 1);
+      assert.equal(footL.contacts.length, 3);
+      for (const { start, end } of footL.contacts) assert.ok(end - start >= 0.5 && end - start < 0.7);
+    }
+  }
+});
