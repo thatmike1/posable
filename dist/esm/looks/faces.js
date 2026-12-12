@@ -1,3 +1,4 @@
+import { m3MulVec, smoothstep, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 export const DEFAULT_FACE = 'smiley';
 const smiley = (c, { onFace, headR, palette }) => {
     c.fillStyle = palette.outline;
@@ -50,4 +51,22 @@ export function getFace(idOrFn) {
 }
 export function listFaces() {
     return [...FACE_REGISTRY.keys()];
+}
+export function drawFace(c, { camera, fk, face }, palette, centre, radius, outlinePx, flat = false) {
+    if (flat && !face)
+        return;
+    const draw = getFace(face);
+    if (!draw)
+        return;
+    const R = fk.worldRot.neck;
+    const facing = v3Dot(m3MulVec(R, [0, 0, 1]), v3Norm(v3Sub(camera.pos, centre)));
+    const alpha = smoothstep((facing - 0.015) / 0.34);
+    if (!alpha)
+        return;
+    const onFace = (x, y) => {
+        const z = flat ? 0.117 : Math.sqrt(Math.max(0, radius * radius - x * x - y * y));
+        return camera.project(v3Add(centre, m3MulVec(R, [x, y, z])));
+    };
+    c.globalAlpha = alpha;
+    draw(c, { onFace, headR: radius * camera.project(centre).scale, alpha, palette, outlinePx });
 }

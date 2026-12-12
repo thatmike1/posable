@@ -1,350 +1,189 @@
-import type { Camera, Projection } from '../camera.js';
-import type { Vec3, Mat3 } from '../math.js';
-import { SIDES, type Bone, type Side } from '../figure.js';
-import type { Palette } from './primitives.js';
-import type { Look, Context, Mesh } from './types.js';
-
-// look: "round" — soft sculptural studio figure with its own botanical-mineral identity.
-// distinct from Repio: warm ivory studio ground, sage-stone neutral body, readable
-// eucalyptus far-side tones (never near-black fighting the contour), amber-coral focus,
-// broad shouldered tapered torso, cylindrical shading, seamless straight joints,
-// and clean subtle bend creases when elbows or knees flex.
-
-import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
-import { getFace } from './faces.js';
-import { drawStudio } from './studio.js';
+import type { Projection } from '../camera.js';
+import { LIMBS } from '../figure.js';
+import { clamp, m3ToEulerYZX, smoothstep } from '../math.js';
+import { paint, span, type Layer } from './depth.js';
+import { drawFace } from './faces.js';
 import { drawHand } from './hands.js';
-import {
-  SAGE_PALETTE,
-  boneFocusWeight,
-  buildBoxMesh,
-  convexHull2D,
-  lerpHexColor,
-  resolvePalette,
-  scaleHexColor,
-  traceRoundedPoly,
-  visualHipOffset,
-  visualShoulderOffset,
-} from './primitives.js';
+import { boneFocusWeight, convexHull2D, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
+import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, silhouette } from './solids.js';
+import { drawStudio } from './studio.js';
+import type { Look, Context } from './types.js';
 
-const ROUND_CHEST_MESH = buildBoxMesh([0.206, 0.202, 0.098], { topScaleX: 1.07, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
-const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92, botScaleX: 1.02 });
-const ROUND_HAND_MESH = buildBoxMesh([0.053, 0.058, 0.032], { topScaleX: 0.92, botScaleX: 1.06 });
-const ROUND_FOOT_MESH = buildBoxMesh([0.060, 0.039, 0.114], { topScaleX: 0.88, topScaleZ: 0.86, botScaleX: 1.05, botScaleZ: 1.04 });
+const torso = ellipses(chest);
+const shorts = ellipses(pelvis);
+const hand = ellipses(palm);
+const foot = ellipses(shoe);
 
-function roundProjectMeshHull(center: Vec3, rot: Mat3, mesh: Mesh, camera: Camera) {
-  const pts = mesh.verts.map((v) => camera.project(v3Add(center, m3MulVec(rot, v))));
-  let depth = 0;
-  for (const p of pts) depth += p.depth;
-  return { hull: convexHull2D(pts), depth: depth / pts.length, scale: pts[0].scale };
+// a taper between projected circles. radii follow perspective. a cubic
+// provides the small amount of extra fullness at a calf or a forearm.
+function segment(a: Projection, b: Projection, r0: number, r1: number, bulge: number) {
+  const w = a.scale * r0, h = b.scale * r1, path = new Path2D();
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const length = Math.hypot(dx, dy), axis = Math.atan2(dy, dx);
+  if (length <= Math.abs(w - h) + 0.01) {
+    const p = w > h ? a : b;
+    path.arc(p.x, p.y, Math.max(w, h), 0, Math.PI * 2);
+    return path;
+  }
+  const theta = Math.acos((w - h) / length);
+  const x = Math.cos(axis - theta), y = Math.sin(axis - theta);
+  const u = Math.cos(axis + theta), v = Math.sin(axis + theta);
+  const swell = Math.min(length * 0.12, bulge * (a.scale + b.scale) / 2);
+  const p = a.x + dx * 0.28, q = a.y + dy * 0.28;
+  const m = a.x + dx * 0.70, n = a.y + dy * 0.70;
+  path.moveTo(a.x + w * x, a.y + w * y);
+  path.bezierCurveTo(p + x * (w + swell), q + y * (w + swell), m + x * h, n + y * h, b.x + h * x, b.y + h * y);
+  path.arc(b.x, b.y, h, axis - theta, axis + theta);
+  path.bezierCurveTo(m + u * h, n + v * h, p + u * (w + swell), q + v * (w + swell), a.x + w * u, a.y + w * v);
+  path.arc(a.x, a.y, w, axis + theta, axis - theta + 2 * Math.PI);
+  path.closePath();
+  return path;
 }
 
-function roundCylindricalGrad(ctx: Context, a: Projection, b: Projection, radiusPx: number, baseColor: string) {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy);
-  const nx = len > 1e-3 ? -dy / len : 0;
-  const ny = len > 1e-3 ? dx / len : -1;
-  const mx = (a.x + b.x) * 0.5;
-  const my = (a.y + b.y) * 0.5;
-  const grad = ctx.createLinearGradient(
-    mx - nx * radiusPx, my - ny * radiusPx,
-    mx + nx * radiusPx, my + ny * radiusPx
-  );
-  grad.addColorStop(0, scaleHexColor(baseColor, 1.10));
-  grad.addColorStop(0.55, baseColor);
-  grad.addColorStop(1, scaleHexColor(baseColor, 0.86));
-  return grad;
+function shade(ctx: Context, a: Projection, b: Projection, radius: number, colour: string) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const t = smoothstep(Math.hypot(dx, dy) / radius);
+  const angle = Math.atan2(dy, dx);
+  const u = -Math.sin(angle), v = Math.cos(angle);
+  const light = clamp((-0.65 * u - 0.76 * v) * t, -1, 1);
+  const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+  const g = ctx.createLinearGradient(x - radius * u, y - radius * v, x + radius * u, y + radius * v);
+  g.addColorStop(0, scaleHexColor(colour, 0.88 - light * 0.095));
+  g.addColorStop(0.5 + 0.24 * light, scaleHexColor(colour, 1.09));
+  g.addColorStop(1, scaleHexColor(colour, 0.88 + light * 0.095));
+  return g;
 }
 
-function roundStrokeSegment(ctx: Context, a: Projection, b: Projection, width: number, style: string | CanvasGradient, cap: CanvasLineCap = 'round') {
-  ctx.beginPath();
-  ctx.moveTo(a.x, a.y);
-  ctx.lineTo(b.x, b.y);
-  ctx.lineCap = cap;
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = Math.max(2, width);
-  ctx.strokeStyle = style;
-  ctx.stroke();
-}
-
-function roundDrawShadedHull(ctx: Context, hull: Projection[], cornerR: number, baseColor: string, outlineColor: string, outlinePx: number) {
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const p of hull) {
-    if (p.x < minX) minX = p.x;
-    if (p.y < minY) minY = p.y;
-    if (p.x > maxX) maxX = p.x;
-    if (p.y > maxY) maxY = p.y;
+function softLight(c: Context, hull: Projection[], colour: string) {
+  let x = Infinity, y = Infinity, r = -Infinity, b = -Infinity;
+  for (const point of hull) {
+    x = Math.min(x, point.x); y = Math.min(y, point.y);
+    r = Math.max(r, point.x); b = Math.max(b, point.y);
   }
-  const grad = ctx.createLinearGradient(minX, minY, maxX, maxY);
-  grad.addColorStop(0, scaleHexColor(baseColor, 1.09));
-  grad.addColorStop(0.6, baseColor);
-  grad.addColorStop(1, scaleHexColor(baseColor, 0.87));
-
-  ctx.save();
-  ctx.lineJoin = 'round';
-  traceRoundedPoly(ctx, hull, cornerR);
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.lineWidth = outlinePx;
-  ctx.strokeStyle = outlineColor;
-  ctx.stroke();
-  ctx.restore();
-}
-
-/**
- * draw a 2-segment rounded limb cleanly:
- * - Outer contour drawn continuously behind both segments + end block (no hard black cut across straight knees/elbows!)
- * - Soft cylindrical shading on upper & lower segments with subtle tonal shift between thigh/shin
- * - Delicate inner-fold joint contour only when the joint actually bends (> 20 deg), so bent floor limbs
- *   (glute bridge, knee to chest, squat) read thigh vs shin effortlessly!
- */
-function roundDrawLimbChain(
-  ctx: Context, pU: Projection, pM: Projection, pE: Projection, endHull: Projection[], endCornerR: number,
-  rUpper: number, rLower: number, colU: string, colL: string, colE: string, bendDeg: number, P: Palette, outlinePx: number,
-) {
-  ctx.save();
-  // pass 1: unified silhouette outline
-  roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 2, P.outline);
-  roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 2, P.outline);
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = outlinePx * 2;
-  ctx.strokeStyle = P.outline;
-  if (endHull.length) {
-    traceRoundedPoly(ctx, endHull, endCornerR);
-    ctx.stroke();
-  }
-
-  // pass 2: softly shaded upper & lower segments (order closer segment second when bent!)
-  const upperFirst = pU.depth >= pE.depth;
-  const drawUpper = () => {
-    const g = roundCylindricalGrad(ctx, pU, pM, rUpper, colU);
-    roundStrokeSegment(ctx, pU, pM, rUpper * 2, g);
-  };
-  const drawLower = () => {
-    // when bent substantially, draw a subtle inner contour shadow before the closer segment
-    // so thigh vs shin separation is crisp in lying/squat poses without cutting straight legs
-    if (bendDeg > 20) {
-      const creaseAlpha = Math.min(0.62, (bendDeg - 20) / 70);
-      ctx.save();
-      ctx.globalAlpha = creaseAlpha;
-      roundStrokeSegment(ctx, pM, pE, rLower * 2 + outlinePx * 1.5, P.outline);
-      ctx.restore();
-    }
-    const g = roundCylindricalGrad(ctx, pM, pE, rLower, colL);
-    roundStrokeSegment(ctx, pM, pE, rLower * 2, g);
-  };
-
-  if (upperFirst) {
-    drawUpper();
-    drawLower();
-  } else {
-    drawLower();
-    if (bendDeg > 20) {
-      const creaseAlpha = Math.min(0.62, (bendDeg - 20) / 70);
-      ctx.save();
-      ctx.globalAlpha = creaseAlpha;
-      roundStrokeSegment(ctx, pU, pM, rUpper * 2 + outlinePx * 1.5, P.outline);
-      ctx.restore();
-    }
-    drawUpper();
-  }
-
-  // pass 3: foot/hand fill merged cleanly onto wrist/ankle
-  if (!endHull.length) {
-    ctx.restore();
-    return;
-  }
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const p of endHull) {
-    if (p.x < minX) minX = p.x;
-    if (p.y < minY) minY = p.y;
-    if (p.x > maxX) maxX = p.x;
-    if (p.y > maxY) maxY = p.y;
-  }
-  const eg = ctx.createLinearGradient(minX, minY, maxX, maxY);
-  eg.addColorStop(0, scaleHexColor(colE, 1.08));
-  eg.addColorStop(1, scaleHexColor(colE, 0.88));
-  traceRoundedPoly(ctx, endHull, endCornerR);
-  ctx.fillStyle = eg;
-  ctx.fill();
-  ctx.restore();
+  const g = c.createLinearGradient(x, y, r, b);
+  g.addColorStop(0, scaleHexColor(colour, 1.14));
+  g.addColorStop(0.44, colour);
+  g.addColorStop(1, scaleHexColor(colour, 0.78));
+  return g;
 }
 
 export const roundLook: Required<Look> = {
   id: 'round',
   name: 'Round',
-  summary: 'Softly shaded sculptural forms with a structured shoulder line, clean joint articulation, and swappable colour palettes.',
+  summary: 'Softly shaded curves with tapered limbs, a moving shoulder line and a swappable face.',
   palette: SAGE_PALETTE,
-
   render(ctx, state) {
-    const { fk, camera, width, palette: paletteName } = state;
-    const P = resolvePalette(paletteName, SAGE_PALETTE);
+    const { camera, fk, width } = state;
+    const P = resolvePalette(state.palette, SAGE_PALETTE);
+    const layers: Layer[] | null = drawStudio(ctx, state, P, true);
+    if (!layers) return;
+    const line = clamp(width * 0.0056, 1.28, 2.15);
+    const colour = colours(state, P), ink = pen(state, P, line);
+    const point = camera.project;
+    const w = fk.worldPos;
+    const body = point(w.spine), neck = point(w.neck), hip = point(w.hips);
+    const pelvisColour = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
+    const torsoColour = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
+    const headColour = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
 
-    const drawables = drawStudio(ctx, state, P, true);
-    if (!drawables) return;
-
-    const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
-
-    const segColor = (side: Side, bone: Bone, isLower: boolean) => {
-      const w = boneFocusWeight(bone, state);
-      const neutral = side === 'L'
-        ? (isLower ? P.nearLower : P.nearSide)
-        : (isLower ? P.farLower : P.farSide);
-      const accent = side === 'L'
-        ? (isLower ? P.accentNearLower : P.accentNear)
-        : (isLower ? P.accentFarLower : P.accentFar);
-      return lerpHexColor(neutral, accent, w);
-    };
-
-    const pelvisFill = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
-    const chestFill = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
-    const headFill = lerpHexColor(P.head, P.accentNear, boneFocusWeight('neck', state));
-
-    // --- Pelvis & broad shouldered tapered torso ---
-    const pelvisC = v3Add(fk.worldPos.hips, m3MulVec(fk.worldRot.hips, [0, 0.015, 0]));
-    const chestC = v3Add(fk.worldPos.spine, m3MulVec(fk.worldRot.spine, [0, 0.215, 0]));
-    const pelvisHull = roundProjectMeshHull(pelvisC, fk.worldRot.hips, ROUND_PELVIS_MESH, camera);
-    const chestHull = roundProjectMeshHull(chestC, fk.worldRot.spine, ROUND_CHEST_MESH, camera);
-
-    drawables.push({
-      depth: (pelvisHull.depth + chestHull.depth) * 0.5,
+    const lower = convexHull2D(projectRings(state, shorts, 'hips'));
+    const upper = convexHull2D(projectRings(state, torso, 'spine'));
+    const belt = silhouette(lower), shirt = silhouette(upper);
+    layers.push({
+      joint: 'pelvis', depth: hip.depth + 0.008, span: span(hip, body, 0.145),
       draw(c) {
-        const rPelv = Math.max(5, pelvisHull.scale * 0.044);
-        const rChest = Math.max(6, chestHull.scale * 0.052);
-        c.save();
-        c.lineJoin = 'round';
-        // unified outer contour across waist so torso reads as one sculpted body
-        c.lineWidth = outlinePx * 2;
-        c.strokeStyle = P.outline;
-        traceRoundedPoly(c, pelvisHull.hull, rPelv); c.stroke();
-        traceRoundedPoly(c, chestHull.hull, rChest); c.stroke();
-        // distinct tonal fill for pelvis (shorts) and chest (broad shoulder line)
-        roundDrawShadedHull(c, pelvisHull.hull, rPelv, pelvisFill, 'rgba(0,0,0,0)', 0);
-        roundDrawShadedHull(c, chestHull.hull, rChest, chestFill, P.innerEdge, Math.max(0.9, outlinePx * 0.55));
-        c.restore();
+        ink(c, belt, [shirt]);
+        c.fillStyle = softLight(c, lower, pelvisColour);
+        c.fill(belt);
+      },
+    }, {
+      joint: 'chest', depth: (body.depth + neck.depth) / 2, span: span(body, neck, 0.165),
+      draw(c) {
+        ink(c, shirt, [belt], 0.48);
+        c.fillStyle = shade(c, body, neck, body.scale * 0.178, torsoColour);
+        c.fill(shirt);
       },
     });
 
-    // --- Neck & generous head sphere ---
-    const headWorld = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, [0, 0.186, 0.01]));
-    const neckBase = camera.project(fk.worldPos.neck);
-    const headProj = camera.project(headWorld);
-    const headR = Math.max(9, headProj.scale * 0.132);
-    // the face (smiley by default, see faces.ts) shows where a sphere head faces: it slides across
-    // the head as it turns or nods, and fades out as the face turns away from the camera
-    const HEAD_R = 0.132;
-    const onFace = (x: number, y: number) => {
-      const z = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - x * x - y * y));
-      return camera.project(v3Add(headWorld, m3MulVec(fk.worldRot.neck, [x, y, z])));
-    };
-    const facing = v3Dot(m3MulVec(fk.worldRot.neck, [0, 0, 1]), v3Norm(v3Sub(camera.pos, headWorld)));
-    const faceAlpha = Math.max(0, Math.min(1, (facing - 0.05) / 0.3));
-    const faceFn = getFace(state.face);
-    const drawFace = (c: Context) => {
-      if (!faceFn || faceAlpha <= 0) return;
-      c.save();
-      c.globalAlpha = faceAlpha;
-      faceFn(c, { onFace, headR, alpha: faceAlpha, palette: { ...P, head: headFill }, outlinePx });
-      c.restore();
-    };
-
-    drawables.push({
-      depth: headProj.depth - 0.015,
+    const centre = at(fk, 'neck', [0, 0.186, 0.01]), head = point(centre);
+    const radius = 0.132, headR = radius * head.scale;
+    const stem = segment(neck, head, 0.049, 0.043, 0);
+    layers.push({
+      joint: 'neck', depth: (neck.depth + head.depth) / 2 + 0.035, span: span(neck, head, 0.045),
       draw(c) {
-        roundStrokeSegment(c, neckBase, headProj, headR * 0.58 + outlinePx * 2, P.outline);
-        roundStrokeSegment(c, neckBase, headProj, headR * 0.58, P.pelvis);
+        ink(c, stem, [shirt]);
+        c.fillStyle = shade(c, neck, head, neck.scale * 0.046, P.pelvis);
+        c.fill(stem);
+      },
+    }, {
+      joint: 'head', depth: head.depth - 0.052, span: span(head, head, radius),
+      draw(c) {
         c.save();
-        const hg = c.createRadialGradient(
-          headProj.x - headR * 0.32, headProj.y - headR * 0.34, headR * 0.12,
-          headProj.x, headProj.y, headR
-        );
-        hg.addColorStop(0, scaleHexColor(headFill, 1.13));
-        hg.addColorStop(0.65, headFill);
-        hg.addColorStop(1, scaleHexColor(headFill, 0.84));
+        const g = c.createRadialGradient(head.x - headR * 0.3, head.y - headR * 0.32, headR * 0.07, head.x, head.y, headR);
+        g.addColorStop(0, scaleHexColor(headColour, 1.15));
+        g.addColorStop(0.67, headColour);
+        g.addColorStop(1, scaleHexColor(headColour, 0.81));
         c.beginPath();
-        c.arc(headProj.x, headProj.y, headR, 0, Math.PI * 2);
-        c.fillStyle = hg;
+        c.arc(head.x, head.y, headR, 0, Math.PI * 2);
+        c.fillStyle = g;
         c.fill();
-        c.lineWidth = outlinePx;
+        c.lineWidth = line;
         c.strokeStyle = P.outline;
         c.stroke();
-        drawFace(c);
+        c.clip();
+        drawFace(c, state, { ...P, head: headColour }, centre, radius, line);
         c.restore();
       },
     });
 
-    // --- Arms ---
-    for (const side of SIDES) {
-      const u = `arm${side}` as const, m = `elbow${side}` as const, e = `hand${side}` as const;
-      const detailed = !!state.frame.fingers?.[side];
-      const off = visualShoulderOffset(fk, side);
-      const wU = v3Add(fk.worldPos[u], off);
-      const wM = v3Add(fk.worldPos[m], off);
-      const wE = detailed ? fk.worldPos[e] : v3Add(fk.worldPos[e], off);
-      const pU = camera.project(wU);
-      const pM = camera.project(wM);
-      const pE = camera.project(wE);
-
-      const handC = v3Add(wE, m3MulVec(fk.worldRot[e], [0, -0.058, 0.012]));
-      const handHull = roundProjectMeshHull(handC, fk.worldRot[e], ROUND_HAND_MESH, camera);
-      const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
-
-      const colU = segColor(side, u, false);
-      const colL = segColor(side, m, true);
-      const colE = segColor(side, e, true);
-      const rUpper = Math.max(5, ((pU.scale + pM.scale) * 0.5) * 0.052);
-      const rLower = Math.max(4.5, ((pM.scale + pE.scale) * 0.5) * 0.048);
-      const depth = pU.depth * 0.28 + pM.depth * 0.42 + pE.depth * 0.30;
-
-      drawables.push({
-        depth,
+    for (const { upper: start, mid, end, side, kind } of LIMBS) {
+      const leg = kind === 'leg';
+      const detailed = !leg && !!state.frame.fingers?.[side];
+      const a = point(w[start]), b = point(w[mid]), d = point(w[end]);
+      const r0 = leg ? 0.08 : 0.058, r1 = leg ? 0.056 : 0.043, r2 = leg ? 0.04 : 0.032;
+      const u = segment(a, b, r0, r1, leg ? 0.011 : 0.007);
+      const v = segment(b, d, r1, r2, leg ? 0.021 : 0.014);
+      const flex = Math.abs(m3ToEulerYZX(fk.localRot[mid])[0]);
+      const crease = 0.68 * smoothstep((flex - 20) / 80);
+      const joint = lerpHexColor(P.joint, P.jointFocused, boneFocusWeight(mid, state));
+      const rings = projectRings(state, leg ? foot : hand, end);
+      const hull = convexHull2D(rings);
+      const tip = silhouette(hull);
+      if (!leg) {
+        const s = side === 'L' ? 1 : -1;
+        const thumb = segment(
+          point(at(fk, end, [s * 0.023, -0.024, 0])), point(at(fk, end, [s * 0.06, -0.079, -0.012])),
+          0.021, 0.014, 0,
+        );
+        tip.addPath(thumb);
+      }
+      const colU = colour(start, side, false), colV = colour(mid, side, true);
+      const colE = colour(end, side, true);
+      const toe = point(at(fk, end, leg ? [0, -0.055, 0.128] : [0, -0.131, 0]));
+      layers.push({
+        depth: (a.depth + b.depth) / 2, span: span(a, b, r0),
         draw(c) {
-          roundDrawLimbChain(
-            c, pU, pM, pE, detailed ? [] : handHull.hull, Math.max(4, handHull.scale * 0.024),
-            rUpper, rLower, colU, colL, colE, bendDeg, P, outlinePx
-          );
+          ink(c, u, [v], crease, joint);
+          c.fillStyle = shade(c, a, b, a.scale * r0, colU);
+          c.fill(u);
         },
-      });
-      if (detailed) drawables.push({ depth: pE.depth, draw: (c) => drawHand(c, state, side, P, true) });
-    }
-
-    // --- Legs ---
-    for (const side of SIDES) {
-      const u = `leg${side}` as const, m = `knee${side}` as const, e = `foot${side}` as const;
-      const off = visualHipOffset(fk, side);
-      const wU = v3Add(fk.worldPos[u], off);
-      const wM = v3Add(fk.worldPos[m], off);
-      const wE = v3Add(fk.worldPos[e], off);
-      const pU = camera.project(wU);
-      const pM = camera.project(wM);
-      const pE = camera.project(wE);
-
-      const footC = v3Add(wE, m3MulVec(fk.worldRot[e], [0, -0.041, 0.056]));
-      const footHull = roundProjectMeshHull(footC, fk.worldRot[e], ROUND_FOOT_MESH, camera);
-      const bendDeg = Math.abs(m3ToEulerYZX(fk.localRot[m])[0]);
-
-      const colU = segColor(side, u, false);
-      const colL = segColor(side, m, true);
-      const colE = segColor(side, e, true);
-      const rThigh = Math.max(6, ((pU.scale + pM.scale) * 0.5) * 0.063);
-      const rShin = Math.max(5.5, ((pM.scale + pE.scale) * 0.5) * 0.057);
-      const depth = pU.depth * 0.30 + pM.depth * 0.40 + pE.depth * 0.30;
-
-      drawables.push({
-        depth,
+      }, {
+        depth: (b.depth + d.depth) / 2, span: span(b, d, r1),
         draw(c) {
-          roundDrawLimbChain(
-            c, pU, pM, pE, footHull.hull, Math.max(4, footHull.scale * 0.020),
-            rThigh, rShin, colU, colL, colE, bendDeg, P, outlinePx
-          );
+          ink(c, v, detailed ? [u] : [u, tip], crease, joint);
+          c.fillStyle = shade(c, b, d, b.scale * (r1 + 0.004), colV);
+          c.fill(v);
+        },
+      }, {
+        depth: (d.depth + toe.depth) / 2 - 0.003, span: span(d, toe, leg ? 0.058 : 0.045),
+        draw(c) {
+          if (detailed) return drawHand(c, state, side, P, true);
+          ink(c, tip, [v], 0.18);
+          c.fillStyle = softLight(c, hull, colE);
+          c.fill(tip);
         },
       });
     }
-
-    drawables.sort((a, b) => b.depth - a.depth);
-    for (const item of drawables) {
-      item.draw(ctx);
-    }
+    paint(ctx, layers);
   },
 };

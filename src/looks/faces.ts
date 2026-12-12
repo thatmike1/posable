@@ -1,4 +1,6 @@
-import type { Face, FaceInput } from './types.js';
+import { m3MulVec, smoothstep, v3Add, v3Dot, v3Norm, v3Sub, type Vec3 } from '../math.js';
+import type { Palette } from './primitives.js';
+import type { Context, Face, FaceInput, RenderState } from './types.js';
 
 // faces: what a look draws on the front of a plain head so it shows where the head faces.
 // A face is an id ('smiley', 'dot', 'none') or a function, set the same way as a palette:
@@ -66,4 +68,26 @@ export function getFace(idOrFn?: FaceInput): Face | null {
 
 export function listFaces() {
   return [...FACE_REGISTRY.keys()];
+}
+
+
+// callers clip to the head before drawing. the features follow the
+// front surface as the head turns, and disappear as it faces away.
+export function drawFace(
+  c: Context, { camera, fk, face }: RenderState, palette: Palette,
+  centre: Vec3, radius: number, outlinePx: number, flat = false,
+) {
+  if (flat && !face) return;
+  const draw = getFace(face);
+  if (!draw) return;
+  const R = fk.worldRot.neck;
+  const facing = v3Dot(m3MulVec(R, [0, 0, 1]), v3Norm(v3Sub(camera.pos, centre)));
+  const alpha = smoothstep((facing - 0.015) / 0.34);
+  if (!alpha) return;
+  const onFace = (x: number, y: number) => {
+    const z = flat ? 0.117 : Math.sqrt(Math.max(0, radius * radius - x * x - y * y));
+    return camera.project(v3Add(centre, m3MulVec(R, [x, y, z])));
+  };
+  c.globalAlpha = alpha;
+  draw(c, { onFace, headR: radius * camera.project(centre).scale, alpha, palette, outlinePx });
 }

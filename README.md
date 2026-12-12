@@ -14,7 +14,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 ## Pages to open
 
 - [`pages/palettes.html`](pages/palettes.html) — Compare six distinct non-blue colour palettes (including portfolio aubergine) across both **blocky** and **round** in four poses.
-- [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side-by-side in the same palette for shape-only comparison, plus before-and-after sheets.
+- [`pages/looks.html`](pages/looks.html) — Compare **blocky** and **round** across six poses at phone card width, both in their own palettes and side by side in the same palette.
 - [`pages/demo.html`](pages/demo.html) — Interactive player covering the custom stretching moves plus all 435 Desk Break moves, with live look, palette, view, and speed controls and checker status.
 
 ## Quick embed on any static page
@@ -92,7 +92,7 @@ Posable.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', ac
 
 ## Faces
 
-The round look draws a face on the head so you can tell which way it points. It is set like a palette: an id (`smiley`, the default, `dot` for the old nose dot, or `none`) or a function, in `mountPlayer` options, `player.setFace()`, `renderFrameToCanvas` or `<posable-player face="dot">`. Register your own once and use it by id:
+Both looks can show a face to make the direction of a head turn clear. Round starts with a smile and Blocky starts with a plain head. Pass `smiley`, `dot`, `none` or a drawing function to `mountPlayer`, `player.setFace()` or `renderFrameToCanvas`. You can also use `<posable-player face="dot">` or register a custom face by id.
 
 ```js
 // onFace(x, y) projects a point on the front of the head (metres from its centre) to the canvas
@@ -104,7 +104,7 @@ Posable.registerFace('wink', (ctx, { onFace, headR, palette, outlinePx }) => {
 player.setFace('wink');
 ```
 
-The face fades out as the head turns away from the camera. `Posable.listFaces()` lists the registered ids. The blocky look has no face.
+The face is clipped to the head and fades as it turns away from the camera. `Posable.listFaces()` lists the registered ids.
 
 ## Driving the figure from your own clock
 

@@ -1,5 +1,4 @@
-import { m3MulVec, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
-export const LIGHT_DIR = v3Norm([0.36, 0.84, 0.42]);
+import { m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
 export const WARM_PALETTE = {
     id: 'warm',
     name: 'Warm stone & terracotta',
@@ -99,21 +98,21 @@ export const FOREST_PALETTE = {
     bgBottom: '#12211b',
     outline: '#0a1410',
     innerEdge: 'rgba(10, 20, 16, 0.34)',
-    torso: '#9cb3a4',
-    pelvis: '#829a8b',
+    torso: '#acc5b4',
+    pelvis: '#92ad99',
     waist: '#698172',
-    head: '#b3c8ba',
+    head: '#c8dccc',
     nearSide: '#ece7da',
     nearLower: '#f6f2e8',
-    farSide: '#6a8475',
-    farLower: '#7a9485',
+    farSide: '#829e8d',
+    farLower: '#91ab9c',
     joint: '#577061',
     jointFocused: '#ab6b14',
     accentNear: '#f2a633',
     accentNearLower: '#ffc159',
     accentFar: '#bf7b1b',
     accentFarLower: '#d48f2b',
-    chair: '#426053',
+    chair: '#4e7260',
     grid: 'rgba(246, 242, 232, 0.08)',
     axis: 'rgba(246, 242, 232, 0.16)',
     shadow: 'rgba(6, 13, 10, 0.45)',
@@ -278,55 +277,35 @@ export function listPalettes() {
 export function resolvePalette(paletteOrId, fallback = WARM_PALETTE) {
     return getPalette(paletteOrId) || fallback;
 }
-export const BOX_CORNERS = [
+const BOX_CORNERS = [
     [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
     [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1],
 ];
 const BOX_FACES = [
-    { idx: [4, 5, 6, 7], n: [0, 0, 1] },
-    { idx: [1, 0, 3, 2], n: [0, 0, -1] },
-    { idx: [5, 1, 2, 6], n: [1, 0, 0] },
-    { idx: [0, 4, 7, 3], n: [-1, 0, 0] },
-    { idx: [7, 6, 2, 3], n: [0, 1, 0] },
-    { idx: [0, 1, 5, 4], n: [0, -1, 0] },
+    [4, 5, 6, 7], [1, 0, 3, 2], [5, 1, 2, 6],
+    [0, 4, 7, 3], [7, 6, 2, 3], [0, 1, 5, 4],
 ];
+export function meshFace(verts, idx) {
+    const [a, b, c] = idx;
+    const normal = v3Cross(v3Sub(verts[b], verts[a]), v3Sub(verts[c], verts[b]));
+    return { idx, n: v3Norm(normal) };
+}
 export function projectMesh(center, rot, verts, faceDefs, camera, baseColor, shadeRange = [0.74, 1.12]) {
     const worldVerts = verts.map((v) => v3Add(center, m3MulVec(rot, v)));
     const projVerts = worldVerts.map((w) => camera.project(w));
     const faces = [];
-    let sumDepth = 0;
     for (const f of faceDefs) {
         const wNormal = m3MulVec(rot, f.n);
-        const nIdx = f.idx.length;
-        let cx = 0, cy = 0, cz = 0;
-        for (let i = 0; i < nIdx; i++) {
-            const w = worldVerts[f.idx[i]];
-            cx += w[0];
-            cy += w[1];
-            cz += w[2];
-        }
-        const faceCenter = [cx / nIdx, cy / nIdx, cz / nIdx];
-        const toCam = v3Sub(camera.pos, faceCenter);
+        const toCam = v3Sub(camera.pos, worldVerts[f.idx[0]]);
         if (v3Dot(wNormal, toCam) <= 0)
             continue;
         const pts = f.idx.map((i) => projVerts[i]);
-        let avgDepth = 0;
-        for (const p of pts)
-            avgDepth += p.depth;
-        avgDepth /= pts.length;
-        sumDepth += avgDepth;
-        const ndl = Math.max(0, v3Dot(wNormal, LIGHT_DIR));
+        const light = -0.56 * v3Dot(wNormal, camera.right) + 0.62 * v3Dot(wNormal, camera.up) - 0.55 * v3Dot(wNormal, camera.forward);
+        const ndl = Math.max(0, 0.37 + light * 0.63);
         const shade = shadeRange[0] + ndl * (shadeRange[1] - shadeRange[0]);
-        faces.push({
-            pts,
-            depth: avgDepth,
-            color: scaleHexColor(baseColor, shade),
-            ndl,
-        });
+        faces.push({ pts, color: scaleHexColor(baseColor, shade) });
     }
-    const hull = convexHull2D(projVerts);
-    const depth = faces.length > 0 ? sumDepth / faces.length : camera.project(center).depth;
-    return { faces, hull, depth, scale: projVerts[0] ? projVerts[0].scale : 100 };
+    return { faces, hull: convexHull2D(projVerts) };
 }
 export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1, botScaleZ = 1 } = {}) {
     const verts = BOX_CORNERS.map(([sx, sy, sz]) => {
@@ -334,101 +313,7 @@ export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1
         const fz = sy > 0 ? topScaleZ : botScaleZ;
         return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
     });
-    return { verts, faces: BOX_FACES };
-}
-export function buildOctagonPrismMesh(radiusA, radiusB, halfLen, axis = 'x') {
-    const N = 8;
-    const ringPos = [];
-    const ringNeg = [];
-    for (let i = 0; i < N; i++) {
-        const a = ((i + 0.5) / N) * Math.PI * 2;
-        const ca = Math.cos(a) * radiusA;
-        const sa = Math.sin(a) * radiusB;
-        if (axis === 'x') {
-            ringPos.push([halfLen, ca, sa]);
-            ringNeg.push([-halfLen, ca, sa]);
-        }
-        else if (axis === 'y') {
-            ringPos.push([ca, halfLen, sa]);
-            ringNeg.push([ca, -halfLen, sa]);
-        }
-        else {
-            ringPos.push([ca, sa, halfLen]);
-            ringNeg.push([ca, sa, -halfLen]);
-        }
-    }
-    const verts = [...ringNeg, ...ringPos];
-    const faces = [];
-    for (let i = 0; i < N; i++) {
-        const j = (i + 1) % N;
-        const a = ((i + 1) / N) * Math.PI * 2;
-        const nx = Math.cos(a);
-        const ny = Math.sin(a);
-        let n;
-        if (axis === 'x')
-            n = [0, nx, ny];
-        else if (axis === 'y')
-            n = [nx, 0, ny];
-        else
-            n = [nx, ny, 0];
-        if (axis === 'y') {
-            faces.push({ idx: [i, j, N + j, N + i], n });
-        }
-        else if (axis === 'x') {
-            faces.push({ idx: [i, N + i, N + j, j], n });
-        }
-        else {
-            faces.push({ idx: [i, j, N + j, N + i], n });
-        }
-    }
-    if (axis === 'x') {
-        faces.push({ idx: [0, 1, 2, 3, 4, 5, 6, 7], n: [-1, 0, 0] });
-        faces.push({ idx: [15, 14, 13, 12, 11, 10, 9, 8], n: [1, 0, 0] });
-    }
-    else if (axis === 'y') {
-        faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
-        faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 1, 0] });
-    }
-    else {
-        faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, 0, -1] });
-        faces.push({ idx: [8, 9, 10, 11, 12, 13, 14, 15], n: [0, 0, 1] });
-    }
-    return { verts, faces };
-}
-export function buildSculptedHeadMesh(rx = 0.118, ry = 0.132, rz = 0.124) {
-    const N = 8;
-    const rings = [
-        { y: -ry, s: 0.56 },
-        { y: -ry * 0.52, s: 0.94 },
-        { y: ry * 0.48, s: 1.00 },
-        { y: ry, s: 0.62 },
-    ];
-    const verts = [];
-    for (const r of rings) {
-        for (let i = 0; i < N; i++) {
-            const a = ((i + 0.5) / N) * Math.PI * 2;
-            verts.push([Math.cos(a) * rx * r.s, r.y, Math.sin(a) * rz * r.s]);
-        }
-    }
-    const faces = [];
-    const ringNormalY = [-0.62, 0.0, 0.58];
-    for (let band = 0; band < 3; band++) {
-        const r0 = band * N;
-        const r1 = (band + 1) * N;
-        for (let i = 0; i < N; i++) {
-            const j = (i + 1) % N;
-            const a = ((i + 1) / N) * Math.PI * 2;
-            const n = v3Norm([Math.cos(a), ringNormalY[band], Math.sin(a)]);
-            faces.push({ idx: [r0 + i, r0 + j, r1 + j, r1 + i], n });
-        }
-    }
-    faces.push({ idx: [7, 6, 5, 4, 3, 2, 1, 0], n: [0, -1, 0] });
-    faces.push({ idx: [24, 25, 26, 27, 28, 29, 30, 31], n: [0, 1, 0] });
-    return { verts, faces };
-}
-export function buildBoxFaces(center, rot, halfSize, camera, baseColor, shadeRange = [0.76, 1.08]) {
-    const mesh = buildBoxMesh(halfSize);
-    return projectMesh(center, rot, mesh.verts, mesh.faces, camera, baseColor, shadeRange).faces;
+    return { verts, faces: BOX_FACES.map(idx => meshFace(verts, idx)) };
 }
 export function convexHull2D(points) {
     if (points.length <= 3)
@@ -534,12 +419,4 @@ export function isBoneFocused(bone, focusList) {
             return true;
     }
     return false;
-}
-export function visualHipOffset(fk, side) {
-    const sx = side === 'L' ? 0.022 : -0.022;
-    return m3MulVec(fk.worldRot.hips, [sx, 0, 0]);
-}
-export function visualShoulderOffset(fk, side) {
-    const sx = side === 'L' ? 0.015 : -0.015;
-    return m3MulVec(fk.worldRot.spine, [sx, 0, 0]);
 }

@@ -1,9 +1,8 @@
 import type { Camera, Projection } from '../camera.js';
-import type { Bone, FK, Side } from '../figure.js';
+import type { Bone } from '../figure.js';
 import type { Vec3, Mat3 } from '../math.js';
 import type { Focus } from '../move.js';
 import type { Context, Mesh, MeshFace, RenderState } from './types.js';
-export declare const LIGHT_DIR: Vec3;
 export declare const WARM_PALETTE: {
     id: string;
     name: string;
@@ -58,7 +57,7 @@ export declare function registerPalette(palette: PaletteOverrides & {
 }): Palette;
 export declare function listPalettes(): Palette[];
 export declare function resolvePalette(paletteOrId: PaletteInput, fallback?: Palette): Palette;
-export declare const BOX_CORNERS: Vec3[];
+export declare function meshFace(verts: Vec3[], idx: number[]): MeshFace;
 export declare function projectMesh(center: Vec3, rot: Mat3, verts: Vec3[], faceDefs: MeshFace[], camera: Camera, baseColor: string, shadeRange?: number[]): {
     faces: {
         pts: {
@@ -67,9 +66,7 @@ export declare function projectMesh(center: Vec3, rot: Mat3, verts: Vec3[], face
             depth: number;
             scale: number;
         }[];
-        depth: number;
         color: string;
-        ndl: number;
     }[];
     hull: {
         x: number;
@@ -77,8 +74,6 @@ export declare function projectMesh(center: Vec3, rot: Mat3, verts: Vec3[], face
         depth: number;
         scale: number;
     }[];
-    depth: number;
-    scale: number;
 };
 export declare function buildBoxMesh(half: Vec3, { topScaleX, topScaleZ, botScaleX, botScaleZ }?: {
     botScaleX?: number | undefined;
@@ -86,19 +81,6 @@ export declare function buildBoxMesh(half: Vec3, { topScaleX, topScaleZ, botScal
     topScaleX?: number | undefined;
     topScaleZ?: number | undefined;
 }): Mesh;
-export declare function buildOctagonPrismMesh(radiusA: number, radiusB: number, halfLen: number, axis?: 'x' | 'y' | 'z'): Mesh;
-export declare function buildSculptedHeadMesh(rx?: number, ry?: number, rz?: number): Mesh;
-export declare function buildBoxFaces(center: Vec3, rot: Mat3, halfSize: Vec3, camera: Camera, baseColor: string, shadeRange?: number[]): {
-    pts: {
-        x: number;
-        y: number;
-        depth: number;
-        scale: number;
-    }[];
-    depth: number;
-    color: string;
-    ndl: number;
-}[];
 export declare function convexHull2D(points: Projection[]): {
     x: number;
     y: number;
@@ -111,5 +93,3 @@ export declare function scaleHexColor(hex: string, factor: number): string;
 export declare function lerpHexColor(hexA: string, hexB: string, t: number): string;
 export declare function boneFocusWeight(bone: Bone, state: RenderState): number;
 export declare function isBoneFocused(bone: Bone, focusList: Focus[] | null): boolean;
-export declare function visualHipOffset(fk: FK, side: Side): Vec3;
-export declare function visualShoulderOffset(fk: FK, side: Side): Vec3;

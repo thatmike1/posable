@@ -210,28 +210,6 @@
     }
 
     /* Before/After sheets */
-    .ba-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ba-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 1px 3px rgba(31, 28, 25, 0.05);
-    }
-    .ba-card h3 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .ba-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-    }
 
     @media (max-width: 920px) {
       .wrap { padding: 18px 14px 48px; }
@@ -277,7 +255,7 @@
         <span class="tag tag-warm">Current default · warm stone &amp; terracotta</span>
       </div>
       <p class="section-desc">
-        Architectural 3D solids with directional facet shading, a sculpted chamfered head, articulated limb-matched joint drums at elbows and knees, and substantial flat-sole feet and palm blocks.
+        The bevelled edges show the bend of a knee. A flat sole and tapered heel distinguish the ends of the foot.
       </p>
       <div class="pose-grid" id="grid-blocky"></div>
     </section>
@@ -288,7 +266,7 @@
         <span class="tag">Own studio identity · sage stone &amp; amber-coral</span>
       </div>
       <p class="section-desc">
-        Softly shaded cylindrical limbs with a broad tapered shoulder line, readable eucalyptus far-side tones that never fight the contour, seamless straight joints, and subtle bend creases on floor poses.
+        Rounded hands and shoes meet tapered limbs. A continuous contour follows a straight leg, with a crease when the knee bends.
       </p>
       <div class="pose-grid" id="grid-round"></div>
     </section>
@@ -304,41 +282,6 @@
       <div class="shape-pairs" id="shape-pairs"></div>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>Before &amp; after (Round 1 &rarr; Round 2)</h2>
-        <span class="tag">6 poses + dense motion strips</span>
-      </div>
-      <p class="section-desc">
-        Key fixes: fuller body proportions and larger head, sculpted chamfered head and seamless joint drums on blocky, original sage/amber identity and shouldered torso on round, clearer thigh-vs-shin separation in floor poses, and smooth focus-colour cross-fades in motion.
-      </p>
-      <div class="ba-stack">
-        <div class="ba-card">
-          <h3>Before (Round 1 baseline)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/before-6poses.png" alt="Round 1 baseline across 6 poses">
-        </div>
-        <div class="ba-card">
-          <h3>After (Round 2)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/after-6poses.png" alt="Round 2 improved blocky and round looks across 6 poses">
-        </div>
-        <div class="ba-card">
-          <h3>Motion check (8-frame transition strips)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/after-motion.png" alt="Round 2 motion check strips across bird dog, glute bridge, and standing side stretch">
-        </div>
-        <div class="ba-card">
-          <h3>Round 3: Single knee to chest — before (vertical floating arms)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/before-knee-to-chest-angles.png" alt="Before fix: single knee to chest from six angles showing vertical arms">
-        </div>
-        <div class="ba-card">
-          <h3>Round 3: Single knee to chest — after (clasped shin &amp; side-on floor view)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/after-knee-to-chest-angles.png" alt="After fix: single knee to chest from six angles with hands clasping the upper shin">
-        </div>
-        <div class="ba-card">
-          <h3>Round 3: Side-on floor camera across 12 floor moves (58°/26° &rarr; 75°/15°)</h3>
-          <img src="../../../scratch/figure-player-refs/before-after/before-after-floor-spread.png" alt="Before and after side-on floor camera across 12 custom and Desk Break floor moves">
-        </div>
-      </div>
-    </section>
   </div>
 
   <script src="../dist/posable.js"></script>

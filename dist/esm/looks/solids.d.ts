@@ -1,0 +1,25 @@
+import type { Projection } from '../camera.js';
+import { type Bone, type FK, type Side } from '../figure.js';
+import { type Vec3 } from '../math.js';
+import { type Palette } from './primitives.js';
+import type { Context, Mesh, RenderState } from './types.js';
+export declare function at(fk: FK, bone: Bone, v: Vec3): Vec3;
+export declare function colours(state: RenderState, P: Palette): (bone: Bone, side: Side, lower: boolean) => string;
+type Ring = [y: number, xRadius: number, zRadius: number, z?: number];
+export declare const shoe: Ring[];
+export declare const palm: Ring[];
+export declare const pelvis: Ring[];
+export declare const chest: Ring[];
+export declare function ellipses(sections: Ring[], count?: number): Vec3[][];
+export declare function shoulderFit(fk: FK): ((v: Vec3) => Vec3) | null;
+export declare function projectRings(state: RenderState, rings: Vec3[][], bone: Bone): {
+    x: number;
+    y: number;
+    depth: number;
+    scale: number;
+}[];
+export declare function fitShirt(fk: FK, mesh: Mesh): Mesh;
+export declare function bevel(sections: Ring[], cut?: number): Mesh;
+export declare function silhouette(hull: Projection[]): Path2D;
+export declare function pen({ width, height }: RenderState, P: Palette, line: number): (c: Context, path: Path2D, adjacent?: Path2D[], crease?: number, colour?: string) => void;
+export {};
