@@ -76,7 +76,7 @@ function blockyPushMesh(
   });
 }
 
-export const blockyLook = {
+export const blockyLook: Required<Look> = {
   id: 'blocky',
   name: 'Blocky',
   summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and swappable colour palettes.',
@@ -197,4 +197,4 @@ export const blockyLook = {
       item.draw(ctx);
     }
   },
-} satisfies Look;
+};

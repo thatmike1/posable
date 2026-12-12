@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 
-export async function inBrowser(run) {
+export async function inBrowser(run, contextOptions = {}) {
   const home = mkdtempSync(join(tmpdir(), 'posable-'));
   const executablePath = process.env.POSABLE_CHROME ||
     ['/usr/bin/chromium', '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome'].find(existsSync);
@@ -17,7 +17,7 @@ export async function inBrowser(run) {
       args: ['--disable-gpu', '--mute-audio'],
       env: { ...process.env, HOME: home, XDG_CACHE_HOME: home, XDG_CONFIG_HOME: home, TMPDIR: home },
     });
-    const context = await browser.newContext({ offline: true });
+    const context = await browser.newContext({ ...contextOptions, offline: true });
     const errors = [];
     context.on('page', (page) => page.on('pageerror', (err) => errors.push(err)));
     const result = await run(context);

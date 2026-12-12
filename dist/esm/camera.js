@@ -9,7 +9,7 @@ export const VIEW_PRESETS = {
     head: { azimDeg: 16, elevDeg: 5, fovDeg: 27, cropY: [1.32, 1.82] },
 };
 export function isView(value) {
-    return typeof value === 'string' && Object.hasOwn(VIEW_PRESETS, value);
+    return typeof value === 'string' && Object.prototype.hasOwnProperty.call(VIEW_PRESETS, value);
 }
 export function defaultViewFor(solved) {
     const move = solved && solved.move;

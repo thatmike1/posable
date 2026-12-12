@@ -45,3 +45,18 @@ test('the offline data script carries the complete Desk Break permission notice'
   assert.equal(window.POSABLE_MOVES.moves.filter((m) => m.source === 'desk-break').length, 435);
   assert.ok(!fs.readFileSync(path.join(ROOT, 'dist/posable.js'), 'utf8').split('\n')[0].includes('MIT'));
 });
+
+test('the classic script works alone, inside a wrapper and next to non-strict ES2020 code', () => {
+  const bundle = fs.readFileSync(path.join(ROOT, 'dist/posable.js'), 'utf8');
+  for (const code of [bundle, '(function(){' + bundle + '\n})();']) {
+    const sandbox = { window: {} };
+    vm.runInNewContext('Object.hasOwn = undefined', sandbox);
+    vm.runInNewContext(code + '\nclassicNeighbour = 1;', sandbox);
+    const api = sandbox.Posable;
+    assert.equal(sandbox.window.Posable, api);
+    assert.equal(api.getPalette('warm').id, 'warm');
+    assert.equal(api.normalizeMove({ view: 'front', poses: [{}] }).view, 'front');
+    assert.equal(api.getLook({}), api.getLook(api.DEFAULT_LOOK));
+    assert.equal(api.getLook({ render: true }), api.getLook(api.DEFAULT_LOOK));
+  }
+});

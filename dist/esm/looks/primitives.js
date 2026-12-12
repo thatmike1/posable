@@ -263,7 +263,7 @@ export function getPalette(id) {
         resolvedCache.set(id, full);
         return full;
     }
-    return id && Object.hasOwn(PALETTES, id) ? PALETTES[id] : null;
+    return id && Object.prototype.hasOwnProperty.call(PALETTES, id) ? PALETTES[id] : null;
 }
 export function registerPalette(palette) {
     if (!palette || typeof palette !== 'object' || !palette.id) {

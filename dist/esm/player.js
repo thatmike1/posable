@@ -411,17 +411,12 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         connectedCallback() {
             if (this._player)
                 return;
-            const look = this.getAttribute('look') || DEFAULT_LOOK;
-            const palette = this.getAttribute('palette') || null;
-            const face = this.getAttribute('face') || null;
-            const value = this.getAttribute('view');
-            const view = isView(value) ? value : null;
-            const controls = this.getAttribute('controls') !== 'false';
-            const autoplay = this.hasAttribute('paused') ? false : undefined;
-            const aspectRatio = this.getAttribute('aspect-ratio') || undefined;
-            this._player = mountPlayer(this, { look, palette, face, view, controls, autoplay, aspectRatio });
-            if (this._move)
-                this._player.setMove(this._move);
+            this._player = mountPlayer(this, {
+                move: this._move ?? undefined, look: this.look, palette: this.palette,
+                face: this.face, view: this.view, controls: this.getAttribute('controls') !== 'false',
+                autoplay: this.hasAttribute('paused') ? false : undefined,
+                aspectRatio: this.getAttribute('aspect-ratio') || undefined,
+            });
         }
         disconnectedCallback() {
             if (this._player) {
@@ -437,21 +432,36 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         get move() {
             return this._move || null;
         }
-        set look(l) {
-            if (this._player)
-                this._player.setLook(l);
+        get look() {
+            return this._look ?? (this.getAttribute('look') || DEFAULT_LOOK);
         }
-        set palette(p) {
-            if (this._player)
-                this._player.setPalette(p);
+        set look(value) {
+            this._look = value;
+            this._player?.setLook(value);
         }
-        set face(f) {
-            if (this._player)
-                this._player.setFace(f);
+        get palette() {
+            return this._palette === undefined ? this.getAttribute('palette') : this._palette;
         }
-        set view(v) {
-            if (this._player)
-                this._player.setView(v);
+        set palette(value) {
+            this._palette = value;
+            this._player?.setPalette(value);
+        }
+        get face() {
+            return this._face === undefined ? this.getAttribute('face') : this._face;
+        }
+        set face(value) {
+            this._face = value;
+            this._player?.setFace(value);
+        }
+        get view() {
+            if (this._view !== undefined)
+                return this._view;
+            const view = this.getAttribute('view');
+            return isView(view) || view === 'auto' ? view : null;
+        }
+        set view(value) {
+            this._view = value;
+            this._player?.setView(value);
         }
         get player() {
             return this._player;

@@ -26,7 +26,7 @@ export type CameraOptions = {
 };
 
 export function isView(value: unknown): value is View {
-  return typeof value === 'string' && Object.hasOwn(VIEW_PRESETS, value);
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(VIEW_PRESETS, value);
 }
 
 /**

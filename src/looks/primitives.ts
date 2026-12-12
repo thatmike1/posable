@@ -308,7 +308,7 @@ export function getPalette(id?: PaletteInput): Palette | null {
     resolvedCache.set(id, full);
     return full;
   }
-  return id && Object.hasOwn(PALETTES, id) ? PALETTES[id] : null;
+  return id && Object.prototype.hasOwnProperty.call(PALETTES, id) ? PALETTES[id] : null;
 }
 
 /**

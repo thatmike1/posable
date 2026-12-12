@@ -165,7 +165,7 @@ function roundDrawLimbChain(
   ctx.restore();
 }
 
-export const roundLook = {
+export const roundLook: Required<Look> = {
   id: 'round',
   name: 'Round',
   summary: 'Softly shaded sculptural forms with a structured shoulder line, clean joint articulation, and swappable colour palettes.',
@@ -354,4 +354,4 @@ export const roundLook = {
       item.draw(ctx);
     }
   },
-} satisfies Look;
+};

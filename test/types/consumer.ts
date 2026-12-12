@@ -1,4 +1,4 @@
-import { BAKE_FPS, checkSolvedMove, normalizeMove, solveMove, type Move, type Frame } from 'posable';
+import { BAKE_FPS, checkSolvedMove, normalizeMove, solveMove, type Move, type Frame, type LookInput } from 'posable';
 import { registerLook, roundLook, type PaletteOverrides } from 'posable/looks';
 
 const move: Move = {
@@ -33,3 +33,13 @@ const empty: Move = { poses: [] };
 solveMove(move);
 // @ts-expect-error view names are checked
 player.setView('quarter');
+
+let look = Posable.blockyLook;
+look = Posable.roundLook;
+element.look = look;
+const current: LookInput = element.look;
+const picture: HTMLCanvasElement = player.getCanvas();
+const upstream: import('posable').DeskBreakMove = {
+  id: 'mouse', amount_en: 'Once', keys: [{ prop: 'handR' }, { prop: [-0.3, 0, 0.5] }],
+};
+player.setMove(upstream);

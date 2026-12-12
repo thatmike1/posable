@@ -16,13 +16,13 @@
   },
   "scripts": {
     "build": "node cli/build-bundle.mjs",
-    "test": "npm run build && tsc -p test/types && node --test test/*.test.mjs",
+    "test": "npm run build && node test/types/check.mjs && node --test test/*.test.mjs",
     "import:desk-break": "node cli/import-desk-break.mjs",
     "check": "node cli/check-move.mjs",
     "render": "node cli/render.mjs",
     "audit:moves": "node cli/audit.mjs",
     "test:browser": "npm run build && node --test --test-concurrency=1 test/browser/*.test.mjs",
-    "typecheck": "tsc --noEmit && tsc -p test/types"
+    "typecheck": "tsc --noEmit && node test/types/check.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

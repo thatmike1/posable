@@ -4,7 +4,10 @@ import type { Vec3 } from '../math.js';
 import type { Contact, Focus, NormalizedMove } from '../move.js';
 import type { Frame } from '../solver.js';
 import type { Palette, PaletteInput } from './primitives.js';
-export type Context = CanvasRenderingContext2D;
+export type BrowserInstance<K extends string> = typeof globalThis extends Record<K, {
+    prototype: infer T;
+}> ? T : never;
+export type Context = BrowserInstance<'CanvasRenderingContext2D'>;
 export type Face = (ctx: Context, state: {
     onFace(x: number, y: number): Projection;
     headR: number;

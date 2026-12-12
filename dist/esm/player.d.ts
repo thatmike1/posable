@@ -1,5 +1,6 @@
 import { type View } from './camera.js';
 import type { FaceInput, LookInput, PaletteInput } from './looks/index.js';
+import type { BrowserInstance } from './looks/types.js';
 import type { MoveInput } from './move.js';
 import type { Frame, SolvedMove } from './solver.js';
 export interface RenderOptions {
@@ -23,22 +24,28 @@ export interface PlayerOptions extends Omit<RenderOptions, 'width' | 'height' | 
     aspectRatio?: string;
 }
 export type Player = ReturnType<typeof mountPlayer>;
-export interface PlayerElement extends HTMLElement {
+type Canvas = BrowserInstance<'HTMLCanvasElement'>;
+type Container = BrowserInstance<'HTMLElement'>;
+export type PlayerElement = Container & {
     get move(): MoveInput | null;
     set move(m: MoveInput);
+    get look(): LookInput;
     set look(value: LookInput);
+    get palette(): PaletteInput;
     set palette(value: PaletteInput);
+    get face(): FaceInput;
     set face(value: FaceInput);
+    get view(): View | 'auto' | null;
     set view(value: View | 'auto' | null);
     readonly player: Player | null;
-}
+};
 declare global {
     interface HTMLElementTagNameMap {
         'posable-player': PlayerElement;
     }
 }
-export declare function renderFrameToCanvas(canvas: HTMLCanvasElement, solved: SolvedMove, { time, look, palette, face, view, azimuthOffsetDeg, elevOffsetDeg, width, height, dpr, }?: RenderOptions): Frame;
-export declare function mountPlayer(container: HTMLElement, options?: PlayerOptions): {
+export declare function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, { time, look, palette, face, view, azimuthOffsetDeg, elevOffsetDeg, width, height, dpr, }?: RenderOptions): Frame;
+export declare function mountPlayer(container: Container, options?: PlayerOptions): {
     play: () => void;
     pause: () => void;
     stepPose: (delta: number) => void;
@@ -52,6 +59,7 @@ export declare function mountPlayer(container: HTMLElement, options?: PlayerOpti
     setTime: (t: number) => void;
     setSpeed: (s: number) => void;
     getSolved: () => SolvedMove | null;
-    getCanvas: () => HTMLCanvasElement;
+    getCanvas: () => Canvas;
     destroy: () => void;
 };
+export {};

@@ -24,8 +24,8 @@ export function registerLook(look: Look) {
 }
 
 export function getLook(id?: LookInput | null): Look {
-  if (id && typeof id === 'object') return id;
-  return registry.get(id || DEFAULT_LOOK) ?? registry.get(DEFAULT_LOOK) ?? blockyLook;
+  if (id && typeof id === 'object' && typeof id.render === 'function') return id;
+  return registry.get(typeof id === 'string' ? id : DEFAULT_LOOK) ?? registry.get(DEFAULT_LOOK) ?? blockyLook;
 }
 
 export function listLooks() {

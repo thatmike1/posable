@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 // the vendor script runs this file directly from the consuming project's directory.
-import { execFileSync } from 'node:child_process';
+import { compile } from './compiler.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { ROOT, loadLibrary } from './library.mjs';
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-const compiler = fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url));
-execFileSync(process.execPath, [compiler, '-p', 'tsconfig.json'], { cwd: ROOT, stdio: 'inherit' });
+compile('tsconfig.json');
 
 const { outputFiles } = await build({
   absWorkingDir: ROOT,
@@ -22,8 +20,8 @@ const { outputFiles } = await build({
   platform: 'browser',
   target: 'es2020',
   minify: true,
-  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */` },
-  footer: { js: 'if(typeof window!=="undefined")window.Posable=Posable;' },
+  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */\n;(function(){` },
+  footer: { js: 'if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;})();' },
 });
 
 function emit(name, text) {

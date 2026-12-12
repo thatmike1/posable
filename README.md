@@ -40,7 +40,7 @@ const player = Posable.mountPlayer(containerEl, {
 
 ## TypeScript and ES modules
 
-The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.
+The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.
 
 ```ts
 import { mountPlayer, type Move } from 'posable';
@@ -53,7 +53,7 @@ const reach: Move = {
 const player = mountPlayer(document.body, { move: reach, look: 'round' });
 ```
 
-`posable/looks` shares the same registry. `normalizeMove` accepts unknown JSON and returns a `NormalizedMove`. Check its `schemaErrors` before using it. `solveMove` returns a `SolvedMove` with typed pose times, frames and camera bounds. `npm run typecheck` also compiles a consumer of both entry points and the global declarations.
+`posable/looks` shares the same registry. `normalizeMove` accepts unknown JSON and returns a `NormalizedMove`. Check its `schemaErrors` before using it. `solveMove` returns a `SolvedMove` with typed pose times, frames and camera bounds. `npm run typecheck` also compiles browser and Node consumers, including a solver import without DOM types.
 
 ## Colours
 

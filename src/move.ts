@@ -21,7 +21,7 @@ type PoseOptions = {
   contacts?: Contact[];
   focus?: Focus[];
   curve?: Curve | 'arc';
-  prop?: string;
+  prop?: string | Vec3;
   propRot?: Vec3;
 };
 export type Pose = PoseOptions & (BoneInput | { bones: BoneInput });
@@ -47,7 +47,7 @@ type MoveOptions = {
 };
 export type Move = MoveOptions & { poses: [Pose, ...Pose[]] };
 export type DeskBreakMove = MoveOptions & {
-  keys: [Pose, ...Pose[]]; en?: string; he?: string; once?: boolean; steps_en?: string[];
+  keys: [Pose, ...Pose[]]; en?: string; he?: string; once?: boolean; amount_en?: string; steps_en?: string[];
 };
 export type MoveInput = Move | DeskBreakMove;
 
