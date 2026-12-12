@@ -973,3 +973,11 @@ The two-palm test reproduced the bug with the left palm 6 cm nearer the camera y
 I compared 2,736 rendered frames against bdc6931. Only 47 frames on 12 exercises with detailed hands changed. Neither the 20 timer moves nor the sampled tendon glides changed. I compared neighbouring frames at 24 fps on those 12 exercises, then watched the two looks next to the previous player on the hammer curl, band pull, ball squat, facepalm, peekaboo and disco point. I saw no new jumps or detached weights. All 303 Node and 39 browser tests passed.
 
 Next choose the clearest angle for each of the wrist grips. The preview also showed the wrong arm briefly highlighted on the second side. Check focus across the whole turn.
+
+## 12 December · Four wrist and forearm exercises
+
+On main, the assisting palms finished 20 and 29 cm from a point 11.6 cm along the other hand. They now touch the upright fingers on the flexor stretches and press on the back of the hand on the extensor stretch. I watched both directions in both looks against main. I tried front and over-the-shoulder views and kept the chair and elbow visible on the seated stretch. Forearm rotation now turns the palms from up to down with elbows and wrists in place.
+
+The hold tests measure the assisting palm relative to the tilted surface. The first test compared absolute depths instead, which gave the wrong answer for a raised hand. The highlighted side stays fixed throughout the approach, including the intermediate pose. All 305 Node tests passed. The four moves had zero findings at 15 through 120 Hz.
+
+Next fix the same brief change of highlight I found on other moves. I counted eight candidates where an intermediate pose inherits a different highlight from the one on both sides. Check each against the movement before changing the data.

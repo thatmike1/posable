@@ -3526,7 +3526,7 @@
       "id": "forearm-rotation",
       "name": "Forearm rotation",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "hands",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3544,7 +3544,7 @@
       "id": "wrist-flexor-stretch",
       "name": "Wrist flexor stretch",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "hands",
       "seated": false,
       "poseCount": 4,
       "file": "neck-shoulders-arms.json"
@@ -3553,7 +3553,7 @@
       "id": "wrist-extensor-stretch",
       "name": "Wrist extensor stretch",
       "category": "neck-shoulders-arms",
-      "view": "upper",
+      "view": "hands",
       "seated": false,
       "poseCount": 4,
       "file": "neck-shoulders-arms.json"

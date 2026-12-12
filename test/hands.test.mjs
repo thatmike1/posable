@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {
   HAND_SHAPES, boundsForView, checkSolvedMove, createCamera, handGeometry, normalizeMove, solveMove,
 } from 'posable';
-import { measure, mirrorPose } from 'posable/author';
+import { measure, mirrorPose, pointOn } from 'posable/author';
 import { byId, loadLibrary, readMove } from '../cli/library.mjs';
-import { v3Dist, v3Lerp } from '../dist/esm/math.js';
+import { v3Dist, v3Dot, v3Lerp, v3Sub } from '../dist/esm/math.js';
 
 const glides = solveMove(normalizeMove(byId(loadLibrary().moves, 'tendon-glides')));
 
@@ -200,6 +200,52 @@ test('the thumb wraps across a fist after clearing the index, including on the w
       for (const p of samples(thumb)) for (const q of points) {
         assert.ok(v3Dist(p, q) >= thumb.radius + index.radius - 0.0001);
       }
+    }
+  }
+});
+
+test('wrist stretches turn the palm out or in and bring the other hand to the intended surface', () => {
+  const { moves } = loadLibrary();
+  for (const id of ['wrist-flexor-stretch', 'chair-wrist-stretch', 'wrist-extensor-stretch']) {
+    const up = id !== 'wrist-extensor-stretch';
+    const s = solveMove(normalizeMove(byId(moves, id)));
+    assert.equal(s.armCorrection, undefined, id);
+    for (const [i, active, helper] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+      const first = s.poseTimes[i - 1].time, last = s.poseTimes[i].holdEnd;
+      const arm = 'arm' + active, hand = 'hand' + active;
+      for (const frame of s.frames.filter(f => f.time >= first && f.time <= last)) {
+        assert.ok(frame.focusWeights[hand] > 0.99, id + ' focus at ' + frame.time);
+      }
+      const frame = s.sampleAt(s.poseTimes[i].time);
+      const p = measure(frame).points;
+      // the long arm stays straight and the fingertips go up or down.
+      const dir = up ? 1 : -1;
+      assert.ok(v3Dist(p[arm], p[hand]) > 0.538);
+      assert.ok((p['middle' + active][1] - p[hand][1]) * dir > 0.165);
+      const normal = v3Sub(pointOn(frame.fk, hand, [0, 0, -1]), p[hand]);
+      assert.ok(normal[2] * dir > 0.9);
+      const touch = up ? v3Lerp(p[hand], p['index' + active], 0.84) : pointOn(frame.fk, hand, [0, -0.05, 0.016]);
+      assert.ok(v3Dist(p['palm' + helper], touch) < 0.033, id);
+      // measure perpendicular to the tilted palm to distinguish the front from the back.
+      const offset = v3Dot(normal, v3Sub(p['palm' + helper], p[hand])) * dir;
+      assert.ok(offset > 0.008 && offset < 0.02);
+    }
+  }
+});
+
+test('the forearms roll both palms over while the wrists and elbows stay still', () => {
+  const s = solveMove(normalizeMove(byId(loadLibrary().moves, 'forearm-rotation')));
+  for (const side of ['L', 'R']) {
+    const hand = 'hand' + side;
+    const palmY = fk => pointOn(fk, hand, [0, 0, -1])[1] - fk.worldPos[hand][1];
+    assert.ok(palmY(s.frames[0].fk) > 0.92);
+    assert.ok(palmY(s.sampleAt(s.poseTimes[1].time).fk) < -0.99);
+    for (const { fk } of s.frames) {
+      for (const bone of ['elbow' + side, hand]) {
+        assert.ok(v3Dist(fk.worldPos[bone], s.frames[0].fk.worldPos[bone]) < 1e-8);
+      }
+      // a wrist twist would rotate the hand independently of the forearm.
+      assert.ok(fk.localRot[hand].every((v, j) => Math.abs(v - s.frames[0].fk.localRot[hand][j]) < 1e-8));
     }
   }
 });
