@@ -2,7 +2,7 @@
 // render the real classic player at exact times. no wall clock, display, server or audio.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
@@ -16,17 +16,17 @@ node cli/render.mjs <[category/]id | file.json> --strict [--look both] [--json]
   --pose index     still at this zero-based pose instead
   --look name      blocky (default), round or both
   --palette name   e.g. sandstone
-  --view name      camera override, defaults to the move's view
+  --view name      auto (default) or a preset. repeat to see several angles side by side
   --size WxH       even pixels per figure, default 480x360 (240x180 for --all)
   --fps N          frames per second, default 24 (12 for --all)
-  --before path    compare an id with the same id in another built checkout
+  --before source  show a library id or move file on the left, or use a built checkout for the same id
   --strict         check playback without saving, exit 1 if any selected look stays still
   --json           print a machine-readable report`;
 
 function options() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { values: args, positionals } = parseArgs({
-    options: { id: string, look: string, view: string, palette: string, size: string,
+    options: { id: string, look: string, view: { type: 'string', multiple: true }, palette: string, size: string,
       time: string, pose: string, fps: string, out: string, before: string, all: flag, strict: flag, json: flag, help: flag },
     allowPositionals: true,
   });
@@ -37,7 +37,7 @@ function options() {
     throw new Error(usage);
   }
   const [key] = positionals;
-  if (args.before && existsSync(key)) throw new Error('--before needs a library id');
+  if (args.before === '') throw new Error('--before needs a library id, move file or built checkout');
   const ext = checkPlayback ? '' : extname(args.out).toLowerCase();
   if (!checkPlayback && !['.png', '.mp4'].includes(ext)) throw new Error('Use .png or .mp4 for --out');
   if ((args.time !== undefined || args.pose !== undefined) && ext !== '.png') throw new Error('--time and --pose need .png output');
@@ -50,8 +50,22 @@ function options() {
   const look = args.look ?? (checkPlayback ? 'both' : 'blocky');
   if (!['blocky', 'round', 'both'].includes(look)) throw new Error('Unknown look: ' + look);
   const moves = args.all ? loadLibrary().moves : [loadMove(key, args.id)];
-  const before = args.before && byId(loadLibrary(resolve(args.before)).moves, key);
-  return { ...args, checkPlayback, moves, before, baseline: args.before, ext, fps, width, height,
+  const views = args.view ?? ['auto'];
+  const columns = views.length * (args.before ? 2 : 1);
+  if (width * columns > 8192) throw new Error('Output exceeds 8192 pixels across. Use a smaller --size or fewer views');
+  let before, baseline;
+  if (args.before) {
+    if (existsSync(args.before) && statSync(args.before).isDirectory()) {
+      baseline = resolve(args.before);
+      const { id, category } = moves[0];
+      if (!id) throw new Error('Comparing with a checkout needs an id on the draft move');
+      before = byId(loadLibrary(baseline).moves, category ? `${category}/${id}` : id);
+    } else {
+      before = loadMove(args.before);
+      if (!before || typeof before !== 'object') throw new Error('--before must name a move');
+    }
+  }
+  return { ...args, checkPlayback, moves, before, baseline, ext, fps, width, height, views, columns,
     looks: look === 'both' ? ['blocky', 'round'] : [look] };
 }
 
@@ -84,24 +98,29 @@ async function encodeCycle(file, fps, frames) {
 }
 
 // evaluated inside Chromium. all move data crosses the boundary as values.
-function prepare({ raw, before, looks, width, height, palette, view, fps, checkPlayback }) {
-  const pairs = before ? [[window.before, before], [Posable, raw]] : [[Posable, raw]];
+function prepare({ raw, before, looks, width, height, palette, views, fps, checkPlayback }) {
+  const pairs = before ? [[window.before ?? Posable, before], [Posable, raw]] : [[Posable, raw]];
   const output = document.createElement('canvas');
-  output.width = width * pairs.length;
+  output.width = width * pairs.length * views.length;
   output.height = height * looks.length;
   const ctx = output.getContext('2d');
   const tile = document.createElement('canvas');
   const inputs = pairs.map(([api, move]) => {
     if (palette && !api.getPalette(palette)) throw new Error('Unknown palette: ' + palette);
-    if (view && !Object.hasOwn(api.VIEW_PRESETS, view)) throw new Error('Unknown view: ' + view);
+    for (const view of views) {
+      if (view !== 'auto' && !Object.hasOwn(api.VIEW_PRESETS, view)) throw new Error('Unknown view: ' + view);
+    }
     const normalized = api.normalizeMove(move);
     if (normalized.schemaErrors.length) throw new Error(normalized.schemaErrors.join('\n'));
     return { api, solved: api.solveMove(normalized) };
   });
+  const columns = views.flatMap(view => inputs.map(input => ({
+    ...input, view: view === 'auto' ? undefined : view,
+  })));
   const { solved } = inputs.at(-1);
   const duration = solved.duration;
   const draw = (t) => {
-    for (const [i, { api, solved: s }] of inputs.entries()) {
+    for (const [i, { api, solved: s, view }] of columns.entries()) {
       for (const [j, look] of looks.entries()) {
         const frame = api.renderFrameToCanvas(tile, s, {
           time: t * s.duration / duration, look, palette, view, width, height, dpr: 1,
@@ -118,7 +137,7 @@ function prepare({ raw, before, looks, width, height, palette, view, fps, checkP
   if (checkPlayback) {
     // sample scaled pixels throughout playback so a frozen or missing look is visible in the report.
     const thumb = document.createElement('canvas');
-    thumb.width = 48;
+    thumb.width = 48 * views.length;
     thumb.height = 36 * looks.length;
     const small = thumb.getContext('2d', { willReadFrequently: true });
     const seen = looks.map(() => new Set());
@@ -126,7 +145,7 @@ function prepare({ raw, before, looks, width, height, palette, view, fps, checkP
       draw(at(i));
       small.drawImage(output, 0, 0, thumb.width, thumb.height);
       for (const [row, hashes] of seen.entries()) {
-        const bytes = small.getImageData(0, row * 36, 48, 36).data;
+        const bytes = small.getImageData(0, row * 36, thumb.width, 36).data;
         let hash = 0;
         for (const b of bytes) hash = Math.imul(hash ^ b, 16777619);
         hashes.add(hash);
@@ -142,7 +161,7 @@ function prepare({ raw, before, looks, width, height, palette, view, fps, checkP
 }
 
 async function render(context, options) {
-  const { moves, before, baseline, width, height, looks, palette, view, fps, ext, out, checkPlayback } = options;
+  const { moves, before, baseline, width, height, looks, palette, views, columns, fps, ext, out, checkPlayback } = options;
   const page = await context.newPage();
   if (baseline) {
     await page.addScriptTag({ path: resolve(baseline, 'dist/posable.js') });
@@ -152,7 +171,7 @@ async function render(context, options) {
   if (out) mkdirSync(dirname(resolve(out)), { recursive: true });
   const results = [];
   for (const raw of moves) {
-    const info = await page.evaluate(prepare, { raw, before, looks, width, height, palette, view, fps, checkPlayback })
+    const info = await page.evaluate(prepare, { raw, before, looks, width, height, palette, views, fps, checkPlayback })
       .catch((error) => { throw new Error(`${raw.category || 'move'}/${raw.id}: ${error.message}`); });
     const png = async (i, t) => Buffer.from(await page.evaluate(([i, t]) => window.png(i, t), [i, t]), 'base64');
     const time = ext === '.png' ? sampleTime(options, info) ?? info.defining : undefined;
@@ -170,9 +189,9 @@ async function render(context, options) {
   if (options.strict && staticMoves.length) process.exitCode = 1;
   const samples = results.reduce((sum, r) => sum + r.samples, 0);
   const summary = `${moves.length} moves, ${samples} samples per look (${looks.join(', ')})`;
-  if (options.json) console.log(JSON.stringify({ looks, samples, staticMoves, results }));
+  if (options.json) console.log(JSON.stringify({ looks, views, samples, staticMoves, results }));
   else if (checkPlayback) console.log(`${summary}. Static in at least one look: ${staticMoves.join(', ') || 'none'}`);
-  else console.log(`${out} · ${results[0].samples} frames · ${width * (before ? 2 : 1)}x${height * looks.length}`);
+  else console.log(`${out} · ${results[0].samples} frames · ${width * columns}x${height * looks.length}`);
 }
 
 try {

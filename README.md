@@ -183,6 +183,7 @@ Install the development tools with `npm ci`. Rendering uses headless Chromium (s
 npm run build
 node cli/render.mjs bird-dog --look round --palette sandstone --out .check/bird.mp4
 node cli/render.mjs moves/custom/bird-dog.json --look both --time 2.8 --out .check/reach.png
+node cli/render.mjs moves/custom/bird-dog.json --before floor-lying/bird-dog --view auto --view side --out .check/pair.mp4
 node cli/check-move.mjs bird-dog --pose 2 --look round
 node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json
 node cli/check-move.mjs toe-raise --track heelL --track toeL --no-sheet --strict
@@ -192,7 +193,9 @@ npm run audit:moves
 npm run test:browser
 ```
 
-The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Add `--before /path/to/built/checkout` to a library id to see both versions at the same phase, old on the left. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
+The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
+
+Repeat `--view` to see multiple angles in one recording. The example above shows the original and the draft from their own angles, then the same pair from the side. `--before` accepts a library ID, a single move file, or the path to another built checkout with a matching ID. The reference plays on the left at the same fraction of its cycle as the draft. A checkout uses its own player. An ID or a file uses the current player.
 
 `node cli/render.mjs --all` plays every entry in both looks at 12 fps and reports static images. Add `--strict` to exit 1 if either look stays still. For one move use `node cli/render.mjs toe-raise --strict`. `--json` includes the number of distinct sampled thumbnails in each look. A deliberate hold can be static. Sample a faster motion at a higher `--fps` if the clock keeps hitting the same pose.
 

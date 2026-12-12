@@ -1273,3 +1273,11 @@ Saved the original keys, timings and English fields from the same 11 Desk Break 
 Running the external importer produced no diff in the catalog or exercise files. The offline import into a fresh directory then matched those 12 files byte for byte. All 11 import tests and all 408 Node tests passed. `npm run typecheck` covered 456 current moves and 435 upstream records. The additional 233,920 bytes are only in the source file. The build left every file in dist unchanged.
 
 Next compare a draft directly with a named exercise and record two angles in one clip. Verify the four tiles against independent renders, including the two different moves called bird dog.
+
+## 12 December · One recording can check both depth and timing
+
+The renderer takes an exercise ID, a single JSON file or a built checkout after `--before`. Each repeated `--view` adds a column or a comparison pair. A reference plays at the same fraction of its cycle as the draft. The paired page still uses closer pose and hold alignment for its fixed selection.
+
+All seven renderer tests passed. The two-angle test compared the decoded PNG with four independent draws, pixel by pixel. A draft from the imported bird dog selected that variant when paired with a checkout. I watched it next to the timer’s bird dog and saw the different limb order in both views. The original toe raise beside the corrected one worked at both angles in both looks.
+
+Next check small movements like the standing pelvic tilt. An optional close view of the highlighted parts could make them easier to see. The risk is zooming or cutting off a moving joint when the highlight changes. Fit the union of the highlighted parts for the whole motion. Compare all existing views before adopting any new default for a move. I also spotted that chair placement reads only numbered poses, which could miss a hand that braces partway through a reach. Reproduce that separately.

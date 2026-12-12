@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
-import { ROOT } from '../../cli/library.mjs';
+import { ROOT, byId, loadLibrary } from '../../cli/library.mjs';
+import { inPlayerPage } from './fixture.mjs';
 
 import { normalizeMove, solveMove } from 'posable';
 
@@ -85,4 +86,56 @@ test('a failed encode preserves the previous video and cleans up the partial one
   }), /ffmpeg exited with 9/);
   assert.equal(readFileSync(out, 'utf8'), 'previous');
   assert.deepEqual(readdirSync(dir).sort(), ['cycle.mp4', 'ffmpeg', 'move.json']);
+});
+
+test('a draft plays beside a specific library variant from two angles at the same phase', async t => {
+  const dir = scratch(t);
+  const out = join(dir, 'compare.png');
+  const input = join(dir, 'draft.json');
+  const { moves } = loadLibrary();
+  const original = byId(moves, 'floor-lying/bird-dog');
+  const draft = { id: 'my-reach', beat: 1.5, poses: [{}, { armL: [-90, 0, 0] }] };
+  writeFileSync(input, JSON.stringify(draft));
+  const result = JSON.parse(render(input, '--before', 'floor-lying/bird-dog', '--view', 'auto', '--view', 'side',
+    '--size', '160x120', '--time', '0.75', '--out', out, '--json'));
+  assert.deepEqual(result.views, ['auto', 'side']);
+  assert.equal(result.results[0].id, draft.id);
+  const png = 'data:image/png;base64,' + readFileSync(out).toString('base64');
+  await inPlayerPage(async page => {
+    const matches = await page.evaluate(async ({ png, original, draft }) => {
+      const screenshot = new Image();
+      screenshot.src = png;
+      await screenshot.decode();
+      const whole = document.createElement('canvas'), tile = document.createElement('canvas');
+      whole.width = screenshot.naturalWidth;
+      whole.height = screenshot.naturalHeight;
+      const ctx = whole.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(screenshot, 0, 0);
+      const answers = [];
+      for (const view of ['auto', 'side']) {
+        for (const data of [original, draft]) {
+          const s = Posable.solveMove(Posable.normalizeMove(data));
+          Posable.renderFrameToCanvas(tile, s, { width: 160, height: 120, dpr: 1, view, time: s.duration / 4 });
+          const actual = ctx.getImageData(160 * answers.length, 0, 160, 120).data;
+          const expected = tile.getContext('2d').getImageData(0, 0, 160, 120).data;
+          answers.push(actual.every((b, i) => b === expected[i]));
+        }
+      }
+      return [whole.width, whole.height, ...answers];
+    }, { png, original, draft });
+    assert.deepEqual(matches, [640, 120, true, true, true, true]);
+  });
+});
+
+test('a checkout looks up the same category and id as a file reference', t => {
+  const dir = scratch(t);
+  const file = join(dir, 'old.json'), out = join(dir, 'out.png'), reference = join(dir, 'reference.png');
+  const { moves } = loadLibrary();
+  writeFileSync(file, JSON.stringify(byId(moves, 'floor-lying/bird-dog')));
+  const options = ['--size', '128x96', '--time', '0.5'];
+  render(file, '--before', ROOT, ...options, '--out', out);
+  render('floor-lying/bird-dog', '--before', file, ...options, '--out', reference);
+  assert.ok(readFileSync(out).equals(readFileSync(reference)));
+  writeFileSync(file, JSON.stringify({ poses: [{}] }));
+  assert.throws(() => render(file, '--before', ROOT, '--out', out), /needs an id/);
 });
