@@ -871,3 +871,11 @@ I ran the stretching page's own vendor command on clean commit `368ee1c` in the 
 The new timeline module owns authored poses, waypoints, holds and interpolation. The closed-form reach calculation has its own module. The solver still exports the same names. The hashes matched on all 451 moves, covering every complete baked frame, all 2,988 marked times, 16 extra seeks per move and the entire checker report. `npm test` passed 267/267.
 
 Next finish four gestures. A facepalm that covered both eyes hid the head shake on the round figure. Keep one eye in view and check that all the fingers clear the head.
+
+## 12 December · Hands meeting a target
+
+I watched both looks against main for the facepalm, peekaboo, sneeze and mosquito clap. The head now drops into a stationary palm and can turn visibly. Open fingers cover the eyes and clear the head. The sneeze first leans back, then moves the head forward by half a metre. The clap goes from over a metre apart to within 4 mm before the figure peers into the gap. A test caught the face pulling too far off the hand during a turn. I kept its pitch steady and watched the revised shake.
+
+Four moves changed. All four passed at 15, 30, 60 and 120 Hz, with 19/19 gesture tests and 272/272 total Node tests passing.
+
+Next add handheld objects for exercises with weights, a band or a ball. The existing drop gestures have hand and floor coordinates but nothing is drawn there. The risks are a weight sliding out of the grip, an object cutting through the body or leaving the frame and extra cost on pages that don't use equipment. Use the solved wrist, share geometry between both looks and the checker, check arbitrary seeks and isolate the new behaviour behind a move option.

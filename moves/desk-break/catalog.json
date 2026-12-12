@@ -2556,7 +2556,7 @@
       "category": "funny",
       "view": "upper",
       "seated": false,
-      "poseCount": 4,
+      "poseCount": 5,
       "file": "funny.json"
     },
     {
@@ -2700,7 +2700,7 @@
       "category": "funny",
       "view": "upper",
       "seated": false,
-      "poseCount": 4,
+      "poseCount": 5,
       "file": "funny.json"
     },
     {
@@ -2772,7 +2772,7 @@
       "category": "funny",
       "view": "upper",
       "seated": false,
-      "poseCount": 3,
+      "poseCount": 4,
       "file": "funny.json"
     },
     {

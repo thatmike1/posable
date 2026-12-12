@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HAND_SHAPES, normalizeMove, solveMove } from 'posable';
+import { HAND_SHAPES, handGeometry, normalizeMove, solveMove } from 'posable';
 import { measure, pointOn } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
@@ -304,4 +304,70 @@ test('both hands form a V through the jump and the sway goes both ways after lan
   }
   assert.ok(points(at(s, 6)).hips[0] > 0.07);
   assert.ok(points(at(s, 7)).hips[0] < -0.07);
+});
+
+test('the open fingers cover the face without sinking into it', () => {
+  for (const id of ['facepalm', 'peekaboo']) {
+    for (const f of solve(id).frames) {
+      const { head } = points(f);
+      for (const [side, bends] of Object.entries(f.fingers)) {
+        for (const { radius, joints } of handGeometry(f.fk, side, bends).digits) {
+          for (const joint of joints) assert.ok(v3Dist(head, joint) - radius > 0.13);
+        }
+      }
+    }
+  }
+});
+
+test('the facepalm brings the head down into one still hand for a slow head shake', () => {
+  const s = solve('facepalm');
+  const start = points(at(s, 0));
+  const sigh = points(at(s, 1));
+  assert.ok(sigh.head[2] - start.head[2] > 0.1);
+  assert.ok(sigh.palmR[1] - start.palmR[1] > 0.65);
+  assert.ok(at(s, 2).fk.worldRot.neck[2] * at(s, 3).fk.worldRot.neck[2] < -0.02);
+  for (const f of s.frames) {
+    if (f.time < s.poseTimes[1].time || f.time > s.poseTimes[4].holdEnd) continue;
+    const { palmR, head } = points(f);
+    assert.ok(v3Dist(sigh.palmR, palmR) < 0.002);
+    assert.ok(v3Dist(palmR, head) < 0.17 && v3Dist(palmR, head) > 0.14);
+  }
+});
+
+test('peekaboo covers the face with both palms, then clears both cheeks', () => {
+  const s = solve('peekaboo');
+  const hidden = points(at(s, 0)), open = points(at(s, 1));
+  assert.ok(s.poseTimes[0].holdEnd >= 0.9);
+  assert.ok(hidden.palmL[0] > 0 && hidden.palmR[0] < 0);
+  assert.ok(v3Dist(hidden.palmL, hidden.palmR) < 0.13);
+  for (const hand of ['palmL', 'palmR']) {
+    assert.ok(v3Dist(hidden[hand], hidden.head) < 0.17);
+    assert.ok(hidden[hand][2] - hidden.head[2] > 0.11);
+    assert.ok(v3Dist(open[hand], open.head) > 0.6);
+  }
+});
+
+test('the sneeze hinges forward with a hand still at the nose', () => {
+  const s = solve('big-sneeze');
+  assert.equal(s.move.loop, false);
+  assert.ok(points(at(s, 3)).head[2] - points(at(s, 2)).head[2] > 0.48);
+  for (const i of [1, 2, 3]) {
+    const { head, palmR } = points(at(s, i));
+    assert.ok(v3Dist(palmR, head) > 0.14 && v3Dist(palmR, head) < 0.18);
+  }
+  assert.ok(points(at(s, 4)).palmR[1] < points(at(s, 4)).hips[1]);
+});
+
+test('the mosquito clap meets palm to palm and opens a little to look inside', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('mosquito-clap', fps);
+    const gap = i => {
+      const p = points(at(s, i));
+      return v3Dist(p.palmL, p.palmR);
+    };
+    assert.ok(gap(1) > 1 && gap(2) < 0.004 && gap(3) > 0.13 && gap(3) < 0.22);
+    const clap = points(at(s, 2));
+    assert.ok(clap.palmR[1] > clap.head[1] - 0.13 && clap.palmR[2] > clap.head[2] + 0.35);
+    assert.ok(points(at(s, 3)).head[2] > clap.head[2] + 0.15);
+  }
 });
