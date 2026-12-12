@@ -397,3 +397,9 @@ I checked the wrapped executable body byte for byte against the archive of e4175
 A font preload hit the browser’s local-file restrictions. Embedding the licensed font in CSS and starting it early eliminated the failed request and the first-paint shift. Chromium recorded no layout shifts or outside requests at 2560×1080, 2560×1440, 1280×840, 880×860, 620×820, 360×800 and 320×640. I also switched figures, palette and moves in offline headless Firefox at 1280×820 and 360×800. Browser tests passed 18/18 with new checks for every synchronized defining pose, playback, keyboard use, the playlist, scrubbing, high pixel density and reduced motion.
 
 Next check the remaining page motions, starting with the neck and shoulders. The risk is making a palm reach its goal by cutting through the head or giving a shoulder roll a direction the page cannot reverse. Keep the existing side and pose order and measure the whole path.
+
+## 12 December · The exercising hand rests on the far side
+
+The pre-change side stretch required the clearance solver to move the wrist as much as 23 cm. I rotated the forearm and wrist and guided the hand over the crown before bringing it down. The palm now faces the head 11.6 cm across from centre and 8.1 cm above it locally, 14.2 cm from its centre overall. There is no arm correction. The opposite shoulder stays still during the hold. The half-circle takes the chin forward between the two sides. The pose numbers and durations are unchanged.
+
+I watched cream and dark arms take their turns in both looks against main. Node passed 147/147. Both moves are clean at 15, 30 and 60 Hz. The importer changed only the half-circle. Whole-library counts are unchanged. Next fix the small arm circles. The old 25 cm up-and-down motion has just 2.3 cm of travel in depth at the palm, and the same issue occurs in the seated and marching versions. Check the diameter, direction and camera projection as well as range of motion.
