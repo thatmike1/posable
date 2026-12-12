@@ -91,8 +91,8 @@ test('an airborne pose must sit between contacts and must leave the root free', 
     assert.match(normalizeMove(raw).schemaErrors.join(', '), /airborne/);
   }
   const short = normalizeMove({ loop: false, beat: 0.001, poses: [{}, tuck, {}] });
-  assert.throws(() => solveMove(short, { maxFrames: 2 }), /exceeds/);
-  assert.equal(solveMove(short).frames.length, 3);
+  assert.throws(() => solveMove(short, { maxFrames: 4 }), /exceeds/);
+  assert.equal(solveMove(short, { maxFrames: 5 }).frames.length, 5);
 });
 
 test('the tuck example lands back on its toes and brings both knees up to the waist', () => {
@@ -110,5 +110,20 @@ test('the tuck example lands back on its toes and brings both knees up to the wa
         if (!f.airborne) assert.ok(v3Dist(start[toe], measure(f).points[toe]) < 0.001);
       }
     }
+  }
+});
+
+test('a short swing through the floor stays visible between two clear jump poses', () => {
+  const start = { leg: [-40, 0, 6], foot: [40, 0, 0] };
+  const top = { airborne: true, leg: [40, 0, 6], foot: [-40, 0, 0] };
+  for (const fps of [12, 15, 30, 60]) {
+    const s = solve([start, top, start], fps, { beat: 0.08, curve: 'ease', contacts: [] });
+    assert.ok(measure(s.sampleAt(0.08)).lowestY.footL > 0.01);
+    const fault = checkSolvedMove(s).errors.find(e => e.code === 'floor-penetration');
+    assert.ok(fault?.depthCm > 12);
+    const depth = -measure(s.sampleAt(fault.time)).lowestY.footL * 100;
+    assert.ok(Math.abs(depth - fault.depthCm) <= 0.05);
+    if (fps <= 15) assert.equal(fault.depthCm, 13.8);
+    assert.ok(fault.time > 0 && fault.time < s.duration);
   }
 });

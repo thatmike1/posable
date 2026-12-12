@@ -68,7 +68,7 @@ For a fixed height above the floor, use `lift` in metres. To show a tuck or turn
 
 The length of the flight sets its height. With equally high endpoints a 0.4 second flight gives a rise of about 20 cm. The drawing's weighted balance point follows one parabola through all the airborne poses and moves horizontally at constant speed. Changing the shape in the air moves the hips around that point. This simple estimate belongs to this figure. It cannot assess how a person would balance or land.
 
-Check `measure(frame).points.balance`, `airborne` and `lowestY` across the jump. The checker reports a flight that goes more than 1 mm below the floor. Try a longer flight, bend the legs or delay straightening. When a move uses `airborne`, the solver samples each pose, waypoint and contact time exactly. Use `frame.time` or `solved.sampleAt(seconds)` since the spacing can vary slightly.
+Check `measure(frame).points.balance`, `airborne` and `lowestY` across the jump. The checker reports a flight that goes more than 1 mm below the floor. Try a longer flight, bend the legs or delay straightening. When a move uses `airborne`, the solver samples each pose, waypoint and contact time exactly and checks at least one intermediate frame on each airborne span. Use `frame.time` or `solved.sampleAt(seconds)` since the spacing can vary slightly.
 
 ### Drawing a circle
 

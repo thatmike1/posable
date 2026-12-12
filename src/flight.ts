@@ -40,7 +40,10 @@ export function planFlights(keys: Key[], fps: number, maxFrames: number) {
   for (let i = 1; i < keys.length; i++) {
     const start = keys[i - 1].time;
     const span = keys[i].time - start;
-    const count = Math.max(1, Math.round(span * fps));
+    // a leg can swing through the floor even when both ends are clear.
+    // always check at least one interior sample on each airborne span.
+    const jumping = keys[i - 1].airborne || keys[i].airborne;
+    const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
     if (times.length + count > maxFrames) throw new RangeError(`Move exceeds ${maxFrames} frames including takeoff and landing`);
     for (let j = 1; j < count; j++) times.push(start + span * (j / count));
     times.push(keys[i].time);

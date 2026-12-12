@@ -30,7 +30,8 @@ export function planFlights(keys, fps, maxFrames) {
     for (let i = 1; i < keys.length; i++) {
         const start = keys[i - 1].time;
         const span = keys[i].time - start;
-        const count = Math.max(1, Math.round(span * fps));
+        const jumping = keys[i - 1].airborne || keys[i].airborne;
+        const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
         if (times.length + count > maxFrames)
             throw new RangeError(`Move exceeds ${maxFrames} frames including takeoff and landing`);
         for (let j = 1; j < count; j++)

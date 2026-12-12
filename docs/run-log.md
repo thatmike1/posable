@@ -659,3 +659,15 @@ The original flip started folded and the feet and hands changed direction sharpl
 `npm test` passed 216/216. **All 451 moves passed with zero warnings at 30 and 60 Hz.** The 15 Hz run has only the cartwheel left. The usual 30 Hz audit covers 62,651 baked frames.
 
 At a coarser 12 Hz the flip still triggers a velocity warning. The ordinary 12 fps video uses the 30 Hz solve. The risk in a low-rate solve is a very short span with no sample between its ends. Probe whether a limb can cross the floor unnoticed. If so, include the missing interior sample while keeping the frame budget and all the checks. Then finish the cartwheel.
+
+## 12 December · Before changing the cartwheel
+
+The original rolls the body in the air with the arms up. The written cue names four successive contacts. Map the first half onto one shoe and then one hand, keep both palms down through the middle and mirror the exit. A wrist at its limit can force a jump elsewhere in the body. Measure both the supporting wrist and its palm during the handover and watch the free foot. Keep this trial in scratch until the flight sampling check is finished.
+
+## 12 December · Short flights
+
+A test move clears the floor at both ends of a swing but passes 13.8 cm through it midway. At 12 and 15 Hz the old bake missed the fault. The solver now takes at least one sample inside every airborne span, counting it against the same frame limit. Both rates detect the fault and the flip is clean at 12 Hz too. This is still a sampled check. Increasing the rate can reveal other issues.
+
+All 451 reports at 30 Hz match the previous run. `npm test` passed 217/217, `npm run test:browser` passed 20/20. The script is 97,525 bytes, 39,279 gzip.
+
+Next finish the cartwheel. The timing trial cleared the last 15 Hz warning, but one palm still comes 10.5 mm off the floor during the turn.
