@@ -2652,7 +2652,7 @@
       "source": "desk-break",
       "beat": 1,
       "seated": true,
-      "view": "upper",
+      "view": "head",
       "amount": "5 each side",
       "steps": [
         "Sit up tall, shoulders relaxed.",
@@ -2661,43 +2661,80 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "label": "Look ahead",
+          "hold": 0.22
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "neck": [0, 0, -24],
-          "hold": 1
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, -27],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [0.007, -0.005, 0],
+          "label": "Left ear down",
+          "hold": 3
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "label": "Look ahead",
+          "hold": 0.22
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "neck": [0, 0, 24],
-          "hold": 1
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 27],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [-0.007, -0.005, 0],
+          "label": "Right ear down",
+          "hold": 3
         }
-      ]
+      ],
+      "focus": [],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 6,
+        "elevDeg": 6
+      }
     },
     {
       "id": "chair-neck-turn",
       "name": "Seated neck rotation",
       "category": "chair",
       "source": "desk-break",
-      "beat": 1,
+      "beat": 1.45,
       "seated": true,
-      "view": "upper",
+      "view": "head",
       "amount": "5 each side",
       "steps": [
         "Keep your chin level with the floor.",
@@ -2706,34 +2743,71 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "label": "Look ahead",
+          "hold": 0.22
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "neck": [0, 60, 0],
-          "hold": 1
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 59, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [0.022, 0, -0.01],
+          "label": "Look left",
+          "hold": 0.9
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "label": "Look ahead",
+          "hold": 0.22
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "neck": [0, -60, 0],
-          "hold": 1
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, -59, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [-0.022, 0, -0.01],
+          "label": "Look right",
+          "hold": 0.9
         }
-      ]
+      ],
+      "focus": [],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 0,
+        "elevDeg": 6
+      }
     },
     {
       "id": "chair-chin-tuck",
@@ -2742,7 +2816,7 @@
       "source": "desk-break",
       "beat": 0.9,
       "seated": true,
-      "view": "upper",
+      "view": "head",
       "amount": "10 times",
       "steps": [
         "Look straight ahead, back against the backrest.",
@@ -2751,21 +2825,43 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [0, 0, 0.029],
+          "label": "Look ahead",
+          "hold": 0.4
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "neck": [6, 0, 0],
-          "neck.pos": [0, 0, -0.035],
-          "hold": 1.2
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm.pos": [0, -0.021, 0.02],
+          "arm": [-21.8, -49.6, 4.8],
+          "elbow": [-37.5, 0, 0],
+          "hand": [-31.9, -4, 13.9],
+          "pos": [0, 0, -0.148],
+          "neck.pos": [0, 0, -0.037],
+          "label": "Slide straight back",
+          "hold": 2
         }
-      ]
+      ],
+      "focus": [],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 57,
+        "elevDeg": 4
+      }
     },
     {
       "id": "chair-neck-nod",
@@ -2847,7 +2943,7 @@
       "source": "desk-break",
       "beat": 0.8,
       "seated": true,
-      "view": "upper",
+      "view": "head",
       "amount": "10 times",
       "steps": [
         "Arms relaxed at your sides.",
@@ -2856,20 +2952,39 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [7, 0, 11],
+          "elbow": [-11, 0, 0],
+          "pos": [0, 0, -0.013],
+          "arm.pos": [0, -0.012, 0],
+          "label": "Relax",
+          "hold": 0.27
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm.pos": [0, 0.055, 0],
-          "hold": 0.6
+          "leg": [-87.26, 0, 4],
+          "knee": [87.26, 0, 0],
+          "foot": [0, -4, 0],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [7, 0, 11],
+          "elbow": [-11, 0, 0],
+          "pos": [0, 0, -0.013],
+          "arm.pos": [0, 0.058, 0],
+          "label": "Raise both shoulders",
+          "hold": 1
         }
-      ]
+      ],
+      "focus": [],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 13,
+        "elevDeg": 6
+      }
     },
     {
       "id": "chair-shoulder-rolls",

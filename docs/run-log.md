@@ -1091,3 +1091,11 @@ The shuffle alternates heel raises, quick steps stay on the balls of the feet, t
 I watched both looks against main and moved the camera to the other side of the cross to show the rear foot. The first path had abrupt hand reversals at lower bake rates. After reshaping the arc, all four moves checked cleanly at 15, 30, 60 and 120 Hz. All 16 cardio tests and all 333 Node tests passed. Only those four moves changed.
 
 Next compare standing and seated head movements. Several hold for a different length than the cue. A straight chin tuck should travel backwards with the eyes level. Leave the existing stretching page poses intact.
+
+## 12 December · A turn, a nod and a tuck read differently
+
+I watched eleven seated and standing moves in both looks against main. The chin tuck was nearly invisible from the front. It now travels 6.6 cm straight back in three-quarter view with a two-second hold. The side tilts hold for three seconds. Shrugs raise both shoulders 7 cm and hold for one second without lifting the head. The levator stretch turns before the nod. For the trap stretch the palm turns down, then travels down and out on the opposite side to the head.
+
+Five new tests check the paths, direction of gaze, hand orientation, still joints, holds and screen travel at 220 × 154. All 338 Node tests passed and the eleven moves had no findings at 15, 30, 60 or 120 Hz. The other 424 imported moves and all timer data were unchanged.
+
+One risk I saw in the recordings is that a plain Blocky head looks almost the same from the front and at a turn. Next try clearer shading on its front plane in a scratch build. That could affect every Blocky drawing, so compare close-ups and small full-body renders against this version before adopting anything. Keep the plain head, optional faces, Round and the default selection intact.

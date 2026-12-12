@@ -28011,5 +28011,553 @@
       "elevDeg": 10
     },
     "beat": 0.45
+  },
+  "neck-side-tilt": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "label": "Look ahead",
+        "hold": 0.22
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [0, 0, -27],
+        "neck.pos": [0.007, -0.005, 0],
+        "label": "Left ear down",
+        "hold": 3
+      },
+      {
+        "mirror": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Right ear down"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 6,
+      "elevDeg": 6
+    },
+    "beat": 1
+  },
+  "chair-neck-tilt": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["hips", "footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "label": "Look ahead",
+        "hold": 0.22
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, -27],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "neck.pos": [0.007, -0.005, 0],
+        "label": "Left ear down",
+        "hold": 3
+      },
+      {
+        "copy": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Right ear down"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 6,
+      "elevDeg": 6
+    },
+    "beat": 1
+  },
+  "neck-rotation": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "label": "Look ahead",
+        "hold": 0.22
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [0, 59, 0],
+        "neck.pos": [0.022, 0, -0.01],
+        "label": "Look left",
+        "hold": 0.9
+      },
+      {
+        "mirror": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Look right"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 0,
+      "elevDeg": 6
+    },
+    "beat": 1.45
+  },
+  "chair-neck-turn": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["hips", "footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "label": "Look ahead",
+        "hold": 0.22
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 59, 0],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "neck.pos": [0.022, 0, -0.01],
+        "label": "Look left",
+        "hold": 0.9
+      },
+      {
+        "copy": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Look right"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 0,
+      "elevDeg": 6
+    },
+    "beat": 1.45
+  },
+  "chin-tuck": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck.pos": [0, 0, 0.029],
+        "label": "Look ahead",
+        "hold": 0.4
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck.pos": [0, 0, -0.037],
+        "label": "Slide straight back",
+        "hold": 2
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 57,
+      "elevDeg": 4
+    },
+    "beat": 0.9
+  },
+  "chair-chin-tuck": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["hips", "footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "neck.pos": [0, 0, 0.029],
+        "label": "Look ahead",
+        "hold": 0.4
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm.pos": [0, -0.021, 0.02],
+        "arm": [-21.8, -49.6, 4.8],
+        "elbow": [-37.5, 0, 0],
+        "hand": [-31.9, -4, 13.9],
+        "pos": [0, 0, -0.148],
+        "neck.pos": [0, 0, -0.037],
+        "label": "Slide straight back",
+        "hold": 2
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 57,
+      "elevDeg": 4
+    },
+    "beat": 0.9
+  },
+  "neck-nod": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "label": "Look ahead",
+        "hold": 0.25
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [38, 0, 0],
+        "neck.pos": [0, -0.008, 0.014],
+        "label": "Lower chin",
+        "hold": 0.45
+      },
+      {
+        "copy": 0
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [-20, 0, 0],
+        "neck.pos": [0, 0, -0.011],
+        "label": "Look up a little",
+        "hold": 0.45
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 43,
+      "elevDeg": 6
+    },
+    "beat": 1.2
+  },
+  "levator-stretch": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "label": "Look ahead",
+        "hold": 0.22,
+        "via": [
+          {
+            "contacts": ["footL", "footR"],
+            "leg": [-6.27, 4.56, 4.17],
+            "knee": [11, 0, 0],
+            "foot": [-4.4, -1, -3.63],
+            "arm": [7, 0, 11],
+            "elbow": [-11, 0, 0],
+            "arm.pos": [0, -0.013, 0],
+            "neck": [0, 42, 0],
+            "neck.pos": [0.018, 0, -0.005],
+            "label": "Turn halfway"
+          }
+        ]
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [31, 42, -5],
+        "neck.pos": [0.02, -0.008, 0.01],
+        "label": "Lower chin left",
+        "hold": 1.75,
+        "via": {
+          "reverse": 0
+        }
+      },
+      {
+        "mirror": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Lower chin right"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 4,
+      "elevDeg": 13
+    },
+    "beat": 2.16
+  },
+  "trap-stretch": {
+    "view": "upper",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "label": "Look ahead",
+        "hold": 0.22,
+        "via": [
+          {
+            "contacts": ["footL", "footR"],
+            "leg": [-6.27, 4.56, 4.17],
+            "knee": [11, 0, 0],
+            "foot": [-4.4, -1, -3.63],
+            "arm": [7, 0, 11],
+            "elbow": [-11, 0, 0],
+            "arm.pos": [0, -0.013, 0],
+            "neck": [0, 0, -27],
+            "neck.pos": [0.007, -0.005, 0],
+            "armR": [1, 70, 12],
+            "elbowR": [-9, 20, 0],
+            "handR": [-65, 0, 0],
+            "fingersR": "open",
+            "label": "Tilt left",
+            "focus": ["armR"]
+          }
+        ]
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.013, 0],
+        "neck": [0, 0, -27],
+        "neck.pos": [0.007, -0.005, 0],
+        "armR": [1, 80, 20],
+        "elbowR": [-4, 10, 0],
+        "handR": [-66, 0, 0],
+        "armR.pos": [0, -0.066, 0],
+        "fingersR": "open",
+        "focus": ["armR"],
+        "label": "Right palm down",
+        "hold": 1.75,
+        "via": {
+          "reverse": 0
+        }
+      },
+      {
+        "mirror": 0,
+        "via": [
+          {
+            "contacts": ["footR", "footL"],
+            "leg": [-6.27, 4.56, 4.17],
+            "knee": [11, 0, 0],
+            "foot": [-4.4, -1, -3.63],
+            "arm": [7, 0, 11],
+            "elbow": [-11, 0, 0],
+            "arm.pos": [0, -0.013, 0],
+            "neck": [0, 0, 27],
+            "neck.pos": [-0.007, -0.005, 0],
+            "label": "Tilt right",
+            "focus": ["armL"],
+            "armL": [1, 70, 12],
+            "elbowL": [-9, 20, 0],
+            "handL": [-65, 0, 0],
+            "fingersL": "open"
+          }
+        ]
+      },
+      {
+        "mirror": 1,
+        "label": "Left palm down",
+        "via": {
+          "reverse": 2
+        }
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 18,
+      "elevDeg": 12
+    },
+    "beat": 1.84
+  },
+  "shoulder-shrugs": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, -0.012, 0],
+        "label": "Relax",
+        "hold": 0.27
+      },
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.27, 4.56, 4.17],
+        "knee": [11, 0, 0],
+        "foot": [-4.4, -1, -3.63],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "arm.pos": [0, 0.058, 0],
+        "label": "Raise both shoulders",
+        "hold": 1
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 13,
+      "elevDeg": 6
+    },
+    "beat": 0.8
+  },
+  "chair-shoulder-shrugs": {
+    "view": "head",
+    "focus": [],
+    "contacts": ["hips", "footL", "footR"],
+    "poses": [
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "pos": [0, 0, -0.013],
+        "arm.pos": [0, -0.012, 0],
+        "label": "Relax",
+        "hold": 0.27
+      },
+      {
+        "leg": [-87.26, 0, 4],
+        "knee": [87.26, 0, 0],
+        "foot": [0, -4, 0],
+        "spine": [0, 0, 0],
+        "neck": [0, 0, 0],
+        "arm": [7, 0, 11],
+        "elbow": [-11, 0, 0],
+        "pos": [0, 0, -0.013],
+        "arm.pos": [0, 0.058, 0],
+        "label": "Raise both shoulders",
+        "hold": 1
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 13,
+      "elevDeg": 6
+    },
+    "beat": 0.8
   }
 }
