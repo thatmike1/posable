@@ -203,3 +203,9 @@ Next, one leg folds while the other stays extended. The big risk here is a direc
 I watched both directions of four moves beside the originals. The head-to-knee folds and the hamstring stretch straighten the first leg before exchanging sides. The spinal twist lifts the foot over the other leg and plants it beyond the knee. The elbow comes within 13 cm of the opposite knee centre while the back hand bears on the mat. Moving that hand forward fixed a wrist limit I found in the transfer. Tests follow the shoe past both leg segments and require one foot and the hips to stay on the ground, including the loop return.
 
 All four passed at 15, 30 and 60 Hz. The other 431 imports were unchanged. Node passed 93/93. The full audit has 69 errors and 60 warnings. The leg transfers also exposed how unwieldy five lines per joint angle can get in the import overrides. I will compact that source without changing any data before tackling the remaining leaning and balancing poses. The risk is accidentally changing a string or the imported result, so I will compare parsed data and re-import into scratch.
+
+## 12 December · One angle per line
+
+The editable Desk Break overrides are down from 21,489 to 5,911 lines. Parsed data compared equal, all 435 moves were unchanged and `diff -qr` on a fresh scratch import printed nothing. I kept generated files in the importer’s existing format to avoid unrelated churn.
+
+Next, check the eight exercises that lean on the hands. Holding both palms in place can shift the hips, and unpinned heels can end up sliding or getting stuck by accident. I will measure both ends of those movements, the clearances in the scissors and the support under the figure four.
