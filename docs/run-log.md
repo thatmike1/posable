@@ -1511,3 +1511,15 @@ I made a fresh archive of 99d97c2 in scratch without dist or node_modules. `npm 
 `npm run typecheck` checked the browser, Node, all 456 moves and 435 upstream inputs. `npm test` passed **445/445**, and `npm run test:browser` passed **54/54**. Neither skipped a test. The browser run used headless Chromium and FFmpeg, with the wait for Godot also applied before Playwright starts its launch timer. A second recursive comparison of dist after the tests found no differences.
 
 Next compare the audit with main and replay the whole catalog. Recheck the stretching page and both figures at the same build.
+
+## 12 December · All 456 moves play in both looks
+
+`node cli/audit.mjs --strict --details` reported **456 moves, 456 clean. 0 errors on 0 moves, 0 warnings on 0 moves.** The same result held at 15, 30, 60 and 120 Hz, with 35,919, 71,124, 141,962 and 283,229 frames respectively. `node cli/audit.mjs --strict --substeps 4` checked 283,128 samples of the 30 Hz playback paths, also clean. The original 445 category and ID pairs remain. There are 11 additions. Reimporting the original 435 Desk Break entries from the upstream files reproduced the checked-in move files.
+
+Main's own checker on its data gave 73 errors and 121 warnings. As a control, I also ran the new solver and checker on those untouched moves. They still find 53 errors and 186 warnings across 124 entries. The original joint limits and all eleven numeric tolerances I compared are unchanged. The new data passes the additional checks on those same 445 entries as well.
+
+`node cli/render.mjs --all --strict --json` drew 28,283 samples per look in offline Chromium. Neither look had a static move. The least active move showed four distinct images. The minimum across the timer moves was 16. The original playback run had two entries frozen in at least one look.
+
+The comparison contains all 20 exact timer IDs plus toe and calf raises. Its 22 original move records match main, as did all 440 original-side images across five times, two palettes and both looks. Rebuilding the baseline left no diff. On a fresh load the comparison kept its layout at seven sizes from 320 × 640 to 2560 × 1440, with no external requests. I also stepped through every pair at eight sizes with motion enabled, including 2560 × 1080. The controls stayed in place, text fitted, buttons met the 44 px target and hover transitions worked. In Firefox all four pages loaded offline at 360 × 800 and 1280 × 820. Saving a script preserved its exact bytes and the saved bird dog opened offline.
+
+Next retest the timer first with the script alone and then with refreshed moves. Confirm the page's view of each exercise in motion and check the standalone device page. Use only scratch copies of the consumer because its vendor command writes files.
