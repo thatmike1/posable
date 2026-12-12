@@ -29,7 +29,19 @@ test('standing raises keep the declared palms on the chair back while the leg mo
   const standing = moves.filter((m) => m.support === 'chair-back');
   const braced = standing.filter((m) => m.contacts?.some(c => c.startsWith('supportHand')));
   assert.ok(braced.length >= 13);
-  assert.deepEqual(standing.filter(m => !braced.includes(m)).map(m => m.id), ['single-leg-balance']);
+  const nearby = standing.filter(m => !braced.includes(m));
+  assert.deepEqual(nearby.map(m => m.id).sort(), ['funny-flamingo', 'single-leg-balance']);
+  for (const raw of nearby) {
+    const s = solveMove(normalizeMove(raw));
+    const rail = supportSurface(s.move);
+    for (const frame of s.frames) {
+      // both arms should swing clear of the chair, even when changing sides.
+      for (const contact of ['supportHandL', 'supportHandR']) {
+        const { gap, outside } = supportContact(rail, contactOrigin(frame.fk, contact));
+        assert.ok(Math.hypot(gap, outside) > 0.1, raw.id);
+      }
+    }
+  }
   for (const raw of braced) {
     const solved = solveMove(normalizeMove(raw));
     checkBraced(solved);

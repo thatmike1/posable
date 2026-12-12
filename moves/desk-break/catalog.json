@@ -2538,7 +2538,7 @@
       "category": "funny",
       "view": "full",
       "seated": false,
-      "poseCount": 3,
+      "poseCount": 4,
       "file": "funny.json"
     },
     {
@@ -2583,7 +2583,7 @@
       "category": "funny",
       "view": "full",
       "seated": false,
-      "poseCount": 4,
+      "poseCount": 13,
       "file": "funny.json"
     },
     {
@@ -2736,7 +2736,7 @@
       "category": "funny",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "funny.json"
     },
     {
@@ -2781,7 +2781,7 @@
       "category": "funny",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 10,
       "file": "funny.json"
     },
     {

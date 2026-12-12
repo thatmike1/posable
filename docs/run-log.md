@@ -1257,3 +1257,11 @@ The waddle keeps its tiny steps while the zombie holds both arms straight with l
 I watched all six in both looks against main. A front view hid one lifted knee and the crouch in the tiptoe. A second pass with a side angle made both visible. All 400 Node tests passed. Measured foot slide was under 1 cm on all six at 15, 30 and 120 Hz and the checker had no findings at those rates or 60 Hz. No other imported moves changed.
 
 Next recheck the six remaining comic moves. The first landing's elbow went through the raised thigh on the way down and the solver had to move the hand by 14 cm. The new path should clear the knee without help.
+
+## 12 December · The last six imported moves
+
+I watched the six in both looks against main, including both sides of the flamingo. The shoes lift before travelling. At 120 Hz the measured slide fell from 35 cm in the first flamingo trial to 5.5 mm. The sumo keeps the palms 8.3 to 9.7 cm from the thigh axes. The watch-only landing goes past the knee with zero automatic wrist correction and stays down while the face lifts. The guitar strums vertically, the flaps reach the armpits and the scratch stays beside the head before a hop changes hands.
+
+All six passed at 15, 30, 60 and 120 Hz. The support test assumed only one move stood beside a chair without holding it. It now checks both, including that the hands stay clear of the rail. All 406 Node tests passed. No other imported moves changed. All 435 entries now have local adaptations.
+
+Next make those edits rebuildable offline as planned. After that, check an authoring shortcut for comparing a draft against a library move from the same checkout. Risks include picking the wrong bird dog and scaling the old and new movements to different times.

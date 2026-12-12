@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HAND_SHAPES, handGeometry, normalizeMove, solveMove } from 'posable';
-import { measure, pointOn } from 'posable/author';
+import { measure, pointOn, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
 
@@ -369,5 +369,101 @@ test('the mosquito clap meets palm to palm and opens a little to look inside', (
     const clap = points(at(s, 2));
     assert.ok(clap.palmR[1] > clap.head[1] - 0.13 && clap.palmR[2] > clap.head[2] + 0.35);
     assert.ok(points(at(s, 3)).head[2] > clap.head[2] + 0.15);
+  }
+});
+
+test('four flaps keep both hands under the arms, followed by two lower sways to each side', () => {
+  const s = solve('chicken-dance');
+  const keys = s.poseTimes.map((_, i) => points(at(s, i)));
+  assert.equal(keys.length, 13);
+  for (const f of s.frames) {
+    for (const side of ['L', 'R']) {
+      const tip = pointOn(f.fk, 'hand' + side, [0, -0.116, 0]);
+      const shoulder = points(f)['arm' + side];
+      assert.ok(tip[1] < shoulder[1] && v3Dist(tip, shoulder) < 0.11);
+    }
+  }
+  for (let i = 0; i < 8; i += 2) {
+    for (const side of ['L', 'R']) assert.ok(keys[i + 1]['elbow' + side][1] > keys[i]['elbow' + side][1] + 0.17);
+  }
+  for (let i = 9; i < 13; i++) {
+    assert.ok(keys[i].hips[1] < keys[0].hips[1] - 0.08 && keys[i].hips[0] * (i % 2 ? 1 : -1) > 0.09);
+  }
+});
+
+test('the scratch moves the fingertips along the head, then a short hop swaps the hands', () => {
+  const s = solve('monkey');
+  assert.equal(s.armCorrection, undefined);
+  for (const [i, high, low] of [[0, 'L', 'R'], [2, 'R', 'L']]) {
+    const { time } = s.poseTimes[i], until = s.poseTimes[i + 1].time;
+    const scratch = s.frames.filter(f => f.time >= time && f.time <= until);
+    const hand = trackPoint(scratch, 'middle' + high, 'head');
+    assert.ok(hand.distance.min.metres > 0.13 && hand.distance.max.metres < 0.16);
+    assert.ok(hand.travel > 0.13);
+    for (const f of scratch) {
+      const tip = pointOn(f.fk, 'hand' + low, [0, -0.116, 0]);
+      assert.ok(v3Dist(tip, points(f)['arm' + low]) < 0.13);
+    }
+    const hop = s.frames.filter(f => f.airborne && f.time > until && f.time < (s.poseTimes[i + 2]?.time ?? s.duration));
+    assert.ok(hop.some(f => points(f).toeL[1] > 0.09 && points(f).toeR[1] > 0.09));
+  }
+});
+
+test('the strumming hand strokes vertically as the head nods and the other hand stays high', () => {
+  const s = solve('air-guitar');
+  assert.equal(s.armCorrection, undefined);
+  const a = points(at(s, 0)), b = points(at(s, 1));
+  assert.ok(a.palmL[0] > 0.6 && a.palmL[1] > a.armL[1]);
+  assert.ok(trackPoint(s.frames, 'palmL').distance.max.metres < 0.001);
+  assert.ok(a.palmR[1] - b.palmR[1] > 0.26 && Math.abs(a.palmR[2] - b.palmR[2]) < 0.03);
+  assert.ok(at(s, 0).fk.worldRot.neck[5] > 0.2 && at(s, 1).fk.worldRot.neck[5] < -0.4);
+});
+
+test('the weight shifts over the planted shoe and the palms stay on the thighs throughout each stomp', () => {
+  const s = solve('sumo-stomp');
+  const footwork = trackFeet(s.frames);
+  assert.ok(footwork.maxGap.metres < 0.03 && footwork.offFloor === 0);
+  assert.equal(s.armCorrection, undefined);
+  for (const side of ['L', 'R']) {
+    const gap = trackPoint(s.frames, 'palm' + side, ['leg' + side, 'knee' + side]).distance;
+    assert.ok(gap.min.metres > 0.08 && gap.max.metres < 0.1);
+    const foot = footwork['foot' + side];
+    assert.ok(foot.maxLift.metres > 0.44 && (foot.maxSlide?.travel ?? 0) < 0.003);
+  }
+  const first = points(at(s, 1)), second = points(at(s, 3));
+  assert.ok(first.footL[0] > first.hips[0] + 0.7 && second.footR[0] < second.hips[0] - 0.7);
+  assert.ok(first.head[0] < first.hips[0] - 0.1 && second.head[0] > second.hips[0] + 0.1);
+});
+
+test('the flamingo lifts before folding the leg and sways without losing the supporting foot', () => {
+  const s = solve('flamingo', 120);
+  assert.equal(s.move.support, 'chair-back');
+  const feet = trackFeet(s.frames);
+  assert.equal(feet.offFloor, 0);
+  assert.ok(feet.maxGap.metres < 0.005);
+  for (const [i, lifted, standing] of [[1, 'L', 'R'], [6, 'R', 'L']]) {
+    const a = points(at(s, i)), b = points(at(s, i + 1));
+    assert.ok(feet['foot' + lifted].maxSlide.travel < 0.01);
+    assert.ok(a['foot' + lifted][2] < a.hips[2] - 0.38 && a['heel' + standing][1] < 0.002);
+    assert.ok(Math.abs(a.hips[0] - b.hips[0]) > 0.035);
+    for (const side of ['L', 'R']) assert.ok(a['palm' + side][2] < a.hips[2] - 0.23);
+  }
+});
+
+test('the watch-only landing clears the knee, plants the fist and looks up without rising', () => {
+  const s = solve('superhero-landing');
+  assert.equal(s.move.loop, false);
+  assert.match(s.move.steps.at(-1), /^!Watch only/);
+  assert.equal(s.armCorrection, undefined);
+  assert.ok(at(s, 0).fk.worldPos.hips[1] > 1.3);
+  assert.ok(at(s, 2).fk.worldRot.neck[5] < -0.7 && at(s, 3).fk.worldRot.neck[5] > 0.02);
+  const start = points(at(s, 2));
+  for (const f of s.frames.filter(f => f.time >= s.poseTimes[2].time)) {
+    const { points: p, lowestY } = measure(f);
+    for (const part of ['footL', 'handL', 'kneeR']) {
+      assert.ok(Math.abs(lowestY[part]) < 0.003);
+      assert.ok(v3Dist(start[part], p[part]) < 0.003);
+    }
+    assert.ok(v3Dist(p.middleL, p.handL) < 0.09 && p.palmR[2] < p.hips[2] - 0.07);
   }
 });
