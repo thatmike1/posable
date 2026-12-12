@@ -577,3 +577,11 @@ The pointing index finger now reaches up on a diagonal and down past the opposit
 Only those four of 435 imported moves changed. The new tests measure the direction of the fingertip, the number of cycles on each hand, straight arms and stationary soles. `npm test` passed 195/195. At 30 Hz 442 of 451 are clean with two errors and 14 warnings on the remaining nine.
 
 The long dance illustrates a maintenance problem. The editable overrides have grown to 22,550 lines. Repeated and opposite-side poses should have a single editable source. Next let the importer expand a reference to an earlier pose. The risk is copying the wrong side, inheriting a hold or changing some unrelated movement. Keep the player data fully expanded and compare the entire import with the current one.
+
+## 12 December · Keep repeated sides in sync
+
+The Desk Break importer can now copy or mirror an earlier pose with a few edits. There are 55 copies and 93 mirrors across 72 moves, including the disco switch. That removed 4,331 lines from the editable file. A fresh import of all 435 moves to scratch gave an empty `diff -qr` against the previous generated files. No bytes changed downstream.
+
+`npm test` passed 198/198. It now checks every replacement sequence against its generated data and rejects cycles, forward references and mixed copy and mirror edits. The full catalog at 15, 30 and 60 Hz now has 18, 14 and 11 warnings respectively and the same two errors at each rate. All the remaining cases are in the comic exercises.
+
+Next the bow, fist pump, keyboard and loose-arm shake. Check the direction through the shoulder and the path of a wrist as a punch reverses. Very quick reversals can look violent at low frame rates and a straight line to the belly can run through the ribs.

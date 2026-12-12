@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { ROOT, readMove } from '../cli/library.mjs';
+import { ROOT, loadLibrary, readMove } from '../cli/library.mjs';
+import { applyOverrides } from '../cli/overrides.mjs';
 
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'posable-import-'));
@@ -54,4 +55,46 @@ test('pose changes keep unrelated keys and reject drift in the original sequence
   assert.equal(imported.poseChanges, undefined);
   f.add('legs', 'legs', [{ id, keys: [{}] }]);
   assert.throws(f.run, /Invalid override index 1/);
+});
+
+test('copy and mirror expand earlier poses before the final numbered edits', () => {
+  const first = {
+    armL: [-130, 0, 15], pos: [0.07, 0, 0], label: 'Left', contacts: ['footR'],
+    focus: ['armL'], via: [{ armL: [-44, 0, 20], fingersL: { index: 'hook' } }],
+  };
+  const input = {
+    poses: [first, { copy: 0, hold: 1 }, { mirror: 1, label: 'Right' }, { copy: 2, via: null }],
+    poseChanges: { all: { hold: 2 }, 0: { label: 'Start' }, 3: { hold: null } },
+  };
+  const { poses } = applyOverrides({ id: 'alternate' }, input);
+  assert.deepEqual(poses[0], { ...first, label: 'Start', hold: 2 });
+  assert.deepEqual(poses[1], { ...first, hold: 2 });
+  const right = { armR: first.armL, pos: [-0.07, 0, 0], label: 'Right', contacts: ['footL'], focus: ['armR'] };
+  assert.deepEqual(poses[2], {
+    ...right, hold: 2, via: [{ armR: [-44, 0, 20], fingersR: { index: 'hook' } }],
+  });
+  assert.deepEqual(poses[3], right);
+  poses[1].via[0].armL[0]++;
+  assert.equal(poses[0].via[0].armL[0], -44);
+  assert.equal(poses[2].via[0].armR[0], -44);
+});
+
+test('references cannot cycle, look ahead or reinterpret the original upstream poses', () => {
+  const move = { id: 'point', poses: [{}, { copy: 0 }] };
+  assert.deepEqual(applyOverrides(move), move);
+  for (const reference of [{ copy: 1 }, { copy: -1 }, { copy: null }, { mirror: '0' },
+    { mirror: 3 }, { mirror: 0.5 }, { mirror: 0, copy: 0 }]) {
+    assert.throws(() => applyOverrides(move, { poses: [{}, reference] }), /point.*pose 1.*earlier/);
+  }
+});
+
+test('every replacement sequence agrees with the fully expanded move in the catalog', () => {
+  const overrides = JSON.parse(readFileSync(join(ROOT, 'moves/desk-break-overrides.json')));
+  const imported = loadLibrary().moves.filter(m => m.source === 'desk-break');
+  for (const [id, entry] of Object.entries(overrides)) {
+    if (id.startsWith('_')) continue;
+    const move = imported.find(m => m.id === id);
+    assert.ok(move, 'missing ' + id);
+    if (entry.poses) assert.deepEqual(applyOverrides({ id }, entry).poses, move.poses, id);
+  }
 });

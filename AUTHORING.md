@@ -158,4 +158,8 @@ The elbow or knee guide must sit off the line from shoulder or hip to target. Th
 
 ## Editing imported moves
 
-Keep durable local edits in `moves/desk-break-overrides.json` under the exact upstream id. A `poses` array replaces the whole sequence. To keep upstream edits to other fields, use `"poseChanges": {"all": {"arm": [10, 0, 14]}, "1": {"armL": null}}`. The importer applies `all` first, then zero-based pose numbers. A null edit removes a field. Check a fresh import with `node cli/import-desk-break.mjs /path/to/desk-break --out .check/import` and inspect the diff before replacing the catalog.
+Keep durable local edits in `moves/desk-break-overrides.json` under the exact upstream id. A `poses` array replaces the whole sequence. To keep upstream edits to other fields, use `"poseChanges": {"all": {"arm": [10, 0, 14]}, "1": {"armL": null}}`. The importer applies `all` first, then zero-based pose numbers. A null edit removes a field.
+
+In the override file only, use `{"copy": 0}` or `{"mirror": 0}` in a replacement `poses` list to reuse an earlier pose. A mirror swaps the sides of the whole pose, including contacts, focus and intermediate poses. Give it a new label if the original names a side. For example, `{"mirror": 1, "label": "Right foot up", "hold": 2, "via": null}` mirrors pose 1, changes the hold and removes the outgoing path. After expanding the sequence, the importer applies `poseChanges`. The output is ordinary move JSON. Use `mirrorPose` directly when writing custom moves.
+
+Check a fresh import with `node cli/import-desk-break.mjs /path/to/desk-break --out .check/import` and inspect the diff before replacing the catalog.
