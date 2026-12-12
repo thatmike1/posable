@@ -85,7 +85,7 @@ Check the wrist path from the side. With `arm: [x, 0, 90]` the straight arm lies
 
 ### Showing a finger movement
 
-Use the [finger glides](moves/custom/tendon-glides.json) as a starting point. `handL` and `handR` still turn the wrists. On a pose, `fingersL` or `fingersR` adds a detailed hand to that side for the whole move. `fingers` sets both. By default the four fingers bend together and the thumb follows the curl. Omitted shapes return to open. Use `"view": "hands"` for a close-up of the detailed sides, with the wrists in frame. Switch to a full view to check the arms.
+Use the [finger glides](moves/custom/tendon-glides.json) as a starting point. `handL` and `handR` still turn the wrists. On a pose, `fingersL` or `fingersR` adds a detailed hand to that side for the whole move. `fingers` sets both. By default the four fingers bend together and the thumb follows the curl. Omitted shapes return to open. Use `"view": "hands"` for a close-up of the detailed sides. This view keeps the wrists in frame and fades the forearms toward the elbows. Switch to a full view to check the arms.
 
 Use `"open"`, `"hook"`, `"tabletop"`, `"straight-fist"`, `"fist"` or a custom triple of bends in degrees from the big knuckle to the tip. The accepted ranges are 0–100, 0–115 and 0–90. For example, `"fingersL": [0, 96, 65]` curls the two outer joints. The checker measures finger speed and floor penetration. The [hand tests](test/hands.test.mjs) show how to measure a fingertip with `handGeometry(frame.fk, side, frame.fingers[side])`.
 

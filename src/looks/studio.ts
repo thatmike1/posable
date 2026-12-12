@@ -257,12 +257,13 @@ function buildSupport(
 }
 
 export function drawStudio(ctx: Context, state: RenderState, P: Palette, round: boolean) {
-  const { width, height, camera, move, seated, worldBounds } = state;
+  const { width, height, dpr, camera, move, seated, worldBounds } = state;
   const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
   grad.addColorStop(0, P.bgTop);
   grad.addColorStop(1, P.bgBottom);
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, width, height);
+  // cover the entire rounded bitmap, including the last pixel at fractional zoom.
+  ctx.fillRect(0, 0, Math.round(width * dpr) / dpr, Math.round(height * dpr) / dpr);
   if (drawHandView(ctx, state, P, round)) return null;
 
   let patch: ReturnType<typeof shadows> | undefined;

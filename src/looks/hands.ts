@@ -13,6 +13,59 @@ import type { Context, Mesh, RenderState } from './types.js';
 const palm = buildBoxMesh([0.044, 0.045, 0.016], { topScaleX: 0.68, botScaleZ: 0.82 });
 const forearm = buildBoxMesh([0.039, 0.125, 0.032], { botScaleX: 0.69, botScaleZ: 0.7 });
 
+// the hand view omits the upper arm. soften the cut at the elbow on a
+// separate layer so the mask can't erase fingers or the other arm.
+// reuse the cropped bitmap while scrubbing, even when the arm changes size.
+const sleeves = new WeakMap<Context, Context>();
+
+function drawForearm(
+  c: Context, state: RenderState, hull: Projection[], elbow: Projection, wrist: Projection,
+  draw: (ctx: Context) => void,
+) {
+  const { dpr, width, height } = state;
+  const dx = wrist.x - elbow.x, dy = wrist.y - elbow.y;
+  const length = Math.hypot(dx, dy);
+  if (!length) return;
+  const radius = 0.05 * elbow.scale;
+  const cut = radius / length;
+  // a nearly end-on arm disappears gradually as the wrist approaches the elbow.
+  const end = cut + Math.max(0.32, 0.6 * cut);
+  // no mask is needed when the whole fade is beyond the edge of the image.
+  const x = elbow.x + dx * end, y = elbow.y + dy * end;
+  if (Math.max(elbow.x, x) < -radius || Math.min(elbow.x, x) > width + radius ||
+      Math.max(elbow.y, y) < -radius || Math.min(elbow.y, y) > height + radius) return draw(c);
+
+  const xs = hull.map(p => p.x), ys = hull.map(p => p.y);
+  const left = Math.max(0, Math.floor((Math.min(...xs) - 4) * dpr));
+  const top = Math.max(0, Math.floor((Math.min(...ys) - 4) * dpr));
+  const w = Math.min(c.canvas.width, Math.ceil((Math.max(...xs) + 4) * dpr)) - left;
+  const h = Math.min(c.canvas.height, Math.ceil((Math.max(...ys) + 4) * dpr)) - top;
+  if (w <= 0 || h <= 0) return;
+  const layer = sleeves.get(c) ?? c.canvas.ownerDocument?.createElement('canvas').getContext('2d');
+  if (!layer) return draw(c);
+  sleeves.set(c, layer);
+  const bitmap = layer.canvas;
+  if (bitmap.width < w) bitmap.width = Math.ceil(w / 64) * 64;
+  if (bitmap.height < h) bitmap.height = Math.ceil(h / 64) * 64;
+  layer.clearRect(0, 0, w, h);
+  layer.save();
+  // the reusable bitmap can be larger than this arm. keep its clipping
+  // edge fixed to the visible crop so resizes cannot alter antialiasing.
+  layer.beginPath();
+  layer.rect(0, 0, w, h);
+  layer.clip();
+  layer.setTransform(dpr, 0, 0, dpr, -left, -top);
+  draw(layer);
+  const fade = layer.createLinearGradient(elbow.x + cut * dx, elbow.y + cut * dy, x, y);
+  fade.addColorStop(0, 'transparent');
+  fade.addColorStop(1, '#000');
+  layer.globalCompositeOperation = 'destination-in';
+  layer.fillStyle = fade;
+  layer.fillRect(left / dpr, top / dpr, w / dpr, h / dpr);
+  layer.restore();
+  c.drawImage(bitmap, 0, 0, w, h, left / dpr, top / dpr, w / dpr, h / dpr);
+}
+
 // the pressing palm can pass in front of the fingers while its forearm
 // remains behind the other arm. sort these parts with the rest of the pose.
 export function handLayers(
@@ -36,7 +89,7 @@ export function handLayers(
     const arm = mesh === forearm;
     const a = camera.project(arm ? fk.worldPos[elbow] : wrist);
     const b = camera.project(arm ? wrist : v3Add(wrist, m3MulVec(rotation, [0, -0.084, 0])));
-    parts.push({ hand: side, depth, span: span(a, b, 0.04), draw(c) {
+    function draw(c: Context) {
       c.save();
       c.lineJoin = 'round';
       if (round) traceRoundedPoly(c, hull, scale * curve);
@@ -63,7 +116,10 @@ export function handLayers(
         }
       }
       c.restore();
-    } });
+    }
+    parts.push({ hand: side, depth, span: span(a, b, 0.04),
+      draw: arm ? c => drawForearm(c, state, hull, a, b, draw) : draw,
+    });
   }
 
   if (close) part(v3Lerp(fk.worldPos[elbow], wrist, 0.5), fk.worldRot[elbow], forearm, P.nearLower, 0.01);

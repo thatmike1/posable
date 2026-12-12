@@ -113,3 +113,66 @@ test('either detailed palm can cover the other one when it is nearer the camera'
     }
   });
 });
+
+test('hand close-ups fade the elbow, keep the wrist solid and survive a change of angle', async () => {
+  const raw = byId(loadLibrary().moves, 'forearm-rotation');
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate((move) => {
+      const solved = Posable.solveMove(Posable.normalizeMove(move));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const palette = { bgTop: '#ffffff', bgBottom: '#ffffff', nearLower: '#222222' };
+      const out = [];
+      for (const style of ['round', 'blocky']) for (const dpr of [1, 1.25, 2]) {
+        let elbow, wrist;
+        const look = {
+          id: 'close-up',
+          render(c, state) {
+            elbow = state.camera.project(state.fk.worldPos.elbowL);
+            wrist = state.camera.project(state.fk.worldPos.handL);
+            Posable.getLook(style).render(c, state);
+          },
+        };
+        const options = { width: 215, height: 325, dpr, palette, look };
+        Posable.renderFrameToCanvas(canvas, solved, options);
+        const first = canvas.toDataURL();
+        const sample = t => {
+          const x = Math.round(dpr * (elbow.x + t * (wrist.x - elbow.x)));
+          const y = Math.round(dpr * (elbow.y + t * (wrist.y - elbow.y)));
+          return ctx.getImageData(x, y, 1, 1).data[0];
+        };
+        const ramp = [sample(0.08), sample(0.4), sample(0.82)];
+        Posable.renderFrameToCanvas(canvas, solved, {
+          ...options, azimuthOffsetDeg: 68, time: solved.duration / 2,
+        });
+        Posable.renderFrameToCanvas(canvas, solved, options);
+        out.push({ style, dpr, ramp, same: canvas.toDataURL() === first });
+      }
+      return out;
+    }, raw);
+    for (const sample of samples) {
+      const [edge, middle, wrist] = sample.ramp;
+      assert.ok(edge > 245 && middle > 90 && middle < 210 && wrist < 60, JSON.stringify(sample));
+      assert.ok(sample.same, JSON.stringify(sample));
+    }
+  });
+});
+
+test('a close-up after resizing looks the same as a fresh draw', async () => {
+  const raw = byId(loadLibrary().moves, 'tendon-glides');
+  await inPlayerPage(async page => {
+    const matches = await page.evaluate(move => {
+      const solved = Posable.solveMove(Posable.normalizeMove(move));
+      return ['round', 'blocky'].map(look => {
+        const canvas = document.createElement('canvas');
+        const options = { look, width: 255, height: 179, dpr: 1.25, palette: 'sandstone' };
+        Posable.renderFrameToCanvas(canvas, solved, options);
+        const first = canvas.toDataURL();
+        Posable.renderFrameToCanvas(canvas, solved, { look, width: 440, height: 720, dpr: 2 });
+        Posable.renderFrameToCanvas(canvas, solved, options);
+        return first === canvas.toDataURL();
+      });
+    }, raw);
+    assert.deepEqual(matches, [true, true]);
+  });
+});

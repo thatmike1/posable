@@ -172,3 +172,29 @@ test('the floor covers both ends of a travelling move with a bounded number of s
     for (const { count, spans } of results) assert.ok(spans && count <= 46);
   });
 });
+
+test('a redraw at fractional scale leaves no trace of the previous palette on the edges', async () => {
+  const raw = byId(loadLibrary().moves, 'custom/bird-dog');
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(move => {
+      const solved = Posable.solveMove(Posable.normalizeMove(move));
+      const out = [];
+      for (const look of ['round', 'blocky']) for (const dpr of [1.25, 1.5]) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        function draw(palette) {
+          Posable.renderFrameToCanvas(canvas, solved, { look, width: 255, height: 179, dpr, palette });
+        }
+        draw('sandstone');
+        const first = canvas.toDataURL();
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const opaque = pixels.every((v, i) => i % 4 !== 3 || v === 255);
+        draw('aubergine');
+        draw('sandstone');
+        out.push({ look, dpr, opaque, same: first === canvas.toDataURL() });
+      }
+      return out;
+    }, raw);
+    for (const sample of samples) assert.ok(sample.opaque && sample.same, JSON.stringify(sample));
+  });
+});

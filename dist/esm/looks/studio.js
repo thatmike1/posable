@@ -251,12 +251,12 @@ function buildSupport(state, palette, patch) {
     return drawables;
 }
 export function drawStudio(ctx, state, P, round) {
-    const { width, height, camera, move, seated, worldBounds } = state;
+    const { width, height, dpr, camera, move, seated, worldBounds } = state;
     const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
     grad.addColorStop(0, P.bgTop);
     grad.addColorStop(1, P.bgBottom);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, Math.round(width * dpr) / dpr, Math.round(height * dpr) / dpr);
     if (drawHandView(ctx, state, P, round))
         return null;
     let patch;

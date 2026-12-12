@@ -1463,3 +1463,19 @@ The original seated circle passed the checker even though a palm moved 280 mm ve
 I watched all seven next to main in both looks, tried a second camera on the torso and arm circles and checked the whole seated figure as well as the feet. I deleted the review videos. All six new regression tests failed on the old data. All 64 targeted tests passed after. The tests include the area enclosed by the path so rocking on a diagonal cannot stand in for a circle. All seven passed at 15, 30, 60 and 120 Hz and the four-substep check.
 
 Next inspect the framing of the wrist close-ups. The selected camera can show the cut end of a forearm at the bottom of the picture. Changing the close-up risks obscuring the fingers, especially in the timer's optional tendon glides, so compare those before committing a change. Then repeat the full library and stretching checks.
+
+### What the close-up test found at 125% zoom
+
+The edge of the elbow is gone in the stills. My first replay test found that at 1.25× pixel density the same picture could differ on a second draw. I reproduced this on the preceding build too, before adding the fade. A fresh canvas differed from a reused one in 188 of 576 renders of the six hand moves. The background stops at the fractional size of the canvas while the bitmap is rounded to a whole pixel.
+
+Check the right and bottom edges in a full-body view as well as a close-up and cover the whole last pixel. A change to the shared studio could affect every move. Compare both looks across all 456 at 1× and measure repeated draws, switching angles and palettes, at fractional scales. Keep the elbow mask separate from the rest of the picture.
+
+I also found that the declaration for the full catalog promises an attribution even for a selection of only local moves. After the rendering checks, make the optional field explicit in the types. Verify both the presence of the full credit on a mixed pack and its absence on an all-local pack.
+
+## 12 December · Stable hand close-ups
+
+I watched the six hand moves next to the previous player, in both new looks, and removed the films. The wrists still show the turn while the upper ends of the forearms fade out. A mask on a small reusable canvas leaves the fingers and other arm alone. On a tall screen, a view that used to end at a hard polygon now tapers into the background. With the supporting hand pointing towards the lens in the wrist extensor stretch, very little of its forearm shows. I will check a steeper angle before keeping that view.
+
+At 255 × 179 and 1.5× density, bird dog left 651 edge pixels partly transparent in both looks. Filling to the actual pixel boundary fixed that. A second resize check caught changes in the antialiasing of the masked arms after a larger render. I isolated that to the clipping boundary and fixed it. The 576 replays now have zero differences, covering two aspect ratios, both looks, two palettes, changing angles and 1×, 1.25× and 2× density. All ten studio and hand browser tests passed. Of 2,736 normal-size images across the library at 1×, the only changes from c45fa22 are the 36 hand close-ups.
+
+Next check the camera on that wrist stretch, then finish the catalog type check described above and the final documentation. A steeper view may hide the direction of the fingers. Keep both sides legible.

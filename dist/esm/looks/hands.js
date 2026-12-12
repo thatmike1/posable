@@ -5,6 +5,52 @@ import { m3MulVec, v3Add, v3Lerp } from '../math.js';
 import { boneFocusWeight, buildBoxMesh, lerpHexColor, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly, } from './primitives.js';
 const palm = buildBoxMesh([0.044, 0.045, 0.016], { topScaleX: 0.68, botScaleZ: 0.82 });
 const forearm = buildBoxMesh([0.039, 0.125, 0.032], { botScaleX: 0.69, botScaleZ: 0.7 });
+const sleeves = new WeakMap();
+function drawForearm(c, state, hull, elbow, wrist, draw) {
+    const { dpr, width, height } = state;
+    const dx = wrist.x - elbow.x, dy = wrist.y - elbow.y;
+    const length = Math.hypot(dx, dy);
+    if (!length)
+        return;
+    const radius = 0.05 * elbow.scale;
+    const cut = radius / length;
+    const end = cut + Math.max(0.32, 0.6 * cut);
+    const x = elbow.x + dx * end, y = elbow.y + dy * end;
+    if (Math.max(elbow.x, x) < -radius || Math.min(elbow.x, x) > width + radius ||
+        Math.max(elbow.y, y) < -radius || Math.min(elbow.y, y) > height + radius)
+        return draw(c);
+    const xs = hull.map(p => p.x), ys = hull.map(p => p.y);
+    const left = Math.max(0, Math.floor((Math.min(...xs) - 4) * dpr));
+    const top = Math.max(0, Math.floor((Math.min(...ys) - 4) * dpr));
+    const w = Math.min(c.canvas.width, Math.ceil((Math.max(...xs) + 4) * dpr)) - left;
+    const h = Math.min(c.canvas.height, Math.ceil((Math.max(...ys) + 4) * dpr)) - top;
+    if (w <= 0 || h <= 0)
+        return;
+    const layer = sleeves.get(c) ?? c.canvas.ownerDocument?.createElement('canvas').getContext('2d');
+    if (!layer)
+        return draw(c);
+    sleeves.set(c, layer);
+    const bitmap = layer.canvas;
+    if (bitmap.width < w)
+        bitmap.width = Math.ceil(w / 64) * 64;
+    if (bitmap.height < h)
+        bitmap.height = Math.ceil(h / 64) * 64;
+    layer.clearRect(0, 0, w, h);
+    layer.save();
+    layer.beginPath();
+    layer.rect(0, 0, w, h);
+    layer.clip();
+    layer.setTransform(dpr, 0, 0, dpr, -left, -top);
+    draw(layer);
+    const fade = layer.createLinearGradient(elbow.x + cut * dx, elbow.y + cut * dy, x, y);
+    fade.addColorStop(0, 'transparent');
+    fade.addColorStop(1, '#000');
+    layer.globalCompositeOperation = 'destination-in';
+    layer.fillStyle = fade;
+    layer.fillRect(left / dpr, top / dpr, w / dpr, h / dpr);
+    layer.restore();
+    c.drawImage(bitmap, 0, 0, w, h, left / dpr, top / dpr, w / dpr, h / dpr);
+}
 export function handLayers(parts, state, side, P, round, bodyColour) {
     const { camera, frame, fk } = state;
     const hand = `hand${side}`;
@@ -21,37 +67,40 @@ export function handLayers(parts, state, side, P, round, bodyColour) {
         const arm = mesh === forearm;
         const a = camera.project(arm ? fk.worldPos[elbow] : wrist);
         const b = camera.project(arm ? wrist : v3Add(wrist, m3MulVec(rotation, [0, -0.084, 0])));
-        parts.push({ hand: side, depth, span: span(a, b, 0.04), draw(c) {
-                c.save();
-                c.lineJoin = 'round';
-                if (round)
-                    traceRoundedPoly(c, hull, scale * curve);
-                else
-                    tracePoly(c, hull);
-                c.fillStyle = colour;
+        function draw(c) {
+            c.save();
+            c.lineJoin = 'round';
+            if (round)
+                traceRoundedPoly(c, hull, scale * curve);
+            else
+                tracePoly(c, hull);
+            c.fillStyle = colour;
+            c.fill();
+            c.lineWidth = line * 1.8;
+            c.strokeStyle = P.outline;
+            c.stroke();
+            c.clip();
+            if (round) {
+                const { x, y } = camera.project(center);
+                const g = c.createLinearGradient(x - scale * 0.04, y, x + scale * 0.04, y);
+                g.addColorStop(0, scaleHexColor(colour, 0.9));
+                g.addColorStop(0.35, scaleHexColor(colour, 1.06));
+                g.addColorStop(1, scaleHexColor(colour, 0.78));
+                c.fillStyle = g;
                 c.fill();
-                c.lineWidth = line * 1.8;
-                c.strokeStyle = P.outline;
-                c.stroke();
-                c.clip();
-                if (round) {
-                    const { x, y } = camera.project(center);
-                    const g = c.createLinearGradient(x - scale * 0.04, y, x + scale * 0.04, y);
-                    g.addColorStop(0, scaleHexColor(colour, 0.9));
-                    g.addColorStop(0.35, scaleHexColor(colour, 1.06));
-                    g.addColorStop(1, scaleHexColor(colour, 0.78));
-                    c.fillStyle = g;
+            }
+            else {
+                for (const f of faces) {
+                    tracePoly(c, f.pts);
+                    c.fillStyle = f.color;
                     c.fill();
                 }
-                else {
-                    for (const f of faces) {
-                        tracePoly(c, f.pts);
-                        c.fillStyle = f.color;
-                        c.fill();
-                    }
-                }
-                c.restore();
-            } });
+            }
+            c.restore();
+        }
+        parts.push({ hand: side, depth, span: span(a, b, 0.04),
+            draw: arm ? c => drawForearm(c, state, hull, a, b, draw) : draw,
+        });
     }
     if (close)
         part(v3Lerp(fk.worldPos[elbow], wrist, 0.5), fk.worldRot[elbow], forearm, P.nearLower, 0.01);
