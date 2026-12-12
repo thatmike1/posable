@@ -124,7 +124,7 @@
       "id": "standing-trunk-twist",
       "name": "Standing trunk twist",
       "category": "back-spine",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "back-spine.json"
@@ -162,7 +162,7 @@
       "category": "back-spine",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "back-spine.json"
     },
     {
@@ -1069,7 +1069,7 @@
       "id": "chair-twist",
       "name": "Seated twist",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"
@@ -1105,7 +1105,7 @@
       "id": "chair-hip-hinge",
       "name": "Seated hip hinge",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -1141,7 +1141,7 @@
       "id": "chair-lean-back-hold",
       "name": "Seated lean back",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -3481,9 +3481,9 @@
       "id": "open-close-swings",
       "name": "Open-close arm swings",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "neck-shoulders-arms.json"
     },
     {

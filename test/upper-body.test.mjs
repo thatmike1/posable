@@ -108,3 +108,67 @@ test('each cross-body stretch supports a straight arm just above the elbow', () 
     }
   }
 });
+
+const folded = ['standing-trunk-twist', 'chair-twist', 'hip-hinge-arms-crossed', 'chair-hip-hinge', 'chair-lean-back-hold'];
+
+test('folded arms stay across the chest throughout the turn or hinge', () => {
+  for (const id of folded) {
+    const s = solve(id);
+    assert.equal(s.armCorrection, undefined, id);
+    for (const [hand, other] of [['L', 'R'], ['R', 'L']]) {
+      const grip = trackPoint(s.frames, 'palm' + hand, ['arm' + other, 'elbow' + other]);
+      assert.ok(grip.distance.min.metres >= 0.06 && grip.distance.max.metres < 0.10, id);
+      for (const part of ['toe', 'heel']) {
+        assert.ok(trackPoint(s.frames, part + hand).distance.max.metres < 0.001, id);
+      }
+    }
+    const p = key(s, 0);
+    assert.ok(p.elbowR[1] > p.elbowL[1] + 0.11 && p.elbowR[1] < p.armR[1] - 0.09);
+  }
+});
+
+test('twists keep the pelvis facing forward while hinges move the hips and head', () => {
+  for (const id of folded.slice(0, 2)) {
+    const s = solve(id);
+    stableBase(s);
+    for (const [i, sign] of [[1, 1], [3, -1]]) {
+      const p = key(s, i);
+      assert.ok(Math.abs(p.legL[2] - p.legR[2]) < 0.001);
+      assert.ok(sign * (p.armR[2] - p.armL[2]) > 0.24);
+    }
+  }
+  for (const id of folded.slice(2)) {
+    const s = solve(id);
+    const start = key(s, 0), end = key(s, 1);
+    if (id === 'chair-lean-back-hold') {
+      assert.equal(s.poseTimes[1].holdEnd - s.poseTimes[1].time, 3);
+      assert.ok(end.head[2] < start.head[2] - 0.19);
+    } else {
+      assert.ok(end.head[2] > start.head[2] + 0.33);
+      if (!s.move.seated) assert.ok(end.hips[2] < start.hips[2] - 0.14);
+    }
+  }
+});
+
+test('open-close swings alternate which arm crosses on top', () => {
+  const s = solve('open-close-swings');
+  stableBase(s);
+  for (const [i, sign] of [[1, 1], [3, -1]]) {
+    const open = key(s, i - 1), across = key(s, i);
+    assert.ok(open.palmL[0] - open.palmR[0] > 1.5);
+    assert.ok(across.palmR[0] - across.palmL[0] > 0.35);
+    assert.ok(sign * (across.palmL[1] - across.palmR[1]) > 0.18);
+  }
+});
+
+test('the wood chop keeps the hands together from above each shoulder to the opposite knee', () => {
+  const s = solve('diagonal-wood-chop');
+  assert.ok(trackPoint(s.frames, 'palmL', 'palmR').distance.max.metres < 0.001);
+  for (const [i, side, sign] of [[0, 'R', 1], [2, 'L', -1]]) {
+    const top = key(s, i), bottom = key(s, i + 1);
+    assert.ok(top.palmL[1] > top.head[1] + 0.12 && top.palmL[0] * sign > 0.25);
+    assert.ok(v3Dist(bottom.palmL, bottom['knee' + side]) < 0.15);
+    assert.ok(top.hips[1] - bottom.hips[1] > 0.19);
+    assert.ok(trackPoint(s.frames, 'heel' + side).distance.max.metres < 0.001);
+  }
+});

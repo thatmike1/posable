@@ -3057,7 +3057,7 @@
       "name": "Open-close arm swings",
       "category": "neck-shoulders-arms",
       "source": "desk-break",
-      "beat": 0.6,
+      "beat": 0.78,
       "amount": "20 reps",
       "steps": [
         "Open your arms out to the sides.",
@@ -3066,20 +3066,151 @@
       ],
       "poses": [
         {
+          "leg": [
+            -6,
+            0,
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
           "arm": [
             -90,
+            13,
+            87
+          ],
+          "elbow": [
+            -9,
             0,
-            88
-          ]
+            0
+          ],
+          "label": "Open"
         },
         {
+          "leg": [
+            -6,
+            0,
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "armL": [
+            -103,
+            13,
+            -43
+          ],
+          "armR": [
+            -77,
+            13,
+            -43
+          ],
+          "elbow": [
+            -9,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            -0.004,
+            0.047
+          ],
+          "label": "Left arm above"
+        },
+        {
+          "leg": [
+            -6,
+            0,
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
           "arm": [
             -90,
+            13,
+            87
+          ],
+          "elbow": [
+            -9,
             0,
-            -22
-          ]
+            0
+          ],
+          "label": "Open"
+        },
+        {
+          "leg": [
+            -6,
+            0,
+            6
+          ],
+          "knee": [
+            11,
+            0,
+            0
+          ],
+          "foot": [
+            -4.97,
+            4.37,
+            -5.97
+          ],
+          "armL": [
+            -77,
+            13,
+            -43
+          ],
+          "armR": [
+            -103,
+            13,
+            -43
+          ],
+          "elbow": [
+            -9,
+            0,
+            0
+          ],
+          "arm.pos": [
+            0,
+            -0.004,
+            0.047
+          ],
+          "label": "Right arm above"
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": [
+        "arms"
+      ],
+      "contacts": [
+        "footL",
+        "footR"
+      ],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 10,
+        "elevDeg": 18
+      }
     },
     {
       "id": "arm-pendulum",

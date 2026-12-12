@@ -781,3 +781,11 @@ The standing self-hug originally stopped about 45 cm from the opposite shoulder 
 I watched the four changes against main in both looks, including the approach, adjusted the camera and checked again. The new tests measure the grip, elbow heights and angle of the straight arm. `npm test` passed 242/242. The other 431 imported moves were unchanged.
 
 A trial check for limbs passing through each other also found a cluster of crossed-arm hinges, twists and swings, plus three leg exercises. Next check those paths, then turn the measurement into a warning. A tight, deliberate grip can look like a collision to a coarse test, so keep the threshold well inside the surfaces and verify it against the full library.
+
+## 12 December · Twists and swings without crossed bones
+
+Two twists, two hip hinges and a seated lean now keep the palms on opposite upper arms, with one forearm clearly above the other. The twists leave the hips and feet still. The standing hinge sends the hips back 15 cm and the seated lean holds for the full three seconds. Open-close swings alternate the top arm. The wood chop now shows both diagonals and a slower return, with the palms together from above the head to within 13 cm of the opposite knee.
+
+I watched all seven against main in both looks. The first folded pose looked too high in profile, so I lowered both elbows and watched again. The first chop draft pushed one hand away from the torso. I changed the reach and knee bend, then measured less than 1 mm between the palms over the entire cycle. The new trajectories were clean at 15, 30 and 60 Hz. `npm test` passed 246/246. The other 428 imports stayed unchanged.
+
+Next separate the legs in the seated figure four, the side stretch and the standing pelvic tilt. Check the path over the other leg, the support foot and the direction of the tilt.
