@@ -1381,3 +1381,11 @@ There is now a short lift at each transfer in seven marches, including the arm c
 The new test failed on the old data. All 34 cardio and upright tests pass. Across these marches the largest travel per contact was under 8 mm at 15, 30, 60 and 120 Hz and on a four-way subdivision of 30 Hz playback. All seven have a foot on the floor throughout. Estimating balance from the soles alone gives a gap of up to 38 mm on a stride. This is a drawing check and does not model momentum.
 
 Next keep the one-legged holds steady until the shoe has left the floor. Retain the grips and arm paths on knee hugs and keep planted feet in place on both sides.
+
+## 12 December · The knee comes across after the shoe leaves the floor
+
+I revised the two standing knee hugs, three standing crunches, the cross-knee tap, pull-down and knee raise. The opposite hand still meets the lifted knee and the crunches keep both hands beside the head. I watched them beside the earlier versions, including both sides of the long knee hug, and removed the films.
+
+The cross-knee tap used to travel 150 mm near the ground in one contact. Its maximum is now under 4 mm over the four rates and the extra playback samples. All eight stay under 10 mm on those runs. The new test failed on the previous data. All 35 cardio and upright tests pass, including the grip, elbow reach and highlight checks. No audit findings on the eight at 15, 30, 60 or 120 Hz or on the subdivided 30 Hz path.
+
+Next inspect the backward balances in profile. The head and the leg should move together through the hinge. Retiming just the shoe can make the head lurch at the end.

@@ -322,3 +322,18 @@ test('the cross turns on the back toe and the upward arm swing returns through a
     assert.ok(dip.hips[1] < q.hips[1] - 0.025);
   }
 });
+
+test('standing knee lifts leave the floor before folding across the body', () => {
+  for (const id of ['standing-knee-raise', 'knee-lift-pull-down', 'cross-knee-tap', 'standing-cross-crunch',
+    'standing-bicycle-crunch', 'standing-side-crunch', 'standing-knee-hug', 'knee-to-chest-hip-stretch']) {
+    const s = solve(id);
+    const feet = trackFeet(playbackFrames(s));
+    assert.equal(feet.offFloor, 0, id);
+    assert.ok(feet.maxGap.metres < 0.03, id);
+    for (const foot of [feet.footL, feet.footR]) {
+      assert.ok(foot.maxSlide.travel < 0.01, id);
+    }
+    const p = key(s, 1);
+    assert.ok(p.footL[1] > 0.4 && Math.abs(p.toeR[1]) < 0.001, id);
+  }
+});
