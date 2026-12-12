@@ -916,7 +916,7 @@
       "id": "chair-knee-extension",
       "name": "Seated knee extension",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"
@@ -925,7 +925,7 @@
       "id": "chair-straight-leg-raise",
       "name": "Seated straight leg raise",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -979,7 +979,7 @@
       "id": "chair-heel-taps",
       "name": "Alternating heel taps",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"
@@ -1015,7 +1015,7 @@
       "id": "chair-hamstring-stretch",
       "name": "Seated hamstring stretch",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"

@@ -47,3 +47,22 @@ test('the 435 imported moves pass the checker without warnings at 15 and 30 Hz',
   assert.equal(count, 435);
   assert.deepEqual(problems, []);
 });
+
+test('the offline index agrees with the exercises after applying local overrides', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(DB_DIR, 'catalog.json'), 'utf8'));
+  const entries = [];
+  for (const { id, file, name, count } of catalog.categories) {
+    const data = JSON.parse(fs.readFileSync(path.join(DB_DIR, file), 'utf8'));
+    assert.deepEqual(data.category, { id, name });
+    assert.equal(data.moves.length, count, id);
+    for (const m of data.moves) {
+      assert.equal(m.category, id, m.id);
+      entries.push({
+        id: m.id, name: m.name, category: id, file, view: m.view || 'full',
+        seated: !!m.seated, poseCount: m.poses.length,
+      });
+    }
+  }
+  assert.equal(new Set(entries.map(e => e.id)).size, catalog.totalMoves);
+  assert.deepEqual(catalog.moves, entries);
+});
