@@ -11,6 +11,7 @@ import { CONTACTS, contactOrigin } from './contacts.js';
 import { handGeometry, type Digit } from './hands.js';
 export { aimLimb, type ReachGoal, type LimbAngles, type Reach } from './reach.js';
 export { placeFeet, type FootTarget, type Stance, type StancePose } from './stance.js';
+export { aimPalm, type PalmGoal, type PalmReach } from './palm.js';
 export { trackFeet } from './footwork.js';
 
 function swap<T, K extends keyof T>(source: T, left: K, right: K) {

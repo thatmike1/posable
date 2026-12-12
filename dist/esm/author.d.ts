@@ -4,6 +4,7 @@ import { type Vec3 } from './math.js';
 import type { Pose } from './move.js';
 export { aimLimb, type ReachGoal, type LimbAngles, type Reach } from './reach.js';
 export { placeFeet, type FootTarget, type Stance, type StancePose } from './stance.js';
+export { aimPalm, type PalmGoal, type PalmReach } from './palm.js';
 export { trackFeet } from './footwork.js';
 export declare function mirrorPose(pose: Pose): Pose;
 export declare function pointOn(fk: FK, bone: Bone, local: Vec3): Vec3;

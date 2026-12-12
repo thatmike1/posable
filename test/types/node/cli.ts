@@ -1,5 +1,5 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
-import { placeFeet, aimLimb, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
+import { placeFeet, aimLimb, aimPalm, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
@@ -35,3 +35,14 @@ move.poses.push({ ...step, via: [mirrorPose(step)] });
 step.footR[0].toFixed(2);
 // @ts-expect-error a stance specifies both feet
 placeFeet({ footL: { x: 0.1 } });
+
+const palmGoal: import('posable/author').PalmGoal = {
+  end: 'handL', target: [0.24, 1.05, 0.36], palmNormal: [0, -1, 0], fingerDirection: [0, 0, 1],
+};
+const palm = aimPalm(frame.fk, palmGoal);
+if (palm.ok) move.poses.push(palm.angles);
+else if (palm.reason === 'out-of-reach') Math.max(palm.max, palm.distance);
+// @ts-expect-error a palm is on a hand
+aimPalm(frame.fk, { ...palmGoal, end: 'footR' });
+// @ts-expect-error both the palm plane and the finger direction are required
+aimPalm(frame.fk, { end: 'handL', target: [0, 0, 0], palmNormal: [0, -1, 0] });

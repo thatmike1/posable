@@ -8,6 +8,7 @@ import { CONTACTS, contactOrigin } from './contacts.js';
 import { handGeometry } from './hands.js';
 export { aimLimb } from './reach.js';
 export { placeFeet } from './stance.js';
+export { aimPalm } from './palm.js';
 export { trackFeet } from './footwork.js';
 function swap(source, left, right) {
     const l = source[left], r = source[right];

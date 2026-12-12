@@ -25,7 +25,7 @@ const HOVER_PARKED_SPEED = 0.12;
 const HOVER_MIN_S = 0.4;
 const axes = ['x', 'y', 'z'];
 const ROUND_OFF = 1e-7;
-function violations(x, y, z, limits) {
+export function violations(x, y, z, limits) {
     function score(triplet) {
         let total = 0;
         const issues = [];

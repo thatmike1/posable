@@ -65,6 +65,14 @@ export type Diagnostic = {
     liftCm: number;
 });
 export type CheckReport = ReturnType<typeof checkSolvedMove>;
+type Limits = Record<Axis, [number, number]>;
+export declare function violations(x: number, y: number, z: number, limits: Limits): {
+    ax: "x" | "y" | "z";
+    val: number;
+    lo: number;
+    hi: number;
+    over: number;
+}[];
 export declare function checkSolvedMove(solved: SolvedMove): {
     ok: boolean;
     moveId: string;

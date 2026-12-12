@@ -77,7 +77,7 @@ const ROUND_OFF = 1e-7; // degrees
 
 // euler coordinates are periodic. choose the equivalent angle nearest the
 // middle of the allowed interval, including limits that run past a half-turn.
-function violations(x: number, y: number, z: number, limits: Limits) {
+export function violations(x: number, y: number, z: number, limits: Limits) {
   function score(triplet: Vec3) {
     let total = 0;
     const issues = [];

@@ -207,6 +207,34 @@ The elbow or knee guide must sit off the line from shoulder or hip to target. Th
 
 `measure(frame)` includes joint positions, the head centre, both palms, midpoints of the heel and toe edges, each bone's lowest surface sample (`lowestY`) and contacts. `pointOn(frame.fk, bone, local)` measures any other local point. `mirrorPose` copies the data and swaps the sides, including contacts, focus, finger shapes and waypoints. Update labels that name a side and remember to mirror any contacts or focus set on the whole move.
 
+## Rest a palm on the waist
+
+Use `aimPalm` when you know what the hand should touch. It finds a position for the elbow and shares the twist between the forearm and wrist.
+
+```js
+import { normalizeMove, solveMove } from 'posable';
+import { aimPalm, measure, pointOn } from 'posable/author';
+
+const solve = pose => solveMove(normalizeMove({ contacts: [], poses: [pose] })).frames[0];
+const base = { leg: [0, 0, 3] };
+const { fk } = solve(base);
+const target = pointOn(fk, 'hips', [0.168, 0.041, 0.018]);
+const reach = aimPalm(fk, {
+  end: 'handL', target,
+  palmNormal: [-1, 0, 0], fingerDirection: [0, -0.8, 0.6],
+  bendToward: pointOn(fk, 'hips', [0.41, 0.2, -0.08]),
+});
+if (!reach.ok) throw new Error(reach.reason);
+const onHip = { ...base, ...reach.angles };
+console.log(target, measure(solve(onHip)).points.palmL);
+console.log(JSON.stringify(onHip));
+```
+
+- `target` is the palm centre in world metres. `palmNormal` points **from the palm toward the surface**. Use `[0, -1, 0]` on a table or `[0, 0, 1]` on a wall in front of the figure. `fingerDirection` points from the wrist toward the fingers. Both directions use world axes. The helper projects the finger direction onto the palm plane. Give two nonzero directions that aren't parallel.
+- The optional `bendToward` is a world point for the elbow. Omit it to use the current elbow. For a straight arm the helper uses the arm's rotation to choose a bend plane. For `handR`, give the actual right-side target and directions. The returned angles already follow the move's mirroring convention.
+- An `out-of-reach` result includes the required shoulder-to-wrist `distance` and the reachable `min` and `max`. Move the shoulder or the target. For `joint-limits` or `obstruction`, try turning the palm or changing the pose. The search samples possible grips and can miss a narrow solution.
+- This checks one pose against the joint limits, body, other arm and floor. It cannot see furniture, equipment, detailed fingers or the path to the next pose. Solve and check the whole move and measure the final contact.
+
 ## Verified starting angles (left-side convention)
 
 | Target posture | Values |

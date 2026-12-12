@@ -1175,3 +1175,11 @@ The gate opener and closer now use the same camera and move in opposite directio
 I watched all three against main in both looks. All 13 balance tests and 360 Node tests passed with no findings at four rates on those three moves. No other move data changed.
 
 Next test the palm placement helper on the grips it took to make these exercises.
+
+## 12 December · Both hands can find a surface
+
+Added `aimPalm` to `posable/author`. Give the hand, palm centre, the direction the palm faces and a rough direction for the fingers. It searches elbow positions and shares rotation between forearm and wrist. It checks joint limits, the body, the other arm and the ground. It returns ordinary pose angles or a reason for failure. This is a sampled search for a single grip. A narrow solution can be missed, and furniture, props, detailed fingers and transitions still need checking separately.
+
+The waist example previously needed 157.6° of wrist twist with a fixed elbow and no forearm roll. I ran the new example in the guide. It hit the target with 28.1° at the wrist and 110° of forearm roll. The first reconstruction of both palms at every catalog pose found 40 fully straight arms with no elbow plane. Using the existing twist in that case recovered all **3,068 of 3,068** palm centres and directions on the second run. Reapplying the returned angles to each solved skeleton put every palm within 0.000000012 m of its target. The test allows the elbow position to change.
+
+The four new tests and all 364 Node tests passed with the Node-only consumer. The classic script is byte-identical to the previous build. Next check the chest and shoulder motions, including a real use of the new helper for the overhead triceps stretch.
