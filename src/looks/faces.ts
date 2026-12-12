@@ -3,11 +3,11 @@ import type { Palette } from './primitives.js';
 import type { Context, Face, FaceInput, RenderState } from './types.js';
 
 // faces: what a look draws on the front of a plain head so it shows where the head faces.
-// A face is an id ('smiley', 'dot', 'none') or a function, set the same way as a palette:
-// `face` option on mountPlayer / renderFrameToCanvas, player.setFace(), <posable-player face="...">,
+// a face can be a registered id ('smiley', 'dot', 'none') or a function.
+// use the face option on mountPlayer or renderFrameToCanvas, player.setFace(), <posable-player face="...">,
 // and registerFace(id, fn) to use a custom one by id.
 //
-// A face function draws onto the canvas context with:
+// a face function draws onto a canvas with these parameters.
 //   onFace(x, y)  projects a point on the front of the head, in metres from its centre
 //                 (+x the figure's left, +y up), to { x, y } canvas pixels
 //   headR         head radius in pixels;  alpha  0..1, how much the face points at the camera
@@ -59,7 +59,7 @@ export function registerFace(id: string, draw: Face | null) {
   return draw;
 }
 
-/** Resolve a face id or function to a draw function, or null for no face. */
+/** resolve a face id or function to a draw function, or null for no face. */
 export function getFace(idOrFn?: FaceInput): Face | null {
   if (typeof idOrFn === 'function') return idOrFn;
   const id = idOrFn != null && FACE_REGISTRY.has(idOrFn) ? idOrFn : DEFAULT_FACE;

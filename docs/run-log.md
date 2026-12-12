@@ -1495,3 +1495,11 @@ Next address the TypeScript error for packs of local moves. I reproduced TS2741 
 `npm run typecheck` passed for Node, the browser, 456 local moves and 435 upstream moves. The six search and pack tests passed, including the full notice for mixed output. All three scripts and the portable phone page are byte-identical to the previous commit.
 
 Next make the documentation easier to enter from scratch, verify the examples and link targets, then start the final clean build and full playback checks.
+
+## 12 December · A shorter route to the first move
+
+The README now points to the library, the authoring workflow and the release checklist. The guide links straight to placement, measurements and diagnostics and uses the strict checker for the first example. The glossary explains waypoints and supports. The rendering decision distinguishes the original size estimate from the current build and notes the actual limits on drawing many figures.
+
+I checked 52 local links including section anchors and ran all five complete JSON moves and all four JavaScript examples in the guide. All the moves checked clean. The reach example put the palms at ±0.24, 1.05, 0.36 metres. Bird dog at 2.71 s planted the right hand and left knee. I ran the guide's checker and renderer, inspected its two-angle sheet including the return, watched the 235-frame movie in both looks and removed it. All nine author tests passed, including a new regression for the five JSON examples. The rebuild did not change dist.
+
+Next verify the branch from a fresh archive with no dependencies or build products, the whole library in the browser, the comparison against the archived main and the stretching page in scratch with its unchanged code. Use separate copies so a vendor rebuild cannot affect the original. Record the results and any decisions still open here and on the bead.

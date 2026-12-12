@@ -1,15 +1,17 @@
 # Posable
 
-A zero-dependency library for posing and animating a clean 3D **figure** on any static web page: moves as pure data, a solver, a move checker, swappable looks, and a player (one of its exports) that embeds the figure in a page. Built for physical exercises, authored and verified by agents.
+Show an exercise on a static page with one script and a JSON move. Posable animates a simple 3D figure, keeps its hands and feet planted where needed and lets you change how it looks. It runs offline with no runtime dependencies.
 
-Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element and moves payload were renamed with it (`dist/posable.js`, `Posable`, `<posable-player>`, `POSABLE_MOVES`).
+Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
 
-- **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
-- **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
-- **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player.** A single classic script (`dist/posable.js`) has zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, and honours `prefers-reduced-motion`. The build reports its raw and compressed sizes.
-- **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
-- **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/posable.js` and the moves it uses through its own `figure/vendor.mjs`.
+- A **move** is a sequence of timed **poses** with joint angles in degrees and optional **contacts**. The solver keeps all 15 bone lengths fixed.
+- One skeleton plays all **456 moves**. That includes adaptations of all 435 [Desk Break](https://github.com/shlomorsh/desk-break) exercises, 16 stretching moves and five strength exercises.
+- The **checker** looks for joint-limit errors, sliding contacts, collisions and jumps in motion. It draws a **contact sheet** from two angles. Record and watch a complete cycle to check that the movement matches its cues.
+- The **player** runs from `file://` and respects `prefers-reduced-motion`. Use the classic script `dist/posable.js`, or import the typed ES modules. The build reports raw and compressed sizes.
+- Switch between two **looks**, `blocky` (the current default) and `round`. Add your own with `registerLook()` or supply new colours with `registerPalette()`.
+- Mike's stretching page (`ccChat-general/life/stretching`) uses the round look and sandstone palette. Its `figure/vendor.mjs` copies `dist/posable.js` and only the moves the timer uses.
+
+This project was called `figure-player` until 11 Dec 2026. Its current script globals are `Posable` and `POSABLE_MOVES`, and its custom element is `<posable-player>`.
 
 ## Pages to open
 
@@ -79,7 +81,7 @@ node cli/find.mjs dumbbell --category strength --json
 node cli/find.mjs floor-lying/bird-dog --out .check/draft.json
 ```
 
-Search returns the best ten matches or all matches with `--json`. To save an editable copy, pass an exact ID and a new filename. The copy keeps the original ID, movement cues and any Desk Break attribution. Give your adaptation its own ID and follow the [authoring guide](AUTHORING.md).
+Search returns the best ten matches or all matches with `--json`. To save an editable copy, pass an exact ID and a new filename. The copy keeps the original ID, movement cues and any Desk Break attribution. Give your adaptation its own ID and follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
 
 ## Take just the moves you need
 
@@ -230,13 +232,13 @@ For a closer look at the motion the player actually draws, use `node cli/check-m
 ## CLI commands
 
 ```bash
-# Run unit tests + 435-move Desk Break corpus verification + custom move checks
+# build and run the type, unit and full-library checks
 npm test
 
-# Rebuild static drop-in bundle (dist/posable.js) and demo move catalog
+# rebuild the player, declarations and demo catalog
 npm run build
 
-# Check any move JSON and generate a multi-angle contact sheet PNG
+# check one move and draw a contact sheet from two angles
 node cli/check-move.mjs moves/custom/bird-dog.json --look blocky --out .check/bird-dog.png
 
 # rebuild locally after editing an imported move
@@ -250,7 +252,8 @@ Put [local edits](AUTHORING.md#editing-imported-moves) in `moves/desk-break-over
 
 ## Docs
 
-- [`GLOSSARY.md`](GLOSSARY.md) — Canonical project terms (`figure`, `pose`, `move`, `look`, `player`, `contact`, `contact sheet`).
-- [`AUTHORING.md`](AUTHORING.md) — Step-by-step agent authoring guide and verified angle cheat sheet.
-- [`docs/adr/0001-projected-2d-engine-over-threejs.md`](docs/adr/0001-projected-2d-engine-over-threejs.md) — Why a projected 3D Canvas 2D engine was chosen over Three.js / WebGL.
-- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — Desk Break MIT license attribution.
+- The [glossary](GLOSSARY.md) defines the terms used in moves and reports.
+- The [authoring guide](AUTHORING.md) covers the workflow, starting angles and diagnostics.
+- The [rendering decision](docs/adr/0001-projected-2d-engine-over-threejs.md) explains the choice of Canvas 2D for a 3D figure.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) cover Desk Break and Figtree. Posable's own licence remains undecided.
+- [Release checklist](docs/before-public-release.md) records the remaining decisions and the physical phone check.

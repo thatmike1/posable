@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BONE_NAMES, evaluateFK, expandPose, normalizeMove, solveMove } from 'posable';
+import { readFileSync } from 'node:fs';
+import { BONE_NAMES, checkSolvedMove, evaluateFK, expandPose, normalizeMove, solveMove } from 'posable';
 import { aimLimb, measure, mirrorPose, pointOn, trackPoint } from 'posable/author';
 import { loadLibrary } from '../cli/library.mjs';
 import { m3FromEulerYZX, m3MulVec, v3Add, v3Dist } from '../dist/esm/math.js';
@@ -154,4 +155,18 @@ test('track individual fingertips when present and reject unavailable or inherit
   }
   assert.throws(() => trackPoint([], 'toeL'), /at least one/);
   assert.throws(() => trackPoint(frames, 'toeL', []), /two points/);
+});
+
+test('complete JSON moves in the authoring guide pass the strict check as written', () => {
+  const guide = readFileSync(new URL('../AUTHORING.md', import.meta.url), 'utf8');
+  const blocks = Array.from(guide.matchAll(/```json\n([\s\S]*?)```/g), m => m[1]);
+  const inline = Array.from(guide.matchAll(/`({[^`\n]*"poses"[^`\n]*})`/g), m => m[1]);
+  const examples = [...blocks, ...inline];
+  assert.ok(examples.length >= 5);
+  for (const json of examples) {
+    const move = normalizeMove(JSON.parse(json));
+    assert.deepEqual(move.schemaErrors, [], json);
+    const { errors, warnings } = checkSolvedMove(solveMove(move));
+    assert.deepEqual([...errors, ...warnings], [], json);
+  }
 });

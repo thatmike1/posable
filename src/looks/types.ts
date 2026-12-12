@@ -5,7 +5,7 @@ import type { Contact, Focus, NormalizedMove } from '../move.js';
 import type { Frame } from '../solver.js';
 import type { Palette, PaletteInput } from './primitives.js';
 
-// Node authors can import the solver and checker without installing browser globals.
+// authors in Node can use the solver and checker without installing browser globals.
 // in a browser these resolve to the real platform interfaces, including their overloads.
 export type BrowserInstance<K extends string> =
   typeof globalThis extends Record<K, { prototype: infer T }> ? T : never;

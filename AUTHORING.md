@@ -1,6 +1,8 @@
 # Authoring moves for Posable
 
-Use this guide when turning a written exercise description into a verified `move` JSON file.
+Turn a description into a move JSON file and check it in motion. Use Node 22 or later. Run `npm ci` once for the development tools. Contact sheets and videos use headless Chromium and videos also need FFmpeg with libx264. The built player works on its own.
+
+For a first move, start with the [JSON example](#move-schema). To position one part precisely, [place the feet](#build-a-step-from-footprints), [aim a limb](#aim-a-hand-or-foot) or [place a palm](#rest-a-palm-on-the-waist). To check a draft, [measure the path](#measure-a-whole-move) and [read the diagnostics](#fixing-checker-diagnostics).
 
 ## Workflow
 
@@ -18,13 +20,15 @@ Use this guide when turning a written exercise description into a verified `move
    *Done when:* every pose uses valid bones, stays under 170° rotation change per bone between neighbouring poses, and closes cleanly back to pose 0 (for loops).
 
 4. **Run the check loop until green.**
+   Set `id` to the move you’re checking. This example uses the timer's bird dog.
    ```bash
-   node cli/check-move.mjs moves/custom/<id>.json --out .check/<id>.png
+   id=bird-dog
+   node cli/check-move.mjs "moves/custom/$id.json" --strict --out ".check/$id.png"
    ```
-   Read every diagnostic line **and open the contact sheet PNG**. Inspect both the primary view (every pose and the midpoint of each transition, including the loop return) and the secondary depth-check view. Fix every `ERROR` and any visual flaw (wrong limb order, arm crossing the face, floating palm, hunched spine, hidden limb), then re-run.
+   Read every diagnostic line **and open the contact sheet PNG**. Inspect both the primary view (every pose and the midpoint of each transition, including the loop return) and the secondary depth-check view. Fix errors and warnings and check for the wrong limb order, an arm crossing the face, a floating palm, a hunched spine or a hidden limb. Run the check again after a change.
    *Done when:* the command exits `0` (`[PASS]`), every declared contact reports acceptable slide and lift, and every tile in both views of the contact sheet reads cleanly as the described exercise without relying on text labels.
 
-5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs moves/custom/<id>.json --look both --out .check/<id>.mp4`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png`. A moving arm can hide a locked heel from the frozen-move check.
+5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs "moves/custom/$id.json" --look both --out ".check/$id.mp4"`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png`. A moving arm can hide a locked heel from the frozen-move check.
 
 The JSON sheet report names both views in `schedule.primaryView` and `schedule.secondaryView`. A custom camera overrides the angle of the primary view. In a script, use `secondaryViewFor(defaultViewFor(solved), solved.move.camera)` to pick the same depth check.
 
@@ -293,7 +297,7 @@ console.log(JSON.stringify(onHip));
 - **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.
 - **`limb-crossing`** means the two arms or the two legs overlap in 3D. The checker compares thin cylinders with rounded ends inside each limb, including the palms and shoes. This leaves room for a deliberate touch. It reports the deepest overlap for each pair, the two bones, their centre line gap and the time. Inspect that frame from a second angle. If the end poses look right, add a `via` pose that takes one limb around the other. See [the crossing tests](test/limb-crossing.test.mjs).
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
-- **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
+- **`sudden-jump`** means a joint turns faster than 55° per 1/30 second. Check the duration and the direction of the turn. Near 180°, give the solver an intermediate pose so it takes the intended arc. For example, lift the arm out to the side before reaching overhead.
 - **`path-jump`** flags a change in a joint's velocity greater than 3.6 m/s from one baked step to the next, including across a loop. A foot can snap sideways even when each joint turns only a little. Watch just before and after the timestamp. Check which contacts are planted there and guide the free limb through a `via` pose if needed. The report gives the largest step in centimetres and the largest velocity change in m/s.
 - **`arm-detour`** means keeping the arm clear moved the wrist more than 27 cm from the authored path. Check which side of the body the arm travels on. Set the elbow and shoulder angles explicitly. The report gives the largest correction in centimetres even for smaller changes.
 - **Depth illusion on contact sheet**: always read all the depth checks. If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.
