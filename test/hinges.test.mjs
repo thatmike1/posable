@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMove, solveMove } from 'posable';
+import { JOINT_LIMITS, normalizeMove, solveMove } from 'posable';
 import { measure, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
-import { m3MulVec, m3Transpose, v3Dist, v3Dot, v3Norm, v3Sub } from '../dist/esm/math.js';
+import { violations } from '../dist/esm/check.js';
+import { m3MulVec, m3ToEulerYZX, m3Transpose, v3Dist, v3Dot, v3Norm, v3Sub } from '../dist/esm/math.js';
 
 const { moves } = loadLibrary();
 const solve = id => solveMove(normalizeMove(byId(moves, id)));
@@ -166,5 +167,35 @@ test('arms sweep sideways and palms turn inwards at the top of the breath', () =
       assert.ok(hand[0] * (side === 'L' ? -1 : 1) > 0.9, id);
     }
     assert.ok(trackPoint(s.frames, 'palmL', 'palmR').distance.max.metres > 1.57);
+  }
+});
+
+test('the upward salute passes through horizontal on the way up and back', () => {
+  const s = solve('upward-salute-gentle');
+  for (const pose of s.poseTimes) {
+    const { worldPos: p } = s.sampleAt(pose.via[1].time).fk;
+    for (const side of sides) {
+      assert.ok(Math.abs(p['arm' + side][1] - p['elbow' + side][1]) < 0.001);
+    }
+  }
+});
+
+test('shoulders stay in range between frames as arms pass through horizontal', () => {
+  for (const id of ['upward-salute-gentle', 'mountain-pose-breath', 'sun-salutation-standing', 'hinge-reverse-fly']) {
+    const s = solve(id);
+    for (let i = 1; i < s.frames.length; i++) {
+      const a = s.frames[i - 1], b = s.frames[i];
+      // only a narrow arc near 90° needs the extra samples. the two other
+      // angles can change quickly even on a smooth quaternion path.
+      if (Math.max(Math.abs(a.fk.localRot.armL[1]), Math.abs(b.fk.localRot.armL[1])) < 0.97) continue;
+      for (let step = 1; step < 64; step++) {
+        const f = s.sampleAt(a.time + (b.time - a.time) * step / 64);
+        for (const side of sides) {
+          const [x, y, z] = m3ToEulerYZX(f.fk.localRot['arm' + side]);
+          const sign = side === 'R' ? -1 : 1;
+          assert.deepEqual(violations(x, sign * y, sign * z, JOINT_LIMITS.arm), [], id + ' at ' + f.time);
+        }
+      }
+    }
   }
 });

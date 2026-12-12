@@ -1325,3 +1325,13 @@ The offline comparison now switches both sides to front, side, above or behind. 
 The test compared 220 images for all 22 pairs and all five camera settings at the same paused time. All matched. Separately, 440 original images matched archived main. No layout shifts, overflow or external requests at seven sizes from 320 × 640 to 2560 × 1440. All four pages loaded offline in Firefox at phone and desktop sizes, and the standalone HTML download reopened there.
 
 A further check ran the normal 30 Hz player at three intermediate times between every two frames. Across 210,741 extra samples, one move raised two joint-limit errors that checking only the baked frames missed. Both arose in the upward salute at 0.71 s. Next investigate the transition through horizontal arms. Changing the arm angle can twist the palms or take the sweep out of its plane. Recheck the whole path, both directions, including between frames. The crop test found no clipped full-body moves in either look at three sizes. Three foot close-ups intentionally let the legs run out of frame.
+
+## 12 December · Four shoulder turns pass the finer check
+
+A shoulder passing through horizontal can move smoothly while two of the three angles used by the checker change very quickly. I found three more examples by subdividing the part of each arm and leg path near 90°. The new test reproduced the problem on the mountain breath at 1.51885 seconds.
+
+The upward salute, standing sun salutation and mountain breath now all pass through exactly horizontal instead of 89°. On the reverse fly I changed the two twist angles together. This kept the wrist within 2 mm of the previous path at 30 Hz. Stopping at 90° instead would have moved it 37 mm. I watched the revised movements beside the last version in both looks. The hand paths and body positions still agree visually. I removed the videos.
+
+All 13 hinge and importer tests passed. The four moves passed at 15, 30, 60 and 120 Hz. A separate sweep of all 456 moves at those rates, with 128 subdivisions in each changing near-horizontal interval, found no remaining arm or leg limit violations there.
+
+Next make sampling the actual playback path available in both checker commands. A new bake at higher frequency can plant a foot differently. Preserve the existing frames, bound the memory cost and retain the exact time of a reported issue. Rounding the upward salute's time to 0.71 seconds made it impossible to see the fault at the reported time.
