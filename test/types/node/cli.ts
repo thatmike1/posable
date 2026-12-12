@@ -1,5 +1,5 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
-import { aimLimb, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
+import { placeFeet, aimLimb, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
@@ -29,3 +29,9 @@ trackPoint([frame], 'knee');
 trackGap([frame], ['elbowL', 'handL'], ['elbowR', 'handR']).distance.min.time.toFixed(3);
 // @ts-expect-error a segment requires both endpoints
 trackGap([frame], ['elbowL'], ['elbowR', 'handR']);
+
+const step = placeFeet({ footL: { x: 0.19, pitch: 32 }, footR: { x: -0.12 }, bend: 18 });
+move.poses.push({ ...step, via: [mirrorPose(step)] });
+step.footR[0].toFixed(2);
+// @ts-expect-error a stance specifies both feet
+placeFeet({ footL: { x: 0.1 } });

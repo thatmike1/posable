@@ -1027,3 +1027,11 @@ Watched heel kicks, the walking version and the sideways curl beside main with b
 At 30 Hz the longest floor travel now rounds to zero on the two kicks and 0.6 cm on the curl. All 12 targeted and 317 Node tests passed. The three changed exercises had zero findings at 15, 30, 60 and 120 Hz.
 
 Next make the method used to place feet available to other authors. Computing hip height and aiming each knee by hand is repetitive. Keep it separate from the player, test against the actual solver and put it to work on the travelling steps.
+
+## 12 December · Author a stance from footprints
+
+`placeFeet` in `posable/author` accepts two footprints, optional raised or tilted shoes, a hip position and a knee bend. It chooses the hip height, aims both legs and puts ordinary angles and contacts in the pose. It shares the geometry of `aimLimb`, now in a separate module. The guide and a test walk through a side tap. No change to the player or data scripts.
+
+The type check covered browser, Node and all 456 moves. All 13 reach and stance tests and all 322 Node tests passed. I tried 500 more stances with varied positions, rotations, lifts and bends. All 1,000 targets landed within 0.02 mm. Eight of these generated poses exceeded the ankle limit. A reachable target can still be a bad pose, so the guide calls for solving and checking afterwards.
+
+Next fix the two step-and-clap motions, two-step and side-step arm swing. Then watch the grapevine and shuffle. I will preserve the named beats and the imported dance tempos.

@@ -154,6 +154,30 @@ Use `trackFeet(solved.frames)` from `posable/author` or read `footwork` in the J
 - `footL` and `footR` each have `maxLift` and a list of `contacts` with `start`, `end` and `travel`. A contact runs while some part of the shoe is within 6 mm of the floor. Travel adds the horizontal step of the least moving sole sample that touches on both frames, including heel and toe midpoints. A pivot can stay put. Out and back both count. Each run stops at a lift or the end of the supplied frames. `maxSlide` is the run with the most travel, or `null`.
 - `offFloor` counts samples with neither shoe down. `maxGap` records the largest horizontal distance of the figure’s approximate balance point outside the area spanned by the touching shoe samples. It is zero inside that area and `null` if both feet stay off the ground. It ignores other supports, carried loads and momentum. Use it to find a frame worth watching on a standing move, especially a hold.
 
+## Build a step from footprints
+
+Use `placeFeet` to get ordinary pose data for both legs and the hips. Start with one foot planted, shift the hips toward it and take the other foot through the air. This example taps the left toes out to the side and comes back. Run it as an ES module in the checkout after `npm run build`.
+
+```js
+import { placeFeet } from 'posable/author';
+
+const left = { x: 0.11, z: 0.013, yaw: 4 };
+const right = { x: -0.11, z: 0.013, yaw: -4 };
+const step = (x, footL = left) => placeFeet({ footL, footR: right, x, z: 0, bend: 16 });
+const stand = step(0), shift = step(-0.075);
+const up = step(-0.11, { ...left, x: 0.25, lift: 0.065 });
+const tap = step(-0.06, { ...left, x: 0.43, pitch: 25 });
+console.log(JSON.stringify({
+  name: 'Left toe tap', curve: 'smooth', focus: ['legL'],
+  poses: [{ ...stand, via: [shift, up] }, { ...tap, hold: 0.3, via: [up, shift] }],
+}));
+```
+
+- A footprint's `x` and `z` locate the ankle over a flat sole in world metres. Positive X is the figure’s left, positive Z is forward. `yaw` turns the toes in degrees. Positive yaw turns either shoe toward positive X. `kneeYaw` guides the knee and defaults to the shoe’s yaw.
+- Positive `pitch` raises the heel, negative raises the toes. The pivot stays in the same place. A foot's `lift` raises the bottom of the shoe in metres and removes its contact. Keep one or both shoes down. Omitted foot fields default to zero except `x`, which is required, and `kneeYaw`.
+- Top-level `x` and `z` move the hips. They default to the centre of the grounded footprints. `hips` tilts the pelvis in local degrees. `bend` sets the straighter knee's angle (15° by default). The other knee bends to fit. The solver can soften straight knees a little more.
+- The result includes the ground contacts, root position, hip rotation and six leg angles. Add arm positions, labels or holds as needed. A foot that cannot reach the target throws a `RangeError`. Always check the saved move and its transitions with `--footwork`. Reachable poses can still go through the body or exceed a joint limit.
+
 ## Aim a hand or foot
 
 Measure the current version first. After building, `node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json` gives the pose times and a `sample` with the right hand and left knee planted. Use `--pose 2` to inspect the third pose, or replace the id with a JSON filename. Leave off `--no-sheet` to mark the requested sample in both views. The indices on the sheet match `poses` and the timer.
