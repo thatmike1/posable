@@ -136,3 +136,27 @@ test('the kneeling planks lengthen into a line on the forearms or on the palms',
     }
   }
 });
+
+test('the toes take over from the shins without dragging the hips back or buckling the knees', () => {
+  const move = normalizeMove(byId(moves, 'plank-full'));
+  for (const fps of [15, 30, 60]) {
+    const s = solveMove(move, { fps });
+    const first = measure(s.frames[0]);
+    const hold = measure(s.sampleAt(2.4));
+    for (const side of ['L', 'R']) {
+      const knee = 'knee' + side, { points } = hold;
+      assert.ok(first.lowestY[knee] < 0.001 && hold.lowestY[knee] > 0.18);
+      assert.ok(Math.abs(points['arm' + side][2] - points['hand' + side][2]) < 0.001);
+      for (const bone of [knee, 'hips', 'spine', 'neck']) {
+        assert.ok(distanceFromLine(points[bone], points['foot' + side], points.head) < 0.012, bone);
+      }
+    }
+    for (const frame of s.frames) {
+      const { points, lowestY } = measure(frame);
+      for (const bone of ['handL', 'handR', 'footL', 'footR']) {
+        assert.ok(v3Dist(points[bone], first.points[bone]) < 0.001);
+        assert.ok(Math.abs(lowestY[bone]) < 0.002);
+      }
+    }
+  }
+});

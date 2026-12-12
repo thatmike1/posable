@@ -403,6 +403,11 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         const checkBones = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
         const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
         for (const bName of checkBones) {
+            if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
+                const side = bName === 'kneeL' ? 'L' : 'R';
+                if (raw.contacts.includes(`foot${side}`) || raw.contacts.includes(`footPivot${side}`))
+                    continue;
+            }
             const pts = CONTACT_POINTS[bName];
             if (!pts)
                 continue;
@@ -603,7 +608,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             }
             let drop = 0;
             if (!sample.anchored && !move.seated) {
-                const fullReach = hasFlight && !declared;
+                const fullReach = (hasFlight && !declared) || declared?.has('handL') || declared?.has('handR');
                 for (const [li, goal] of goals) {
                     const limb = LIMBS[li];
                     if (limb.kind !== 'leg')

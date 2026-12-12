@@ -521,6 +521,12 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     const checkBones: Bone[] = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
     const floorRef = move.seated ? SEAT_HEIGHT + 0.02 : 0.025;
     for (const bName of checkBones) {
+      // a planted toe can take over from a resting shin. pinning both would
+      // drag the pelvis back as the knee leaves the mat.
+      if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
+        const side = bName === 'kneeL' ? 'L' : 'R';
+        if (raw.contacts.includes(`foot${side}`) || raw.contacts.includes(`footPivot${side}`)) continue;
+      }
       const pts = CONTACT_POINTS[bName];
       if (!pts) continue;
       const p = fk.worldPos[bName];
@@ -760,9 +766,9 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       // standing pelvis micro-drop so planted legs can reach cleanly without over-extending
       let drop = 0;
       if (!sample.anchored && !move.seated) {
-        // a standing plant normally keeps the knee soft. in a jump the
-        // author needs the full leg length on takeoff and landing.
-        const fullReach = hasFlight && !declared;
+        // keep standing knees soft. a jump needs full reach on takeoff and
+        // landing. lowering the hips in a plank would break the body line.
+        const fullReach = (hasFlight && !declared) || declared?.has('handL') || declared?.has('handR');
         for (const [li, goal] of goals) {
           const limb = LIMBS[li];
           if (limb.kind !== 'leg') continue;

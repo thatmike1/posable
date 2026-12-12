@@ -347,3 +347,11 @@ Next separate the forearm, hand and full plank positions and check each transfer
 I watched the two kneeling planks against main. The forearm version starts with the elbows down, then places the shoulders above them. The yoga version puts the shoulders over the wrists instead. The hips finish within 3 mm of a line from knee to head in profile. The bearing elbows, wrists and knees stayed within 2 mm of the mat and of their starting locations. Both passed at three rates. Exactly two records changed. Node passed 138/138. The audit gave 51 errors on 20 moves and 32 warnings on 24.
 
 In a full plank trial with both hands and both shoes planted, a 4° knee finished at 16°. I measured an unintended 8 mm root shift as a knee left the floor. The solver tries to pin the shin too, then leaves slack for a standing knee. Next I will test giving named contacts priority in this situation. This is a solver change with a risk to standing squats, seated legs and other floor moves. Compare the entire catalog before accepting it.
+
+## 12 December · The plank straightens without moving the feet
+
+The solver now releases an automatic shin anchor when an author plants the corresponding shoe and leaves out the knee. It also lets a leg reach full length when there is a planted palm. The standing reserve for a squat is unchanged. Before editing the plank, I compared SHA-256 digests of the baked positions, rotations, contacts and timing for all 451 moves. 449 matched exactly. The other two were seated moves with differences below 0.000001 mm and 0.000004°. No report changed.
+
+I watched the new full plank through the hold and return beside main. The old solver on this data left the knee bent 16.2° at 30 Hz, with the knee 62 mm off a line from ankle to head. The new one gave 1.8° and 11.3 mm at 15, 30 and 60 Hz. Both ankles and wrists moved less than 1 mm throughout. Only the full plank data changed. Node passed 139/139 and Chromium 16/16. The 30 Hz audit gave 51 errors on 20 moves and 31 warnings on 23. The player is 90,005 bytes raw and 36,261 gzip.
+
+Next check the transitions from plank and all fours to downward dog, including the heel roll. A wrong pivot would move the foot across the mat as the heel comes down.
