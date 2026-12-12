@@ -128,3 +128,16 @@ test('a zoom on one hand includes its weight and leaves out the opposite weight'
   const x = cam.project(fk.worldPos.handR).x;
   assert.ok(x < 0 || x > 200);
 });
+
+test('the downward wrist stretch shows the forearm and fingertips beyond the pressing hand', () => {
+  const solved = solve('wrist-extensor-stretch');
+  const camera = fit(solved, 200, 150);
+  for (const [i, active, helping] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+    const { points } = measure(solved.sampleAt(solved.poseTimes[i].time));
+    const y = part => camera.project(points[part]).y;
+    assert.ok(y('hand' + active) - y('elbow' + active) > 36);
+    assert.ok(y('hand' + helping) - y('elbow' + helping) > 20);
+    const press = ['index', 'middle', 'ring', 'little'].map(finger => y(finger + helping));
+    assert.ok(y('middle' + active) - Math.max(...press) > 16);
+  }
+});

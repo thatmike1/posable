@@ -1479,3 +1479,11 @@ I watched the six hand moves next to the previous player, in both new looks, and
 At 255 × 179 and 1.5× density, bird dog left 651 edge pixels partly transparent in both looks. Filling to the actual pixel boundary fixed that. A second resize check caught changes in the antialiasing of the masked arms after a larger render. I isolated that to the clipping boundary and fixed it. The 576 replays now have zero differences, covering two aspect ratios, both looks, two palettes, changing angles and 1×, 1.25× and 2× density. All ten studio and hand browser tests passed. Of 2,736 normal-size images across the library at 1×, the only changes from c45fa22 are the 36 hand close-ups.
 
 Next check the camera on that wrist stretch, then finish the catalog type check described above and the final documentation. A steeper view may hide the direction of the fingers. Keep both sides legible.
+
+## 12 December · Keep the bend visible
+
+I compared five angles from 22° to 54° and measured both sides. At 38° in a 200 × 150 preview the pressing forearm spans 26.7 vertical pixels instead of 10.4. The straight forearm spans 42.7 instead of 25. The long middle fingertip still extends 20 pixels below the pressing fingers. Steeper angles hide more of the stretch.
+
+The new framing assertion failed at 22°. All 21 framing and hand tests passed at 38°. I watched the change from reach to press on both sides and deleted the recording. Only the camera of this one move changed.
+
+Next address the TypeScript error for packs of local moves. I reproduced TS2741 in a strict consumer without the optional credit.
