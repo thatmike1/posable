@@ -118,3 +118,53 @@ test('the windmill turns the face up to follow the top hand on both sides', () =
     assert.ok(v3Dot(gaze, v3Norm(v3Sub(p[top], p.head))) > 0.94);
   }
 });
+
+test('the standing fold lets the arms hang through the return and raises the head last', () => {
+  const s = solve('standing-forward-fold-soft');
+  planted(s);
+  const low = s.poseTimes[1];
+  assert.ok(Math.abs(low.holdEnd - low.time - 3) < 0.001);
+  assert.ok(s.duration - low.holdEnd > low.time);
+  assert.ok(key(s, 1).head[1] < key(s, 1).hips[1] - 0.12);
+  for (const side of sides) {
+    const swing = trackPoint(s.frames, 'palm' + side, 'arm' + side);
+    assert.ok(swing.y.max.metres < -0.58);
+    assert.ok(swing.z.min.metres > -0.04 && swing.z.max.metres < 0.04);
+  }
+  const { worldRot } = s.sampleAt(s.duration - 0.45).fk;
+  assert.ok(worldRot.spine[4] > 0.99 && worldRot.neck[4] < 0.92);
+});
+
+test('both sun salutations fold deeply, with a separate flat-back lift in the full sequence', () => {
+  for (const [id, fold, high] of [['half-sun-salute', 1, 0], ['sun-salutation-standing', 2, 1]]) {
+    const s = solve(id);
+    planted(s);
+    assert.equal(s.armCorrection, undefined);
+    const low = key(s, fold);
+    assert.ok(low.head[1] < low.hips[1] && low.palmL[1] < 0.25 && low.palmR[1] < 0.25);
+    assert.ok(key(s, high).palmL[1] > 2 && key(s, high).palmR[1] > 2);
+    if (fold === 1) {
+      assert.ok(key(s, 2).palmL[2] > 0.57 && key(s, 2).palmL[1] > key(s, 2).head[1]);
+    } else {
+      const halfway = key(s, 3);
+      assert.ok(halfway.head[1] > low.head[1] + 0.5 && halfway.palmL[1] < halfway.hips[1]);
+      assert.ok(v3Dist(low.head, key(s, 4).head) < 0.001);
+    }
+  }
+});
+
+test('arms sweep sideways and palms turn inwards at the top of the breath', () => {
+  for (const id of ['mountain-pose-breath', 'upward-salute-gentle']) {
+    const s = solve(id);
+    planted(s);
+    const high = s.sampleAt(s.poseTimes[id === 'mountain-pose-breath' ? 2 : 1].time);
+    for (const side of sides) {
+      const { z, y } = trackPoint(s.frames, 'palm' + side, 'arm' + side);
+      assert.ok(z.min.metres > -0.035 && z.max.metres < 0.05, id);
+      assert.ok(y.min.metres < -0.56 && y.max.metres > 0.56, id);
+      const hand = m3MulVec(high.fk.worldRot['hand' + side], [0, 0, -1]);
+      assert.ok(hand[0] * (side === 'L' ? -1 : 1) > 0.9, id);
+    }
+    assert.ok(trackPoint(s.frames, 'palmL', 'palmR').distance.max.metres > 1.57);
+  }
+});

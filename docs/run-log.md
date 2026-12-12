@@ -1123,3 +1123,11 @@ Six exercises share a stable hinge. The Y reaches forwards and out, the fly open
 Watching the first recordings showed the camera turned the Y into another fly. I changed its view, separated the two reaches in the swimmer and widened the windmill, then watched again against main in both looks. No arm correction or checker findings on those six at 15, 30, 60 or 120 Hz. All six hinge tests and 344 Node tests passed. No other move data changed.
 
 Next compare the full and half sun salutations and standing and seated folds. Watch for hands travelling through the legs on the way down and the head unwinding too early on the way up.
+
+## 12 December · A hanging fold and a flat-back lift
+
+Both sun salutations now fold below the hips. The full sequence rises halfway between folds and the half salute comes back with a long, straight reach. On the separate standing fold, the arms hang through a 2.25 second roll back up and the head follows last. Mountain breathing and the gentle upward salute turn the palms in at the top.
+
+I watched all five in both looks against main. The first mountain pose trial sent the palms 28 cm ahead of the shoulders between two good frames. I adjusted their rotation and watched again. The entire arc is now within 4.2 cm of the shoulder plane. All five checked clean at 15, 30, 60 and 120 Hz. All nine hinge tests and 347 Node tests passed. Only those five moves changed.
+
+Next check the seated folds, extension and windmill, especially where the arms cross the knees.
