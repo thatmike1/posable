@@ -33,7 +33,7 @@ Or mount programmatically:
 const player = Posable.mountPlayer(containerEl, {
   move: myMoveJson,
   look: 'blocky',   // 'blocky' | 'round'
-  view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands'
+  view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands', 'feet'
   controls: true,
 });
 ```

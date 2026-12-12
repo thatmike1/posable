@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMove, solveMove, createCamera, secondaryViewFor } from 'posable';
+import { normalizeMove, solveMove, createCamera, secondaryViewFor, boundsForView } from 'posable';
 import { boneLowestY, getWorldContactPoints, SIDES } from '../dist/esm/figure.js';
 import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../dist/esm/math.js';
 import { byId, loadLibrary } from '../cli/library.mjs';
@@ -246,4 +246,46 @@ test('seated butterflies keep both soles together and still as the knees open', 
       assert.ok(key(s, 0).worldPos.kneeL[1] - key(s, 1).worldPos.kneeL[1] > 0.07);
     }
   }
+});
+
+test('the ankle close-up fits the whole arc and leaves the knees steady', () => {
+  for (const id of ['floor-ankle-circles', 'floor-ankle-pumps', 'floor-alternate-toe-point-flex']) {
+    const s = solve(id);
+    assert.equal(s.move.view, 'feet');
+    const bounds = boundsForView(s, 'feet');
+    assert.equal(boundsForView(s, 'feet'), bounds);
+    assert.notEqual(boundsForView(s, 'hands'), bounds);
+    const origin = s.frames[0].fk.worldPos;
+    for (const [width, height] of [[180, 160], [320, 240], [240, 460], [640, 280]]) {
+      const cam = createCamera({ view: 'feet', angles: s.move.camera, bounds, width, height });
+      const path = [];
+      for (const { fk } of s.frames) {
+        for (const side of SIDES) {
+          const foot = 'foot' + side, knee = 'knee' + side;
+          assert.ok(v3Dist(fk.worldPos[knee], origin[knee]) < 0.001);
+          if (id.endsWith('circles')) assert.ok(v3Dist(fk.worldPos[foot], origin[foot]) < 0.001);
+          else assert.ok(Math.abs(boneLowestY(fk, foot)) < 0.002);
+          for (const p of sole(fk, side)) {
+            const { x, y } = cam.project(p);
+            assert.ok(x > 0 && x < width && y > 0 && y < height);
+          }
+        }
+        path.push(cam.project(sole(fk, 'L')[2]));
+      }
+      const distance = Math.max(...path.map(p => Math.hypot(p.x - path[0].x, p.y - path[0].y)));
+      assert.ok(distance > 0.1 * Math.min(width, height), id);
+    }
+  }
+});
+
+test('both heels stay down when rolling the legs until the toes meet', () => {
+  const s = solve('floor-leg-roll-in-out');
+  for (const { fk } of s.frames) {
+    for (const foot of ['footL', 'footR']) assert.ok(Math.abs(boneLowestY(fk, foot)) < 0.002);
+  }
+  const ends = [0, 1].map(i => {
+    const fk = key(s, i);
+    return v3Dist(sole(fk, 'L')[3], sole(fk, 'R')[2]);
+  });
+  assert.ok(ends[0] > 0.2 && ends[1] < 0.003);
 });

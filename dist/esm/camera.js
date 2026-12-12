@@ -1,3 +1,4 @@
+import { getWorldContactPoints } from './figure.js';
 import { handGeometry } from './hands.js';
 import { v3Add, v3Cross, v3Dot, v3Norm, v3Scale, v3Sub } from './math.js';
 export const VIEW_PRESETS = {
@@ -10,15 +11,19 @@ export const VIEW_PRESETS = {
     upper: { azimDeg: 16, elevDeg: 7, fovDeg: 31, cropY: [0.85, 1.80] },
     head: { azimDeg: 16, elevDeg: 5, fovDeg: 27, cropY: [1.32, 1.82] },
     hands: { azimDeg: 0, elevDeg: 13, fovDeg: 20 },
+    feet: { azimDeg: 37, elevDeg: 22, fovDeg: 25 },
 };
 export function isView(value) {
     return typeof value === 'string' && Object.prototype.hasOwnProperty.call(VIEW_PRESETS, value);
 }
-const handBounds = new WeakMap();
+const detailBounds = {
+    hands: new WeakMap(),
+    feet: new WeakMap(),
+};
 export function boundsForView(solved, view) {
-    if (view !== 'hands')
+    if (view !== 'hands' && view !== 'feet')
         return solved.overallBounds;
-    const cached = handBounds.get(solved);
+    const cached = detailBounds[view].get(solved);
     if (cached)
         return cached;
     const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
@@ -29,6 +34,17 @@ export function boundsForView(solved, view) {
         }
     };
     for (const { fk, fingers } of solved.frames) {
+        if (view === 'feet') {
+            for (const { pos } of getWorldContactPoints(fk, ['footL', 'footR']))
+                include(pos, 0.02);
+            for (const side of ['L', 'R']) {
+                const ankle = fk.worldPos[`foot${side}`];
+                include(ankle, 0.056);
+                const shin = v3Sub(fk.worldPos[`knee${side}`], ankle);
+                include(v3Add(ankle, v3Scale(shin, 0.4)), 0.06);
+            }
+            continue;
+        }
         for (const side of ['L', 'R']) {
             if (fingers && !fingers[side])
                 continue;
@@ -42,7 +58,7 @@ export function boundsForView(solved, view) {
         }
     }
     const bounds = { min, max, center: v3Scale(v3Add(min, max), 0.5) };
-    handBounds.set(solved, bounds);
+    detailBounds[view].set(solved, bounds);
     return bounds;
 }
 export function defaultViewFor(solved) {
@@ -66,7 +82,7 @@ export function createCamera({ view = 'full', angles, bounds, width, height, azi
         minY = Math.max(minY, preset.cropY[0]);
         maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
     }
-    else if (view !== 'hands') {
+    else if (view !== 'hands' && view !== 'feet') {
         minY = Math.min(minY, 0);
     }
     const target = [
@@ -86,11 +102,12 @@ export function createCamera({ view = 'full', angles, bounds, width, height, azi
     const aspect = Math.max(0.4, width / Math.max(1, height));
     const halfTanV = Math.tan(fov * 0.5);
     const halfTanH = halfTanV * aspect;
-    const margin = view === 'hands' ? 0.006 : 0.08;
+    const detail = view === 'hands' || view === 'feet';
+    const margin = detail ? 0.006 : 0.08;
     const xs = [bounds.min[0] - margin, bounds.max[0] + margin];
     const ys = [minY - margin / 2, maxY + margin];
     const zs = [bounds.min[2] - margin, bounds.max[2] + margin];
-    let reqDist = view === 'hands' ? 0.36 : 1.45;
+    let reqDist = detail ? 0.36 : 1.45;
     const pad = 1.09;
     for (const x of xs) {
         for (const y of ys) {

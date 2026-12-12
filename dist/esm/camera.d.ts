@@ -1,4 +1,4 @@
-import type { Bounds } from './figure.js';
+import { type Bounds } from './figure.js';
 import type { Vec3 } from './math.js';
 import type { SolvedMove } from './solver.js';
 export declare const VIEW_PRESETS: {
@@ -49,6 +49,11 @@ export declare const VIEW_PRESETS: {
         elevDeg: number;
         fovDeg: number;
     };
+    feet: {
+        azimDeg: number;
+        elevDeg: number;
+        fovDeg: number;
+    };
 };
 export type View = keyof typeof VIEW_PRESETS;
 export interface CameraAngles {
@@ -70,7 +75,7 @@ export declare function isView(value: unknown): value is View;
 export declare function boundsForView(solved: SolvedMove, view: View): Bounds;
 export declare function defaultViewFor(solved: Pick<SolvedMove, 'move' | 'overallBounds'>): View;
 export declare function createCamera({ view, angles, bounds, width, height, azimuthOffsetDeg, elevOffsetDeg }: CameraOptions): {
-    view: "floor" | "front" | "full" | "hands" | "head" | "overhead" | "side" | "three-quarter" | "upper";
+    view: "feet" | "floor" | "front" | "full" | "hands" | "head" | "overhead" | "side" | "three-quarter" | "upper";
     pos: Vec3;
     target: Vec3;
     right: Vec3;

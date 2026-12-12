@@ -2383,7 +2383,7 @@
       "id": "floor-ankle-pumps",
       "name": "Seated ankle pumps",
       "category": "floor-seated",
-      "view": "floor",
+      "view": "feet",
       "seated": false,
       "poseCount": 2,
       "file": "floor-seated.json"
@@ -2392,7 +2392,7 @@
       "id": "floor-ankle-circles",
       "name": "Seated ankle circles",
       "category": "floor-seated",
-      "view": "floor",
+      "view": "feet",
       "seated": false,
       "poseCount": 4,
       "file": "floor-seated.json"
@@ -2401,7 +2401,7 @@
       "id": "floor-alternate-toe-point-flex",
       "name": "Alternating toe point and flex",
       "category": "floor-seated",
-      "view": "floor",
+      "view": "feet",
       "seated": false,
       "poseCount": 2,
       "file": "floor-seated.json"
