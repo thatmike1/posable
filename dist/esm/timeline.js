@@ -73,6 +73,8 @@ export function buildTimeline(move) {
             contacts: activeContacts,
             focus: activeFocus,
             fingers: pose.fingers,
+            prop: pose.prop,
+            propRot: pose.propRot,
             curve: pose.curve || move.curve,
             held: false,
         };

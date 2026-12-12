@@ -16,6 +16,7 @@ import {
   lowestContactY,
 } from './figure.js';
 import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
+import { checkEquipment, type EquipmentIssue } from './equipment-check.js';
 import { worstCrossing, type Crossing } from './limb-crossing.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 
@@ -30,6 +31,7 @@ import type { Mat3, Vec3 } from './math.js';
 type Axis = 'x' | 'y' | 'z';
 type JointLimit = { bone: Bone; axis: Axis; value: number; limit: [number, number]; time: number };
 export type Diagnostic = { message: string } & (
+  | EquipmentIssue
   | { code: 'schema' | 'bone-stretch' | 'loop-seam' | 'motion-locked' }
   | { code: 'floor-penetration'; time: number; depthCm: number }
   | { code: 'wall-penetration'; bone: Bone; time: number; depthCm: number }
@@ -145,6 +147,7 @@ export function checkSolvedMove(solved: SolvedMove) {
   let maxStretch = 0;
   const grounded = { y: 0, time: 0 }, flying = { y: 0, time: 0 };
   const surface = supportSurface(move);
+  const equipment = move.equipment && checkEquipment(surface);
   const wallHit: { bone: Bone; depth: number; time: number } = { bone: 'neck', depth: 0, time: 0 };
   const checkWall = surface?.kind === 'wall' ? (bone: Bone, pos: Vec3, time: number, radius = 0) => {
     const { gap, outside } = supportContact(surface, pos);
@@ -277,6 +280,7 @@ export function checkSolvedMove(solved: SolvedMove) {
     arms = worstCrossing(fk, frame.time, 'arms', arms);
     legs = worstCrossing(fk, frame.time, 'legs', legs);
     const vols = bodyVolumes(fk);
+    equipment?.inspect(frame, vols);
     for (const side of SIDES) {
       const hit = armPenetration(fk, side, { vols });
       if (hit && hit.depth > SELF_CLIP_DEPTH) {
@@ -303,6 +307,9 @@ export function checkSolvedMove(solved: SolvedMove) {
     }
   }
 
+  if (equipment) for (const issue of equipment.issues.values()) {
+    (issue.code === 'equipment-penetration' ? errors : warnings).push(issue);
+  }
   if (maxStretch > LENGTH_TOLERANCE) {
     errors.push({
       code: 'bone-stretch',

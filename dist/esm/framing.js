@@ -1,4 +1,5 @@
 import { SEAT_HEIGHT, SIDES } from './figure.js';
+import { propBounds } from './equipment.js';
 import { handGeometry } from './hands.js';
 import { m3MulVec, v3Add, v3Dot, v3Lerp, v3Scale } from './math.js';
 import { supportSurface } from './support.js';
@@ -17,7 +18,9 @@ export function boundsForView(solved, view) {
             max[i] = Math.max(max[i], p[i] + radius);
         }
     };
-    for (const { fk, fingers } of solved.frames) {
+    for (const { fk, fingers, props } of solved.frames) {
+        if (props && region !== 'feet' && region !== 'head')
+            propBounds(props, include);
         const w = fk.worldPos;
         const local = (bone, offset, radius) => include(v3Add(w[bone], m3MulVec(fk.worldRot[bone], offset)), radius);
         if (region === 'hands') {

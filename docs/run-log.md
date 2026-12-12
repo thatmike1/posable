@@ -879,3 +879,13 @@ I watched both looks against main for the facepalm, peekaboo, sneeze and mosquit
 Four moves changed. All four passed at 15, 30, 60 and 120 Hz, with 19/19 gesture tests and 272/272 total Node tests passing.
 
 Next add handheld objects for exercises with weights, a band or a ball. The existing drop gestures have hand and floor coordinates but nothing is drawn there. The risks are a weight sliding out of the grip, an object cutting through the body or leaving the frame and extra cost on pages that don't use equipment. Use the solved wrist, share geometry between both looks and the checker, check arbitrary seeks and isolate the new behaviour behind a move option.
+
+## 12 December · Equipment follows the solved hand
+
+A move can use one or two dumbbells, a resistance band, a ball or a computer mouse. The solved frame exposes each object, and an author can track its centre or the ends of the band. A release to a world position follows a gravity arc. A single position stays put. Custom looks can use the same positions and orientations. The weight has no effect on the figure's balance. The band is straight and the collision checks use approximate volumes.
+
+The checker spots missed two-hand grips, body or plate overlaps and equipment passing through a wall or the ground. I watched the curl, band pull, ball squat and both one-shot drops in both looks. The first version drew a handle over some fingers. I split the visible part at the grip, added end caps and watched the three exercises again. The band now contrasts with the arms.
+
+`npm test` passed 279/279. Eight focused tests including Chromium passed on the revised rendering. They cover pixels at the expected positions in both looks and the hand close-up, a sparse toss, intervening seeks, landing, mirroring, input errors and physical faults. Frame and report hashes, including 3,004 marked times, matched exactly for all 451 moves with no equipment selected. The script is 109,949 bytes raw and 44,646 gzip.
+
+Next add checked examples to the library, including one hand braced against a chair while the other lifts a dumbbell. Turn on the two existing mouse props without touching the timer's moves.

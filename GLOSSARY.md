@@ -28,6 +28,10 @@ _Avoid_: Viewer, widget, preview, canvas
 A point on the figure that stays planted on the floor, seat, chair back or wall. A whole foot can stay put, rock from heel to toe, or turn about one named edge.
 _Avoid_: Anchor, pin, ground lock
 
+**Equipment**
+
+An optional object the figure holds, such as a ball or dumbbell. Its position comes from the solved hands or an explicit place in the scene. The floor, wall and furniture are supporting surfaces.
+
 **Contact sheet**:
 A labelled grid of key-pose and midpoint frames rendered from a move (in primary and secondary angles) so an agent or human can inspect the motion at a glance.
 _Avoid_: Filmstrip, storyboard, screenshot grid

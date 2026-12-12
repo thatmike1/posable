@@ -62,6 +62,9 @@ export declare function measure(frame: Frame): {
         middleL?: Vec3 | undefined;
         middleR?: Vec3 | undefined;
         neck: Vec3;
+        prop?: Vec3 | undefined;
+        propL?: Vec3 | undefined;
+        propR?: Vec3 | undefined;
         ringL?: Vec3 | undefined;
         ringR?: Vec3 | undefined;
         spine: Vec3;
@@ -90,7 +93,7 @@ export declare function trackGap(frames: readonly Frame[], first: Segment, secon
     };
 };
 export declare function trackPoint(frames: readonly Frame[], point: PointName, relativeTo?: Reference): {
-    point: "armL" | "armR" | "balance" | "elbowL" | "elbowR" | "footL" | "footR" | "handL" | "handR" | "head" | "heelL" | "heelR" | "hips" | "indexL" | "indexR" | "kneeL" | "kneeR" | "legL" | "legR" | "littleL" | "littleR" | "middleL" | "middleR" | "neck" | "palmL" | "palmR" | "ringL" | "ringR" | "spine" | "thumbL" | "thumbR" | "toeL" | "toeR";
+    point: "armL" | "armR" | "balance" | "elbowL" | "elbowR" | "footL" | "footR" | "handL" | "handR" | "head" | "heelL" | "heelR" | "hips" | "indexL" | "indexR" | "kneeL" | "kneeR" | "legL" | "legR" | "littleL" | "littleR" | "middleL" | "middleR" | "neck" | "palmL" | "palmR" | "prop" | "propL" | "propR" | "ringL" | "ringR" | "spine" | "thumbL" | "thumbR" | "toeL" | "toeR";
     relativeTo: Reference | undefined;
     x: {
         min: {

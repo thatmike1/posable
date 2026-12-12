@@ -1,10 +1,12 @@
 import { evaluateFK, type FK } from './figure.js';
 import { type Vec3 } from './math.js';
+import type { Grip } from './equipment.js';
 import type { Frame } from './solver.js';
 export declare function balancePoint(fk: FK): Vec3;
 type Key = Parameters<typeof evaluateFK>[0] & {
     time: number;
     airborne?: boolean;
+    prop?: Grip | Vec3;
 };
 type Flight = {
     first: number;

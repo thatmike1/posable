@@ -55,7 +55,8 @@ export function mirrorPose(pose: Pose): Pose {
   if (out.pos) out.pos = reflect(out.pos);
   if (out.propRot) out.propRot = mirrorAngle(out.propRot);
   if (Array.isArray(out.prop)) out.prop = reflect(out.prop);
-  else if (out.prop && isBone(out.prop)) out.prop = opposite(out.prop);
+  else if (out.prop === 'handL') out.prop = 'handR';
+  else if (out.prop === 'handR') out.prop = 'handL';
   if (out.focus) out.focus = out.focus.map(f => {
     const other = opposite(f);
     return isBone(other) ? other : f;
@@ -164,8 +165,23 @@ export function measure(frame: Frame) {
       for (const p of joints) lowestY[hand] = Math.min(lowestY[hand], p[1] - radius);
     }
   }
+  const props: Partial<Record<'prop' | 'propL' | 'propR', Vec3>> = {};
+  if (frame.props) {
+    const [first, second] = frame.props;
+    if (second) {
+      props.propL = [...first.center];
+      props.propR = [...second.center];
+    } else {
+      props.prop = [...first.center];
+      if (first.kind === 'band') {
+        props.propL = [...first.ends[0]];
+        props.propR = [...first.ends[1]];
+      }
+    }
+  }
   const points = {
     ...joints,
+    ...props,
     ...tips,
     balance: balancePoint(fk),
     head: pointOn(fk, 'neck', HEAD_OFFSET),

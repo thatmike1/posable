@@ -1,6 +1,7 @@
 import { SEAT_HEIGHT, SIDES } from '../figure.js';
 import { m3FromEulerYZX, m3MulVec, v3Add, v3Lerp } from '../math.js';
 import { PALM, supportContact, supportSurface } from '../support.js';
+import { equipmentLayers } from './equipment.js';
 import { drawHandView } from './hands.js';
 import { buildBoxMesh, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly } from './primitives.js';
 const orientations = new WeakMap();
@@ -76,7 +77,7 @@ function floor(ctx, camera, P, bounds, mat) {
     }
     ctx.restore();
 }
-function shadows(ctx, { camera, fk }, P) {
+function shadows(ctx, { camera, fk, frame }, P) {
     const w = fk.worldPos;
     const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
     shade.addColorStop(0, P.shadow);
@@ -112,6 +113,11 @@ function shadows(ctx, { camera, fk }, P) {
     patch(w.hips, 0.32, 0.57);
     patch(at('spine', [0, 0.24, 0]), 0.321, 0.5);
     patch(at('neck', [0, 0.186, 0.01]), 0.22, 0.35);
+    if (frame.props)
+        for (const prop of frame.props) {
+            if (prop.kind !== 'band')
+                patch(prop.center, prop.kind === 'mouse' ? 0.1 : 0.19, 0.5);
+        }
     return patch;
 }
 function wall({ camera, fk }, surface, P) {
@@ -253,11 +259,15 @@ export function drawStudio(ctx, state, P, round) {
     ctx.fillRect(0, 0, width, height);
     if (drawHandView(ctx, state, P, round))
         return null;
+    let patch;
     if (camera.pos[1] > 0) {
         const mat = !seated && (move.view === 'floor' || (worldBounds?.max[1] ?? Infinity) < 1.35);
         if (worldBounds)
             floor(ctx, camera, P, worldBounds, mat ? move : null);
-        return buildSupport(state, P, shadows(ctx, state, P));
+        patch = shadows(ctx, state, P);
     }
-    return buildSupport(state, P);
+    const layers = buildSupport(state, P, patch);
+    if (state.frame.props)
+        equipmentLayers(state, P, layers);
+    return layers;
 }

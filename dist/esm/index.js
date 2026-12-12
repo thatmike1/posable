@@ -1,4 +1,5 @@
 export { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, FIGURE_HEIGHT, JOINT_LIMITS, REST_JOINTS, SEAT_HEIGHT, SEGMENT_LENGTHS, evaluateFK, figureBounds, } from './figure.js';
+export { EQUIPMENT } from './equipment.js';
 export { SUPPORTS, supportContact, supportSurface } from './support.js';
 export { HAND_SHAPES, handGeometry } from './hands.js';
 export { CONTACTS, contactBone, contactOrigin } from './contacts.js';

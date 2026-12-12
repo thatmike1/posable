@@ -29,6 +29,7 @@ export type Sample = {
 type Key = Sample & {
   time: number; lift: number; contacts: Contact[] | null; curve: Curve;
   held: boolean; holdStart?: boolean;
+  prop?: NormalizedPose['prop']; propRot?: Vec3;
 };
 type RawSample = Sample & { lift: number; contacts: Contact[] | null; focusWeights: FocusWeights };
 type Timeline = { keyframes: Key[]; poseTimes: PoseTime[]; duration: number; loop: boolean };
@@ -113,6 +114,8 @@ export function buildTimeline(move: NormalizedMove): Timeline {
       contacts: activeContacts,
       focus: activeFocus,
       fingers: pose.fingers,
+      prop: pose.prop,
+      propRot: pose.propRot,
       curve: pose.curve || move.curve,
       held: false,
     };

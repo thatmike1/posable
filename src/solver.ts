@@ -14,6 +14,7 @@ import {
   figureBounds,
   lowestContactY,
 } from './figure.js';
+import { equipmentPath, propBounds, type Prop } from './equipment.js';
 import { clearArms, type ArmCorrection } from './arm-clearance.js';
 import { flightShift, framePosition, planSamples, settleFlights } from './flight.js';
 import {
@@ -55,6 +56,7 @@ export type Frame = Sample & {
   fk: FK;
   bounds: Bounds;
   planted: Contact[];
+  props?: Prop[];
   focusWeights: FocusWeights;
   declaredContacts?: Contact[];
 };
@@ -568,6 +570,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     prevFirst = first;
   }
 
+  let equipment: ReturnType<typeof equipmentPath> | undefined;
   // a reference sample next to the seam needs both ends, including the wrap.
   if (cyclic) bakedFrames.push({ ...bakedFrames[0], time: timeline.duration });
   function armReference() {
@@ -584,6 +587,24 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
   const armCorrection = clearArms(bakedFrames, timeline.poseTimes, freeArms, cyclic, fps, useReference ? armReference : undefined);
   if (cyclic) bakedFrames[numFrames - 1] = { ...bakedFrames[0], time: timeline.duration };
   settleFlights(arcs, bakedFrames);
+
+  function attach(frame: Frame): Frame {
+    if (!equipment) return frame;
+    frame.props = equipment(frame.fk, frame.time);
+    const { min, max } = frame.bounds;
+    propBounds(frame.props, (p, r) => {
+      for (let i = 0; i < 3; i++) {
+        min[i] = Math.min(min[i], p[i] - r);
+        max[i] = Math.max(max[i], p[i] + r);
+      }
+    });
+    frame.bounds.center = v3Lerp(min, max, 0.5);
+    return frame;
+  }
+  if (move.equipment) {
+    equipment = equipmentPath(move.equipment, timeline.keyframes, times, bakedFrames);
+    for (const frame of bakedFrames) attach(frame);
+  }
 
   // compute overall bounding box across the whole move so the camera stays rock-still (no jitter!)
   const overallBounds: Bounds = {
@@ -649,7 +670,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       rootOffset = v3Add(rootOffset, flightShift(arc, t, fk));
       fk = evaluateFK({ quats, posOffsets, rootOffset });
     }
-    return {
+    return attach({
       time: t,
       ...(arc ? { airborne: true } : {}),
       poseIndex: alpha < 0.5 ? f0.poseIndex : f1.poseIndex,
@@ -665,7 +686,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       focus: alpha < 0.5 ? f0.focus : f1.focus,
       fingers: interpolateFingers(f0.fingers, f1.fingers, alpha),
       focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
-    };
+    });
   }
 
   return {

@@ -71,3 +71,15 @@ Posable.handGeometry(hand.fk, 'L', hand.fingers?.L);
 gesture.poses[0].fingersR = { little: [50, 20] };
 // @ts-expect-error the thumb follows a single opposition path
 gesture.poses[0].fingersL = { thumb: 'hook' };
+
+const pull: Move = { equipment: 'band', poses: [{ arm: [-90, 0, 0] }, { arm: [-90, 0, 60] }] };
+const prop = solveMove(normalizeMove(pull)).sampleAt(0.33).props?.[0];
+if (prop?.kind === 'band') {
+  const grip: import('posable').Vec3 = prop.ends[0];
+  console.log(grip);
+}
+// @ts-expect-error the equipment must be supported by both looks
+pull.equipment = 'unknown';
+
+// @ts-expect-error a single object attaches to a hand or both palms
+const misspelledGrip: Move = { equipment: 'ball', poses: [{ prop: 'handr' }] };

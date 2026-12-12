@@ -3,6 +3,7 @@
 import { evaluateFK, figureBounds, SIDES, type FK } from './figure.js';
 import { HEAD_OFFSET } from './body.js';
 import { m3MulVec, v3Add, v3Lerp, v3Scale, v3Sub, type Vec3 } from './math.js';
+import type { Grip } from './equipment.js';
 import type { Frame } from './solver.js';
 
 export function balancePoint(fk: FK): Vec3 {
@@ -25,7 +26,7 @@ export function balancePoint(fk: FK): Vec3 {
   return sum;
 }
 
-type Key = Parameters<typeof evaluateFK>[0] & { time: number; airborne?: boolean };
+type Key = Parameters<typeof evaluateFK>[0] & { time: number; airborne?: boolean; prop?: Grip | Vec3 };
 type Flight = { first: number; last: number; start: number; end: number; from: Vec3; to: Vec3 };
 
 // keep every pose, hold boundary and waypoint on the clock. spread
@@ -41,10 +42,11 @@ export function planSamples(keys: Key[], duration: number, fps: number, maxFrame
     const start = keys[i - 1].time;
     const span = keys[i].time - start;
     if (!(span > 0)) throw new RangeError('Two pose times are too close to distinguish');
-    // a leg can swing through the floor even when both ends are clear.
-    // always check at least one interior sample on each airborne span.
+    // a leg can swing through the floor or an object rise above the head
+    // even when both ends are clear. always sample inside a flight.
     const jumping = keys[i - 1].airborne || keys[i].airborne;
-    const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
+    const release = typeof keys[i - 1].prop === 'string' && Array.isArray(keys[i].prop);
+    const count = Math.max(jumping || release ? 2 : 1, Math.round(span * fps));
     if (times.length + count > maxFrames || !Number.isFinite(count)) {
       throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
     }

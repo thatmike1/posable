@@ -86,6 +86,29 @@ To move fingers separately, give the hand an object. `all` sets the starting sha
 
 `measure(frame).points.indexL` is the centre of the left fingertip in world metres. Other detailed fingertips follow the same naming rule, including `thumbR`. The checker also prints them when given `--pose` or `--time`.
 
+### Holding a weight, a band or a ball
+
+Add `equipment` to the move. Try this short pull-apart in the [library](pages/demo.html) as a local JSON file.
+
+```json
+{
+  "equipment": "band",
+  "view": "upper",
+  "contacts": ["footL", "footR"],
+  "poses": [
+    { "arm": [-87, 0, -2], "elbow": [-4, 0, 0] },
+    { "arm": [-87, 0, 66], "elbow": [-4, 0, 0], "hold": 0.6 }
+  ]
+}
+```
+
+- `"band"` draws a straight band between both fists. `"dumbbells"` puts a weight in each hand. Both follow the settled wrists, including on a seek between frames. The handle runs across the palm along the local X axis. Turn the forearm with the elbow's Y angle. A grip is supplied unless you specify a finger shape.
+- `"dumbbell"` and `"mouse"` put a single object in the right hand. Use `"prop": "handL"` on each pose and waypoint for the left. A mouse needs explicit fingers if you want to show the release.
+- `"ball"` centres a 21 cm ball between the palms. Aim the palms at one another, 21 cm apart. Use `"prop": "handR"` or `"handL"` to carry it on one palm. `"hands"` restores the two-hand grip.
+- To release a single object, give its next pose a world position in metres, e.g. `"prop": [0.4, 0.105, 0.6]` for a ball on the floor. Set `transition` on the releasing pose. A drop of height `h` from rest takes `Math.sqrt(2 * h / 9.81)` seconds. A longer transition tosses the object upward first. Repeat the coordinates to keep it there. `propRot` sets its world orientation in degrees at a world position. Two world positions interpolate in a straight line. A new hand placement interpolates from the last position. For a pickup, bring the hand to the object before changing the grip.
+
+The player draws the equipment from the pose. It doesn't simulate external forces or bend the elbows to fit a grip. Choose an angle that separates the two weights. In a custom look use `frame.props`. The authoring points are `prop` for one object, `propL` and `propR` for two weights or the two ends of a band. The band's `prop` is its midpoint. Run `--track propL,propR` to measure how far the ends spread. Without `equipment`, legacy prop fields have no effect.
+
 ## Skeleton & angle reference
 
 Axes are right-handed figure space: **`+X` = figure's left, `+Y` = up, `+Z` = forward**.
@@ -174,6 +197,7 @@ The elbow or knee guide must sit off the line from shoulder or hip to target. Th
 - **`joint-limit`**: keep elbow `x` in `[-155, 12]` and knee `x` in `[-12, 160]` (elbows bend negative, knees bend positive). Check left/right mirroring when a side bends the wrong way.
 - **`contact-slide` / `contact-lift`**: verify the point listed in `contacts` actually reaches its surface in that pose, and remove a limb from a pose's `contacts` array before lifting it.
 - **`support-miss`** means a palm or the pelvis lands outside the supporting surface. Check the root position, starting arm angle, elbow bend and support width. A `contact-lift` on a braced hand means it cannot reach the surface. Check the pose in profile. `supportContact(supportSurface(solved.move), point)` measures two coordinates along the surface, the signed gap (positive in free space) and the distance beyond the edge. All four values are in metres.
+- **`grip-miss`** means the palms are too close together or too far apart for the ball. **`equipment-collision`** checks for a weight, band or other object clipping the head, torso, pelvis or legs, or the two weights overlapping. **`equipment-penetration`** catches the floor and wall. The checks use approximate volumes. Inspect the reported time and check the grip and clearance from the side.
 - **`wall-penetration`** means part of the figure goes through the wall. Move the stance back or reduce the lean. Check the head and toes even if the palms stay planted.
 - **`contact-hover`**: a hand or knee placed to bear weight (knee under a hanging thigh, hand under low shoulders on a straight-down forearm, arm lying beside a body that lies down) is parked 1.5 to 13 cm above the floor. Retune the pose so it touches and add it to `contacts`, or lift it clearly.
 - **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.

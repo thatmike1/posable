@@ -4,6 +4,7 @@ import { isView, type CameraAngles, type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { CONTACTS, isSupportHand, type Contact } from './contacts.js';
 import { isSupport, type Support } from './support.js';
+import { equip, EQUIPMENT, type Equipment, type Grip } from './equipment.js';
 import { fingerAngles, type FingerShape, type Fingers } from './hands.js';
 export { CONTACTS, type Contact } from './contacts.js';
 
@@ -24,7 +25,7 @@ type PoseOptions = {
   contacts?: Contact[];
   focus?: Focus[];
   curve?: Curve | 'arc';
-  prop?: string | Vec3;
+  prop?: Grip | Vec3;
   propRot?: Vec3;
   fingers?: FingerShape;
   fingersL?: FingerShape;
@@ -53,6 +54,7 @@ type MoveOptions = {
   loop?: boolean;
   seated?: boolean;
   support?: Support;
+  equipment?: Equipment;
   view?: View;
   camera?: CameraAngles;
   linear?: boolean;
@@ -80,6 +82,8 @@ export interface NormalizedWaypoint {
   rotDeg: Offsets;
   posOffsets: Offsets;
   curve: Curve | null;
+  prop?: Grip | Vec3;
+  propRot?: Vec3;
   fingers?: Fingers;
 }
 
@@ -100,6 +104,7 @@ export interface NormalizedMove {
   curve: Curve;
   seated: boolean;
   support: Support | null;
+  equipment?: Equipment;
   view: View;
   camera?: CameraAngles;
   explicitView: boolean;
@@ -300,11 +305,32 @@ export function normalizeMove(raw: unknown): NormalizedMove {
   const validIndex = typeof defining === 'number' && Number.isInteger(defining) && defining >= 0 && defining < source.length;
   if (defining !== undefined && !validIndex) errors.push(`move.definingPose must be an index from 0 to ${source.length - 1}`);
   const loop = raw.loop !== undefined ? Boolean(raw.loop) : !raw.once;
+  const equipment = EQUIPMENT.find(item => item === raw.equipment);
+  if (raw.equipment !== undefined && !equipment) errors.push(`move.equipment: expected ${EQUIPMENT.join(', ')}`);
+  const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
   const normalizePose = (pose: unknown, index: number, where: string, fallback: string): NormalizedPose => {
     const { errors: problems, label, ...data } = expandPose(pose, { useRestPose: raw.restPose !== 'zero' });
     for (const error of problems) errors.push(`${where}: ${error}`);
     const curve = curveOf(record(pose) ? pose.curve : undefined, where, errors);
-    return { index, ...data, label: label || fallback, curve };
+    const result: NormalizedPose = { index, ...data, label: label || fallback, curve };
+    // unannotated Desk Break keys can carry legacy prop data. only an
+    // explicit equipment choice opts a move into drawing and checking it.
+    if (equipment && record(pose)) {
+      const { prop, propRot } = pose;
+      if (prop === 'handL' || prop === 'handR' || prop === 'hands' || vector(prop)) result.prop = prop;
+      else if (prop !== undefined) errors.push(`${where}.prop: expected handL, handR, hands or [x, y, z]`);
+      if (vector(propRot)) result.propRot = propRot;
+      else if (propRot !== undefined) errors.push(`${where}.propRot: expected three angles in degrees`);
+      equip(equipment, result, where, errors);
+      for (const contact of result.contacts ?? contacts ?? []) {
+        if (contact !== 'handL' && contact !== 'handR' && !isSupportHand(contact)) continue;
+        const hand = contact.endsWith('L') ? 'handL' : 'handR';
+        if (equipment === 'band' || equipment === 'dumbbells' || result.prop === 'hands' || result.prop === hand) {
+          errors.push(`${where}: ${hand} cannot be planted and hold ${equipment} at the same time`);
+        }
+      }
+    }
+    return result;
   };
   const poses = Array.from(source, (pose: unknown, index: number) => {
     const where = `pose[${index}]`;
@@ -330,7 +356,6 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     }
     return p;
   });
-  const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
   // once requested on a side, keep that hand visible even on unspecified (open) poses.
   const all = poses.flatMap((p) => [p, ...(p.via ?? [])]);
   for (const side of ['L', 'R'] as const) {
@@ -363,6 +388,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     linear,
     curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
     seated, support,
+    ...(equipment ? { equipment } : {}),
     view: isView(raw.view) ? raw.view : 'full',
     camera,
     explicitView: isView(raw.view),

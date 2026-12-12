@@ -1,5 +1,6 @@
 import type { View } from './camera.js';
 import { SEAT_HEIGHT, SIDES, type Bounds, type Bone } from './figure.js';
+import { propBounds } from './equipment.js';
 import { handGeometry } from './hands.js';
 import { m3MulVec, v3Add, v3Dot, v3Lerp, v3Scale, type Vec3 } from './math.js';
 import type { SolvedMove } from './solver.js';
@@ -26,7 +27,8 @@ export function boundsForView(solved: SolvedMove, view: View): ViewBounds {
     }
   };
 
-  for (const { fk, fingers } of solved.frames) {
+  for (const { fk, fingers, props } of solved.frames) {
+    if (props && region !== 'feet' && region !== 'head') propBounds(props, include);
     const w = fk.worldPos;
     const local = (bone: Bone, offset: Vec3, radius: number) =>
       include(v3Add(w[bone], m3MulVec(fk.worldRot[bone], offset)), radius);

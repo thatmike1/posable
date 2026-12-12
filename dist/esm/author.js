@@ -51,8 +51,10 @@ export function mirrorPose(pose) {
         out.propRot = mirrorAngle(out.propRot);
     if (Array.isArray(out.prop))
         out.prop = reflect(out.prop);
-    else if (out.prop && isBone(out.prop))
-        out.prop = opposite(out.prop);
+    else if (out.prop === 'handL')
+        out.prop = 'handR';
+    else if (out.prop === 'handR')
+        out.prop = 'handL';
     if (out.focus)
         out.focus = out.focus.map(f => {
             const other = opposite(f);
@@ -152,8 +154,24 @@ export function measure(frame) {
                 lowestY[hand] = Math.min(lowestY[hand], p[1] - radius);
         }
     }
+    const props = {};
+    if (frame.props) {
+        const [first, second] = frame.props;
+        if (second) {
+            props.propL = [...first.center];
+            props.propR = [...second.center];
+        }
+        else {
+            props.prop = [...first.center];
+            if (first.kind === 'band') {
+                props.propL = [...first.ends[0]];
+                props.propR = [...first.ends[1]];
+            }
+        }
+    }
     const points = {
         ...joints,
+        ...props,
         ...tips,
         balance: balancePoint(fk),
         head: pointOn(fk, 'neck', HEAD_OFFSET),

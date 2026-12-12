@@ -3,6 +3,7 @@ import { type CameraAngles, type View } from './camera.js';
 import type { Vec3 } from './math.js';
 import { type Contact } from './contacts.js';
 import { type Support } from './support.js';
+import { type Equipment, type Grip } from './equipment.js';
 import { type FingerShape, type Fingers } from './hands.js';
 export { CONTACTS, type Contact } from './contacts.js';
 export declare const DEFAULT_REST_POSE: {
@@ -21,7 +22,7 @@ type PoseOptions = {
     contacts?: Contact[];
     focus?: Focus[];
     curve?: Curve | 'arc';
-    prop?: string | Vec3;
+    prop?: Grip | Vec3;
     propRot?: Vec3;
     fingers?: FingerShape;
     fingersL?: FingerShape;
@@ -54,6 +55,7 @@ type MoveOptions = {
     loop?: boolean;
     seated?: boolean;
     support?: Support;
+    equipment?: Equipment;
     view?: View;
     camera?: CameraAngles;
     linear?: boolean;
@@ -87,6 +89,8 @@ export interface NormalizedWaypoint {
     rotDeg: Offsets;
     posOffsets: Offsets;
     curve: Curve | null;
+    prop?: Grip | Vec3;
+    propRot?: Vec3;
     fingers?: Fingers;
 }
 export interface NormalizedPose extends NormalizedWaypoint {
@@ -105,6 +109,7 @@ export interface NormalizedMove {
     curve: Curve;
     seated: boolean;
     support: Support | null;
+    equipment?: Equipment;
     view: View;
     camera?: CameraAngles;
     explicitView: boolean;

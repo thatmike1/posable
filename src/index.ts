@@ -13,6 +13,7 @@ export {
   figureBounds,
 } from './figure.js';
 
+export { EQUIPMENT, type Equipment, type Grip, type Prop } from './equipment.js';
 export { SUPPORTS, supportContact, supportSurface, type Support, type Surface } from './support.js';
 export { HAND_SHAPES, handGeometry, type Digit, type Finger, type FingerBend, type Fingers, type FingerShape, type HandAngles } from './hands.js';
 export { CONTACTS, contactBone, contactOrigin } from './contacts.js';

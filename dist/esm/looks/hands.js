@@ -1,3 +1,5 @@
+import { paint, span } from './depth.js';
+import { equipmentLayers } from './equipment.js';
 import { handGeometry } from '../hands.js';
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
 import { boneFocusWeight, buildBoxMesh, lerpHexColor, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly, } from './primitives.js';
@@ -138,10 +140,21 @@ function drawDigit(c, digit, points, round, colour, line, P) {
 export function drawHandView(ctx, state, palette, round) {
     if (state.camera.view !== 'hands')
         return false;
-    const { fingers } = state.frame;
+    const { fingers, props } = state.frame;
+    const layers = [];
+    if (props)
+        equipmentLayers(state, palette, layers);
     for (const side of ['L', 'R']) {
-        if (!fingers || fingers[side])
+        if (fingers && !fingers[side])
+            continue;
+        if (!props)
             drawHand(ctx, state, side, palette, round);
+        else {
+            const q = state.camera.project(state.fk.worldPos[`hand${side}`]);
+            layers.push({ depth: q.depth, span: span(q, q, 0.075), draw: c => drawHand(c, state, side, palette, round) });
+        }
     }
+    if (props)
+        paint(ctx, layers);
     return true;
 }

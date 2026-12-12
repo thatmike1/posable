@@ -33,7 +33,8 @@ export function planSamples(keys, duration, fps, maxFrames) {
         if (!(span > 0))
             throw new RangeError('Two pose times are too close to distinguish');
         const jumping = keys[i - 1].airborne || keys[i].airborne;
-        const count = Math.max(jumping ? 2 : 1, Math.round(span * fps));
+        const release = typeof keys[i - 1].prop === 'string' && Array.isArray(keys[i].prop);
+        const count = Math.max(jumping || release ? 2 : 1, Math.round(span * fps));
         if (times.length + count > maxFrames || !Number.isFinite(count)) {
             throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
         }

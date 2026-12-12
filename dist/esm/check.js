@@ -1,5 +1,6 @@
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldContactPoints, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
 import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
+import { checkEquipment } from './equipment-check.js';
 import { worstCrossing } from './limb-crossing.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
@@ -86,6 +87,7 @@ export function checkSolvedMove(solved) {
     let maxStretch = 0;
     const grounded = { y: 0, time: 0 }, flying = { y: 0, time: 0 };
     const surface = supportSurface(move);
+    const equipment = move.equipment && checkEquipment(surface);
     const wallHit = { bone: 'neck', depth: 0, time: 0 };
     const checkWall = surface?.kind === 'wall' ? (bone, pos, time, radius = 0) => {
         const { gap, outside } = supportContact(surface, pos);
@@ -205,6 +207,7 @@ export function checkSolvedMove(solved) {
         arms = worstCrossing(fk, frame.time, 'arms', arms);
         legs = worstCrossing(fk, frame.time, 'legs', legs);
         const vols = bodyVolumes(fk);
+        equipment?.inspect(frame, vols);
         for (const side of SIDES) {
             const hit = armPenetration(fk, side, { vols });
             if (hit && hit.depth > SELF_CLIP_DEPTH) {
@@ -231,6 +234,10 @@ export function checkSolvedMove(solved) {
             }
         }
     }
+    if (equipment)
+        for (const issue of equipment.issues.values()) {
+            (issue.code === 'equipment-penetration' ? errors : warnings).push(issue);
+        }
     if (maxStretch > LENGTH_TOLERANCE) {
         errors.push({
             code: 'bone-stretch',

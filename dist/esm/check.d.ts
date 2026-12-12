@@ -1,3 +1,4 @@
+import { type EquipmentIssue } from './equipment-check.js';
 import type { Bone } from './figure.js';
 import { type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
@@ -11,7 +12,7 @@ type JointLimit = {
 };
 export type Diagnostic = {
     message: string;
-} & ({
+} & (EquipmentIssue | {
     code: 'schema' | 'bone-stretch' | 'loop-seam' | 'motion-locked';
 } | {
     code: 'floor-penetration';

@@ -2,6 +2,7 @@ import { isBone, isPaired } from './figure.js';
 import { isView } from './camera.js';
 import { CONTACTS, isSupportHand } from './contacts.js';
 import { isSupport } from './support.js';
+import { equip, EQUIPMENT } from './equipment.js';
 import { fingerAngles } from './hands.js';
 export { CONTACTS } from './contacts.js';
 export const DEFAULT_REST_POSE = {
@@ -219,12 +220,37 @@ export function normalizeMove(raw) {
     if (defining !== undefined && !validIndex)
         errors.push(`move.definingPose must be an index from 0 to ${source.length - 1}`);
     const loop = raw.loop !== undefined ? Boolean(raw.loop) : !raw.once;
+    const equipment = EQUIPMENT.find(item => item === raw.equipment);
+    if (raw.equipment !== undefined && !equipment)
+        errors.push(`move.equipment: expected ${EQUIPMENT.join(', ')}`);
+    const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
     const normalizePose = (pose, index, where, fallback) => {
         const { errors: problems, label, ...data } = expandPose(pose, { useRestPose: raw.restPose !== 'zero' });
         for (const error of problems)
             errors.push(`${where}: ${error}`);
         const curve = curveOf(record(pose) ? pose.curve : undefined, where, errors);
-        return { index, ...data, label: label || fallback, curve };
+        const result = { index, ...data, label: label || fallback, curve };
+        if (equipment && record(pose)) {
+            const { prop, propRot } = pose;
+            if (prop === 'handL' || prop === 'handR' || prop === 'hands' || vector(prop))
+                result.prop = prop;
+            else if (prop !== undefined)
+                errors.push(`${where}.prop: expected handL, handR, hands or [x, y, z]`);
+            if (vector(propRot))
+                result.propRot = propRot;
+            else if (propRot !== undefined)
+                errors.push(`${where}.propRot: expected three angles in degrees`);
+            equip(equipment, result, where, errors);
+            for (const contact of result.contacts ?? contacts ?? []) {
+                if (contact !== 'handL' && contact !== 'handR' && !isSupportHand(contact))
+                    continue;
+                const hand = contact.endsWith('L') ? 'handL' : 'handR';
+                if (equipment === 'band' || equipment === 'dumbbells' || result.prop === 'hands' || result.prop === hand) {
+                    errors.push(`${where}: ${hand} cannot be planted and hold ${equipment} at the same time`);
+                }
+            }
+        }
+        return result;
     };
     const poses = Array.from(source, (pose, index) => {
         const where = `pose[${index}]`;
@@ -255,7 +281,6 @@ export function normalizeMove(raw) {
         }
         return p;
     });
-    const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
     const all = poses.flatMap((p) => [p, ...(p.via ?? [])]);
     for (const side of ['L', 'R']) {
         if (all.some((p) => p.fingers?.[side])) {
@@ -291,6 +316,7 @@ export function normalizeMove(raw) {
         linear,
         curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
         seated, support,
+        ...(equipment ? { equipment } : {}),
         view: isView(raw.view) ? raw.view : 'full',
         camera,
         explicitView: isView(raw.view),

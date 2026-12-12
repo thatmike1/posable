@@ -1,5 +1,7 @@
 import type { Projection } from '../camera.js';
 import type { Side } from '../figure.js';
+import { paint, span, type Layer } from './depth.js';
+import { equipmentLayers } from './equipment.js';
 import { handGeometry, type Digit } from '../hands.js';
 import { m3MulVec, v3Add, v3Lerp, type Mat3, type Vec3 } from '../math.js';
 import {
@@ -148,9 +150,17 @@ function drawDigit(
 
 export function drawHandView(ctx: Context, state: RenderState, palette: Palette, round: boolean) {
   if (state.camera.view !== 'hands') return false;
-  const { fingers } = state.frame;
+  const { fingers, props } = state.frame;
+  const layers: Layer[] = [];
+  if (props) equipmentLayers(state, palette, layers);
   for (const side of ['L', 'R'] as const) {
-    if (!fingers || fingers[side]) drawHand(ctx, state, side, palette, round);
+    if (fingers && !fingers[side]) continue;
+    if (!props) drawHand(ctx, state, side, palette, round);
+    else {
+      const q = state.camera.project(state.fk.worldPos[`hand${side}`]);
+      layers.push({ depth: q.depth, span: span(q, q, 0.075), draw: c => drawHand(c, state, side, palette, round) });
+    }
   }
+  if (props) paint(ctx, layers);
   return true;
 }

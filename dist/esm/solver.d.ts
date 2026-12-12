@@ -1,3 +1,4 @@
+import { type Prop } from './equipment.js';
 import { type ArmCorrection } from './arm-clearance.js';
 import type { Bounds, FK } from './figure.js';
 import type { Contact, NormalizedMove } from './move.js';
@@ -10,6 +11,7 @@ export type Frame = Sample & {
     fk: FK;
     bounds: Bounds;
     planted: Contact[];
+    props?: Prop[];
     focusWeights: FocusWeights;
     declaredContacts?: Contact[];
 };

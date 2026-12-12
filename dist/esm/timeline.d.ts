@@ -1,6 +1,6 @@
 import { type BoneMap, type FK, type Offsets } from './figure.js';
 import { type Quat, type Vec3 } from './math.js';
-import { type Contact, type Curve, type Focus, type NormalizedMove } from './move.js';
+import { type Contact, type Curve, type Focus, type NormalizedMove, type NormalizedPose } from './move.js';
 import { type Fingers } from './hands.js';
 export type PoseTime = {
     index: number;
@@ -30,6 +30,8 @@ type Key = Sample & {
     curve: Curve;
     held: boolean;
     holdStart?: boolean;
+    prop?: NormalizedPose['prop'];
+    propRot?: Vec3;
 };
 type RawSample = Sample & {
     lift: number;

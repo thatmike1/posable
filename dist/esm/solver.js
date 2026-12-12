@@ -1,4 +1,5 @@
 import { BONE_NAMES, boneLowestY, filledBones, BONE_OFFSETS, CONTACT_POINTS, LIMBS, SEAT_HEIGHT, evaluateFK, figureBounds, lowestContactY, } from './figure.js';
+import { equipmentPath, propBounds } from './equipment.js';
 import { clearArms } from './arm-clearance.js';
 import { flightShift, framePosition, planSamples, settleFlights } from './flight.js';
 import { clamp, m3FromQuat, m3Mul, m3MulVec, m3Transpose, quatFromM3, quatIdentity, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Sub, } from './math.js';
@@ -421,6 +422,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             break;
         prevFirst = first;
     }
+    let equipment;
     if (cyclic)
         bakedFrames.push({ ...bakedFrames[0], time: timeline.duration });
     function armReference() {
@@ -437,6 +439,25 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
     if (cyclic)
         bakedFrames[numFrames - 1] = { ...bakedFrames[0], time: timeline.duration };
     settleFlights(arcs, bakedFrames);
+    function attach(frame) {
+        if (!equipment)
+            return frame;
+        frame.props = equipment(frame.fk, frame.time);
+        const { min, max } = frame.bounds;
+        propBounds(frame.props, (p, r) => {
+            for (let i = 0; i < 3; i++) {
+                min[i] = Math.min(min[i], p[i] - r);
+                max[i] = Math.max(max[i], p[i] + r);
+            }
+        });
+        frame.bounds.center = v3Lerp(min, max, 0.5);
+        return frame;
+    }
+    if (move.equipment) {
+        equipment = equipmentPath(move.equipment, timeline.keyframes, times, bakedFrames);
+        for (const frame of bakedFrames)
+            attach(frame);
+    }
     const overallBounds = {
         center: [0, 0, 0],
         min: [Infinity, Infinity, Infinity],
@@ -502,7 +523,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             rootOffset = v3Add(rootOffset, flightShift(arc, t, fk));
             fk = evaluateFK({ quats, posOffsets, rootOffset });
         }
-        return {
+        return attach({
             time: t,
             ...(arc ? { airborne: true } : {}),
             poseIndex: alpha < 0.5 ? f0.poseIndex : f1.poseIndex,
@@ -517,7 +538,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             focus: alpha < 0.5 ? f0.focus : f1.focus,
             fingers: interpolateFingers(f0.fingers, f1.fingers, alpha),
             focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),
-        };
+        });
     }
     return {
         move,
