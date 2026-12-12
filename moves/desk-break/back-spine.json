@@ -866,7 +866,7 @@
       "name": "T-arms trunk rotation",
       "category": "back-spine",
       "source": "desk-break",
-      "beat": 1.2,
+      "beat": 1.55,
       "amount": "8 each side",
       "steps": [
         "Open your arms out to the sides at shoulder height.",
@@ -875,26 +875,70 @@
       ],
       "poses": [
         {
-          "hips": [0, 19, 0],
-          "arm": [0, 0, 88]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [0, 0, 90],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0, 0.006, -0.012],
+          "label": "Arms level",
+          "hold": 0.22
         },
         {
-          "hips": [0, 19, 0],
-          "arm": [0, 0, 88],
-          "spine": [0, 55, 0],
-          "neck": [0, 25, 0]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 50, 0],
+          "neck": [0, 17, 0],
+          "arm": [0, 0, 90],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0, 0.006, -0.012],
+          "label": "Turn left",
+          "hold": 0.48
         },
         {
-          "hips": [0, 19, 0],
-          "arm": [0, 0, 88]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [0, 0, 90],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0, 0.006, -0.012],
+          "label": "Arms level",
+          "hold": 0.22
         },
         {
-          "hips": [0, 19, 0],
-          "arm": [0, 0, 88],
-          "spine": [0, -55, 0],
-          "neck": [0, -25, 0]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, -50, 0],
+          "neck": [0, -17, 0],
+          "arm": [0, 0, 90],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0, 0.006, -0.012],
+          "label": "Turn right",
+          "hold": 0.48
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["torso"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -6,
+        "elevDeg": 29
+      }
     },
     {
       "id": "loose-twist-arm-swings",
@@ -1757,7 +1801,7 @@
       "name": "Overhead thoracic extension",
       "category": "back-spine",
       "source": "desk-break",
-      "beat": 1.3,
+      "beat": 2,
       "amount": "8 reps",
       "steps": [
         "Raise both arms above your head.",
@@ -1766,16 +1810,117 @@
       ],
       "poses": [
         {
-          "hips": [0, -50, 0]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [5, -20, 9],
+          "elbow": [-9, 0, 0],
+          "label": "Stand tall",
+          "via": [
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [0, 0, 0],
+              "neck": [0, 0, 0],
+              "arm": [-66, 30, 18],
+              "elbow": [-6, 0, 0],
+              "arm.pos": [0.003, 0.016, 0.018]
+            },
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [-1, 0, 0],
+              "neck": [-2, 0, 0],
+              "arm": [-136, 53, 13],
+              "elbow": [-7, 0, 0],
+              "arm.pos": [0.003, 0.028, 0.024]
+            },
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [-2, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [-167, 61, 11],
+              "elbow": [-5, 0, 0],
+              "arm.pos": [0.004, 0.044, 0.016]
+            }
+          ],
+          "hold": 0.2
         },
         {
-          "hips": [0, -50, 0],
-          "arm": [-170, 0, 12],
-          "spine": [-12, 0, 0],
-          "neck": [-18, 0, 0],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [-13, 0, 0],
+          "neck": [-16, 0, 0],
+          "arm": [-163, 65, 10],
+          "elbow": [-4, 0, 0],
+          "arm.pos": [0.002, 0.049, -0.003],
+          "label": "Lift the chest",
+          "via": [
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [-2, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [-167, 61, 11],
+              "elbow": [-5, 0, 0],
+              "arm.pos": [0.004, 0.044, 0.016]
+            },
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [-1, 0, 0],
+              "neck": [-2, 0, 0],
+              "arm": [-136, 53, 13],
+              "elbow": [-7, 0, 0],
+              "arm.pos": [0.003, 0.028, 0.024]
+            },
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [0, 0, 0],
+              "neck": [0, 0, 0],
+              "arm": [-66, 30, 18],
+              "elbow": [-6, 0, 0],
+              "arm.pos": [0.003, 0.016, 0.018]
+            }
+          ],
           "hold": 1
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["torso"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 39,
+        "elevDeg": 12
+      }
     },
     {
       "id": "standing-c-curve",
@@ -1836,7 +1981,7 @@
       "name": "Round and open",
       "category": "back-spine",
       "source": "desk-break",
-      "beat": 1.4,
+      "beat": 1.82,
       "amount": "8 reps",
       "steps": [
         "Hug a big ball: round your back and drop your chin.",
@@ -1845,22 +1990,70 @@
       ],
       "poses": [
         {
-          "hips": [0, -50, 0],
-          "arm": [-80, 0, -20],
-          "elbow": [-40, 0, 0],
-          "spine": [22, 0, 0],
-          "neck": [30, 0, 0],
-          "arm.pos": [0, 0, 0.03]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [26, 0, 0],
+          "neck": [24, 0, 0],
+          "arm": [-108, -70, 31],
+          "elbow": [-94, 0, 0],
+          "arm.pos": [-0.014, -0.006, 0.058],
+          "label": "Hug a big ball",
+          "hold": 0.4,
+          "via": [
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [4, 0, 0],
+              "neck": [0, 0, 0],
+              "arm": [-85, -64, 51],
+              "elbow": [-38, 0, 0],
+              "arm.pos": [0.004, 0.006, 0.02]
+            }
+          ]
         },
         {
-          "hips": [0, -50, 0],
-          "arm": [20, 0, 85],
-          "elbow": [-10, 0, 0],
-          "spine": [-12, 0, 0],
-          "neck": [-12, 0, 0],
-          "arm.pos": [0, 0, -0.03]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [-11, 0, 0],
+          "neck": [-9, 0, 0],
+          "arm": [-51, -52, 111],
+          "elbow": [-4, 0, 0],
+          "arm.pos": [-0.017, 0.003, -0.05],
+          "label": "Spread the arms",
+          "hold": 0.4,
+          "via": [
+            {
+              "pos": [0, 0, 0],
+              "hips": [0, 0, 0],
+              "leg": [-7.221, 6.616, 3.423],
+              "knee": [13, 0, 0],
+              "foot": [-5.426, 0, -2.542],
+              "spine": [4, 0, 0],
+              "neck": [0, 0, 0],
+              "arm": [-85, -64, 51],
+              "elbow": [-38, 0, 0],
+              "arm.pos": [0.004, 0.006, 0.02]
+            }
+          ]
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": ["arms", "torso"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 24,
+        "elevDeg": 26
+      }
     },
     {
       "id": "standing-roll-down",
@@ -2175,7 +2368,7 @@
       "name": "Posture reset",
       "category": "back-spine",
       "source": "desk-break",
-      "beat": 1.2,
+      "beat": 1.34,
       "amount": "8 reps",
       "steps": [
         "Start slouched like you're at a computer: back rounded, head forward.",
@@ -2184,22 +2377,44 @@
       ],
       "poses": [
         {
-          "hips": [0, -50, 0],
-          "spine": [14, 0, 0],
-          "neck": [-10, 0, 0],
-          "neck.pos": [0, 0, 0.04],
-          "arm.pos": [0, -0.01, 0.035],
-          "arm": [-8, 0, 6]
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [21, 0, 0],
+          "neck": [-16, 0, 0],
+          "arm": [-15, -18, 8],
+          "elbow": [-16, 0, 0],
+          "arm.pos": [-0.009, -0.016, 0.061],
+          "neck.pos": [0, -0.008, 0.043],
+          "label": "Slouch",
+          "hold": 0.75
         },
         {
-          "hips": [0, -50, 0],
-          "spine": [-3, 0, 0],
-          "neck": [4, 0, 0],
-          "neck.pos": [0, 0, -0.02],
-          "arm.pos": [0, 0, -0.03],
-          "hold": 1.5
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [-2, 0, 0],
+          "neck": [6, 0, 0],
+          "arm": [7, -14, 8],
+          "elbow": [-10, 0, 0],
+          "arm.pos": [-0.012, -0.007, -0.048],
+          "neck.pos": [0, 0.009, -0.028],
+          "label": "Stand tall and tuck the chin",
+          "hold": 3
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": ["torso"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 59,
+        "elevDeg": 9
+      }
     },
     {
       "id": "standing-bird-dog",

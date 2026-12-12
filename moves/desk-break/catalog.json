@@ -268,7 +268,7 @@
       "id": "round-and-open",
       "name": "Round and open",
       "category": "back-spine",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "back-spine.json"
@@ -304,7 +304,7 @@
       "id": "posture-reset",
       "name": "Posture reset",
       "category": "back-spine",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "back-spine.json"
@@ -3427,7 +3427,7 @@
       "id": "arms-back-chest-stretch",
       "name": "Open-arms chest stretch",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3445,7 +3445,7 @@
       "id": "protraction-retraction",
       "name": "Scapular push-pull",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"

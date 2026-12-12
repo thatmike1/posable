@@ -1183,3 +1183,11 @@ Added `aimPalm` to `posable/author`. Give the hand, palm centre, the direction t
 The waist example previously needed 157.6° of wrist twist with a fixed elbow and no forearm roll. I ran the new example in the guide. It hit the target with 28.1° at the wrist and 110° of forearm roll. The first reconstruction of both palms at every catalog pose found 40 fully straight arms with no elbow plane. Using the existing twist in that case recovered all **3,068 of 3,068** palm centres and directions on the second run. Reapplying the returned angles to each solved skeleton put every palm within 0.000000012 m of its target. The test allows the elbow position to change.
 
 The four new tests and all 364 Node tests passed with the Node-only consumer. The classic script is byte-identical to the previous build. Next check the chest and shoulder motions, including a real use of the new helper for the overhead triceps stretch.
+
+## 12 December · Six turns, reaches and shoulder movements
+
+The trunk rotation now turns around still hips. The upper-back lift raises the arms first, then the chin. The posture reset goes from a slouch to a three-second hold. The rounded hug leaves room for the imaginary ball. Both open-arm stretches reach behind the shoulders. The push-pull moves the hands through 11.8 cm with straight elbows and no solver correction.
+
+I watched all six in both looks against main. The arm obscured the head during the lift at 63°. I moved to 39° and watched again. The rounded hug also exposed a palm crossing and the push-pull a chest collision in early trials. Both now check clean at 15, 30, 60 and 120 Hz, as do the other four. All 368 Node tests passed with no other move changes.
+
+Next check the grip on the raised elbow, the fingertips on the shoulders and the orientation of the fists during curls.
