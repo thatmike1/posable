@@ -182,3 +182,35 @@ test('downward dog pivots around the toes, starting on knees or in plank', () =>
     }
   }
 });
+
+test('the palms stay in place through cobra, the folded rest and the full sun salutation', () => {
+  for (const id of ['cobra-to-child-flow', 'sun-salutation-floor']) {
+    const s = solve(id);
+    const first = key(s, 0), full = id === 'sun-salutation-floor';
+    const cobra = key(s, full ? 2 : 0), rest = key(s, full ? 3 : 1);
+    assert.ok(cobra.head[1] > 0.42 && cobra.hips[1] < 0.071);
+    assert.ok(rest.head[1] < 0.14);
+    assert.ok(cobra.hips[2] - rest.hips[2] > 0.8);
+    if (full) {
+      assert.equal(s.poseTimes.length, 5);
+      assert.ok(first.kneeL[1] > 0.25 && key(s, 1).kneeL[1] < 0.06);
+      const down = s.poseTimes[1].via.at(-1);
+      const { points } = measure(s.sampleAt(down.time));
+      assert.ok(points.head[1] < 0.16 && points.hips[1] < 0.075);
+      assert.ok(key(s, 4).hips[1] > 0.72);
+    }
+    for (const frame of s.frames) {
+      const { points, lowestY, declared } = measure(frame);
+      assert.ok(points.head[1] >= 0.132);
+      for (const side of ['L', 'R']) {
+        const hand = 'hand' + side, knee = 'knee' + side;
+        assert.ok(v3Dist(points[hand], first[hand]) < 0.001);
+        assert.ok(Math.abs(lowestY[hand]) < 0.002);
+        if (declared.includes(knee)) assert.ok(Math.abs(lowestY[knee]) < 0.003);
+        if (declared.includes('footPivot' + side)) {
+          assert.ok(v3Dist(points['toe' + side], first['toe' + side]) < 0.001);
+        }
+      }
+    }
+  }
+});
