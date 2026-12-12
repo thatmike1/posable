@@ -7,11 +7,12 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { inBrowser } from './browser.mjs';
-import { ROOT, byId, loadLibrary, readMove } from './library.mjs';
+import { ROOT, byId, frameRate, loadLibrary, loadMove, sampleTime } from './library.mjs';
 
 const usage = `node cli/render.mjs <[category/]id | file.json> [--id id] --out <file.mp4|file.png>
 node cli/render.mjs --all [--look both] [--fps 12] [--json]
   --time seconds   still time, defaulting to the defining pose
+  --pose index     still at this zero-based pose instead
   --look name      blocky (default), round or both
   --palette name   e.g. sandstone
   --view name      camera override, defaults to the move's view
@@ -24,7 +25,7 @@ function options() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { values: args, positionals } = parseArgs({
     options: { id: string, look: string, view: string, palette: string, size: string,
-      time: string, fps: string, out: string, before: string, all: flag, json: flag, help: flag },
+      time: string, pose: string, fps: string, out: string, before: string, all: flag, json: flag, help: flag },
     allowPositionals: true,
   });
   if (args.help) return null;
@@ -32,25 +33,19 @@ function options() {
     throw new Error(usage);
   }
   const [key] = positionals;
-  const file = !args.all && existsSync(key);
-  if (args.id && !file) throw new Error('--id needs a category file');
-  if (file && args.before) throw new Error('--before needs a library id');
+  if (args.before && existsSync(key)) throw new Error('--before needs a library id');
   const ext = args.all ? '' : extname(args.out).toLowerCase();
   if (!args.all && !['.png', '.mp4'].includes(ext)) throw new Error('Use .png or .mp4 for --out');
-  if (args.time !== undefined && (ext !== '.png' || !Number.isFinite(+args.time) || +args.time < 0)) {
-    throw new Error('--time needs a nonnegative time and .png output');
-  }
+  if ((args.time !== undefined || args.pose !== undefined) && ext !== '.png') throw new Error('--time and --pose need .png output');
   const size = args.size ?? (args.all ? '240x180' : '480x360');
   const [width, height] = size.split('x').map(Number);
   if (!/^\d+x\d+$/.test(size) || [width, height].some((v) => v < 32 || v > 4096 || v % 2)) {
     throw new Error('--size needs even dimensions between 32 and 4096');
   }
-  const fps = Number(args.fps ?? (args.all ? 12 : 24));
-  if (!Number.isInteger(fps) || fps < 1 || fps > 120) throw new Error('--fps must be 1..120');
+  const fps = frameRate(args.fps) ?? (args.all ? 12 : 24);
   const look = args.look ?? (args.all ? 'both' : 'blocky');
   if (!['blocky', 'round', 'both'].includes(look)) throw new Error('Unknown look: ' + look);
-  const inputs = file ? [readMove(key, args.id)] : loadLibrary().moves;
-  const moves = args.all || file ? inputs : [byId(inputs, key)];
+  const moves = args.all ? loadLibrary().moves : [loadMove(key, args.id)];
   const before = args.before && byId(loadLibrary(resolve(args.before)).moves, key);
   return { ...args, moves, before, baseline: args.before, ext, fps, width, height,
     looks: look === 'both' ? ['blocky', 'round'] : [look] };
@@ -126,11 +121,11 @@ function prepare({ raw, before, looks, width, height, palette, view, fps, all })
     draw(time ?? at(i));
     return output.toDataURL('image/png').split(',')[1];
   };
-  return { count, defining: solved.poseTimes[solved.move.definingPose]?.time ?? 0 };
+  return { count, duration, poseTimes: solved.poseTimes, defining: solved.poseTimes[solved.move.definingPose]?.time ?? 0 };
 }
 
 async function render(context, options) {
-  const { moves, before, baseline, width, height, looks, palette, view, time, fps, ext, out, all } = options;
+  const { moves, before, baseline, width, height, looks, palette, view, fps, ext, out, all } = options;
   const page = await context.newPage();
   if (baseline) {
     await page.addScriptTag({ path: resolve(baseline, 'dist/posable.js') });
@@ -143,14 +138,15 @@ async function render(context, options) {
     const info = await page.evaluate(prepare, { raw, before, looks, width, height, palette, view, fps, all })
       .catch((error) => { throw new Error(`${raw.category || 'move'}/${raw.id}: ${error.message}`); });
     const png = async (i, t) => Buffer.from(await page.evaluate(([i, t]) => window.png(i, t), [i, t]), 'base64');
-    if (ext === '.png') writeFileSync(out, await png(0, time === undefined ? info.defining : +time));
+    const time = ext === '.png' ? sampleTime(options, info) ?? info.defining : undefined;
+    if (ext === '.png') writeFileSync(out, await png(0, time));
     if (ext === '.mp4') {
       async function* frames() {
         for (let i = 0; i < info.count; i++) yield await png(i);
       }
       await encode(out, fps, frames());
     }
-    results.push({ id: raw.id, category: raw.category, samples: ext === '.png' ? 1 : info.count, distinct: info.distinct });
+    results.push({ id: raw.id, category: raw.category, time, samples: ext === '.png' ? 1 : info.count, distinct: info.distinct });
   }
   const staticMoves = results.filter((m) => m.distinct?.includes(1)).map((m) => m.category + '/' + m.id);
   const samples = results.reduce((sum, r) => sum + r.samples, 0);

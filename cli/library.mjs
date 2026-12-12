@@ -1,6 +1,6 @@
 // two custom moves share an id with Desk Break. keep both entries and use
 // the custom version first, just like the stretching page.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,10 +26,13 @@ export function loadLibrary(root = ROOT) {
 
 export function readMove(file, id) {
   const raw = json(file);
-  const items = raw.exercises ?? raw.moves;
-  if (!Array.isArray(items)) return raw;
+  const items = raw?.exercises ?? raw?.moves;
+  if (!Array.isArray(items)) {
+    if (id && id !== raw?.id) throw new Error(`Move id "${id}" not found in "${file}"`);
+    return raw;
+  }
   if (!id) throw new Error(`File "${file}" contains ${items.length} moves. Pass --id <move-id>`);
-  const found = items.find((m) => m.id === id);
+  const found = items.find((m) => m?.id === id || (m?.category && `${m.category}/${m.id}` === id));
   if (!found) throw new Error(`Move id "${id}" not found in "${file}"`);
   return found;
 }
@@ -38,4 +41,34 @@ export function byId(moves, key) {
   const move = moves.find((m) => m.id === key || `${m.category}/${m.id}` === key);
   if (!move) throw new Error(`Unknown move "${key}"`);
   return move;
+}
+
+// a library id can be category-qualified. --id selects one entry from a file.
+export function loadMove(key, id) {
+  if (existsSync(key) || key.endsWith('.json')) return readMove(key, id);
+  if (id) throw new Error('--id needs a category file');
+  return byId(loadLibrary().moves, key);
+}
+
+// the renderer and checker agree on the time of a pose, even for custom beats.
+export function sampleTime({ pose, time }, { poseTimes, duration }) {
+  if (pose !== undefined && time !== undefined) throw new Error('Choose --time or --pose');
+  if (pose !== undefined) {
+    if (!/^\d+$/.test(pose) || !poseTimes[Number(pose)]) {
+      throw new Error('--pose must be a zero-based index from 0 to ' + (poseTimes.length - 1));
+    }
+    return Math.min(poseTimes[Number(pose)].time, duration);
+  }
+  if (time === undefined) return undefined;
+  if (!time.trim() || !Number.isFinite(+time) || +time < 0 || +time > duration + 1e-4) {
+    throw new Error('--time must be between 0 and ' + duration + ' seconds');
+  }
+  return Math.min(+time, duration);
+}
+
+export function frameRate(value) {
+  if (value === undefined) return undefined;
+  const fps = Number(value);
+  if (!Number.isInteger(fps) || fps < 1 || fps > 120) throw new Error('--fps must be 1..120');
+  return fps;
 }

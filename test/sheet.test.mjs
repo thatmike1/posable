@@ -22,6 +22,17 @@ test('fast transitions and holds get their actual midpoint, one-shots have no re
   assert.equal(sampleSchedule(solveMove(normalizeMove({ poses: [{}] }))).primary.length, 1);
 });
 
+test('a selected sample appears exactly once, in chronological order, in both rows', () => {
+  const solved = solveMove(normalizeMove({ beat: 1, poses: [{}, { label: 'Reach' }] }));
+  for (const time of [0, 0.63, 1, 1.5, 1.7]) {
+    for (const row of Object.values(sampleSchedule(solved, time))) {
+      assert.deepEqual(row.filter(x => x.inspect).map(x => x.time), [time]);
+      assert.ok(row.every((x, i) => !i || x.time > row[i - 1].time));
+    }
+  }
+  assert.equal(sampleSchedule(solved, 1).secondary[1].label, '[1] · Reach');
+});
+
 test('each waypoint gets two views and its neighbouring midpoints, even in a one-pose loop', () => {
   const solved = solveMove(normalizeMove({ beat: 2, poses: [{ via: [{ label: 'Up', arm: [-90, 0, 0] }] }] }));
   const schedule = sampleSchedule(solved);

@@ -80,6 +80,8 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 
 ## Aim a hand or foot
 
+Measure the current version first. After building, `node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json` gives the pose times and a `sample` with the right hand and left knee planted. Use `--pose 2` to inspect the third pose, or replace the id with a JSON filename. Leave off `--no-sheet` to mark the requested sample in both views. The indices on the sheet match `poses` and the timer.
+
 Start from the solved pose so the shoulder or hip is at the right height. Give `aimLimb` a target and a point for the elbow or knee to bend toward. Both use world metres. This example places the left palm face down at table height, then makes the same reach on the right. Run it as an ES module in the checkout after `npm run build`.
 
 ```js

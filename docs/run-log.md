@@ -283,3 +283,11 @@ Next I will make the measured point, mirroring and reach calculations available 
 The ES module `posable/author` can aim a wrist, ankle or point on the hand or shoe. It returns plain pose angles or a distance outside the geometric reach. It can also mirror a pose, measure landmarks and find the floor clearance under each bone. These helpers came from repeated work on the couch grips and floor exercises. They leave the runtime independent of the authoring method.
 
 I ran the guide's example. Both palms landed within floating-point precision of 24 cm either side of centre, 105 cm up and 36 cm forward. Tests reflected every pose and waypoint in the catalog and checked the positions of all 15 joints. They also recovered both arms and both legs in a turned pose and rejected ambiguous input. The consumer without DOM libraries compiled. Node passed 119/119. The player script stayed byte-identical. Next make the same measurements available by move id or filename from the checker and include alternate bake rates in the catalog audit.
+
+## 12 December · Inspect the same instant in numbers and pictures
+
+The renderer and checker accept a catalog id, category/id or filename, and a zero-based pose index or a time for stills. The checker adds a selected instant to both sheet views, reports planted contacts, joint and surface locations and accepts a custom bake rate. The audit accepts the same rate and can fail on warnings with `--strict`.
+
+At 2.71 s in the custom bird dog the 60 Hz check found the right hand and left knee planted. I opened the sheet and verified both marked views. A PNG requested at pose 2 matched a PNG at its time, 2.75 s, byte for byte. `node cli/audit.mjs --strict --fps 15 --json` returned 1 and the same 51 errors and 63 warnings as the independent script. Node passed 123/123, Chromium 14/14.
+
+Next come the remaining floor contacts, beginning face down. The risk in each catalog edit is fixing the checker at the expense of the movement, changing which side leads, or altering an unrelated imported entry. Compare the instructions and old motion, preserve the ids and the numbered pose references, audit at three rates, inspect supports and watch both looks. Re-import the pinned upstream data after changing the local overrides and compare every catalog record.

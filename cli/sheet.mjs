@@ -4,12 +4,13 @@ import { inBrowser } from './browser.mjs';
 import { ROOT } from './library.mjs';
 
 // measure from the end of each hold. the last motion of a loop goes back to pose 0.
-export function sampleSchedule(solved) {
+export function sampleSchedule(solved, inspectTime) {
   const { poseTimes, duration, move } = solved;
   const primary = [];
   const secondary = [];
   for (const [i, pose] of poseTimes.entries()) {
-    const item = { time: pose.time, label: `${i + 1} · ${pose.label}`, pose: i };
+    const label = pose.label === `Pose ${i + 1}` ? `Pose [${i}]` : `[${i}] · ${pose.label}`;
+    const item = { time: pose.time, label, pose: i };
     primary.push(item);
     secondary.push(item);
     const next = (i + 1) % poseTimes.length;
@@ -24,9 +25,19 @@ export function sampleSchedule(solved) {
     }
     primary.push({
       time: (start + end) / 2,
-      label: `Between ${i + 1} and ${next + 1}${next ? '' : ' · return'}`,
+      label: `Between [${i}] and [${next}]${next ? '' : ' · return'}`,
       from: i, to: next,
     });
+  }
+  if (inspectTime !== undefined) {
+    for (const row of [primary, secondary]) {
+      const index = row.findIndex(item => Math.abs(item.time - inspectTime) < 1e-5);
+      if (index >= 0) row[index] = { ...row[index], inspect: true };
+      else {
+        row.push({ time: inspectTime, label: solved.sampleAt(inspectTime).label, inspect: true });
+        row.sort((a, b) => a.time - b.time);
+      }
+    }
   }
   return { primary, secondary };
 }
@@ -43,6 +54,8 @@ strong { flex: none; font-weight: 650 }
 p { margin: 4px 0; overflow-wrap: anywhere; color: #554f58 }
 section { display: grid; grid-template-columns: repeat(var(--columns),240px); gap: 12px }
 figure { margin: 0; min-width: 0 }
+figure.inspect canvas { outline: 3px solid #944667; outline-offset: 1px }
+figure.inspect figcaption { color: #773455; font-weight: 650 }
 figcaption { display: flex; gap: 6px; justify-content: space-between; padding-top: 4px; font-size: 12px }
 time { flex: none; color: #554f58; font-variant-numeric: tabular-nums }
 span { overflow-wrap: anywhere }
@@ -52,8 +65,8 @@ canvas { display: block; width: 240px; height: 180px }
 <p></p>
 `;
 
-export async function renderSheet({ raw, solved, report, look, palette, output, primaryView, secondaryView }) {
-  const schedule = sampleSchedule(solved);
+export async function renderSheet({ raw, solved, report, look, palette, time, output, primaryView, secondaryView }) {
+  const schedule = sampleSchedule(solved, time);
   const columns = Math.min(5, Math.max(2, schedule.primary.length));
   mkdirSync(dirname(output), { recursive: true });
   await inBrowser(async (context) => {
@@ -61,15 +74,15 @@ export async function renderSheet({ raw, solved, report, look, palette, output, 
     await page.setViewportSize({ width: 36 + columns * 240 + (columns - 1) * 12, height: 320 });
     await page.setContent(sheet);
     await page.addScriptTag({ path: join(ROOT, 'dist/posable.js') });
-    await page.evaluate(({ raw, report, look, palette, schedule, primaryView, secondaryView, columns }) => {
-      const solved = Posable.solveMove(Posable.normalizeMove(raw));
+    await page.evaluate(({ raw, fps, report, look, palette, schedule, primaryView, secondaryView, columns }) => {
+      const solved = Posable.solveMove(Posable.normalizeMove(raw), { fps });
       const heading = document.querySelector('h1');
       heading.textContent = solved.move.name;
       const status = document.querySelector('strong');
       status.style.color = !report.ok ? '#ae173f' : report.warnings.length ? '#815107' : '#166432';
       status.textContent = `${report.ok ? 'PASS' : 'FAIL'} · ${report.errors.length} errors · ${report.warnings.length} warnings`;
       document.querySelector('p').textContent =
-        `${solved.move.id} · ${look} · ${report.duration}s · stretch ${report.metrics.maxBoneStretchCm} cm · lowest point ${report.metrics.lowestFloorCm} cm`;
+        `${solved.move.id} · ${look} · ${fps} Hz · ${report.duration}s · stretch ${report.metrics.maxBoneStretchCm} cm · lowest point ${report.metrics.lowestFloorCm} cm`;
       document.body.style.setProperty('--columns', columns);
       for (const [title, view, items] of [
         ['Poses and transitions', primaryView, schedule.primary],
@@ -90,14 +103,15 @@ export async function renderSheet({ raw, solved, report, look, palette, output, 
           const caption = document.createElement('figcaption');
           const label = document.createElement('span');
           const time = document.createElement('time');
-          label.textContent = item.label;
+          if (item.inspect) tile.className = 'inspect';
+          label.textContent = (item.inspect ? 'Inspect · ' : '') + item.label;
           time.textContent = item.time.toFixed(2) + 's';
           caption.append(label, time);
           tile.append(canvas, caption);
           grid.append(tile);
         }
       }
-    }, { raw, report, look, palette, schedule, primaryView, secondaryView, columns });
+    }, { raw, fps: solved.fps, report, look, palette, schedule, primaryView, secondaryView, columns });
     await page.screenshot({ path: output, type: 'png', fullPage: true });
   });
   return schedule;

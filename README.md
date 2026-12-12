@@ -141,6 +141,8 @@ Install the development tools with `npm ci`. Rendering uses headless Chromium (s
 npm run build
 node cli/render.mjs bird-dog --look round --palette sandstone --out .check/bird.mp4
 node cli/render.mjs moves/custom/bird-dog.json --look both --time 2.8 --out .check/reach.png
+node cli/check-move.mjs bird-dog --pose 2 --look round
+node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json
 node cli/render.mjs --all
 npm run audit:moves
 npm run test:browser
@@ -148,9 +150,11 @@ npm run test:browser
 
 The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Add `--before /path/to/built/checkout` to a library id to see both versions at the same phase, old on the left. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
 
-`--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` directly to `node cli/audit.mjs` for individual findings. An error exits 1. Browser tests also need ffprobe. [The device check](test/device.html) measures frame intervals and hidden-tab time on the device running it.
+`--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` to `node cli/audit.mjs` for individual findings. An error exits 1. With `--strict`, a warning does too. Browser tests also need ffprobe. [The device check](test/device.html) measures frame intervals and hidden-tab time on the device running it.
 
 The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error.
+
+Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
 
 ## CLI commands
 

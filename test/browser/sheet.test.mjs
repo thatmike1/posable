@@ -13,10 +13,15 @@ test('the full sheet wraps the depth row and treats labels as plain text', (t) =
   const out = join(dir, 'sheet.png');
   const label = '</script> <a & b> '.repeat(5);
   writeFileSync(file, JSON.stringify({ name: label, poses: Array.from({ length: 8 }, () => ({ label })) }));
-  const json = execFileSync(process.execPath, [join(ROOT, 'cli/check-move.mjs'), file, '--out', out, '--json']);
-  const { ok, schedule, contactSheet } = JSON.parse(json);
+  const json = execFileSync(process.execPath, [join(ROOT, 'cli/check-move.mjs'), file, '--out', out, '--json',
+    '--fps', '60', '--pose', '4']);
+  const { ok, schedule, contactSheet, fps, sample } = JSON.parse(json);
   assert.ok(ok);
   assert.equal(contactSheet, out);
+  assert.equal(fps, 60);
+  assert.equal(sample.poseIndex, 4);
+  assert.equal(schedule.primary.filter(x => x.inspect)[0].pose, 4);
+  assert.equal(schedule.secondary.filter(x => x.inspect)[0].pose, 4);
   assert.equal(schedule.primary.length, 16);
   assert.equal(schedule.secondary.length, 8);
   const png = readFileSync(out);
