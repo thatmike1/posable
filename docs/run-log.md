@@ -1067,3 +1067,11 @@ The single-leg balance now has a chair within reach, a small lift and a change o
 A test had assumed a chair back always implied a grip. It now checks the new arms-free case explicitly and still checks every braced hold. All 21 support and balance tests and all 329 Node tests passed. Only these two imported moves changed and they had no findings at 15, 30, 60 or 120 Hz.
 
 Next use the same foot tracking on the skater step. Despite reaching the right places, it slides the trailing toe along the floor before it lifts.
+
+## 12 December · A step instead of a scrape
+
+The first skater revision passed the knee and no-hop checks but drew the trailing toe along the floor for 32 cm at 30 Hz. I narrowed the stance to 54 cm, added lift and landing poses and kept the moving leg and swinging arm highlighted until the feet met the floor. The 2.8 second loop still reaches both diagonals. Watched both looks against main before and after the highlight change.
+
+The longest contact travel was below 1.2 cm across 15, 30, 60 and 120 Hz. Both knees stayed within 2 cm of the loaded shoe in the side-to-side direction at 30 Hz. All four swing tests and 329 Node tests passed with no new findings. Only the skater data changed.
+
+Next compare the two heel taps and low front kicks. In particular the heel dig leaves both shoes off the floor for 20 of the sampled frames.

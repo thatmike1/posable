@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure } from 'posable/author';
+import { measure, trackFeet } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { m3MulVec, m3Transpose, v3Dist, v3Sub } from '../dist/esm/math.js';
 
@@ -39,6 +39,16 @@ test('the diagonal reach ends with the palm on the opposite raised knee', () => 
 
 test('the skating step keeps a shoe on the ground and the loaded knee in line', () => {
   const s = solve('skater-step-no-hop');
+  const footwork = trackFeet(s.frames);
+  for (const foot of [footwork.footL, footwork.footR]) {
+    assert.ok(foot.maxSlide.travel < 0.015);
+    assert.ok(foot.maxLift.metres > 0.09);
+  }
+  for (const f of s.frames) {
+    if (f.declaredContacts?.length !== 1) continue;
+    const free = f.declaredContacts.includes('footL') ? 'R' : 'L';
+    assert.ok(f.focus.includes('arm' + free) && f.focus.includes('leg' + free));
+  }
   for (const [i, side, other] of sides) {
     const end = key(s, i), back = end['toe' + other];
     assert.ok(back[2] < -0.5 && Math.abs(back[1]) < 0.001);
