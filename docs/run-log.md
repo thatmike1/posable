@@ -1051,3 +1051,11 @@ The grapevine now crosses the trailing foot behind the other leg, steps out agai
 At 30 Hz the shins stayed over 11 cm apart on the grapevine. The shuffle had six lifts and landings per foot and no crossover. The four travelling-step tests and all 326 Node tests passed. Only the two intended moves changed. Both checked cleanly at 15, 30, 60 and 120 Hz.
 
 Next check the pyramid fold and standing hamstring stretch. The first calls for hands on a shin and the second on a thigh. The second previously showed one side even though the cue says to switch. Keep existing indices on the first side and check the page has no mapping to the additional poses.
+
+## 12 December · The hands land where the cue says
+
+The pyramid steps back, then forward, before both hands reach the shin. The standing hamstring stretch sets a heel forward, raises the toes 10.3 cm and rests the hands on the thigh. It switches sides after the original two poses. Neither the existing timer nor the optional mappings use these moves.
+
+Watched both loops against main. The rear leg was hard to see on the first attempt so I moved the camera closer to a side view and checked again. Both palms were about 7.2 cm from the shin axis or 8.1 cm from the thigh axis. Every frame kept a shoe down. Both moves checked cleanly at 15, 30, 60 and 120 Hz. All 17 upright tests and all 328 Node tests passed.
+
+Next check the standing bird dog and the single-leg balance, including the switch the second cue asks for. Adding that second side will lengthen the loop. Neither is mapped by the page. Preserve the existing first two poses and measure the support foot during each hold.

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { boundsForView, createCamera, normalizeMove, solveMove } from 'posable';
-import { measure, trackPoint } from 'posable/author';
+import { measure, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
-import { m3MulVec, m3Transpose, v3Dist, v3Sub } from '../dist/esm/math.js';
+import { m3MulVec, m3Transpose, v3Dist, v3Dot, v3Sub } from '../dist/esm/math.js';
 
 const { moves } = loadLibrary();
 const solve = id => solveMove(normalizeMove(byId(moves, id)));
@@ -342,3 +342,32 @@ test('both hands wrap the raised shin while the planted foot stays down through 
     }
   }
 });
+
+for (const [id, onShin] of [['pyramid-pose-soft', true], ['standing-hamstring-stretch', false]]) {
+  test(id + ' folds onto the front ' + (onShin ? 'shin' : 'thigh') + ' on both sides', () => {
+    const s = solve(id);
+    assert.equal(s.armCorrection, undefined);
+    const steps = trackFeet(s.frames);
+    assert.equal(steps.offFloor, 0);
+    for (const [i, side, rear] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+      const knee = 'knee' + side, ankle = 'foot' + side;
+      assert.ok(steps[ankle].maxSlide.travel < 0.02);
+      const p = key(s, i);
+      assert.ok(p.neck[2] > p.hips[2] + 0.39);
+      assert.ok(p['heel' + side][2] > p['heel' + rear][2] + 0.3);
+      for (const point of ['heelL', 'heelR', 'toe' + rear]) assert.ok(Math.abs(p[point][1]) < 0.001);
+      assert.ok(onShin ? Math.abs(p['toe' + side][1]) < 0.001 : p['toe' + side][1] > 0.095);
+      const segment = [knee, onShin ? ankle : 'leg' + side];
+      const axis = v3Sub(p[segment[1]], p[knee]);
+      const { time, holdEnd } = s.poseTimes[i];
+      assert.ok(holdEnd - time > 1.99);
+      const hold = s.frames.filter(f => f.time >= time && f.time <= holdEnd);
+      for (const palm of ['palmL', 'palmR']) {
+        const { min, max } = trackPoint(hold, palm, segment).distance;
+        assert.ok(min.metres > 0.066 && max.metres < 0.09);
+        const along = v3Dot(v3Sub(p[palm], p[knee]), axis) / v3Dot(axis, axis);
+        assert.ok(along > 0.1 && along < 0.5);
+      }
+    }
+  });
+}
