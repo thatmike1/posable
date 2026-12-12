@@ -42,3 +42,40 @@ test('glute bridge keeps the heels and toes on the mat throughout the move', () 
     }
   }
 });
+
+test('all six optional stretching figures run through their side ranges and loop back to the same body', () => {
+  const extra = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples/stretching.json')));
+  assert.equal(Object.keys(extra).length, 6);
+  for (const [id, timing] of Object.entries(extra)) {
+    const raw = JSON.parse(fs.readFileSync(path.join(CUSTOM_DIR, timing.move + '.json')));
+    const s = solveMove(normalizeMove(raw));
+    assert.equal(s.move.id, id);
+    for (const [side, [from, to]] of (timing.rep ?? [[0, s.poseTimes.length]]).entries()) {
+      const first = s.poseTimes[from].time;
+      const end = s.poseTimes[to]?.time ?? s.duration;
+      assert.equal(s.timeAt({ ...timing, side }, 0), first);
+      const start = s.sampleAt(first), final = s.sampleAt(end);
+      for (const [bone, p] of Object.entries(start.fk.worldPos)) {
+        const d = Math.hypot(...p.map((v, i) => v - final.fk.worldPos[bone][i]));
+        assert.ok(d < 0.001, id + ' ' + bone);
+      }
+      for (const [hand, bends] of Object.entries(start.fingers ?? {})) {
+        assert.ok(bends.every((angle, j) => Math.abs(angle - final.fingers[hand][j]) < 1e-8));
+      }
+    }
+  }
+});
+
+test('the shake-out travels through the wrists with both feet still', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(CUSTOM_DIR, 'shake-out.json')));
+  const { frames, duration } = solveMove(normalizeMove(raw));
+  assert.ok(Math.abs(5 * duration - 15) < 1e-8);
+  const range = (bone, axis) => {
+    const positions = frames.map(({ fk }) => fk.worldPos[bone][axis]);
+    return Math.max(...positions) - Math.min(...positions);
+  };
+  for (const side of ['L', 'R']) {
+    assert.ok(range('hand' + side, 2) > 2 * range('elbow' + side, 2));
+    for (const i of [0, 1, 2]) assert.ok(range('foot' + side, i) < 0.001);
+  }
+});
