@@ -733,3 +733,11 @@ Happy baby now holds the shins, with the palm marker 6.5 cm from the axis of the
 I watched all three against main in both looks, including the final return to rest. The other 432 imported records are unchanged. `npm test` passed 229/229, including head height, the shin grips, the raised leg and the two-second holds.
 
 Next the arm sweeps. The lying snow angel asks for hands on the floor, but the original hands stay 10.8 cm above it. A straight interpolation of the arm angles may cut through the mat at shoulder height. Try a sweep about the floor normal and test every sample, including when both arms form a T.
+
+## 12 December · The rest of the mat work
+
+The snow angel now sweeps both hands and elbows within 1 mm of the floor from one end of the arc to the other. The full stretch reaches overhead with heels down as the toes point. In dead bug the accent follows the active arm and opposite leg. The lying reach keeps both feet down. The curl leads with the chin. In bridge pose the shoulders now move under a millimetre instead of 35 cm, and the chest lowers before the pelvis. All six retain their pose counts. The longer reaches and the return from the bridge get more time.
+
+I watched all six in both looks against main. After two camera trials the far arm in dead bug extends visibly past the head. All 46 floor-lying records have now had individual attention. `npm test` passed 234/234, including the trajectories and the bridge alignment. Only the six named records changed in the import.
+
+Next make the drop-in example runnable without any missing variables. Then make it possible to take only the selected move or small set of moves to another static page. Local move text must remain pure data even if it contains a closing script tag, quotes or an HTML fragment. Test that boundary on disk and preserve third-party notices.

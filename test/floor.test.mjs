@@ -87,7 +87,7 @@ test('the straight leg rises to bent-knee height and the pelvic tilt keeps both 
 test('knees roll together and bridges rise into a line without carrying the shoulders along', () => {
   for (const id of [
     'knee-rolls', 'supine-knee-twist', 'supine-twist', 'knee-sways',
-    'custom/glute-bridge', 'floor-lying/glute-bridge',
+    'custom/glute-bridge', 'floor-lying/glute-bridge', 'bridge-pose-hold',
   ]) {
     const s = solve(id);
     const start = key(s, 0).worldPos;
@@ -99,7 +99,7 @@ test('knees roll together and bridges rise into a line without carrying the shou
         assert.ok(sole(fk, side).every(p => Math.abs(p[1]) < 0.002), id);
       }
     }
-    if (id.endsWith('glute-bridge')) {
+    if (id.endsWith('glute-bridge') || id === 'bridge-pose-hold') {
       const top = key(s, 1).worldPos;
       assert.ok(top.hips[1] - start.hips[1] > 0.18);
       const middle = b => v3Lerp(top[b + 'L'], top[b + 'R'], 0.5);
@@ -382,5 +382,80 @@ test('both hands wrap behind the raised thigh in the lying hamstring stretch', (
   }
   for (const { fk } of s.frames) {
     assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.001 && Math.abs(boneLowestY(fk, 'neck')) < 0.001);
+  }
+});
+
+test('the bridge hold rolls back down in stages while the head stays on the mat', () => {
+  const s = solve('bridge-pose-hold'), top = s.poseTimes[1];
+  assert.ok(Math.abs(top.holdEnd - top.time - 3) < 0.001);
+  const height = s.frames.filter(f => f.time >= top.holdEnd).map(f => f.fk.worldPos.hips[1]);
+  assert.ok(height.every((y, i) => !i || y <= height[i - 1] + 0.0001));
+  assert.ok(Math.abs(s.sampleAt(top.holdEnd + 1).fk.localRot.spine[5]) > 0.25);
+  for (const { fk } of s.frames) assert.ok(Math.abs(boneLowestY(fk, 'neck')) < 0.001);
+});
+
+test('both hands and elbows follow the mat through the snow angel', () => {
+  const s = solve('lying-snow-angel');
+  for (const side of SIDES) {
+    for (const { fk } of s.frames) {
+      for (const name of ['hand', 'elbow', 'foot']) {
+        assert.ok(Math.abs(boneLowestY(fk, name + side)) < 0.001);
+      }
+    }
+    const palm = trackPoint(s.frames, 'palm' + side);
+    assert.ok(palm.z.max.metres - palm.z.min.metres > 1.1);
+    assert.ok(Math.max(palm.x.max.metres, -palm.x.min.metres) > 0.79);
+  }
+});
+
+test('each overhead reach moves just one arm and dead bug adds the opposite leg', () => {
+  for (const id of ['dead-bug', 'lying-arm-reach']) {
+    const s = solve(id);
+    for (const [i, active, still] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+      const base = key(s, i - 1).worldPos;
+      const end = key(s, i);
+      assert.ok(end.worldPos['hand' + active][2] < -1);
+      const half = s.frames.filter(f => f.time >= s.poseTimes[i - 1].time && f.time < (s.poseTimes[i + 1]?.time ?? s.duration));
+      for (const { fk } of half) {
+        for (const b of ['hand' + still, 'knee' + active, 'foot' + active]) {
+          assert.ok(v3Dist(fk.worldPos[b], base[b]) < 0.001);
+        }
+        for (const b of ['neck', 'hips']) assert.ok(Math.abs(boneLowestY(fk, b)) < 0.001);
+      }
+      if (id === 'dead-bug') {
+        const foot = end.worldPos['foot' + still];
+        assert.ok(foot[2] > 0.85 && foot[1] > 0.14 && foot[1] < 0.2);
+        assert.ok(end.worldPos['foot' + active][1] > 0.5);
+      } else {
+        assert.ok(Math.abs(boneLowestY(end, 'hand' + active)) < 0.001);
+        for (const { fk } of half) assert.ok(v3Dist(fk.worldPos['foot' + still], base['foot' + still]) < 0.001);
+      }
+    }
+  }
+});
+
+test('the long stretch passes overhead and points the toes with the heels down', () => {
+  const s = solve('lying-full-stretch');
+  for (const side of SIDES) {
+    const toe = trackPoint(s.frames, 'toe' + side);
+    assert.ok(toe.z.max.metres - toe.z.min.metres > 0.07);
+    assert.ok(trackPoint(s.frames, 'heel' + side).y.max.metres < 0.001);
+    const palm = trackPoint(s.frames, 'palm' + side);
+    assert.ok(palm.y.max.metres > 0.66 && palm.z.min.metres < -1.08);
+  }
+});
+
+test('the curl starts with a chin tuck and reaches towards both knees', () => {
+  const s = solve('gentle-curl-up');
+  assert.equal(s.armCorrection, undefined);
+  const start = key(s, 0), end = key(s, 1);
+  const chin = s.sampleAt(s.poseTimes[0].via[0].time).fk;
+  assert.ok(Math.abs(chin.localRot.neck[5]) > 0.3 && Math.abs(chin.localRot.spine[5]) < 0.06);
+  for (const side of SIDES) {
+    const rise = end.worldPos['arm' + side][1] - start.worldPos['arm' + side][1];
+    assert.ok(rise > 0.09 && rise < 0.12);
+    const tip = v3Add(end.worldPos['hand' + side], m3MulVec(end.worldRot['hand' + side], [0, -0.14, 0]));
+    assert.ok(v3Dist(tip, end.worldPos['knee' + side]) < 0.1);
+    assert.ok(trackPoint(s.frames, 'foot' + side).distance.max.metres < 0.001);
   }
 });
