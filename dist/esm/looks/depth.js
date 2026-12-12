@@ -7,6 +7,8 @@ function difference(first, second) {
         return 1;
     if (second.joint === 'neck' && (first.joint === 'head' || first.joint === 'chest'))
         return -1;
+    if (first.hand && first.hand === second.hand)
+        return 0;
     const x = first.span, y = second.span;
     if (!x || !y)
         return 0;
@@ -28,7 +30,8 @@ function difference(first, second) {
     if (dx * dx + dy * dy > radius * radius)
         return 0;
     const delta = 1 / ((1 - t) / a.depth + t / b.depth) - 1 / ((1 - s) / c.depth + s / d.depth);
-    return Math.abs(delta) > 0.048 ? delta : 0;
+    const tolerance = first.hand && second.hand ? 0.003 : 0.048;
+    return Math.abs(delta) > tolerance ? delta : 0;
 }
 export function paint(ctx, parts) {
     parts.sort((a, b) => b.depth - a.depth);

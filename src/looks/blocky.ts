@@ -3,7 +3,7 @@ import { thumbSide } from '../hands.js';
 import { clamp, type Vec3 } from '../math.js';
 import { paint, span, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
-import { drawHand } from './hands.js';
+import { handLayers } from './hands.js';
 import { boneFocusWeight, lerpHexColor, projectMesh, resolvePalette, tracePoly, WARM_PALETTE } from './primitives.js';
 import { at, bevel, chest, colours, fitShirt, palm, pelvis, pen, shoe, sectionPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
@@ -113,9 +113,7 @@ export const blockyLook: Required<Look> = {
       u.around.push(v.shape);
       v.around.push(u.shape);
       if (!leg && state.frame.fingers?.[side]) {
-        const p = point(w[end]);
-        const skin = colour(end, side, true);
-        layers.push({ depth: p.depth, span: span(p, p, 0.077), draw: c => drawHand(c, state, side, P, false, skin) });
+        handLayers(layers, state, side, P, false, colour(end, side, true));
       } else {
         const tip = at(fk, end, leg ? [0, -0.055, 0.128] : [0, -0.131, 0]);
         const t = part(end, leg ? foot : hands[side], colour(end, side, true), w[end], tip, leg ? 0.058 : 0.045);

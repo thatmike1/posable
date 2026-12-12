@@ -74,3 +74,42 @@ test('ordinary hands have a thumb on the same side as the detailed palm in both 
     }
   });
 });
+
+test('either detailed palm can cover the other one when it is nearer the camera', async () => {
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const width = 720, height = 560;
+      const palette = {
+        nearLower: '#009900', farLower: '#009900',
+        accentNearLower: '#ff0000', accentFarLower: '#ff0000',
+      };
+      const colours = [];
+      for (const view of ['hands', 'upper']) for (const look of ['round', 'blocky']) {
+        for (const near of ['L', 'R']) {
+          const offset = near === 'L' ? 0.03 : -0.03;
+          // two straight arms converge on the midline, one shoulder further forward.
+          const pose = {
+            arm: [-90, 0, -22.31], elbow: [0, 0, 0], hand: [-90, 0, 0], fingers: 'open',
+            'armL.pos': [0, 0, 0.032 + offset], 'armR.pos': [0, 0, 0.032 - offset],
+          };
+          const angles = { azimDeg: 0, elevDeg: 0 };
+          const solved = Posable.solveMove(Posable.normalizeMove({ view, camera: angles, focus: ['handL'], poses: [pose] }));
+          const camera = Posable.createCamera({ view, width, height, angles, bounds: Posable.boundsForView(solved, view) });
+          Posable.renderFrameToCanvas(canvas, solved, { width, height, dpr: 1, look, palette });
+          const [x, y, z] = solved.frames[0].fk.worldPos['hand' + near];
+          const p = camera.project([x, y + 0.045, z]);
+          const red = ctx.getImageData(Math.round(p.x), Math.round(p.y), 1, 1).data[0];
+          const far = solved.frames[0].fk.worldPos[near === 'L' ? 'handR' : 'handL'];
+          colours.push({ view, look, near, red, gap: Math.hypot(x - far[0], y - far[1]), depth: z - far[2] });
+        }
+      }
+      return colours;
+    });
+    for (const sample of samples) {
+      assert.ok(sample.gap < 0.001 && sample.depth > 0.05, JSON.stringify(sample));
+      assert.equal(sample.red > 32, sample.near === 'L', JSON.stringify(sample));
+    }
+  });
+});

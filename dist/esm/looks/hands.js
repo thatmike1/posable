@@ -5,7 +5,7 @@ import { m3MulVec, v3Add, v3Lerp } from '../math.js';
 import { boneFocusWeight, buildBoxMesh, lerpHexColor, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly, } from './primitives.js';
 const palm = buildBoxMesh([0.044, 0.045, 0.016], { topScaleX: 0.68, botScaleZ: 0.82 });
 const forearm = buildBoxMesh([0.039, 0.125, 0.032], { botScaleX: 0.69, botScaleZ: 0.7 });
-export function drawHand(ctx, state, side, P, round, bodyColour) {
+export function handLayers(parts, state, side, P, round, bodyColour) {
     const { camera, frame, fk } = state;
     const hand = `hand${side}`;
     const elbow = `elbow${side}`;
@@ -15,11 +15,13 @@ export function drawHand(ctx, state, side, P, round, bodyColour) {
     const line = Math.min(2.4, scale * (close ? 0.002 : 0.0045), state.width * 0.005);
     const focus = boneFocusWeight(hand, state);
     const skin = bodyColour ?? lerpHexColor(P.nearLower, P.accentNearLower, focus * 0.28);
-    const parts = [];
     function part(center, orientation, mesh, colour, curve) {
         const { faces, hull } = projectMesh(center, orientation, mesh.verts, mesh.faces, camera, colour);
         const depth = camera.project(center).depth;
-        parts.push({ depth, draw(c) {
+        const arm = mesh === forearm;
+        const a = camera.project(arm ? fk.worldPos[elbow] : wrist);
+        const b = camera.project(arm ? wrist : v3Add(wrist, m3MulVec(rotation, [0, -0.084, 0])));
+        parts.push({ hand: side, depth, span: span(a, b, 0.04), draw(c) {
                 c.save();
                 c.lineJoin = 'round';
                 if (round)
@@ -65,16 +67,16 @@ export function drawHand(ctx, state, side, P, round, bodyColour) {
         const colour = bodyColour ?? lerpHexColor(P.nearLower, P.accentNearLower, focus * (digit.name === 'thumb' ? 0.47 : 1));
         const thumb = digit.name === 'thumb';
         if (thumb) {
-            parts.push({ depth: projected[0].depth, draw(c) {
+            parts.push({ hand: side, depth: projected[0].depth, span: span(projected[0], projected[1], digit.radius), draw(c) {
                     drawDigit(c, digit, projected.slice(0, 2), round, skin, line, P);
                 } });
         }
         const tips = thumb ? projected.slice(1) : projected;
-        parts.push({ depth, draw(c) { drawDigit(c, digit, tips, round, colour, line, P); } });
+        parts.push({
+            hand: side, depth, span: span(tips[0], tips[tips.length - 1], digit.radius),
+            draw(c) { drawDigit(c, digit, tips, round, colour, line, P); },
+        });
     }
-    parts.sort((a, b) => b.depth - a.depth);
-    for (const item of parts)
-        item.draw(ctx);
 }
 function drawDigit(c, digit, points, round, colour, line, P) {
     c.save();
@@ -145,14 +147,8 @@ export function drawHandView(ctx, state, palette, round) {
     for (const side of ['L', 'R']) {
         if (fingers && !fingers[side])
             continue;
-        if (!props)
-            drawHand(ctx, state, side, palette, round);
-        else {
-            const q = state.camera.project(state.fk.worldPos[`hand${side}`]);
-            layers.push({ depth: q.depth, span: span(q, q, 0.075), draw: c => drawHand(c, state, side, palette, round) });
-        }
+        handLayers(layers, state, side, palette, round);
     }
-    if (props)
-        paint(ctx, layers);
+    paint(ctx, layers);
     return true;
 }

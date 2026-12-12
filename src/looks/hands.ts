@@ -8,13 +8,15 @@ import {
   boneFocusWeight, buildBoxMesh, lerpHexColor, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly,
   type Palette,
 } from './primitives.js';
-import type { Context, Drawable, Mesh, RenderState } from './types.js';
+import type { Context, Mesh, RenderState } from './types.js';
 
 const palm = buildBoxMesh([0.044, 0.045, 0.016], { topScaleX: 0.68, botScaleZ: 0.82 });
 const forearm = buildBoxMesh([0.039, 0.125, 0.032], { botScaleX: 0.69, botScaleZ: 0.7 });
 
-export function drawHand(
-  ctx: Context, state: RenderState, side: Side, P: Palette, round: boolean, bodyColour?: string,
+// the pressing palm can pass in front of the fingers while its forearm
+// remains behind the other arm. sort these parts with the rest of the pose.
+export function handLayers(
+  parts: Layer[], state: RenderState, side: Side, P: Palette, round: boolean, bodyColour?: string,
 ) {
   const { camera, frame, fk } = state;
   const hand = `hand${side}` as const;
@@ -27,12 +29,14 @@ export function drawHand(
   // keep both palms light so the finger bends and thumb remain distinct.
   const focus = boneFocusWeight(hand, state);
   const skin = bodyColour ?? lerpHexColor(P.nearLower, P.accentNearLower, focus * 0.28);
-  const parts: Drawable[] = [];
 
   function part(center: Vec3, orientation: Mat3, mesh: Mesh, colour: string, curve: number) {
     const { faces, hull } = projectMesh(center, orientation, mesh.verts, mesh.faces, camera, colour);
     const depth = camera.project(center).depth;
-    parts.push({ depth, draw(c) {
+    const arm = mesh === forearm;
+    const a = camera.project(arm ? fk.worldPos[elbow] : wrist);
+    const b = camera.project(arm ? wrist : v3Add(wrist, m3MulVec(rotation, [0, -0.084, 0])));
+    parts.push({ hand: side, depth, span: span(a, b, 0.04), draw(c) {
       c.save();
       c.lineJoin = 'round';
       if (round) traceRoundedPoly(c, hull, scale * curve);
@@ -78,15 +82,16 @@ export function drawHand(
     const thumb = digit.name === 'thumb';
     if (thumb) {
       // the base stays attached even as the last two joints cross in front of the palm.
-      parts.push({ depth: projected[0].depth, draw(c) {
+      parts.push({ hand: side, depth: projected[0].depth, span: span(projected[0], projected[1], digit.radius), draw(c) {
         drawDigit(c, digit, projected.slice(0, 2), round, skin, line, P);
       } });
     }
     const tips = thumb ? projected.slice(1) : projected;
-    parts.push({ depth, draw(c) { drawDigit(c, digit, tips, round, colour, line, P); } });
+    parts.push({
+      hand: side, depth, span: span(tips[0], tips[tips.length - 1], digit.radius),
+      draw(c) { drawDigit(c, digit, tips, round, colour, line, P); },
+    });
   }
-  parts.sort((a, b) => b.depth - a.depth);
-  for (const item of parts) item.draw(ctx);
 }
 
 function drawDigit(
@@ -157,12 +162,8 @@ export function drawHandView(ctx: Context, state: RenderState, palette: Palette,
   if (props) equipmentLayers(state, palette, layers);
   for (const side of ['L', 'R'] as const) {
     if (fingers && !fingers[side]) continue;
-    if (!props) drawHand(ctx, state, side, palette, round);
-    else {
-      const q = state.camera.project(state.fk.worldPos[`hand${side}`]);
-      layers.push({ depth: q.depth, span: span(q, q, 0.075), draw: c => drawHand(c, state, side, palette, round) });
-    }
+    handLayers(layers, state, side, palette, round);
   }
-  if (props) paint(ctx, layers);
+  paint(ctx, layers);
   return true;
 }

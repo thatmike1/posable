@@ -3,7 +3,7 @@ import { thumbSide } from '../hands.js';
 import { clamp, m3ToEulerYZX, smoothstep } from '../math.js';
 import { paint, span } from './depth.js';
 import { drawFace } from './faces.js';
-import { drawHand } from './hands.js';
+import { handLayers } from './hands.js';
 import { boneFocusWeight, convexHull2D, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
 import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, sectionPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
@@ -164,16 +164,18 @@ export const roundLook = {
                     c.fillStyle = shade(c, b, d, b.scale * (r1 + 0.004), colV);
                     c.fill(v);
                 },
-            }, {
-                depth: (d.depth + toe.depth) / 2 - 0.003, span: span(d, toe, leg ? 0.058 : 0.045),
-                draw(c) {
-                    if (detailed)
-                        return drawHand(c, state, side, P, true, colE);
-                    ink(c, tip, [v], 0.18);
-                    c.fillStyle = softLight(c, hull, colE);
-                    c.fill(tip);
-                },
             });
+            if (detailed)
+                handLayers(layers, state, side, P, true, colE);
+            else
+                layers.push({
+                    depth: (d.depth + toe.depth) / 2 - 0.003, span: span(d, toe, leg ? 0.058 : 0.045),
+                    draw(c) {
+                        ink(c, tip, [v], 0.18);
+                        c.fillStyle = softLight(c, hull, colE);
+                        c.fill(tip);
+                    },
+                });
         }
         paint(ctx, layers);
     },

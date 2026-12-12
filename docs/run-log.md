@@ -961,3 +961,15 @@ I watched the standing and seated lifts next to main in both looks. The standing
 Only those four imported moves changed. All seven cardio tests and all 303 Node tests passed. No findings at 15, 30, 60 or 120 Hz on the four moves.
 
 Next inspect the wrist stretches. A forearm can turn while a mitten still looks stationary. Check that the palms turn the right way, the other hand actually meets the fingers and the close-up shows the action.
+
+## 12 December · Overlapping palms
+
+A wrist-stretch preview exposed a renderer bug. The hand close-up draws the right hand last whatever its depth. Reversing the grip shows the pressing hand behind the fingers. Before adapting the moves, reproduce this with two aligned palms and switch the nearer hand. Changing depth order risks flicker on the thumb or changing unrelated poses. Compare both looks, close-ups, equipment grips and the timer against the previous player.
+
+## 12 December · Both hands can lead
+
+The two-palm test reproduced the bug with the left palm 6 cm nearer the camera yet hidden by the right one. It now passes with either palm in front, in both looks, close up and with the body in view. Individual fingers and the forearm can lie on different sides of another hand. Their order follows the camera.
+
+I compared 2,736 rendered frames against bdc6931. Only 47 frames on 12 exercises with detailed hands changed. Neither the 20 timer moves nor the sampled tendon glides changed. I compared neighbouring frames at 24 fps on those 12 exercises, then watched the two looks next to the previous player on the hammer curl, band pull, ball squat, facepalm, peekaboo and disco point. I saw no new jumps or detached weights. All 303 Node and 39 browser tests passed.
+
+Next choose the clearest angle for each of the wrist grips. The preview also showed the wrong arm briefly highlighted on the second side. Check focus across the whole turn.

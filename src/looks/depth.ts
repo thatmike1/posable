@@ -1,4 +1,5 @@
 import type { Projection } from '../camera.js';
+import type { Side } from '../figure.js';
 import { clamp } from '../math.js';
 import type { Context, Drawable } from './types.js';
 
@@ -6,7 +7,7 @@ import type { Context, Drawable } from './types.js';
 // in front of a thigh while the shoulder is well behind it. a single average
 // depth for the arm would hide the hand or put the shoulder on the wrong side.
 type Span = { a: Projection; b: Projection; radius: number };
-export type Layer = Drawable & { span?: Span; joint?: 'pelvis' | 'chest' | 'neck' | 'head' };
+export type Layer = Drawable & { span?: Span; hand?: Side; joint?: 'pelvis' | 'chest' | 'neck' | 'head' };
 
 export function span(a: Projection, b: Projection, radius: number): Span {
   return { a, b, radius: radius * (a.scale + b.scale) / 2 };
@@ -17,6 +18,8 @@ function difference(first: Layer, second: Layer) {
   // its entire base across the shirt would look like a sudden shrug.
   if (first.joint === 'neck' && (second.joint === 'head' || second.joint === 'chest')) return 1;
   if (second.joint === 'neck' && (first.joint === 'head' || first.joint === 'chest')) return -1;
+  // a curled thumb and the fingers of the same hand use their own order.
+  if (first.hand && first.hand === second.hand) return 0;
   const x = first.span, y = second.span;
   if (!x || !y) return 0;
   const a = x.a, b = x.b, c = y.a, d = y.b;
@@ -38,7 +41,8 @@ function difference(first: Layer, second: Layer) {
   // interpolate reciprocal depth in screen space. near-coincident axes
   // (e.g. at the elbow) keep their ordinary depth order.
   const delta = 1 / ((1 - t) / a.depth + t / b.depth) - 1 / ((1 - s) / c.depth + s / d.depth);
-  return Math.abs(delta) > 0.048 ? delta : 0;
+  const tolerance = first.hand && second.hand ? 0.003 : 0.048;
+  return Math.abs(delta) > tolerance ? delta : 0;
 }
 
 export function paint(ctx: Context, parts: Layer[]) {
