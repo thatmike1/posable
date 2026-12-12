@@ -92,3 +92,57 @@ test('the moonwalk slides one flat foot back past the weighted toe and swaps wit
     assert.ok(finish.heelR[1] > 0.12 && finish.heelL[1] > 0.12 && finish.palmL[1] > finish.head[1]);
   }
 });
+
+test('the kneeling drop rolls over both toes until both knees meet the mat', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('surrender-to-bug', fps);
+    const start = points(at(s, 0));
+    const lifted = points(at(s, 1));
+    const bowed = points(at(s, 2));
+    assert.ok(lifted.palmL[1] > lifted.head[1] && lifted.palmR[1] > lifted.head[1]);
+    assert.ok(bowed.head[2] > lifted.head[2] + 0.1);
+    for (const f of s.frames) {
+      const { points: p, lowestY } = measure(f);
+      for (const side of ['L', 'R']) {
+        assert.ok(v3Dist(p['toe' + side], start['toe' + side]) < 0.001);
+        if (f.time < s.poseTimes[3].time) continue;
+        assert.ok(Math.abs(lowestY['knee' + side]) < 0.001);
+        assert.ok(p['heel' + side][1] > 0.17 && p.hips[1] < start.hips[1] - 0.4);
+      }
+    }
+  }
+});
+
+test('each palm reaches the floor opposite a kick without lifting the back', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('floor-tantrum', fps);
+    for (const [i, high, low] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+      const p = points(at(s, i));
+      assert.ok(Math.abs(p['palm' + low][1]) < 0.001);
+      assert.ok(p['palm' + high][1] > 0.35 && p['foot' + high][1] > 0.65);
+      assert.ok(p['foot' + low][1] < 0.1);
+    }
+    const start = points(at(s, 0));
+    for (const f of s.frames) {
+      const { lowestY, points: p } = measure(f);
+      assert.ok(v3Dist(p.hips, start.hips) < 0.001 && Math.abs(lowestY.spine) < 0.001);
+    }
+  }
+});
+
+test('the fast high steps alternate toe strikes with short flights and knee flexion', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('hot-floor', fps);
+    for (const [i, high, low] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+      const hit = points(at(s, i));
+      const fly = points(s.sampleAt(s.poseTimes[i].via[1].time));
+      assert.ok(Math.abs(hit['toe' + low][1]) < 0.001 && hit['toe' + high][1] > 0.12);
+      assert.ok(hit['knee' + high][1] > hit['knee' + low][1] + 0.12);
+      assert.ok(hit['palm' + low][1] > hit['palm' + high][1] + 0.2);
+      assert.ok(fly.toeR[1] > 0.04 && fly.toeL[1] > 0.04 && fly.hips[1] > hit.hips[1] + 0.04);
+      for (const f of s.frames.filter(f => f.planted.includes('toe' + low))) {
+        assert.ok(v3Dist(points(f)['toe' + low], hit['toe' + low]) < 0.001);
+      }
+    }
+  }
+});

@@ -601,3 +601,11 @@ The moonwalk was the final joint error. The first replacement passed the checker
 I watched both looks against main including a slower pass over a single step. `npm test` passed 203/203. At 30 Hz the whole library now has **zero errors** with 446 clean moves and 10 warnings on the other five.
 
 Next the kneeling drop, the floor kicks and the quick alternating hops. A leg straight through the mat can make the pelvis pop up. Watch the supporting knee and the back on the ground, and test at the lower sample rate too.
+
+## 12 December · Short contacts
+
+The kneeling drop used to finish with both knees 11 cm in the air. It now rolls forward over the toes until the knees touch. In the floor kicks the opposite palm now reaches the floor within 1 mm and the back stays down. In the fast steps one toe takes the weight while the other knee is up. There was previously at least 6 cm between the floor and either foot. It still has quick flights between contacts. The editable file uses the same mirror and copy shorthand for repeated sides here and in the preceding gestures.
+
+I watched all three against main in both looks, including the contact changes at slower speed. Adjusted the angles to keep the near knee out of the way and spread the arms so the far hand is visible. `npm test` passed 206/206. A repeat of the eight gesture tests also passed with a tighter check for the hand flap. At 15, 30 and 60 Hz the full run found no errors and 9, 8 and 6 warnings respectively.
+
+Next the theatrical faint. The original plant stays active as a foot turns over onto its side, beyond its range of motion. The risk in releasing it is a slide across the ground. Check the switch to knees and side, the hand reaching the forehead and the final low arm under the head.
