@@ -127,6 +127,7 @@ The elbow or knee guide must sit off the line from shoulder or hip to target. Th
 | Lying on back, knees bent, feet flat (`"view": "floor"`) | `hips [-90, 0, 0]`, `leg [-44.4, 0, 0]`, `knee [96, 0, 0]`, `foot [38.4, 0, 0]`. For a wider stance use `leg [-44.5, 0, 4]` and `foot [38.4, -2.9, 2.8]` |
 | All fours, hands and knees both down (`"view": "floor"`) | `hips [73.4, 0, 0]`, `spine [8, 0, 0]`, `leg [-73.4, 0, 0]`, `knee [90, 0, 0]`, `foot [75, 0, 0]`, `arm [-81.4, 0, 0]`, `elbow [-4, 0, 0]`, `hand [-76, 0, 0]`. With another spine angle keep thighs and arms vertical (`leg = -hips`, `arm = -(hips + spine)`) and retune `hips` until hands and knees touch together |
 | Lying on back, arms resting beside the body | `arm [10.5, 0, 14]`, `elbow [-6.5, 0, 0]`. For arms out to the sides use `arm [26, 0, 63]`, `elbow [-11.5, 0, 0]`. Add both hands to `contacts` to hold them on the mat even when the elbows touch down. |
+| Lying face down, arms by the sides | `hips [90,0,0]`, `spine [-8,0,0]`, `neck [1,0,0]`, `leg [-1.9,0,4]`, `knee [2.1,0,0]`, `foot [62.8,0,0]`, `arm [-1.3,0,10]`, `elbow [-2,0,0]`, `hand [12,0,0]`. Use `"contacts": ["hips","handL","handR"]`. For arms out in front see `prone-opposite-lift`. For a supported chest lift compare the elbows in `sphinx` and `gentle-cobra`. |
 | Feet: toes pointed / toes pulled up | `foot [40, 0, 0]` / `foot [-25, 0, 0]` |
 
 ## Fixing checker diagnostics
