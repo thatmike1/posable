@@ -1,8 +1,8 @@
 import type { Camera, Projection } from '../camera.js';
 import type { Bone, FK, Side } from '../figure.js';
 import type { Vec3, Mat3 } from '../math.js';
-import type { Focus, NormalizedMove } from '../move.js';
-import type { Context, Drawable, Mesh, MeshFace, RenderState } from './types.js';
+import type { Focus } from '../move.js';
+import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 export declare const LIGHT_DIR: Vec3;
 export declare const WARM_PALETTE: {
     id: string;
@@ -99,14 +99,6 @@ export declare function buildBoxFaces(center: Vec3, rot: Mat3, halfSize: Vec3, c
     color: string;
     ndl: number;
 }[];
-export declare function drawFloorAndShadows(ctx: Context, fk: FK, camera: Camera, opts?: {
-    gridColor?: string;
-    axisColor?: string;
-    shadowColor?: string;
-    matColor?: string | null;
-    matBorder?: string | null;
-}): void;
-export declare function buildSupport(camera: Camera, move: NormalizedMove, color: string, outline: string): Drawable[];
 export declare function convexHull2D(points: Projection[]): {
     x: number;
     y: number;

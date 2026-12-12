@@ -1,7 +1,8 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
-import { drawHand, drawHandView } from './hands.js';
-import { WARM_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, buildOctagonPrismMesh, buildSculptedHeadMesh, drawFloorAndShadows, lerpHexColor, projectMesh, resolvePalette, scaleHexColor, tracePoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
+import { drawStudio } from './studio.js';
+import { drawHand } from './hands.js';
+import { WARM_PALETTE, boneFocusWeight, buildBoxMesh, buildOctagonPrismMesh, buildSculptedHeadMesh, lerpHexColor, projectMesh, resolvePalette, scaleHexColor, tracePoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const BLOCKY_HEAD_MESH = buildSculptedHeadMesh(0.124, 0.138, 0.128);
 const BLOCKY_ELBOW_DRUM = buildOctagonPrismMesh(0.050, 0.050, 0.051, 'x');
 const BLOCKY_KNEE_DRUM = buildOctagonPrismMesh(0.062, 0.062, 0.062, 'x');
@@ -48,27 +49,12 @@ export const blockyLook = {
     summary: 'Sculpted architectural 3D solids with directional facet shading, articulated joint drums, and swappable colour palettes.',
     palette: WARM_PALETTE,
     render(ctx, state) {
-        const { fk, camera, width, height, seated, move, palette: paletteName } = state;
+        const { fk, camera, width, palette: paletteName } = state;
         const P = resolvePalette(paletteName, WARM_PALETTE);
-        const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
-        grad.addColorStop(0, P.bgTop);
-        grad.addColorStop(1, P.bgBottom);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-        if (drawHandView(ctx, state, P, false))
+        const drawables = drawStudio(ctx, state, P, false);
+        if (!drawables)
             return;
-        const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
-        drawFloorAndShadows(ctx, fk, camera, {
-            gridColor: P.grid,
-            axisColor: P.axis,
-            shadowColor: P.shadow,
-            matColor: isFloor ? P.mat : null,
-            matBorder: isFloor ? P.matBorder : null,
-        });
         const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
-        const drawables = [];
-        if (move.support)
-            drawables.push(...buildSupport(camera, move, P.chair, P.outline));
         const segColor = (side, bone, isLower) => {
             const w = boneFocusWeight(bone, state);
             const neutral = side === 'L'

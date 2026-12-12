@@ -247,3 +247,9 @@ The queued render still waits for the other job. Prepare a separate copy for dia
 ## 12 December · Correct the release checklist
 
 I checked the counts in the release list against both 30 Hz reports. The initial 72 hovers were on 40 moves and 15 collisions on seven. The last verified build has 36 hovers on 22 moves and three collisions on three. It still has 67 errors and 55 warnings overall. The checklist now points to the live per-move report and separates the open decisions from the implementation. This is a documentation checkpoint while the other job is active. The floor, drawing, comparison and checker experiments still need their runs.
+
+## 12 December · A stationary mat and contact shadows
+
+Both looks now draw the same fixed floor, a subdued grid and shadows that follow the height and position of individual hands, knees, heels and toes. The seat and its leg shadows use the same coordinates. A custom look can read the whole motion's bounds from the render state.
+
+I watched six paired moves with sandstone and aubergine. On the bridge and bird dog the mat corners stay put as the body travels. In toe raise and calf raise the shadow stays at floor level under the rolling foot. A browser test compares every background pixel while the hips lift by over 10 cm, then checks the shadow strength at each end of both feet. Node passed 100/100. Browser tests passed 12/12. The script is 88,116 bytes raw and 34,589 gzip. Next I will check the two prototype figures in motion, especially the overlap order at a knee hug, a twist and a crossing arm.

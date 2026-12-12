@@ -32,6 +32,7 @@ export function renderFrameToCanvas(canvas, solved, { time = 0, look = DEFAULT_L
         ctx.scale(ratio, ratio);
         const lookImpl = getLook(look);
         lookImpl.render(ctx, {
+            worldBounds: solved.overallBounds,
             fk: frame.fk,
             frame,
             move: solved.move,

@@ -1,8 +1,9 @@
 import { SIDES } from '../figure.js';
 import { m3MulVec, m3ToEulerYZX, v3Add, v3Dot, v3Norm, v3Sub } from '../math.js';
 import { getFace } from './faces.js';
-import { drawHand, drawHandView } from './hands.js';
-import { SAGE_PALETTE, boneFocusWeight, buildBoxMesh, buildSupport, convexHull2D, drawFloorAndShadows, lerpHexColor, resolvePalette, scaleHexColor, traceRoundedPoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
+import { drawStudio } from './studio.js';
+import { drawHand } from './hands.js';
+import { SAGE_PALETTE, boneFocusWeight, buildBoxMesh, convexHull2D, lerpHexColor, resolvePalette, scaleHexColor, traceRoundedPoly, visualHipOffset, visualShoulderOffset, } from './primitives.js';
 const ROUND_CHEST_MESH = buildBoxMesh([0.206, 0.202, 0.098], { topScaleX: 1.07, topScaleZ: 1.02, botScaleX: 0.78, botScaleZ: 0.88 });
 const ROUND_PELVIS_MESH = buildBoxMesh([0.160, 0.092, 0.090], { topScaleX: 0.92, botScaleX: 1.02 });
 const ROUND_HAND_MESH = buildBoxMesh([0.053, 0.058, 0.032], { topScaleX: 0.92, botScaleX: 1.06 });
@@ -135,27 +136,12 @@ export const roundLook = {
     summary: 'Softly shaded sculptural forms with a structured shoulder line, clean joint articulation, and swappable colour palettes.',
     palette: SAGE_PALETTE,
     render(ctx, state) {
-        const { fk, camera, width, height, seated, move, palette: paletteName } = state;
+        const { fk, camera, width, palette: paletteName } = state;
         const P = resolvePalette(paletteName, SAGE_PALETTE);
-        const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
-        grad.addColorStop(0, P.bgTop);
-        grad.addColorStop(1, P.bgBottom);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-        if (drawHandView(ctx, state, P, true))
+        const drawables = drawStudio(ctx, state, P, true);
+        if (!drawables)
             return;
-        const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
-        drawFloorAndShadows(ctx, fk, camera, {
-            gridColor: P.grid,
-            axisColor: P.axis,
-            shadowColor: P.shadow,
-            matColor: isFloor ? P.mat : null,
-            matBorder: isFloor ? P.matBorder : null,
-        });
         const outlinePx = Math.max(1.6, Math.min(2.25, width * 0.0060));
-        const drawables = [];
-        if (move.support)
-            drawables.push(...buildSupport(camera, move, P.chair, P.outline));
         const segColor = (side, bone, isLower) => {
             const w = boneFocusWeight(bone, state);
             const neutral = side === 'L'

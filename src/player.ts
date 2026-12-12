@@ -104,6 +104,7 @@ export function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, {
     ctx.scale(ratio, ratio);
     const lookImpl = getLook(look);
     lookImpl.render(ctx, {
+      worldBounds: solved.overallBounds,
       fk: frame.fk,
       frame,
       move: solved.move,

@@ -1,5 +1,5 @@
 import type { Camera, Projection } from '../camera.js';
-import type { FK } from '../figure.js';
+import type { Bounds, FK } from '../figure.js';
 import type { Vec3 } from '../math.js';
 import type { Contact, Focus, NormalizedMove } from '../move.js';
 import type { Frame } from '../solver.js';
@@ -17,6 +17,7 @@ export type Face = (ctx: Context, state: {
 }) => void;
 export type FaceInput = string | Face | null;
 export interface RenderState {
+    worldBounds?: Bounds;
     fk: FK;
     frame: Frame;
     move: NormalizedMove;

@@ -11,15 +11,14 @@ import type { Look, Drawable, Mesh } from './types.js';
 // feet & blocky hands, and smooth focus-colour transitions in motion.
 
 import { m3MulVec, v3Add, v3Lerp } from '../math.js';
-import { drawHand, drawHandView } from './hands.js';
+import { drawStudio } from './studio.js';
+import { drawHand } from './hands.js';
 import {
   WARM_PALETTE,
   boneFocusWeight,
   buildBoxMesh,
-  buildSupport,
   buildOctagonPrismMesh,
   buildSculptedHeadMesh,
-  drawFloorAndShadows,
   lerpHexColor,
   projectMesh,
   resolvePalette,
@@ -84,29 +83,13 @@ export const blockyLook: Required<Look> = {
   palette: WARM_PALETTE,
 
   render(ctx, state) {
-    const { fk, camera, width, height, seated, move, palette: paletteName } = state;
+    const { fk, camera, width, palette: paletteName } = state;
     const P = resolvePalette(paletteName, WARM_PALETTE);
 
-    const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
-    grad.addColorStop(0, P.bgTop);
-    grad.addColorStop(1, P.bgBottom);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-    if (drawHandView(ctx, state, P, false)) return;
-
-    const isFloor = !seated && ((move && move.view === 'floor') || (!move?.explicitView && camera && camera.view === 'floor'));
-    drawFloorAndShadows(ctx, fk, camera, {
-      gridColor: P.grid,
-      axisColor: P.axis,
-      shadowColor: P.shadow,
-      matColor: isFloor ? P.mat : null,
-      matBorder: isFloor ? P.matBorder : null,
-    });
+    const drawables = drawStudio(ctx, state, P, false);
+    if (!drawables) return;
 
     const outlinePx = Math.max(1.5, Math.min(2.15, width * 0.0056));
-    const drawables: Drawable[] = [];
-
-    if (move.support) drawables.push(...buildSupport(camera, move, P.chair, P.outline));
 
     const segColor = (side: Side, bone: Bone, isLower: boolean) => {
       const w = boneFocusWeight(bone, state);

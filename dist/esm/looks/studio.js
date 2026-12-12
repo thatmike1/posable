@@ -1,0 +1,179 @@
+import { SEAT_HEIGHT, SIDES } from '../figure.js';
+import { m3MulVec, v3Add, v3Lerp } from '../math.js';
+import { PALM, supportSurface } from '../support.js';
+import { drawHandView } from './hands.js';
+import { buildBoxMesh, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly } from './primitives.js';
+function floor(ctx, camera, P, bounds, mat) {
+    const [x, , z] = bounds.center;
+    const alongX = bounds.max[0] - bounds.min[0] > Math.max(1.3, (bounds.max[2] - bounds.min[2]) * 1.25);
+    const point = (dx, dz) => camera.project([x + dx, 0, z + dz]);
+    const span = 1.28;
+    ctx.save();
+    ctx.lineWidth = Math.min(1.15, Math.max(0.7, camera.height / 290));
+    for (let i = -3; i <= 3; i++) {
+        const d = i * 0.32;
+        const colour = i === 0 ? P.axis : P.grid;
+        ctx.globalAlpha = (mat ? 0.32 : 0.78) * (1 - 0.08 * i * i) * (i ? 1 : 0.72);
+        for (const [a, b] of [[point(d, -span), point(d, span)], [point(-span, d), point(span, d)]]) {
+            if (a.depth < 0.15 || b.depth < 0.15)
+                continue;
+            const fade = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            fade.addColorStop(0, 'transparent');
+            fade.addColorStop(0.33, colour);
+            fade.addColorStop(0.67, colour);
+            fade.addColorStop(1, 'transparent');
+            ctx.strokeStyle = fade;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+        }
+    }
+    if (mat) {
+        const w = alongX ? 1.05 : 0.49, h = alongX ? 0.49 : 1.05;
+        const corners = [point(-w, -h), point(w, -h), point(w, h), point(-w, h)];
+        if (corners.every(p => p.depth > 0.15)) {
+            ctx.globalAlpha = 1;
+            traceRoundedPoly(ctx, corners, point(0, 0).scale * 0.082);
+            ctx.fillStyle = P.mat;
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = P.matBorder;
+            ctx.stroke();
+        }
+    }
+    ctx.restore();
+}
+function shadows(ctx, { camera, fk }, P) {
+    const w = fk.worldPos;
+    const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    shade.addColorStop(0, P.shadow);
+    shade.addColorStop(0.18, P.shadow);
+    shade.addColorStop(1, 'transparent');
+    function patch(p, radius, maxHeight, opacity = 1) {
+        const height = Math.max(0, p[1]);
+        if (height >= maxHeight)
+            return;
+        const centre = camera.project([p[0], 0, p[2]]);
+        if (centre.depth < 0.15)
+            return;
+        const rx = (radius + height * 0.18) * centre.scale;
+        const ry = Math.max(1.75, rx * Math.max(0.12, camera.pos[1] / centre.depth));
+        ctx.save();
+        ctx.globalAlpha = opacity * (1 - height / maxHeight);
+        ctx.translate(centre.x, centre.y);
+        ctx.scale(rx, ry);
+        ctx.fillStyle = shade;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
+    }
+    const at = (bone, local) => v3Add(w[bone], m3MulVec(fk.worldRot[bone], local));
+    for (const s of SIDES) {
+        patch(at(`foot${s}`, [0, -0.08, -0.012]), 0.161, 0.46);
+        patch(at(`foot${s}`, [0, -0.08, 0.117]), 0.153, 0.46);
+        patch(at(`hand${s}`, PALM), 0.14, 0.28);
+        patch(w[`elbow${s}`], 0.123, 0.22);
+        patch(w[`knee${s}`], 0.161, 0.26);
+        patch(v3Lerp(w[`knee${s}`], w[`foot${s}`], 0.5), 0.18, 0.24, 0.65);
+        patch(v3Lerp(w[`knee${s}`], w[`leg${s}`], 0.5), 0.21, 0.31, 0.6);
+    }
+    patch(w.hips, 0.32, 0.57);
+    patch(at('spine', [0, 0.24, 0]), 0.321, 0.5);
+    patch(at('neck', [0, 0.186, 0.01]), 0.22, 0.35);
+    return patch;
+}
+function buildSupport({ camera, move }, { chair: color, outline }, patch) {
+    const surface = supportSurface(move);
+    if (!surface)
+        return [];
+    const { kind, rotation, centerX, halfWidth, height, back, front } = surface;
+    const drawables = [];
+    function part(local, half, tone = 1, rounding = 0, behind = 0.045) {
+        const center = m3MulVec(rotation, [local[0] + centerX, local[1], local[2]]);
+        const mesh = buildBoxMesh(half);
+        const base = scaleHexColor(color, tone);
+        const { faces, hull } = projectMesh(center, rotation, mesh.verts, mesh.faces, camera, base, [0.83, 1.08]);
+        const p = camera.project(center);
+        drawables.push({
+            depth: p.depth + behind,
+            draw(ctx) {
+                ctx.save();
+                ctx.lineJoin = 'round';
+                if (rounding)
+                    traceRoundedPoly(ctx, hull, rounding * p.scale);
+                else
+                    tracePoly(ctx, hull);
+                ctx.fillStyle = base;
+                ctx.fill();
+                ctx.clip();
+                for (const f of faces) {
+                    tracePoly(ctx, f.pts);
+                    ctx.fillStyle = f.color;
+                    ctx.fill();
+                }
+                ctx.restore();
+                ctx.save();
+                if (rounding)
+                    traceRoundedPoly(ctx, hull, rounding * p.scale);
+                else
+                    tracePoly(ctx, hull);
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = Math.max(0.9, Math.min(1.5, p.scale * 0.006));
+                ctx.globalAlpha = 0.69;
+                ctx.strokeStyle = outline;
+                ctx.stroke();
+                ctx.restore();
+            },
+        });
+    }
+    const middle = (front + back) / 2;
+    const halfDepth = (front - back) / 2;
+    if (kind === 'couch') {
+        for (const x of [-0.3, 0, 0.3])
+            patch?.([x, 0, middle], 0.37, 1);
+        part([0, 0.052, middle], [halfWidth - 0.09, 0.052, halfDepth - 0.075], 0.71);
+        part([0, 0.19, middle], [halfWidth - 0.015, 0.128, halfDepth - 0.02], 0.91, 0.025);
+        part([0, height - 0.07, middle], [halfWidth, 0.07, halfDepth], 1, 0.038, 0.14);
+        return drawables;
+    }
+    const rail = kind === 'chair-back';
+    const z = rail ? middle + 0.22 : middle;
+    const depth = rail ? 0.23 : halfDepth;
+    const width = rail ? 0.25 : halfWidth;
+    const legHeight = SEAT_HEIGHT - 0.045;
+    for (const side of [-1, 1]) {
+        const x = side * (width - 0.04);
+        for (const end of [-1, 1]) {
+            const legZ = z + end * (depth - 0.04);
+            part([x, legHeight / 2, legZ], [0.019, legHeight / 2, 0.019], 0.88);
+            patch?.(m3MulVec(rotation, [x + centerX, 0, legZ]), 0.091, 1, 0.78);
+        }
+        if (kind !== 'stool') {
+            const high = rail ? height - 0.03 : 0.87;
+            part([x, (high + legHeight) / 2, z - depth + 0.01], [0.017, (high - legHeight) / 2, 0.016], 0.88);
+        }
+    }
+    part([0, SEAT_HEIGHT - 0.0225, z], [width, 0.0225, depth], 1, 0.012, 0.09);
+    if (rail)
+        part([0, height - 0.048, middle], [halfWidth, 0.048, halfDepth], 1, 0.014, 0.15);
+    else if (kind === 'chair')
+        part([0, 0.83, back + 0.015], [width - 0.015, 0.112, 0.021], 1, 0.02);
+    return drawables;
+}
+export function drawStudio(ctx, state, P, round) {
+    const { width, height, camera, move, seated, worldBounds } = state;
+    const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+    grad.addColorStop(0, P.bgTop);
+    grad.addColorStop(1, P.bgBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+    if (drawHandView(ctx, state, P, round))
+        return null;
+    if (camera.pos[1] > 0) {
+        const mat = !seated && (move.view === 'floor' || (worldBounds?.max[1] ?? Infinity) < 1.35);
+        if (worldBounds)
+            floor(ctx, camera, P, worldBounds, mat);
+        return buildSupport(state, P, shadows(ctx, state, P));
+    }
+    return buildSupport(state, P);
+}
