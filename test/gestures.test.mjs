@@ -207,3 +207,34 @@ test('the watch-only falls leave the ground and land hips first, then palms and 
     }
   }
 });
+
+test('the watch-only backflip completes one backward turn and absorbs the landing', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('backflip', fps);
+    assert.ok(s.move.steps.some(step => step.includes('Watch only')));
+    const start = points(at(s, 0)), launch = points(at(s, 2)), top = points(at(s, 3));
+    const land = points(at(s, 4)), low = points(at(s, 5)), finish = points(at(s, 6));
+    assert.ok(top.balance[1] > launch.balance[1] + 0.7);
+    assert.ok(top.head[1] < top.hips[1] && top.hips[1] < top.footL[1]);
+    assert.ok(low.hips[1] < land.hips[1] - 0.1);
+    assert.ok(finish.palmL[1] > finish.head[1] && finish.palmR[1] > finish.head[1]);
+    for (const toe of ['toeL', 'toeR']) {
+      assert.ok(v3Dist(start[toe], launch[toe]) < 0.001);
+      assert.ok(v3Dist(land[toe], finish[toe]) < 0.001);
+      assert.ok(Math.abs(start[toe][2] - finish[toe][2] - 0.48) < 0.001);
+    }
+    let turn = 0, last;
+    for (const frame of s.frames) {
+      const { hips, spine } = frame.fk.worldPos;
+      const angle = Math.atan2(spine[2] - hips[2], spine[1] - hips[1]);
+      if (last !== undefined) {
+        const d = angle - last;
+        const delta = Math.atan2(Math.sin(d), Math.cos(d));
+        if (frame.airborne) assert.ok(delta < 0);
+        turn += delta;
+      }
+      last = angle;
+    }
+    assert.ok(Math.abs(turn + Math.PI * 2) < 1e-6);
+  }
+});

@@ -651,3 +651,11 @@ The first landing let the heel hit early and lift the hips 6.6 cm off the floor.
 I watched both looks against main, then replayed the contact changes more slowly. Tests cover each flight, the order of the landing and the final hand and foot positions at 15, 30 and 60 Hz. `npm test` passed 215/215. The full 30 Hz audit found no errors and a single warning on the backflip. 433 of 435 imported moves were unchanged in this step.
 
 Next the full rotation. The first flip prototype put all the speed change into the moment the feet hit the floor. Check the rotation rate and how far the knees give on both sides of that contact.
+
+## 12 December · One backward turn
+
+The original flip started folded and the feet and hands changed direction sharply as it turned. The figure now swings its arms through a crouch, turns around a fixed axis through one flight, lands 48 cm back and bends before it stands. I tried different timings and angles, measured changes in velocity, then watched both looks against main. A more front-facing camera separates the feet and shows both hands at the end. The test measures a complete turn, the raised knees, the spot the toes land on and the bend after contact. The source caution stays.
+
+`npm test` passed 216/216. **All 451 moves passed with zero warnings at 30 and 60 Hz.** The 15 Hz run has only the cartwheel left. The usual 30 Hz audit covers 62,651 baked frames.
+
+At a coarser 12 Hz the flip still triggers a velocity warning. The ordinary 12 fps video uses the 30 Hz solve. The risk in a low-rate solve is a very short span with no sample between its ends. Probe whether a limb can cross the floor unnoticed. If so, include the missing interior sample while keeping the frame budget and all the checks. Then finish the cartwheel.
