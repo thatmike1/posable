@@ -1249,3 +1249,11 @@ Watched all 13 against main in both looks. I rewatched the hitchhike and sprinkl
 The unmodified timer copy also passed on player 133481d. Its 20 moves rendered at 1,596 sampled times. A separate copy with six extra mappings rendered 1,890. Both had zero mismatched times or failures across phone and desktop layouts and reduced motion.
 
 Next work through the twelve remaining comic moves. The foot measurements caught a sideways skid in the stomps. Two other risks are a fist cutting through a knee and a landing that could be mistaken for an exercise. Preserve the caution and label that move explicitly for watching so the existing library and export warnings apply.
+
+## 12 December · Six ways to walk
+
+The waddle keeps its tiny steps while the zombie holds both arms straight with limp hands. The flat hands in the side-to-side walk now trade height and depth as the head slides. The dinosaur keeps its elbows tucked, the tiptoe leaves both heels high and the slow run swings the opposite fist ahead. I adjusted the rise and fall of the slow run and moved the shoes closer to their takeoff and landing points. At 120 Hz the measured slide fell from 3.2 cm in the trial to 6 mm.
+
+I watched all six in both looks against main. A front view hid one lifted knee and the crouch in the tiptoe. A second pass with a side angle made both visible. All 400 Node tests passed. Measured foot slide was under 1 cm on all six at 15, 30 and 120 Hz and the checker had no findings at those rates or 60 Hz. No other imported moves changed.
+
+Next recheck the six remaining comic moves. The first landing's elbow went through the raised thigh on the way down and the solver had to move the hand by 14 cm. The new path should clear the knee without help.
