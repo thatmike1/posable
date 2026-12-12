@@ -1107,3 +1107,11 @@ I tried several head shapes and lighting schemes in scratch. The front plane is 
 In 80 forehead and side comparisons (two turns, eight palettes and five sizes from 128 to 600 px) the front measured 18–38 RGB levels lighter on average per pixel. Before, it could be 27 levels darker in one direction. The browser test covers 32 cases at 128 and 360 px. Across 2,736 whole-frame comparisons with 13808a8, 1,347 Blocky frames changed and no Round frames changed. All 338 Node and 40 browser tests passed. The script grew by 123 bytes, 94 gzipped.
 
 Next check how the hips move back and how the arms are held during the standing hinges. The old poses bend at the waist even when the cue calls for a straight back.
+
+## 12 December · Four ways to hinge at the hips
+
+The hips move back 16–22 cm as the knees soften. Both feet stay flat and the balance estimate stays inside them. I checked the palm path all the way down and back up the thighs, from 27% to 89% of the way to the knee. The palm centres stay 8.1–8.5 cm from the thigh axis. On the other three moves the hands stay on the hips, behind the ears or overhead.
+
+I watched both looks against main, then moved the camera behind the shoulder on the good morning and overhead reach to separate the arms from the head and watched again. All 341 Node tests passed. No findings on those four at 15, 30, 60 or 120 Hz. The other 431 imported moves were unchanged.
+
+Next separate the arm paths of the Y, fly, row, swimmer and kickback with a still base, then check whether the windmill turns the eyes towards the raised hand.
