@@ -226,3 +226,24 @@ test('walking forward moves the hands one by one while the other palm bears weig
     assert.ok(Math.abs(boneLowestY(finish, hand)) < 0.002);
   }
 });
+
+test('seated butterflies keep both soles together and still as the knees open', () => {
+  for (const id of ['floor-butterfly-stretch', 'floor-butterfly-knee-flaps', 'floor-butterfly-forward-lean',
+    'butterfly-seated-lean', 'floor-butterfly-twist']) {
+    const s = solve(id);
+    for (const { fk } of s.frames) {
+      assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.001);
+      const left = sole(fk, 'L'), right = sole(fk, 'R');
+      for (let i = 0; i < 4; i++) assert.ok(v3Dist(left[i], right[i ^ 1]) < 0.001);
+      for (const side of SIDES) {
+        const ankle = fk.worldPos['foot' + side];
+        assert.ok(v3Dist(ankle, s.frames[0].fk.worldPos['foot' + side]) < 0.001);
+        assert.ok(Math.abs(boneLowestY(fk, 'foot' + side)) < 0.002);
+        if (!id.endsWith('twist')) assert.ok(v3Dist(palm(fk, side), ankle) < 0.117);
+      }
+    }
+    if (id.endsWith('stretch') || id.endsWith('flaps')) {
+      assert.ok(key(s, 0).worldPos.kneeL[1] - key(s, 1).worldPos.kneeL[1] > 0.07);
+    }
+  }
+});
