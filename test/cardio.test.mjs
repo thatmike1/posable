@@ -271,3 +271,38 @@ test('both low kicks clear the ground and keep a bend at full extension', () => 
     }
   }
 });
+
+test('the shuffle rocks on planted toes while fast feet lift one shoe at a time', () => {
+  const shuffle = solve('boxer-shuffle'), quick = stepping('fast-feet-small');
+  assert.ok(Math.abs(shuffle.duration - 0.7) < 0.001 && Math.abs(quick.duration - 0.5) < 0.001);
+  for (const [i, side, other, sign] of [[0, 'L', 'R', 1], [1, 'R', 'L', -1]]) {
+    const p = key(shuffle, i);
+    assert.ok(trackPoint(shuffle.frames, 'toe' + side).distance.max.metres < 0.001);
+    assert.ok(p['heel' + other][1] > 0.1 && Math.abs(p['heel' + side][1]) < 0.001);
+    assert.ok(p.hips[0] * sign > 0.075);
+    const q = key(quick, i);
+    assert.ok(q['toe' + side][1] > 0.055 && Math.abs(q['toe' + other][1]) < 0.001);
+    assert.ok(q['palm' + other][2] > q['palm' + side][2] + 0.26);
+    assert.ok(trackPoint(quick.frames, 'heel' + side).y.min.metres > 0.04);
+  }
+});
+
+test('the cross turns on the back toe and the upward arm swing returns through a dip', () => {
+  const cross = solve('jab-cross-step'), up = solve('standing-uppercuts');
+  for (const edge of ['heelL', 'toeL', 'toeR', 'heelR']) {
+    assert.ok(trackPoint(up.frames, edge).distance.max.metres < 0.001);
+    if (edge !== 'heelR') assert.ok(trackPoint(cross.frames, edge).distance.max.metres < 0.001);
+  }
+  const front = key(cross, 0), rear = key(cross, 1);
+  assert.ok(front.heelL[2] - front.heelR[2] > 0.28);
+  assert.ok(rear.heelR[1] > 0.1 && front.heelR[0] - rear.heelR[0] > 0.06);
+  for (const [i, arm, other] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+    const p = key(cross, i), q = key(up, i);
+    const dip = measure(up.sampleAt(up.poseTimes[i].time + up.duration / 4)).points;
+    assert.ok(p['palm' + arm][2] > p['palm' + other][2] + 0.46);
+    assert.ok(p['arm' + arm][2] > p['arm' + other][2] + 0.17);
+    assert.ok(q['palm' + arm][1] > q.head[1] + 0.03);
+    assert.ok(dip['palm' + other][1] < dip.head[1] - 0.34);
+    assert.ok(dip.hips[1] < q.hips[1] - 0.025);
+  }
+});

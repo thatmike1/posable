@@ -1083,3 +1083,11 @@ Both heel taps now reach with the opposite hand as the heel lands. The dance poi
 I watched all four against main. The dance kick was hard to distinguish from a tap in the first pass, so I raised the shoe, moved the cameras closer to a side view and watched again. The heel taps raise the toes about 10 cm with the heel on the floor. The kicks lift the heel about 16 and 17 cm. The original loop lengths and key order are intact. The four checks were clean at all four rates. The 14 cardio tests and all 331 Node tests passed.
 
 Next check the four remaining unadjusted cardio moves, including the heel roll, the toe pivot and the direction of the arm swing.
+
+## 12 December · Quick changes of support
+
+The shuffle alternates heel raises, quick steps stay on the balls of the feet, the cross pivots around a stationary rear toe and the upward arm swing dips before rising. Both heels and toes now have tests for when they should stay still. The shuffle and fast feet keep the original 0.7 and 0.5 second cycles.
+
+I watched both looks against main and moved the camera to the other side of the cross to show the rear foot. The first path had abrupt hand reversals at lower bake rates. After reshaping the arc, all four moves checked cleanly at 15, 30, 60 and 120 Hz. All 16 cardio tests and all 333 Node tests passed. Only those four moves changed.
+
+Next compare standing and seated head movements. Several hold for a different length than the cue. A straight chin tuck should travel backwards with the eyes level. Leave the existing stretching page poses intact.
