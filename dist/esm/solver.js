@@ -2,6 +2,7 @@ import { BONE_NAMES, boneLowestY, SIDES, filledBones, isBone, BONE_OFFSETS, BONE
 import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
+import { makeClock } from './timing.js';
 export const ARM_SKIN = 0.012;
 const ARM_PUSH_ITERS = 8;
 const ARM_MAX_BEND_STEP = 20;
@@ -740,5 +741,6 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         frames: bakedFrames,
         overallBounds,
         sampleAt,
+        timeAt: makeClock(timeline.poseTimes, timeline.duration, move.definingPose, move.loop),
     };
 }

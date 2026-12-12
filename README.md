@@ -98,7 +98,28 @@ The face fades out as the head turns away from the camera. `Posable.listFaces()`
 
 ## Driving the figure from your own clock
 
-A page with its own timer (an interval timer, a workout) should not let the player keep its own time. Mount with `autoplay: false` and call `player.setTime(seconds)` from the page's frame loop with a time worked out from the page's clock; the figure then stays in step after a pause or a hidden tab. `player.getSolved().poseTimes` gives each pose's start (`time`) and the end of its hold (`holdEnd`), which is enough to map "ease into pose 1 and hold it" or "one rep per 5 seconds" onto the move. Call `destroy()` before removing the mount.
+Mount with `autoplay: false`. On every timer tick pass the elapsed seconds since the interval began. Seeking, pausing and coming back to a tab use the same calculation.
+
+```js
+const player = Posable.mountPlayer(container, { move, autoplay: false, controls: false });
+const solved = player.getSolved();
+
+function showStretch(elapsed, seconds, side) {
+  const pattern = { hold: [[0, 1, 2], [2, 3, 4]], side };
+  player.setTime(solved.timeAt(pattern, elapsed, seconds));
+}
+```
+
+Indices start at zero. Use the number of poses for the end of the move, including a loop's return. `solved.poseTimes` lists each pose's `time` and `holdEnd`. A single range works too.
+
+| Pattern | What the timer shows |
+|---|---|
+| `{ hold: [0, 1, 2] }` | Ease into pose 1, hold it and arrive at pose 2 when the interval ends. Short intervals still leave 20% for the hold. |
+| `{ rep: [0, 4], repSecs: 5 }` | Repeat the selected part every five seconds. Use `repsPerLoop: 2` for two alternating reps in one cycle. |
+| `{ loop: true, start: [0, 2], reverse: [false, true], side: 1 }` | Play backwards from pose 2 for the second side. |
+| `{ loop: false }` | Stop at the end of a one-shot. |
+
+Set `ready: true` to preview a cycle before starting. Use `reducedMotion: true` for the target of a hold or the move's defining pose. These options work on every pattern. Use `player.getSolved()` again after changing the move and call `destroy()` before removing a programmatic mount.
 
 ## Watch a move before accepting it
 

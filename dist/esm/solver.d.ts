@@ -1,6 +1,7 @@
 import type { BoneMap, Bounds, FK, Limb, Offsets } from './figure.js';
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Focus, NormalizedMove } from './move.js';
+import { type Playback } from './timing.js';
 export type PoseTime = {
     index: number;
     label: string;
@@ -32,6 +33,7 @@ export interface SolvedMove {
     frames: Frame[];
     overallBounds: Bounds;
     sampleAt(seconds: number): Frame;
+    timeAt(mode: Playback, elapsed: number, length?: number): number;
 }
 export declare const ARM_SKIN = 0.012;
 export declare const BAKE_FPS = 30;

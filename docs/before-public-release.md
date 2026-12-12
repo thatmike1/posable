@@ -16,7 +16,7 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 
 ## Found while dogfooding
 
-- **Clock-driven playback is the main use and has no helper.** The stretching page maps its timer onto the move itself (`figureTime()` in `life/stretching/index.html`: ease into a pose and hold it, one rep per N seconds, loop with a start pose or reversed). A `timeAt({ hold | rep | loop }, elapsed, length)` helper on the solved move would save every page from re-deriving it from `poseTimes`.
+- **Clock-driven playback covered.** `solved.timeAt(pattern, elapsed, length)` handles holds, reps, loops, sides, previews and reduced motion. The existing timer can stay as it is.
 - **The seated figure cannot lift its hips off the seat.** `seated: true` pins the pelvis to the chair, so a seated hip lift or frog lift cannot be authored; three couch exercises on the page have no figure for this reason. Supporting the body on the hands (leaning back on the couch) needs the same work.
 - **The chair prop always has a backrest.** A couch-edge or stool prop would fit the moves done on the front edge of a seat.
 - **No hands or fingers.** Tendon glides and other hand work cannot be shown.

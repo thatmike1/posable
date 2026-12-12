@@ -46,6 +46,7 @@ import type { Bone, BoneMap, Bounds, FK, Limb, Offsets, Side } from './figure.js
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
 import { offsetLimit } from './move.js';
+import { makeClock, type Playback } from './timing.js';
 
 export type PoseTime = { index: number; label: string; time: number; holdEnd: number };
 type FocusWeights = Partial<BoneMap<number>>;
@@ -80,6 +81,7 @@ export interface SolvedMove {
   frames: Frame[];
   overallBounds: Bounds;
   sampleAt(seconds: number): Frame;
+  timeAt(mode: Playback, elapsed: number, length?: number): number;
 }
 
 type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
@@ -907,5 +909,6 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     frames: bakedFrames,
     overallBounds,
     sampleAt,
+    timeAt: makeClock(timeline.poseTimes, timeline.duration, move.definingPose, move.loop),
   };
 }

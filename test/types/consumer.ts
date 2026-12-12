@@ -45,3 +45,9 @@ const upstream: import('posable').DeskBreakMove = {
 player.setMove(upstream);
 // @ts-expect-error elbow translations would detach the forearm
 const detached: Move = { poses: [{ 'elbowL.pos': [0, -0.25, 0] }] };
+
+solved.timeAt({ hold: [[0, 1, 2]], side: 0 }, 1, 5);
+solved.timeAt({ rep: [0, 2], repSecs: 2 }, 0.5);
+solved.timeAt({ loop: true, reverse: [false, true] }, 2);
+// @ts-expect-error a timer cannot be both a hold and a rep
+solved.timeAt({ hold: [0, 1, 2], rep: [0, 2] }, 1);
