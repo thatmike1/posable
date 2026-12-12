@@ -981,3 +981,11 @@ On main, the assisting palms finished 20 and 29 cm from a point 11.6 cm along th
 The hold tests measure the assisting palm relative to the tilted surface. The first test compared absolute depths instead, which gave the wrong answer for a raised hand. The highlighted side stays fixed throughout the approach, including the intermediate pose. All 305 Node tests passed. The four moves had zero findings at 15 through 120 Hz.
 
 Next fix the same brief change of highlight I found on other moves. I counted eight candidates where an intermediate pose inherits a different highlight from the one on both sides. Check each against the movement before changing the data.
+
+## 12 December · Keep the moving side in colour
+
+The wrist fix prompted a scan of all intermediate poses. I watched changes on six moves against the previous player. The knee lifts and pulls keep the working leg in colour, the cross tap shows the reaching arm, the twist keeps the torso highlighted and the Macarena shows the hand actually in motion. I left two neutral turns alone. The reverse lunge and the extended side angle each return to a centred stance before changing sides. I documented the focus default in the authoring guide.
+
+Two new tests failed on the previous moves. The targeted 19 tests and all 307 Node tests passed on the updated moves. No findings at four bake rates. Only the six named records changed in the imported data.
+
+Next measure the unreviewed upright moves for two common visual problems, feet sliding across the floor and a supporting foot too far from the weight. Use video to tell a deliberate slide or quick step from a defect.

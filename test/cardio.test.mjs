@@ -135,3 +135,21 @@ test('the standing and seated pull-downs bring both palms from overhead to just 
     });
   }
 });
+
+test('waypoints keep the active side highlighted through a knee lift', () => {
+  for (const id of ['standing-knee-raise', 'knee-lift-pull-down', 'chair-knee-lift-arms-up', 'cross-knee-tap']) {
+    const s = solve(id);
+    for (const [i, lift, other] of [[0, 'L', 'R'], [2, 'R', 'L']]) {
+      const first = s.poseTimes[i].time, last = s.poseTimes[i + 1].time;
+      for (const frame of s.frames.filter(f => f.time >= first && f.time <= last)) {
+        const w = frame.focusWeights;
+        if (id !== 'standing-knee-raise') assert.ok(w['hand' + other] > 0.99, id);
+        if (id !== 'cross-knee-tap') assert.ok(w['knee' + lift] > 0.99, id);
+        assert.ok(!w['knee' + other], id);
+      }
+    }
+  }
+  for (const frame of solve('twist-march').frames) {
+    assert.ok(frame.focusWeights.spine > 0.99);
+  }
+});

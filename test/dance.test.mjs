@@ -196,3 +196,13 @@ test('the mouse leaves the opening hand, falls to the floor and stays there duri
     }
   }
 });
+
+test('the Macarena highlights the moving hand as it leaves the hips, shoulders and head', () => {
+  const s = solve('dance-macarena');
+  for (const [i, side] of ['L', 'R', 'L', 'R', 'R', 'L', 'R', 'L'].entries()) {
+    const via = s.poseTimes[i].via?.[0];
+    if (!via) continue;
+    const w = s.sampleAt(via.time).focusWeights;
+    assert.ok(w['hand' + side] > 0.99 && !w[side === 'L' ? 'handR' : 'handL']);
+  }
+});
