@@ -32,21 +32,16 @@ export declare function volumeDistance(p: Vec3, vol: Volume): {
     normal: Vec3;
     core: Vec3;
 };
-export declare function armPenetration(fk: FK, side: Side, { vols, prevSpheres }?: {
+export declare function armPenetration(fk: FK, side: Side, { vols }?: {
     vols?: Volume[];
-    prevSpheres?: ArmSphere[] | null;
 }): {
     depth: number;
-    exit: number;
     part: "elbow" | "forearm" | "hand" | "upperArm";
     against: "chest" | "head" | "pelvis" | "shinL" | "shinR" | "thighL" | "thighR";
     point: Vec3;
     normal: Vec3;
-    index: number;
-} | null;
-export declare function swingAbout(pivot: Vec3, point: Vec3, dir: Vec3, dist: number): {
-    axis: Vec3;
-    angle: number;
+    core: Vec3;
+    shape: "box" | "capsule" | "sphere";
 } | null;
 export declare function quatAxisAngle(axis: Vec3, angle: number): Quat;
 export {};

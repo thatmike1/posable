@@ -12,6 +12,7 @@ export { mountPlayer, renderFrameToCanvas } from './player.js';
 export type { Vec3, Mat3, Quat } from './math.js';
 export type { Bone, BoneMap, Bounds, FK, Limb, Offsets, PairedBone, Side } from './figure.js';
 export type { Contact, Curve, DeskBreakMove, Focus, Move, MoveInput, NormalizedMove, NormalizedPose, NormalizedWaypoint, Pose, Waypoint } from './move.js';
+export type { ArmCorrection } from './arm-clearance.js';
 export type { Playback } from './timing.js';
 export type { Frame, PoseTime, SolvedMove } from './solver.js';
 export type { CheckReport, Diagnostic } from './check.js';

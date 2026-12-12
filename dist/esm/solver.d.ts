@@ -1,3 +1,4 @@
+import { type ArmCorrection } from './arm-clearance.js';
 import type { BoneMap, Bounds, FK, Limb, Offsets } from './figure.js';
 import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Focus, NormalizedMove } from './move.js';
@@ -38,10 +39,11 @@ export interface SolvedMove {
     poseTimes: PoseTime[];
     frames: Frame[];
     overallBounds: Bounds;
+    armCorrection?: ArmCorrection;
     sampleAt(seconds: number): Frame;
     timeAt(mode: Playback, elapsed: number, length?: number): number;
 }
-export declare const ARM_SKIN = 0.012;
+export { ARM_SKIN } from './arm-clearance.js';
 export declare const BAKE_FPS = 30;
 export declare function solveTwoBoneIK(fk: FK, limb: Limb, targetWorld: Vec3): {
     upperLocal: Mat3;
@@ -55,4 +57,3 @@ export declare function solveMove(move: NormalizedMove, { fps, maxFrames }?: {
     fps?: number | undefined;
     maxFrames?: number | undefined;
 }): SolvedMove;
-export {};

@@ -1,0 +1,150 @@
+import { armPenetration, bodyVolumes, quatAxisAngle } from './body.js';
+import { boneLowestY, evaluateFK, figureBounds, getWorldContactPoints, SIDES, } from './figure.js';
+import { clamp, DEG, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, quatFromM3, v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
+export const ARM_SKIN = 0.012;
+function trial(frame, side, turn, weight = 1) {
+    const upper = `arm${side}`, mid = `elbow${side}`;
+    const amount = v3Len(turn.shoulder);
+    if (!amount && !turn.bend)
+        return frame;
+    const swing = m3FromQuat(quatAxisAngle(v3Norm(turn.shoulder), amount * weight));
+    const local = frame.fk.localRot;
+    const quats = { ...frame.quats };
+    quats[upper] = quatFromM3(m3Mul(swing, local[upper]));
+    quats[mid] = quatFromM3(m3Mul(m3RotX(turn.bend * weight), local[mid]));
+    return { quats, fk: evaluateFK({ quats, posOffsets: frame.posOffsets, rootOffset: frame.rootOffset }) };
+}
+function clearance(fk, side) {
+    return Math.min(boneLowestY(fk, `elbow${side}`), boneLowestY(fk, `hand${side}`));
+}
+function nextTurn(fk, side, step) {
+    const upper = `arm${side}`, mid = `elbow${side}`;
+    let normal, point, push, canBend;
+    if (clearance(fk, side) < -0.002) {
+        const low = getWorldContactPoints(fk, [mid, `hand${side}`]).reduce((a, b) => a.pos[1] < b.pos[1] ? a : b);
+        point = low.pos;
+        normal = [0, 1, 0];
+        push = -point[1];
+        canBend = low.bone !== mid;
+    }
+    else {
+        const hit = armPenetration(fk, side, step);
+        if (!hit || hit.depth <= ARM_SKIN / 2)
+            return;
+        point = hit.point;
+        normal = hit.normal;
+        push = hit.depth - ARM_SKIN / 2;
+        canBend = hit.part === 'hand' || hit.part === 'forearm';
+        if (hit.shape === 'capsule' && hit.core[1] < 0.2 && normal[1] < 0.75) {
+            normal = v3Norm([normal[0], 0.75, normal[2]]);
+        }
+    }
+    const axis = v3Cross(v3Sub(point, fk.worldPos[upper]), normal);
+    const local = m3MulVec(m3Transpose(fk.worldRot.spine), axis);
+    const hinge = canBend
+        ? v3Dot(v3Cross(v3Sub(point, fk.worldPos[mid]), normal), m3MulVec(fk.worldRot[upper], [1, 0, 0]))
+        : 0;
+    const gain = v3Dot(axis, axis) + hinge * hinge;
+    if (gain < 1e-10)
+        return;
+    const scale = Math.min(0.8 * push / (gain + 0.001), 0.2 / Math.sqrt(gain));
+    const bend = clamp(step.bend + scale * hinge, step.minBend, step.maxBend) - step.bend;
+    return { shoulder: v3Scale(local, scale), bend };
+}
+function addTurn(step, change, weight) {
+    const sum = v3Add(step.shoulder, v3Scale(change.shoulder, weight));
+    step.shoulder = v3Len(sum) > 0.9 ? v3Scale(v3Norm(sum), 0.9) : sum;
+    step.bend = clamp(step.bend + change.bend * weight, step.minBend, step.maxBend);
+}
+function relax(frames, path, side, loop, fps) {
+    const n = path.length;
+    const at = (i) => path[loop ? (i + n) % n : i];
+    const radii = [0.32, 0.32, 0.32, 0.31, 0.27, 0.22, 0.16];
+    for (const [pass, seconds] of radii.entries()) {
+        const stride = pass < radii.length - 2 ? Math.max(1, Math.round(fps / 15)) : 1;
+        const radius = Math.min(seconds * fps, 32, loop ? n / 2 : n);
+        if (pass && pass < radii.length - 1)
+            for (const step of path) {
+                step.shoulder = v3Scale(step.shoulder, 0.96);
+                step.bend *= 0.96;
+            }
+        for (let j = 0; j < n; j++) {
+            const i = pass % 2 ? n - 1 - j : j;
+            const step = path[i];
+            if (!step.free || step.first % stride || (!step.hit && !step.bend && !v3Len(step.shoulder)))
+                continue;
+            const { fk } = trial(frames[step.first], side, step);
+            const change = nextTurn(fk, side, step);
+            if (!change)
+                continue;
+            addTurn(step, change, 1);
+            for (const dir of [-1, 1]) {
+                let span = radius;
+                for (let k = 1; k < span; k++) {
+                    const neighbour = at(i + dir * k);
+                    if (neighbour && !neighbour.free)
+                        span = k;
+                }
+                for (let k = 1; k < span; k++) {
+                    const neighbour = at(i + dir * k);
+                    if (!neighbour)
+                        break;
+                    addTurn(neighbour, change, 0.5 + 0.5 * Math.cos(Math.PI * k / span));
+                }
+            }
+        }
+    }
+}
+export function clearArms(frames, times, free, loop, fps) {
+    let worst;
+    for (const side of SIDES) {
+        const path = [];
+        let pose = 0;
+        for (const [i, frame] of frames.entries()) {
+            while (pose + 1 < times.length && frame.time > times[pose].holdEnd + 1e-8)
+                pose++;
+            const { time, holdEnd } = times[pose];
+            if (i && frames[i - 1].time >= time - 1e-8 && frame.time <= holdEnd + 1e-8 && free[side][i] === free[side][i - 1]) {
+                path[path.length - 1].last = i;
+                continue;
+            }
+            const vols = bodyVolumes(frame.fk);
+            const hit = free[side][i] && (armPenetration(frame.fk, side, { vols })?.depth ?? 0) > ARM_SKIN;
+            const bend = m3ToEulerYZX(frame.fk.localRot[`elbow${side}`])[0] * DEG;
+            path.push({
+                first: i, last: i, free: free[side][i], hit, vols, shoulder: [0, 0, 0], bend: 0,
+                minBend: clamp(-154 * DEG - bend, -0.6, 0), maxBend: clamp(5 * DEG - bend, 0, 0.6),
+            });
+        }
+        if (!path.some(step => step.hit))
+            continue;
+        relax(frames, path, side, loop, fps);
+        for (const step of path) {
+            if (!step.bend && !v3Len(step.shoulder))
+                continue;
+            for (let i = step.first; i <= step.last; i++) {
+                const frame = frames[i];
+                let adjusted = trial(frame, side, step);
+                if (clearance(adjusted.fk, side) < -0.004) {
+                    let lo = 0, hi = 1;
+                    for (let j = 0; j < 7; j++) {
+                        const mid = (lo + hi) / 2;
+                        if (clearance(trial(frame, side, step, mid).fk, side) < -0.004)
+                            hi = mid;
+                        else
+                            lo = mid;
+                    }
+                    adjusted = trial(frame, side, step, lo);
+                }
+                const bone = `hand${side}`;
+                const distance = v3Dist(frame.fk.worldPos[bone], adjusted.fk.worldPos[bone]);
+                if (!worst || distance > worst.distance)
+                    worst = { bone, time: frame.time, distance };
+                frame.fk = adjusted.fk;
+                frame.quats = adjusted.quats;
+                frame.bounds = figureBounds(frame.fk);
+            }
+        }
+    }
+    return worst;
+}

@@ -12,7 +12,7 @@ type ArmSphere = { part: 'upperArm' | 'elbow' | 'forearm' | 'hand'; p: Vec3; r: 
 // checker can flag a limb that passes through it. Sizes follow the round look (the fuller of the
 // two), slightly trimmed so a hand resting on the head or a thigh counts as touching, not inside.
 
-import { m3MulVec, m3Transpose, v3Add, v3Cross, v3Dot, v3Len, v3Lerp, v3Norm, v3Scale, v3Sub } from './math.js';
+import { m3MulVec, m3Transpose, v3Add, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
 
 export const HEAD_RADIUS = 0.132;
 const HEAD_OFFSET: Vec3 = [0, 0.186, 0.01];
@@ -28,7 +28,7 @@ const FOREARM_R = 0.045;
 const HAND_R = 0.04;
 const HAND_OFFSET: Vec3 = [0, -0.058, 0.012];
 
-/** Body volumes an arm can collide with, in world space. */
+/** body volumes an arm can collide with, in world space. */
 export function bodyVolumes(fk: FK) {
   const vols: Volume[] = [
     { id: 'head', type: 'sphere', c: v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, HEAD_OFFSET)), r: HEAD_RADIUS },
@@ -103,69 +103,21 @@ export function volumeDistance(p: Vec3, vol: Volume): { dist: number; normal: Ve
   return { dist, normal: m3MulVec(vol.R, nLocal), core: vol.c };
 }
 
-/**
- * how far a sphere at p (radius r) must travel along unit n to clear a volume: going back out the
- * side it came in can be further than the overlap depth, which only measures the nearest way out.
- */
-function exitDistance(p: Vec3, r: number, vol: Volume, n: Vec3, depth: number) {
-  if (vol.type === 'box') {
-    let t = depth;
-    for (let i = 0; i < 12 && volumeDistance(v3Add(p, v3Scale(n, t)), vol).dist < r; i++) t += 0.01;
-    return t;
-  }
-  const core = vol.type === 'sphere' ? vol.c : closestOnSegment(p, vol.a, vol.b);
-  const d = v3Sub(p, core);
-  const R = vol.r + r;
-  const b = v3Dot(d, n);
-  const c = v3Dot(d, d) - R * R;
-  return Math.max(depth, -b + Math.sqrt(Math.max(0, b * b - c)));
-}
-
-/**
- * deepest overlap of one arm with the rest of the body. `prevSpheres` (the same arm's spheres a
- * frame earlier, already clear) decides which side to push back out to, so an arm that slides
- * across the head keeps to the side it came from instead of popping through.
- */
-export function armPenetration(fk: FK, side: Side, { vols = bodyVolumes(fk), prevSpheres = null }: {
-  vols?: Volume[]; prevSpheres?: ArmSphere[] | null;
-} = {}) {
-  const spheres = armSpheres(fk, side);
+// use the same signed distances for projection during the solve and for the final check.
+export function armPenetration(fk: FK, side: Side, { vols = bodyVolumes(fk) }: { vols?: Volume[] } = {}) {
   let worst = null;
-  for (let i = 0; i < spheres.length; i++) {
-    const s = spheres[i];
+  for (const s of armSpheres(fk, side)) {
     for (const vol of vols) {
-      const { dist, normal } = volumeDistance(s.p, vol);
+      const { dist, normal, core } = volumeDistance(s.p, vol);
       const depth = s.r - dist;
-      if (depth <= 0) continue;
-      let n = normal;
-      let exit = depth; // distance along n that clears it
-      if (prevSpheres) {
-        const prev = volumeDistance(prevSpheres[i].p, vol);
-        if (prev.dist > -s.r * 0.5 && v3Dot(prev.normal, normal) < 0.2) {
-          n = prev.normal;
-          exit = exitDistance(s.p, s.r, vol, n, depth);
-        }
-      }
-      if (!worst || depth > worst.depth) worst = { depth, exit, part: s.part, against: vol.id, point: s.p, normal: n, index: i };
+      if (depth <= 0 || (worst && depth <= worst.depth)) continue;
+      worst = { depth, part: s.part, against: vol.id, point: s.p, normal, core, shape: vol.type };
     }
   }
   return worst;
 }
 
-/** Axis and angle that swing `point` about `pivot` by `dist` along `dir`. */
-export function swingAbout(pivot: Vec3, point: Vec3, dir: Vec3, dist: number) {
-  const arm = v3Sub(point, pivot);
-  const len = v3Len(arm);
-  if (len < 1e-6) return null;
-  // only the part of dir across the arm moves the point
-  const across = v3Sub(dir, v3Scale(arm, v3Dot(dir, arm) / (len * len)));
-  const acrossLen = v3Len(across);
-  if (acrossLen < 1e-6) return null;
-  const axis = v3Norm(v3Cross(arm, across));
-  return { axis, angle: Math.min(0.35, dist / (len * Math.max(acrossLen, 0.35))) };
-}
-
-/** Rotation of `angle` radians about unit `axis`, as a quaternion [w, x, y, z]. */
+/** rotation of `angle` radians about unit `axis`, as a quaternion [w, x, y, z]. */
 export function quatAxisAngle(axis: Vec3, angle: number): Quat {
   const h = angle / 2;
   const s = Math.sin(h);

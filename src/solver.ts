@@ -5,7 +5,6 @@
 import {
   BONE_NAMES,
   boneLowestY,
-  SIDES,
   filledBones,
   isBone,
   BONE_OFFSETS,
@@ -17,7 +16,7 @@ import {
   figureBounds,
   lowestContactY,
 } from './figure.js';
-import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
+import { clearArms, type ArmCorrection } from './arm-clearance.js';
 import {
   clamp,
   m3FromEulerYZX,
@@ -87,6 +86,7 @@ export interface SolvedMove {
   poseTimes: PoseTime[];
   frames: Frame[];
   overallBounds: Bounds;
+  armCorrection?: ArmCorrection;
   sampleAt(seconds: number): Frame;
   timeAt(mode: Playback, elapsed: number, length?: number): number;
 }
@@ -99,9 +99,7 @@ type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
   | { mode: 'plant'; anchorWorld: Vec3; anchorLocal: Vec3; anchorRot: Mat3; fk0: Vec3; rel0: Vec3; lifted: number }
 );
 
-export const ARM_SKIN = 0.012;    // metres an arm may sink into the body before it is pushed out (a hand resting on it)
-const ARM_PUSH_ITERS = 8;
-const ARM_MAX_BEND_STEP = 20; // degrees the push-out may change the elbow bend by in one frame
+export { ARM_SKIN } from './arm-clearance.js';
 export const BAKE_FPS = 30;
 
 const TOUCH_Y = 0.02;
@@ -587,7 +585,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
   // contact state is carried round the cycle until it repeats (it is periodic), so planted feet
   // sit in the same place on both sides of the wrap instead of snapping back to the first pass.
   const limbState: LimbState[] = LIMBS.map(() => ({ mode: 'free' }));
-  const armPrev: Record<Side, ReturnType<typeof armSpheres> | null> = { L: null, R: null };
+  const freeArms: Record<Side, boolean[]> = { L: [], R: [] };
   let bakedFrames: Frame[] = [];
   const cyclic = move.loop && numFrames > 2;
   const cycleFrames = cyclic ? numFrames - 1 : numFrames;
@@ -804,64 +802,12 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         }
       }
 
-      // keep free arms out of the body: swing the arm about the shoulder until its elbow, forearm
-      // and hand clear the head, torso and legs, pushing back out on the side it was on a frame ago
-      for (const side of SIDES) {
-        const li = LIMBS.findIndex((l) => l.kind === 'arm' && l.side === side);
-        if (goals.has(li)) {
-          armPrev[side] = null;
-          continue;
-        }
-        const upper = `arm${side}` as const;
-        const vols = bodyVolumes(finalFk);
-        const limb = LIMBS[li];
-        for (let it = 0; it < ARM_PUSH_ITERS; it++) {
-          const hit = armPenetration(finalFk, side, { vols, prevSpheres: armPrev[side] });
-          if (!hit || hit.depth <= ARM_SKIN) break;
-          const push = hit.exit - ARM_SKIN * 0.5;
-          const S = finalFk.worldPos[upper];
-          const H = finalFk.worldPos[limb.end];
-          const before = { u: quats[upper], m: quats[limb.mid], e: quats[limb.end] };
-          // hand or forearm inside: move the hand out by the overlap and let the elbow follow
-          // (2-bone IK, hand angle kept), unless that folds the elbow in one go
-          let solved = null;
-          let gentle = false;
-          if (hit.part === 'hand' || hit.part === 'forearm') {
-            solved = solveTwoBoneIK(finalFk, limb, v3Add(H, v3Scale(hit.normal, push)));
-            const bendBefore = m3ToEulerYZX(finalFk.localRot[limb.mid])[0];
-            const bendAfter = m3ToEulerYZX(solved.midLocal)[0];
-            // out of reach (arm already straight) the hand barely moves: swing instead
-            gentle = Math.abs(bendAfter - bendBefore) <= ARM_MAX_BEND_STEP && v3Dist(solved.endPos, H) > 0.5 * push;
-          }
-          const swing = gentle ? null : swingAbout(S, hit.point, hit.normal, push);
-          if (!swing) {
-            if (!solved) break;
-            quats[upper] = quatFromM3(solved.upperLocal);
-            quats[limb.mid] = quatFromM3(solved.midLocal);
-            quats[limb.end] = quatFromM3(m3Mul(m3Transpose(solved.midWorld), finalFk.worldRot[limb.end]));
-          } else {
-            // otherwise swing the whole arm about the shoulder
-            const parentRot = finalFk.worldRot[BONE_PARENTS[upper]];
-            const newWorld = m3Mul(m3FromQuat(quatAxisAngle(swing.axis, swing.angle)), finalFk.worldRot[upper]);
-            quats[upper] = quatFromM3(m3Mul(m3Transpose(parentRot), newWorld));
-          }
-          const pushed = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
-          // the floor wins over the body: never push a hand or elbow through it
-          if (Math.min(boneLowestY(pushed, `hand${side}`), boneLowestY(pushed, `elbow${side}`)) < -0.004) {
-            quats[upper] = before.u;
-            quats[limb.mid] = before.m;
-            quats[limb.end] = before.e;
-            break;
-          }
-          finalFk = pushed;
-        }
-        armPrev[side] = armSpheres(finalFk, side);
-      }
-
-      // update free limb tracking
+      // only unrestrained arms can take a detour around the body. even a
+      // fading contact still has a target for this frame.
       for (let li = 0; li < LIMBS.length; li++) {
+        const limb = LIMBS[li];
+        if (limb.kind === 'arm') freeArms[limb.side][f] = !goals.has(li);
         if (!goals.has(li)) {
-          const limb = LIMBS[li];
           limbState[li].lastEndPos = finalFk.worldPos[limb.end];
           limbState[li].lastEndRot = finalFk.worldRot[limb.end];
         }
@@ -895,6 +841,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     prevFirst = first;
   }
 
+  const armCorrection = clearArms(bakedFrames, timeline.poseTimes, freeArms, cyclic, fps);
   if (cyclic) {
     const last = rawSamples[numFrames - 1];
     bakedFrames.push({ ...bakedFrames[0], time: last.t });
@@ -984,6 +931,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
     poseTimes: timeline.poseTimes,
     frames: bakedFrames,
     overallBounds,
+    armCorrection,
     sampleAt,
     timeAt: makeClock(timeline.poseTimes, timeline.duration, move.definingPose, move.loop),
   };

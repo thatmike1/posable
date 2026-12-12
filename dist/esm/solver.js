@@ -1,14 +1,12 @@
-import { BONE_NAMES, boneLowestY, SIDES, filledBones, isBone, BONE_OFFSETS, BONE_PARENTS, CONTACT_POINTS, LIMBS, SEAT_HEIGHT, evaluateFK, figureBounds, lowestContactY, } from './figure.js';
-import { armPenetration, armSpheres, bodyVolumes, quatAxisAngle, swingAbout } from './body.js';
+import { BONE_NAMES, boneLowestY, filledBones, isBone, BONE_OFFSETS, BONE_PARENTS, CONTACT_POINTS, LIMBS, SEAT_HEIGHT, evaluateFK, figureBounds, lowestContactY, } from './figure.js';
+import { clearArms } from './arm-clearance.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock } from './timing.js';
 import { interpolateFingers } from './hands.js';
-export const ARM_SKIN = 0.012;
-const ARM_PUSH_ITERS = 8;
-const ARM_MAX_BEND_STEP = 20;
+export { ARM_SKIN } from './arm-clearance.js';
 export const BAKE_FPS = 30;
 const TOUCH_Y = 0.02;
 const LIFT_LO = 0.018;
@@ -452,7 +450,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
     const fkEnds = rawSamples.map((s, f) => LIMBS.map((limb) => v3Add(s.fk.worldPos[limb.end], shifts[f])));
     const endSpeeds = fkEnds.map((row, f) => row.map((pos, li) => (f === 0 ? 0 : v3Dist(pos, fkEnds[f - 1][li]) * fps)));
     const limbState = LIMBS.map(() => ({ mode: 'free' }));
-    const armPrev = { L: null, R: null };
+    const freeArms = { L: [], R: [] };
     let bakedFrames = [];
     const cyclic = move.loop && numFrames > 2;
     const cycleFrames = cyclic ? numFrames - 1 : numFrames;
@@ -641,58 +639,11 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                     });
                 }
             }
-            for (const side of SIDES) {
-                const li = LIMBS.findIndex((l) => l.kind === 'arm' && l.side === side);
-                if (goals.has(li)) {
-                    armPrev[side] = null;
-                    continue;
-                }
-                const upper = `arm${side}`;
-                const vols = bodyVolumes(finalFk);
-                const limb = LIMBS[li];
-                for (let it = 0; it < ARM_PUSH_ITERS; it++) {
-                    const hit = armPenetration(finalFk, side, { vols, prevSpheres: armPrev[side] });
-                    if (!hit || hit.depth <= ARM_SKIN)
-                        break;
-                    const push = hit.exit - ARM_SKIN * 0.5;
-                    const S = finalFk.worldPos[upper];
-                    const H = finalFk.worldPos[limb.end];
-                    const before = { u: quats[upper], m: quats[limb.mid], e: quats[limb.end] };
-                    let solved = null;
-                    let gentle = false;
-                    if (hit.part === 'hand' || hit.part === 'forearm') {
-                        solved = solveTwoBoneIK(finalFk, limb, v3Add(H, v3Scale(hit.normal, push)));
-                        const bendBefore = m3ToEulerYZX(finalFk.localRot[limb.mid])[0];
-                        const bendAfter = m3ToEulerYZX(solved.midLocal)[0];
-                        gentle = Math.abs(bendAfter - bendBefore) <= ARM_MAX_BEND_STEP && v3Dist(solved.endPos, H) > 0.5 * push;
-                    }
-                    const swing = gentle ? null : swingAbout(S, hit.point, hit.normal, push);
-                    if (!swing) {
-                        if (!solved)
-                            break;
-                        quats[upper] = quatFromM3(solved.upperLocal);
-                        quats[limb.mid] = quatFromM3(solved.midLocal);
-                        quats[limb.end] = quatFromM3(m3Mul(m3Transpose(solved.midWorld), finalFk.worldRot[limb.end]));
-                    }
-                    else {
-                        const parentRot = finalFk.worldRot[BONE_PARENTS[upper]];
-                        const newWorld = m3Mul(m3FromQuat(quatAxisAngle(swing.axis, swing.angle)), finalFk.worldRot[upper]);
-                        quats[upper] = quatFromM3(m3Mul(m3Transpose(parentRot), newWorld));
-                    }
-                    const pushed = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
-                    if (Math.min(boneLowestY(pushed, `hand${side}`), boneLowestY(pushed, `elbow${side}`)) < -0.004) {
-                        quats[upper] = before.u;
-                        quats[limb.mid] = before.m;
-                        quats[limb.end] = before.e;
-                        break;
-                    }
-                    finalFk = pushed;
-                }
-                armPrev[side] = armSpheres(finalFk, side);
-            }
             for (let li = 0; li < LIMBS.length; li++) {
+                const limb = LIMBS[li];
+                if (limb.kind === 'arm')
+                    freeArms[limb.side][f] = !goals.has(li);
                 if (!goals.has(li)) {
-                    const limb = LIMBS[li];
                     limbState[li].lastEndPos = finalFk.worldPos[limb.end];
                     limbState[li].lastEndRot = finalFk.worldRot[limb.end];
                 }
@@ -724,6 +675,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             break;
         prevFirst = first;
     }
+    const armCorrection = clearArms(bakedFrames, timeline.poseTimes, freeArms, cyclic, fps);
     if (cyclic) {
         const last = rawSamples[numFrames - 1];
         bakedFrames.push({ ...bakedFrames[0], time: last.t });
@@ -808,6 +760,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         poseTimes: timeline.poseTimes,
         frames: bakedFrames,
         overallBounds,
+        armCorrection,
         sampleAt,
         timeAt: makeClock(timeline.poseTimes, timeline.duration, move.definingPose, move.loop),
     };

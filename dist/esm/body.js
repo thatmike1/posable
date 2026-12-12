@@ -1,5 +1,5 @@
 import { SIDES } from './figure.js';
-import { m3MulVec, m3Transpose, v3Add, v3Cross, v3Dot, v3Len, v3Lerp, v3Norm, v3Scale, v3Sub } from './math.js';
+import { m3MulVec, m3Transpose, v3Add, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
 export const HEAD_RADIUS = 0.132;
 const HEAD_OFFSET = [0, 0.186, 0.01];
 const CHEST_OFFSET = [0, 0.215, 0];
@@ -78,56 +78,18 @@ export function volumeDistance(p, vol) {
     }
     return { dist, normal: m3MulVec(vol.R, nLocal), core: vol.c };
 }
-function exitDistance(p, r, vol, n, depth) {
-    if (vol.type === 'box') {
-        let t = depth;
-        for (let i = 0; i < 12 && volumeDistance(v3Add(p, v3Scale(n, t)), vol).dist < r; i++)
-            t += 0.01;
-        return t;
-    }
-    const core = vol.type === 'sphere' ? vol.c : closestOnSegment(p, vol.a, vol.b);
-    const d = v3Sub(p, core);
-    const R = vol.r + r;
-    const b = v3Dot(d, n);
-    const c = v3Dot(d, d) - R * R;
-    return Math.max(depth, -b + Math.sqrt(Math.max(0, b * b - c)));
-}
-export function armPenetration(fk, side, { vols = bodyVolumes(fk), prevSpheres = null } = {}) {
-    const spheres = armSpheres(fk, side);
+export function armPenetration(fk, side, { vols = bodyVolumes(fk) } = {}) {
     let worst = null;
-    for (let i = 0; i < spheres.length; i++) {
-        const s = spheres[i];
+    for (const s of armSpheres(fk, side)) {
         for (const vol of vols) {
-            const { dist, normal } = volumeDistance(s.p, vol);
+            const { dist, normal, core } = volumeDistance(s.p, vol);
             const depth = s.r - dist;
-            if (depth <= 0)
+            if (depth <= 0 || (worst && depth <= worst.depth))
                 continue;
-            let n = normal;
-            let exit = depth;
-            if (prevSpheres) {
-                const prev = volumeDistance(prevSpheres[i].p, vol);
-                if (prev.dist > -s.r * 0.5 && v3Dot(prev.normal, normal) < 0.2) {
-                    n = prev.normal;
-                    exit = exitDistance(s.p, s.r, vol, n, depth);
-                }
-            }
-            if (!worst || depth > worst.depth)
-                worst = { depth, exit, part: s.part, against: vol.id, point: s.p, normal: n, index: i };
+            worst = { depth, part: s.part, against: vol.id, point: s.p, normal, core, shape: vol.type };
         }
     }
     return worst;
-}
-export function swingAbout(pivot, point, dir, dist) {
-    const arm = v3Sub(point, pivot);
-    const len = v3Len(arm);
-    if (len < 1e-6)
-        return null;
-    const across = v3Sub(dir, v3Scale(arm, v3Dot(dir, arm) / (len * len)));
-    const acrossLen = v3Len(across);
-    if (acrossLen < 1e-6)
-        return null;
-    const axis = v3Norm(v3Cross(arm, across));
-    return { axis, angle: Math.min(0.35, dist / (len * Math.max(acrossLen, 0.35))) };
 }
 export function quatAxisAngle(axis, angle) {
     const h = angle / 2;
