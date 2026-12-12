@@ -664,7 +664,9 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
 
           if (explicitlyFree || lifted > LIFT_HI) {
             st = { mode: 'free' };
-          } else if (sample.restingLimb[li] || slid) {
+          } else if ((!explicitlyPlanted && sample.restingLimb[li]) || slid) {
+            // a resting elbow or shin can release an automatic plant. keep an
+            // explicit one until the author lifts it, even when both bear weight.
             st = {
               mode: 'fade', fadeStep: 0,
               dp: v3Sub(st.lastEndPos || hfk, hfk),

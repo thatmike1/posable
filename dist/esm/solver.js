@@ -520,7 +520,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                     if (explicitlyFree || lifted > LIFT_HI) {
                         st = { mode: 'free' };
                     }
-                    else if (sample.restingLimb[li] || slid) {
+                    else if ((!explicitlyPlanted && sample.restingLimb[li]) || slid) {
                         st = {
                             mode: 'fade', fadeStep: 0,
                             dp: v3Sub(st.lastEndPos || hfk, hfk),
