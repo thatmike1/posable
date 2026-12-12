@@ -133,3 +133,47 @@ test('single-leg holds keep the heel and toe planted while the active limb moves
     }
   }
 });
+
+test('tandem movements put one heel at the other toe without sliding the back foot', () => {
+  for (const [id, length] of [['heel-to-toe-stand', 2], ['heel-to-toe-walk-in-place', 3]]) {
+    const s = solve(id);
+    for (const [i, back, ahead] of [[0, 'R', 'L'], [length, 'L', 'R']]) {
+      const start = s.poseTimes[i].time, to = s.poseTimes[i + length]?.time ?? s.duration;
+      planted(s, back, start, to);
+      const j = i + length - 1;
+      const p = key(s, j);
+      assert.ok(v3Dist(p['heel' + ahead], p['toe' + back]) < 0.003);
+      planted(s, ahead, s.poseTimes[j].time, s.poseTimes[j].holdEnd);
+      const steps = s.frames.filter(f => f.time >= start && f.time < to);
+      assert.ok(steps.some(f => measure(f).lowestY['foot' + ahead] > 0.06));
+    }
+  }
+  const s = solve('tandem-arm-swings');
+  planted(s, 'L');
+  planted(s, 'R');
+  assert.ok(v3Dist(key(s, 0).heelL, key(s, 0).toeR) < 0.003);
+  for (const side of ['L', 'R']) assert.ok(v3Dist(key(s, 0)['hand' + side], key(s, 1)['hand' + side]) > 0.6);
+});
+
+test('the side step holds the new footprint until the other foot has returned to the floor', () => {
+  const s = solve('side-step-and-hold');
+  for (const [i, base, raised, sign] of [[0, 'L', 'R', 1], [4, 'R', 'L', -1]]) {
+    const [start, land, hold, back] = s.poseTimes.slice(i, i + 4);
+    planted(s, raised, start.time, land.time);
+    planted(s, base, land.time, back.time);
+    planted(s, raised, back.time, s.poseTimes[i + 4]?.time);
+    const p = key(s, i + 2);
+    assert.ok(p.hips[0] * sign > 0.34);
+    assert.ok(Math.abs(hold.holdEnd - hold.time - 2) < 0.001);
+    assert.ok(measure(s.sampleAt(hold.time)).lowestY['foot' + raised] > 0.09);
+    assert.ok(v3Dist(p['foot' + base], key(s, i)['foot' + base]) > 0.25);
+  }
+  for (const f of s.frames) {
+    const { lowestY } = measure(f);
+    assert.ok(Math.min(lowestY.footL, lowestY.footR) < 0.001);
+  }
+  const rock = solve('balance-weight-shift-side');
+  planted(rock, 'L');
+  planted(rock, 'R');
+  assert.ok(key(rock, 1).hips[0] - key(rock, 3).hips[0] > 0.24);
+});

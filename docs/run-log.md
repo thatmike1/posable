@@ -471,3 +471,11 @@ I watched 11 balances side by side in both looks. Reframing the clock separates 
 All 11 pass at 15, 30 and 60 Hz. `npm test` passed 161/161. At 30 Hz 423 moves are clean with 34 errors on 13 moves and 24 warnings on 18 moves.
 
 Next check the heel-to-toe sequences, side steps and hand supports. The risk in placing one foot in front of the other is sliding the rear foot to make room. Verify both steps and the loop seam.
+
+## 12 December · One foot moves while the other takes the weight
+
+The rear ankle moved almost 14 cm sideways in heel-to-toe stand, and the heel and toe missed by about 5 cm. The new walk, stand and arm swing put the heel within 3 mm of the other toe. The centre of each sole edge on the supporting foot stays within 1 mm throughout each step. The walk lifts the shoe 11 cm, compared with 7 cm in the slow placement. I tried five camera angles and watched both sides in both looks.
+
+Side step now holds the new position for two seconds with the hips over the new footprint and the other foot more than 9 cm off the floor. The figure plants that foot before stepping back. The in-place weight shift keeps all four sole edges planted. All five moves pass at 15, 30 and 60 Hz. `npm test` passed 163/163 and the final balance and loop seam checks passed 9/9. No change in audit counts.
+
+Next five balance exercises with instructions to hold a support. Check the swing clears both the chair and the standing leg.
