@@ -22,7 +22,7 @@ import type { Bone, FK } from './figure.js';
 import { offsetLimit } from './move.js';
 import { handGeometry, type Fingers } from './hands.js';
 import { distanceOutside, supportSurface } from './support.js';
-import { CONTACTS, contactBone, contactOrigin, isSupportHand, type Contact } from './contacts.js';
+import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand, type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
 import type { Mat3, Vec3 } from './math.js';
 
@@ -363,7 +363,7 @@ export function checkSolvedMove(solved: SolvedMove) {
       if (declaredSet.has(bone)) {
         const target = contactBone(bone);
         const pos = contactOrigin(frame.fk, bone, win?.original);
-        let minY = boneLowestY(frame.fk, target);
+        let minY = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
         const onSupport = isSupportHand(bone) || (bone === 'hips' && move.seated);
         if (surface && onSupport) {
           minY = (bone === 'hips' ? minY : pos[1]) - surface.height;

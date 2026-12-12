@@ -46,7 +46,9 @@ import type { Vec3, Mat3, Quat } from './math.js';
 import type { Contact, Curve, Focus, NormalizedMove, NormalizedPose } from './move.js';
 import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
-import { contactOrigin, pivotOffset } from './contacts.js';
+import {
+  contactBone, contactOrigin, edgeOffset, edgeRotation, isEdge, pivotFor, pivotOffset, type Pivot,
+} from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
 import { interpolateFingers, type Fingers } from './hands.js';
 
@@ -94,7 +96,7 @@ export interface SolvedMove {
 type LimbState = { lastEndPos?: Vec3; lastEndRot?: Mat3 } & (
   | { mode: 'free' }
   | { mode: 'brace'; pos: Vec3; rot: Mat3 }
-  | { mode: 'pivot'; footprint: Vec3; original: Mat3 }
+  | { mode: 'pivot'; contact: Pivot; footprint: Vec3; original: Mat3 }
   | { mode: 'fade'; fadeStep: number; dp: Vec3; dq: Quat }
   | { mode: 'plant'; anchorWorld: Vec3; anchorLocal: Vec3; anchorRot: Mat3; fk0: Vec3; rel0: Vec3; weight: number }
 );
@@ -526,7 +528,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       // drag the pelvis back as the knee leaves the mat.
       if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
         const side = bName === 'kneeL' ? 'L' : 'R';
-        if (raw.contacts.includes(`foot${side}`) || raw.contacts.includes(`footPivot${side}`)) continue;
+        if (raw.contacts.some(c => contactBone(c) === `foot${side}`)) continue;
       }
       const pts = CONTACT_POINTS[bName];
       if (!pts) continue;
@@ -648,16 +650,16 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
           continue;
         }
         if (st.mode === 'brace') st = { mode: 'free' };
-        if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
-          const contact = `footPivot${limb.side}` as const;
-          if (st.mode !== 'pivot') {
+        const contact = limb.kind === 'leg' && declared && pivotFor(declared, limb.side);
+        if (limb.kind === 'leg' && contact) {
+          if (st.mode !== 'pivot' || st.contact !== contact) {
             const origin = contactOrigin(fk, contact);
-            st = { mode: 'pivot', footprint: [origin[0], 0, origin[2]], original: Rfk };
+            st = { mode: 'pivot', contact, footprint: [origin[0], 0, origin[2]], original: Rfk };
             limbState[li] = st;
           }
-          // permit the authored pitch while keeping the supporting edge in place.
-          const pos = v3Sub(st.footprint, pivotOffset(limb.end, Rfk, st.original));
-          goals.set(li, { pos, rot: Rfk });
+          const rot = isEdge(contact) ? edgeRotation(contact, Rfk) : Rfk;
+          const offset = isEdge(contact) ? edgeOffset(contact, rot) : pivotOffset(limb.end, rot, st.original);
+          goals.set(li, { pos: v3Sub(st.footprint, offset), rot });
           plantedNow.add(contact);
           continue;
         }

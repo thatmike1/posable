@@ -58,6 +58,6 @@ export declare function measure(frame: Frame): {
         spine: Vec3;
     };
     lowestY: import("./figure.js").BoneMap<number>;
-    planted: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR")[];
-    declared: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR")[] | undefined;
+    planted: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[];
+    declared: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[] | undefined;
 };

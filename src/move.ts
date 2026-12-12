@@ -147,8 +147,10 @@ function contactsOf(value: unknown, key: string, errors: string[]) {
     if (contacts.includes(`hand${side}`) && contacts.includes(`supportHand${side}`)) {
       errors.push(`${key}: choose hand${side} or supportHand${side} for the same hand`);
     }
-    if (contacts.includes(`foot${side}`) && contacts.includes(`footPivot${side}`)) {
-      errors.push(`${key}: choose foot${side} or footPivot${side} for the same foot`);
+    const shoe: Contact[] = [`foot${side}`, `footPivot${side}`, `heel${side}`, `toe${side}`];
+    const chosen = shoe.filter(c => contacts.includes(c));
+    if (chosen.length > 1) {
+      errors.push(`${key}: choose ${chosen.join(' or ')} for the same foot`);
     }
   }
   return contacts;

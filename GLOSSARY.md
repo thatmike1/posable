@@ -25,7 +25,7 @@ The embeddable widget that plays a move through a look on a web page, with play/
 _Avoid_: Viewer, widget, preview, canvas
 
 **Contact**:
-A touch between a body part (foot, hand, knee, pelvis, or back) and the floor or seat that stays planted without sliding or sinking through the surface.
+A point on the figure that stays planted on the floor, seat or chair back. A whole foot can stay put, rock from heel to toe, or turn about one named edge.
 _Avoid_: Anchor, pin, ground lock
 
 **Contact sheet**:

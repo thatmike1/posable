@@ -495,3 +495,11 @@ The inner-thigh stretch now shifts the pelvis 15.8 cm each way. Previously the h
 `npm test` passed 166/166. All four pass at 15, 30 and 60 Hz. At 30 Hz 426 of 451 are clean with 26 errors on 10 moves and 24 warnings on 18.
 
 Next try named heel and toe contacts for turns. A fixed shoe locks the heading. A rolling shoe switches edges when the foot goes through flat. Neither describes a turn about one edge. The risk is changing existing solves or claiming contact when the opposite edge touches down. Check all previous frame hashes and diagnostics before using the feature in moves, and test actual toe and heel positions through the whole turn.
+
+## 12 December · A turn around one point
+
+Authors can declare `heelL`, `heelR`, `toeL` or `toeR`. The point the solver holds is the same edge centre the checker and `measure` use. The other end can turn and rise. An extreme toe turn used to drive the tip through the floor in my prototype. Now tilt is limited by the actual tip and sole geometry. Conflicting contacts for one shoe produce a schema error.
+
+I saved a complete frame and report scan before the change. All 451 hashes and diagnostics match after it. In 15, 30 and 60 Hz trials the free edge swept more than 18 cm and rose over 5 cm. The fixed edge stayed within 0.00001 mm. Lifting only the specified edge and leaving the other one down produces a checker error as intended. `npm test` passed 170/170 and `npm run test:browser` passed 18/18. The classic script is 90,795 bytes, 36,583 gzip.
+
+Next apply this to the four wide yoga turns. Check the rear foot through the transfer and test the grips against the limb the cue actually names.

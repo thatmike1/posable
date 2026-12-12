@@ -1,9 +1,16 @@
 import { type Bone, type FK, type Side } from './figure.js';
 import { type Mat3, type Vec3 } from './math.js';
-export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'hips', 'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR'];
+export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'hips', 'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR', 'heelL', 'heelR', 'toeL', 'toeR'];
 export type Contact = typeof CONTACTS[number];
 export type Foot = `foot${Side}`;
+type Edge = `${'heel' | 'toe'}${Side}`;
+export type Pivot = Edge | `footPivot${Side}`;
+export declare function isEdge(contact: Contact): contact is Edge;
+export declare function pivotFor(contacts: Set<Contact>, side: Side): Pivot | undefined;
 export declare function contactBone(contact: Contact): Bone;
+export declare function edgeRotation(edge: Edge, rotation: Mat3): Mat3;
+export declare function edgeOffset(edge: Edge, rotation: Mat3): Vec3;
 export declare function pivotOffset(foot: Foot, rotation: Mat3, original: Mat3): Vec3;
 export declare function contactOrigin(fk: FK, contact: Contact, original?: Mat3): Vec3;
 export declare function isSupportHand(contact: Contact): contact is "supportHandL" | "supportHandR";
+export {};

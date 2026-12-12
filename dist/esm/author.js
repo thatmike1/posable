@@ -1,8 +1,8 @@
 import { PALM } from './support.js';
 import { HEAD_OFFSET } from './body.js';
-import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, CONTACT_POINTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
+import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
 import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
-import { CONTACTS } from './contacts.js';
+import { CONTACTS, contactOrigin } from './contacts.js';
 function swap(source, left, right) {
     const l = source[left], r = source[right];
     if (l === undefined)
@@ -133,16 +133,12 @@ export function measure(frame) {
         joints[bone] = [...fk.worldPos[bone]];
         lowestY[bone] = boneLowestY(fk, bone);
     }
-    const sole = (foot, edge) => {
-        const [, y, z] = CONTACT_POINTS[foot][edge];
-        return pointOn(fk, foot, [0, y, z]);
-    };
     const points = {
         ...joints,
         head: pointOn(fk, 'neck', HEAD_OFFSET),
         palmL: pointOn(fk, 'handL', PALM), palmR: pointOn(fk, 'handR', PALM),
-        heelL: sole('footL', 0), heelR: sole('footR', 0),
-        toeL: sole('footL', 2), toeR: sole('footR', 2),
+        heelL: contactOrigin(fk, 'heelL'), heelR: contactOrigin(fk, 'heelR'),
+        toeL: contactOrigin(fk, 'toeL'), toeR: contactOrigin(fk, 'toeR'),
     };
     return {
         time: frame.time, label: frame.label, poseIndex: frame.poseIndex, points, lowestY,

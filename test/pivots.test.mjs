@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, checkSolvedMove } from 'posable';
+import { measure, mirrorPose } from 'posable/author';
 import { getWorldContactPoints } from '../dist/esm/figure.js';
 import { v3Dist } from '../dist/esm/math.js';
 import { byId, loadLibrary } from '../cli/library.mjs';
@@ -53,4 +54,58 @@ test('a sliding pivot cannot pass the checker by moving its ankle with it', () =
   s.frames[5].fk.worldPos.footR[2] += 0.08;
   const report = checkSolvedMove(s);
   assert.ok(report.errors.some((e) => e.code === 'contact-slide' && e.bone === 'footPivotR' && e.slideCm === 8));
+});
+
+test('a turn keeps the centre of the named edge still while the other end sweeps clear', () => {
+  for (const [fixed, free, pitch] of [['heel', 'toe', -16], ['toe', 'heel', 17]]) {
+    const m = normalizeMove({
+      contacts: [fixed + 'L', fixed + 'R'],
+      poses: [{}, { leg: [0, 54, 0], foot: [pitch, 0, 0] }],
+    });
+    for (const fps of [15, 30, 60]) {
+      const s = solveMove(m, { fps });
+      const report = checkSolvedMove(s);
+      assert.deepEqual([...report.errors, ...report.warnings], []);
+      const first = measure(s.frames[0]).points;
+      for (const side of ['L', 'R']) {
+        const name = fixed + side, end = free + side;
+        for (const f of s.frames) {
+          const { points, lowestY, planted } = measure(f);
+          assert.ok(planted.includes(name));
+          assert.ok(v3Dist(points[name], first[name]) < 1e-8);
+          assert.ok(Math.abs(lowestY['foot' + side]) < 1e-8);
+        }
+        const far = measure(s.sampleAt(s.poseTimes[1].time)).points[end];
+        assert.ok(far[1] > 0.05 && v3Dist(far, first[end]) > 0.18);
+        assert.deepEqual(report.metrics.contacts[name], { maxSlideCm: 0, maxLiftCm: 0 });
+      }
+    }
+  }
+});
+
+test('the heel and toe cannot both claim a turning foot', () => {
+  for (const contacts of [['heelL', 'toeL'], ['heelR', 'footPivotR'], ['footL', 'toeL']]) {
+    const m = normalizeMove({ poses: [{ via: [{ contacts }] }, {}] });
+    assert.match(m.schemaErrors.join(' '), /same foot/);
+  }
+  assert.deepEqual(mirrorPose({ contacts: ['heelR', 'toeL'] }).contacts, ['heelL', 'toeR']);
+});
+
+test('the checker measures the named edge even if the other end still touches the floor', () => {
+  const s = solveMove(normalizeMove({ contacts: ['heelL', 'heelR'], poses: [{}, { foot: [-20, 0, 0] }] }));
+  const frame = s.frames[Math.floor(s.frames.length / 2)];
+  assert.ok(Math.abs(measure(frame).lowestY.footR) < 1e-8);
+  frame.declaredContacts = ['heelL', 'toeR'];
+  frame.fk.worldPos.footL[0] += 0.12;
+  const { errors } = checkSolvedMove(s);
+  assert.ok(errors.some(e => e.code === 'contact-lift' && e.bone === 'toeR' && e.liftCm > 6));
+  assert.ok(errors.some(e => e.code === 'contact-slide' && e.bone === 'heelL' && e.slideCm === 12));
+});
+
+test('even a steep heel raise cannot drive the tip of a planted shoe underground', () => {
+  const s = solveMove(normalizeMove({ contacts: ['toeL', 'toeR'], poses: [{}, { foot: [90, 0, 0] }] }));
+  for (const f of s.frames) {
+    const { points, lowestY } = measure(f);
+    assert.ok(Math.abs(points.toeL[1]) < 1e-8 && Math.abs(lowestY.footL) < 1e-8);
+  }
 });

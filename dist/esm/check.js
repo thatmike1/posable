@@ -4,7 +4,7 @@ import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3
 import { offsetLimit } from './move.js';
 import { handGeometry } from './hands.js';
 import { distanceOutside, supportSurface } from './support.js';
-import { CONTACTS, contactBone, contactOrigin, isSupportHand } from './contacts.js';
+import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
 const SLIDE_TOLERANCE = 0.035;
 const SELF_CLIP_DEPTH = 0.025;
@@ -286,7 +286,7 @@ export function checkSolvedMove(solved) {
             if (declaredSet.has(bone)) {
                 const target = contactBone(bone);
                 const pos = contactOrigin(frame.fk, bone, win?.original);
-                let minY = boneLowestY(frame.fk, target);
+                let minY = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
                 const onSupport = isSupportHand(bone) || (bone === 'hips' && move.seated);
                 if (surface && onSupport) {
                     minY = (bone === 'hips' ? minY : pos[1]) - surface.height;

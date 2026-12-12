@@ -3,7 +3,7 @@ import { clearArms } from './arm-clearance.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
-import { contactOrigin, pivotOffset } from './contacts.js';
+import { contactBone, contactOrigin, edgeOffset, edgeRotation, isEdge, pivotFor, pivotOffset, } from './contacts.js';
 import { makeClock } from './timing.js';
 import { interpolateFingers } from './hands.js';
 export { ARM_SKIN } from './arm-clearance.js';
@@ -400,7 +400,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         for (const bName of checkBones) {
             if ((bName === 'kneeL' || bName === 'kneeR') && raw.contacts && !raw.contacts.includes(bName)) {
                 const side = bName === 'kneeL' ? 'L' : 'R';
-                if (raw.contacts.includes(`foot${side}`) || raw.contacts.includes(`footPivot${side}`))
+                if (raw.contacts.some(c => contactBone(c) === `foot${side}`))
                     continue;
             }
             const pts = CONTACT_POINTS[bName];
@@ -506,15 +506,16 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 }
                 if (st.mode === 'brace')
                     st = { mode: 'free' };
-                if (limb.kind === 'leg' && declared?.has(`footPivot${limb.side}`)) {
-                    const contact = `footPivot${limb.side}`;
-                    if (st.mode !== 'pivot') {
+                const contact = limb.kind === 'leg' && declared && pivotFor(declared, limb.side);
+                if (limb.kind === 'leg' && contact) {
+                    if (st.mode !== 'pivot' || st.contact !== contact) {
                         const origin = contactOrigin(fk, contact);
-                        st = { mode: 'pivot', footprint: [origin[0], 0, origin[2]], original: Rfk };
+                        st = { mode: 'pivot', contact, footprint: [origin[0], 0, origin[2]], original: Rfk };
                         limbState[li] = st;
                     }
-                    const pos = v3Sub(st.footprint, pivotOffset(limb.end, Rfk, st.original));
-                    goals.set(li, { pos, rot: Rfk });
+                    const rot = isEdge(contact) ? edgeRotation(contact, Rfk) : Rfk;
+                    const offset = isEdge(contact) ? edgeOffset(contact, rot) : pivotOffset(limb.end, rot, st.original);
+                    goals.set(li, { pos: v3Sub(st.footprint, offset), rot });
                     plantedNow.add(contact);
                     continue;
                 }
