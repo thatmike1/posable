@@ -101,3 +101,20 @@ test('the slow run rises into two suspended strides with the opposite fist ahead
     assert.ok(stance['toe' + lead][1] < 0.001 && p.hips[1] > stance.hips[1] + 0.15);
   }
 });
+
+test('weight passes smoothly to the other foot without stopping or rocking back mid-step', () => {
+  for (const id of ['penguin-waddle', 'zombie-walk', 'walk-like-egyptian']) {
+    const s = solve(id);
+    const head = Array.from({ length: 33 }, (_, i) => points(s.sampleAt(i * s.poseTimes[1].time / 32)).head);
+    const distance = v3Dist(head[0], head[32]);
+    const direction = Math.sign(head[32][0] - head[0][0]);
+    let travel = 0;
+    for (let i = 1; i < head.length; i++) {
+      const step = v3Dist(head[i - 1], head[i]);
+      assert.ok(step < 2.25 * distance / 32, id + ' rushes across the middle');
+      assert.ok(direction * (head[i][0] - head[i - 1][0]) > -0.0001, id + ' reverses direction');
+      travel += step;
+    }
+    assert.ok(travel - distance < 0.025, id + ' takes a detour');
+  }
+});

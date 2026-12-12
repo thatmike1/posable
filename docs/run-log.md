@@ -1351,3 +1351,13 @@ The player keeps the nearest meaningful cue through unnamed waypoints. The move 
 I reproduced the placeholder in the player before the change. The 27 CLI, sheet and solver tests and three focused browser tests passed. I compared the PNG with a render at the same time and inspected the upward salute sheet, where both views mark 0.70 s. I also visited 951 numbered poses and all 2,030 waypoints in the 264 relevant moves in Chromium. No wrong names, changed indices or unnamed cues on the canvas. All 270 explicit waypoint names survived. Build size is 111,356 bytes, 45,317 gzip.
 
 Next check successive images in both looks for sudden changes and watch suspect points before changing anything. A fast but deliberate movement and an object popping through a limb can look alike to a pixel count. For the final checks use a clean archive in scratch so that an install or rebuilding from nothing never deletes files here. Test the timer both with only the script replaced and with the timer’s own vendor command, in two other scratch copies. Recheck all 20 moves beside the original.
+
+## 12 December · One shift of weight per step
+
+At 6d17793 all 421 Node tests passed. A clean archive without dist produced byte-identical files after npm ci and npm run build. Type checks passed there too.
+
+I checked 113,602 frames across 456 moves in both looks at 24 fps. I used the largest changes between neighbours to choose clips to watch. Some were just fast moves. On the penguin, zombie and Egyptian walks I saw a hitch as the feet traded places. Each torso now follows one continuous arc. Measured at 32 intervals on one step, the Egyptian walk's head used to travel 260 mm farther than the direct path, including a 14 mm reversal in one interval. Now it travels 11 mm extra with no reversal. The penguin's extra travel fell from 33 to 3 mm and the zombie's from 37 to 20 mm. I watched both revised looks alongside the last version and removed the recordings.
+
+The new test failed on the old path. All nine walk and importer tests now pass. All three walks passed at 15, 30, 60 and 120 Hz and between baked frames at 30 Hz.
+
+Next review the soles of the standing exercises. The movement report includes intentional slides and pivots. Prioritise leg swings and raises where the cue calls for a free foot. Lifting a shoe too early can spoil the braced hands, tilt the wrong knee or leave the figure unsupported. Measure the support foot and hands as well as the moving leg and preserve the timing.
