@@ -183,9 +183,19 @@ export function solveTwoBoneIK(fk: FK, limb: Limb, targetWorld: Vec3) {
   };
 }
 
-/**
- * build grounded keyframe sequence from a normalized move.
- */
+// while sitting on the floor, a braced hand can dip between poses before
+// the elbow bends to meet its target. only let the settled hand lift the body.
+function floorBeforeIK(fk: FK, contacts: Contact[] | null) {
+  if (!contacts?.includes('hips')) return lowestContactY(fk);
+  let min = Infinity;
+  for (const bone of BONE_NAMES) {
+    if ((bone === 'handL' || bone === 'handR' || bone === 'footL' || bone === 'footR') && contacts.includes(bone)) continue;
+    min = Math.min(min, boneLowestY(fk, bone));
+  }
+  return min;
+}
+
+// build grounded keyframe sequence from a normalized move.
 function buildTimeline(move: NormalizedMove): Timeline {
   // intermediate poses guide the path without renumbering a workout's timed poses.
   const poseList: { pose: NormalizedPose; step: number; numbered: boolean }[] = [];
@@ -217,16 +227,16 @@ function buildTimeline(move: NormalizedMove): Timeline {
 
     // ground the keyframe
     const rawFk = evaluateFK({ quats, posOffsets: pose.posOffsets });
+    const activeContacts = pose.contacts || move.contacts || null;
     let rootY = 0;
     if (move.seated) {
       rootY = SEAT_HEIGHT - lowestContactY(rawFk, true);
     } else {
-      rootY = -lowestContactY(rawFk, false);
+      rootY = -floorBeforeIK(rawFk, activeContacts);
     }
     rootY += pose.lift || 0;
 
     const rootOffset: Vec3 = [0, rootY, 0];
-    const activeContacts = pose.contacts || move.contacts || null;
     const activeFocus = pose.focus || move.focus || null;
 
     if (numbered) {
@@ -501,7 +511,7 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       dy = Math.max(0, SEAT_HEIGHT - lowestContactY(fk, true));
     } else {
       const targetFloor = raw.lift;
-      dy = Math.max(0, targetFloor - lowestContactY(fk, false));
+      dy = Math.max(0, targetFloor - floorBeforeIK(fk, raw.contacts));
     }
 
     // track non-IK parts resting on the floor (knees on all fours, back lying down, pelvis seated)

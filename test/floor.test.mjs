@@ -160,3 +160,16 @@ test('the butterfly keeps both heels down and brings the soles together', () => 
     }
   }
 });
+
+test('braced hands bend the elbows before pushing seated hips off the floor', () => {
+  const seat = { leg: [-94, 0, 0], hand: [-90, 0, 0] };
+  const poses = [-0.045, -0.06].map(y => ({ ...seat, 'arm.pos': [0, y, 0] }));
+  const contacts = ['hips', 'handL', 'handR'];
+  const s = solveMove(normalizeMove({ contacts, poses }));
+  for (const { fk } of s.frames) {
+    for (const b of contacts) assert.ok(Math.abs(boneLowestY(fk, b)) < 0.001);
+  }
+  const lowFoot = solveMove(normalizeMove({ contacts, poses: [{ ...poses[0], leg: [-80, 0, 0] }] }));
+  assert.ok(boneLowestY(lowFoot.frames[0].fk, 'hips') > 0.1);
+  assert.ok(boneLowestY(lowFoot.frames[0].fk, 'footR') > -0.001);
+});

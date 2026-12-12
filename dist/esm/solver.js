@@ -69,6 +69,17 @@ export function solveTwoBoneIK(fk, limb, targetWorld) {
         endPos: achievedEnd,
     };
 }
+function floorBeforeIK(fk, contacts) {
+    if (!contacts?.includes('hips'))
+        return lowestContactY(fk);
+    let min = Infinity;
+    for (const bone of BONE_NAMES) {
+        if ((bone === 'handL' || bone === 'handR' || bone === 'footL' || bone === 'footR') && contacts.includes(bone))
+            continue;
+        min = Math.min(min, boneLowestY(fk, bone));
+    }
+    return min;
+}
 function buildTimeline(move) {
     const poseList = [];
     for (const pose of move.poses) {
@@ -95,16 +106,16 @@ function buildTimeline(move) {
             quats[bone] = q;
         }
         const rawFk = evaluateFK({ quats, posOffsets: pose.posOffsets });
+        const activeContacts = pose.contacts || move.contacts || null;
         let rootY = 0;
         if (move.seated) {
             rootY = SEAT_HEIGHT - lowestContactY(rawFk, true);
         }
         else {
-            rootY = -lowestContactY(rawFk, false);
+            rootY = -floorBeforeIK(rawFk, activeContacts);
         }
         rootY += pose.lift || 0;
         const rootOffset = [0, rootY, 0];
-        const activeContacts = pose.contacts || move.contacts || null;
         const activeFocus = pose.focus || move.focus || null;
         if (numbered) {
             poseTimes.push({
@@ -384,7 +395,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         }
         else {
             const targetFloor = raw.lift;
-            dy = Math.max(0, targetFloor - lowestContactY(fk, false));
+            dy = Math.max(0, targetFloor - floorBeforeIK(fk, raw.contacts));
         }
         const restingPts = new Map();
         const checkBones = move.seated ? (raw.lift > 0 ? [] : ['hips']) : stillBones;
