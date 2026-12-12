@@ -373,3 +373,9 @@ Loaded knees stayed within 3 mm of the mat in both flows. In the longer sequence
 I watched three more yoga moves in both looks against main. I widened the pedalling stance and tried six angles before picking a rear three-quarter view. The highlighted shin bends and the other heel lowers. Each heel now moves about 12.5 cm, while both toe edges and wrists stay put within 1 mm and the hips within 4 mm. Baby cobra lifts the chest less than gentle cobra. The small locust raises both feet about 5 cm off the mat for the requested two seconds. The hands rest at the sides.
 
 All three passed at 15, 30 and 60 Hz. The importer changed exactly those three moves. Node passed 143/143. Next finish the two kneeling reaches and check whether the hands actually hold the feet in happy baby.
+
+## 12 December · A planted knee supports both kneeling stretches
+
+The first side step lifted the supporting knee 17 cm. The hips now shift 8 cm over it before the other leg unfolds. In gate pose the supporting knee and ankle stayed within 0.5 mm of their anchors at 30 Hz, and the low lunge within 2 mm. The low lunge plants the front foot before pressing forward almost 20 cm. I kept all four pose indices and the two- and three-second stretch holds, added a brief upright pause and allowed 1.8 s for the side stretch instead of 1.5 s to slow the arc of the arm.
+
+I watched both sides against main in both looks, including the return. The importer changed exactly the two intended moves. Both passed at 15, 30 and 60 Hz. Node passed 144/144. The full audit now reports 51 errors on 20 moves and 25 warnings on 19. Next check if the hands can meet the feet in happy baby, then finish the offline comparison and the stretches it shows.

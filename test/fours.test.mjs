@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
 import { measure } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
-import { v3Dist } from '../dist/esm/math.js';
+import { v3Dist, v3Lerp } from '../dist/esm/math.js';
 
 const { moves } = loadLibrary();
 const solve = id => solveMove(normalizeMove(byId(moves, id)));
@@ -227,5 +227,41 @@ test('pedalling in downward dog alternates heels without walking the hands or to
     assert.ok(k['heel' + down][1] < 0.005);
     assert.ok(k['heel' + up][1] > 0.12);
     assert.ok(k['knee' + up][2] > k['knee' + down][2] + 0.18);
+  }
+});
+
+test('kneeling reaches shift over the supporting shin before planting the other foot', () => {
+  for (const id of ['low-lunge-kneeling', 'gate-pose-kneeling']) {
+    const s = solve(id);
+    for (const [i, base, step, sign] of [[0, 'R', 'L', 1], [2, 'L', 'R', -1]]) {
+      const start = key(s, i), reach = key(s, i + 1);
+      const { time, via } = s.poseTimes[i];
+      const end = s.poseTimes[i + 2]?.time ?? s.duration;
+      const shift = measure(s.sampleAt(via[1].time));
+      assert.ok(shift.points.hips[0] * sign < -0.07);
+      assert.ok(shift.lowestY['foot' + step] > 0.02);
+      for (const frame of s.frames) {
+        if (frame.time < time || frame.time > end) continue;
+        const { points, lowestY, declared } = measure(frame);
+        for (const b of ['knee' + base, 'foot' + base]) {
+          assert.ok(v3Dist(points[b], start[b]) < 0.002, id);
+        }
+        const foot = 'foot' + step;
+        if (declared.includes(foot)) {
+          assert.ok(Math.abs(lowestY[foot]) < 0.002);
+          assert.ok(v3Dist(points[foot], reach[foot]) < 0.002);
+        }
+      }
+      const knee = reach['knee' + step], ankle = reach['foot' + step];
+      assert.ok(reach['hand' + base][1] > 1.4);
+      if (id === 'low-lunge-kneeling') {
+        assert.ok(reach.hips[2] - start.hips[2] > 0.18);
+        assert.ok(Math.abs(knee[2] - ankle[2]) < 0.01);
+        assert.ok(reach['hand' + step][1] > 1.4);
+      } else {
+        assert.ok(reach.head[0] * sign > 0.25 && ankle[0] * sign > 0.8);
+        assert.ok(v3Dist(reach['palm' + step], v3Lerp(knee, ankle, 0.3)) < 0.095);
+      }
+    }
   }
 });

@@ -3832,7 +3832,7 @@
       "id": "low-lunge-kneeling",
       "name": "Kneeling low lunge",
       "category": "yoga",
-      "view": "full",
+      "view": "floor",
       "seated": false,
       "poseCount": 4,
       "file": "yoga.json"
@@ -3841,7 +3841,7 @@
       "id": "gate-pose-kneeling",
       "name": "Gate pose",
       "category": "yoga",
-      "view": "full",
+      "view": "floor",
       "seated": false,
       "poseCount": 4,
       "file": "yoga.json"
