@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure, pointOn } from 'posable/author';
+import { measure, pointOn, trackFeet } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { m3MulVec, m3Transpose, v3Dist, v3Sub } from '../dist/esm/math.js';
 
@@ -204,5 +204,90 @@ test('the Macarena highlights the moving hand as it leaves the hips, shoulders a
     if (!via) continue;
     const w = s.sampleAt(via.time).focusWeights;
     assert.ok(w['hand' + side] > 0.99 && !w[side === 'L' ? 'handR' : 'handL']);
+  }
+});
+
+function onBeat(id, beats) {
+  const s = solve(id);
+  assert.ok(Math.abs(s.duration - beats * 60 / byId(moves, id).bpm) < 0.001, id);
+  assert.equal(s.armCorrection, undefined, id);
+  fixedShoes(s);
+  return s;
+}
+
+const keys = s => s.poseTimes.map(({ time }) => measure(s.sampleAt(time)).points);
+
+test('the bounce, head bob and wrist flick each nod once per beat', () => {
+  const [up, down] = keys(onBeat('dance-bounce-groove', 1));
+  assert.ok(up.hips[1] > down.hips[1] + 0.05 && down.head[2] > up.head[2] + 0.08);
+  assert.ok(Math.abs(v3Dist(up.armL, up.armR) - v3Dist(up.footL, up.footR)) < 0.02);
+  const [nod, level] = keys(onBeat('dance-head-bob', 1));
+  assert.ok(nod.head[2] > level.head[2] + 0.08);
+  assert.ok(v3Dist(nod.armL, level.armL) < 0.001 && v3Dist(nod.armR, level.armR) < 0.001);
+  const [high, low] = keys(onBeat('dance-rap-swag-nod', 1));
+  assert.ok(low.head[2] > high.head[2] + 0.09);
+  assert.ok(high.middleR[1] > high.palmR[1] + 0.08 && low.middleR[1] < low.palmR[1] - 0.04);
+});
+
+test('one dance raises the shoulders in turn, the other slides them forward past a still head', () => {
+  const [l, , r] = keys(onBeat('dance-shoulder-bounce', 2));
+  assert.ok(l.armL[1] > l.armR[1] + 0.08 && r.armR[1] > r.armL[1] + 0.08);
+  assert.ok(l.head[0] > 0.035 && r.head[0] < -0.035);
+  const s = onBeat('dance-shoulder-shimmy', 1);
+  const [a, b] = keys(s);
+  assert.ok(a.armL[2] > a.armR[2] + 0.12 && b.armR[2] > b.armL[2] + 0.12);
+  for (const f of s.frames) {
+    const p = measure(f).points;
+    for (const joint of ['hips', 'spine', 'head']) assert.ok(v3Dist(p[joint], a[joint]) < 0.001);
+  }
+});
+
+test('the pop sends the chest forward quickly, the body roll passes the movement down to the knees', () => {
+  const chest = fk => pointOn(fk, 'spine', [0, 0.28, 0.05])[2];
+  const pop = onBeat('dance-chest-pop', 1);
+  const [a, b] = pop.poseTimes.map(({ time }) => pop.sampleAt(time).fk);
+  assert.ok(chest(a) - chest(b) > 0.11);
+  assert.ok(a.worldPos.armL[2] - b.worldPos.armL[2] < 0.05);
+  assert.ok(pop.duration - pop.poseTimes[1].holdEnd < 0.17);
+  const roll = onBeat('dance-body-roll', 4);
+  const [first, next, dip, tall] = keys(roll);
+  assert.ok(chest(roll.frames[0].fk) > chest(roll.sampleAt(roll.poseTimes[1].time).fk) + 0.025);
+  assert.ok(next.hips[2] > first.hips[2] + 0.09);
+  assert.ok(dip.kneeL[2] > next.kneeL[2] + 0.03 && dip.kneeR[2] > next.kneeR[2] + 0.03);
+  assert.ok(tall.hips[1] > dip.hips[1] + 0.06);
+});
+
+test('three overhead gestures beat time with the knees, showing a fist, flat palms and a clap', () => {
+  const [high, low] = keys(onBeat('dance-pump-it', 1));
+  assert.ok(high.palmR[1] > high.head[1] + 0.25 && low.palmR[1] < low.head[1] - 0.1);
+  assert.ok(high.hips[1] > low.hips[1] + 0.035);
+  for (const p of [high, low]) assert.ok(v3Dist(p.middleR, p.handR) < 0.09);
+  const roof = onBeat('dance-raise-the-roof', 1);
+  const [open, up] = keys(roof);
+  assert.ok(up.hips[1] > open.hips[1] + 0.035);
+  for (const side of ['L', 'R']) {
+    assert.ok(up['palm' + side][1] > open['palm' + side][1] + 0.4);
+    for (const f of roof.frames) assert.ok(-f.fk.worldRot['hand' + side][5] > 0.95);
+  }
+  const [wide, clap] = keys(onBeat('dance-overhead-clap', 1));
+  assert.ok(wide.palmL[0] - wide.palmR[0] > 1.2 && clap.hips[1] > wide.hips[1] + 0.035);
+  assert.ok(v3Dist(clap.palmL, clap.palmR) < 0.002 && clap.palmL[1] > clap.head[1] + 0.3);
+});
+
+test('each sway rolls onto the opposite toe as the weight changes sides', () => {
+  for (const id of ['dance-side-sway', 'dance-hands-up-sway']) {
+    const s = solve(id);
+    assert.ok(Math.abs(s.duration - 120 / byId(moves, id).bpm) < 0.001);
+    const feet = trackFeet(s.frames);
+    assert.ok(feet.footL.maxSlide.travel < 0.002 && feet.footR.maxSlide.travel < 0.002);
+    assert.ok(feet.maxGap.metres < 0.02);
+    const [a, b] = keys(s);
+    assert.ok(a.hips[0] > 0.1 && b.hips[0] < -0.1);
+    assert.ok(a.heelR[1] > 0.06 && a.heelL[1] < 0.001 && b.heelL[1] > 0.06 && b.heelR[1] < 0.001);
+    for (const f of s.frames) {
+      const p = measure(f).points;
+      const high = id === 'dance-hands-up-sway';
+      for (const side of ['L', 'R']) assert.equal(p['palm' + side][1] > p.armL[1], high);
+    }
   }
 });

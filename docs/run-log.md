@@ -1215,3 +1215,19 @@ The standing overhead reach now includes a small side bend. The seated version s
 I watched all nine against main in both looks. The first pendulum view hid a swinging arm behind the torso and a high view made the forward reach look downward. I compared six angles and watched the revised clips. Both arms are visible at the ends of the swing and the leading hand is clear. All 381 Node tests passed with no findings on these nine at four rates. The other 426 imported moves were unchanged.
 
 Next check rhythm and weight changes in the dance and comic moves. Some cues specify an action on every beat, but moving down and up each take a whole beat. Changing that timing can introduce jumps. Keep the listed tempo, count actual cycles against it and check the fastest changes. None are in the stretching timer.
+
+### Preparing the remaining checks
+
+The shared machine is busy. I am drafting movements and probes in scratch and leaving runs, playback and encoding until it is quiet.
+
+Two risks worth checking next. A canvas that takes its size from its bitmap can grow every time it is drawn on a high-density screen. A size correction could freeze a responsive page. Probe both layouts and the timer before and after. Also test a deferred catalog script that runs after the player upgrades, and make sure a late lookup cannot overwrite an explicitly assigned move.
+
+An author currently needs another checkout to rebuild a single imported exercise from its override. Test a local source snapshot containing just the fields the importer reads from the same upstream revision. The risk is accidentally changing the exercises, overwriting local work or including the snapshot in a page. Compare all generated files byte for byte with the external import, leave the external path available, include attribution and keep the source data out of the player.
+
+## 12 December · Twelve dances keep their beat
+
+The nod, bounce, hand flick, clap and fist pump now finish a full action on each beat. The chest pops forward 12 cm. The first version moved the wrists 32 cm at the same time and hid the motion. I reduced that to about 3 cm. The shoulder shimmy leaves the head still. The overhead clap meets within 2 mm. The sways now alternate heels while keeping both toes planted. The largest estimated gap outside the supporting feet fell from 11 cm in the trial to zero.
+
+I watched all twelve against main and rewatched the revisions in both looks. The sixteen dance tests passed, including timing against the original bpm, as did all 386 Node tests. All twelve were clean at 15, 30, 60 and 120 Hz. The other 423 imported moves were unchanged.
+
+The browser probes reproduced both issues noted above. At 2×, three direct draws grew a bare 64 × 40 canvas to 512 × 320 CSS pixels. Loading the two scripts with defer in player-first order left the bird dog marked unknown. Next fix and test these on disk before finishing the dances.

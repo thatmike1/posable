@@ -15,7 +15,7 @@
       "name": "Bounce groove",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.625,
+      "beat": 0.3125,
       "bpm": 96,
       "amount": "16 beats",
       "steps": [
@@ -25,20 +25,39 @@
       ],
       "poses": [
         {
-          "arm": [-15, 0, 8],
-          "elbow": [-70, 0, 0],
-          "neck": [-4, 0, 0]
+          "hips": [0.35, 0, 0],
+          "leg": [-7.45, 16.3, 10.16],
+          "knee": [13, 0, 0],
+          "foot": [-3.26, -9.59, -7.66],
+          "spine": [0.65, 0, 0],
+          "neck": [-4, 0, 0],
+          "arm": [9, -7, 12],
+          "elbow": [-22, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Rise"
         },
         {
-          "leg": [-18, 0, 0],
-          "knee": [36, 0, 0],
-          "foot": [-18, 0, 0],
-          "spine": [10, 0, 0],
-          "neck": [14, 0, 0],
-          "arm": [-25, 0, 10],
-          "elbow": [-85, 0, 0]
+          "hips": [3.15, 0, 0],
+          "pos": [0, 0, -0.05],
+          "leg": [-29.35, 12.41, 14.38],
+          "knee": [44, 0, 0],
+          "foot": [-15.13, -9.59, -7.06],
+          "spine": [5.85, 0, 0],
+          "neck": [13, 0, 0],
+          "arm": [-18, -25, 12],
+          "elbow": [-43, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Bounce and nod"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["legs"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 31,
+        "elevDeg": 12
+      }
     },
     {
       "id": "dance-two-step",
@@ -385,7 +404,7 @@
       "name": "Body roll",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.682,
+      "beat": 0.68182,
       "bpm": 88,
       "amount": "8 times",
       "steps": [
@@ -396,34 +415,65 @@
       ],
       "poses": [
         {
-          "spine": [-12, 0, 0],
-          "neck": [-8, 0, 0],
-          "arm.pos": [0, 0, -0.02],
-          "hips": [0, -55, 0]
+          "hips": [4, 0, 0],
+          "pos": [0, 0, -0.013],
+          "leg": [-12.69, 16.38, 8.68],
+          "knee": [14, 0, 0],
+          "foot": [-3.17, -9.59, -5.77],
+          "spine": [11, 0, 0],
+          "neck": [-14, 0, 0],
+          "arm": [-8, -9, 12],
+          "elbow": [-27, 0, 0],
+          "arm.pos": [0.002, 0.02, -0.029],
+          "label": "Chest forward"
         },
         {
-          "spine": [6, 0, 0],
-          "neck": [12, 0, 0],
-          "leg": [-10, 0, 0],
-          "knee": [20, 0, 0],
-          "foot": [-10, 0, 0],
-          "hips": [0, -55, 0]
-        },
-        {
-          "spine": [12, 0, 0],
+          "hips": [-9, 0, 0],
+          "pos": [0, 0, 0.081],
+          "leg": [4.09, 16.62, 9.99],
+          "knee": [22, 0, 0],
+          "foot": [-14.37, -9.59, -8.12],
+          "spine": [3, 0, 0],
           "neck": [6, 0, 0],
-          "leg": [-18, 0, 0],
-          "knee": [36, 0, 0],
-          "foot": [-18, 0, 0],
-          "pos": [0, 0, -0.03],
-          "hips": [0, -55, 0]
+          "arm": [9, -9, 12],
+          "elbow": [-30, 0, 0],
+          "arm.pos": [0.002, 0.005, -0.009],
+          "label": "Roll down to the hips"
         },
         {
+          "hips": [-5, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-20.25, 12.93, 13.62],
+          "knee": [49, 0, 0],
+          "foot": [-21.2, -9.59, -6.43],
+          "spine": [11, 0, 0],
+          "neck": [7, 0, 0],
+          "arm": [-17, -9, 12],
+          "elbow": [-37, 0, 0],
+          "arm.pos": [0.002, -0.014, 0.016],
+          "label": "Soften the knees"
+        },
+        {
+          "pos": [0, 0, -0.013],
+          "leg": [-6.07, 16.75, 7.96],
+          "knee": [9, 0, 0],
+          "foot": [-0.86, -9.59, -5.82],
           "spine": [0, 0, 0],
-          "neck": [0, 0, 0],
-          "hips": [0, -55, 0]
+          "neck": [-2, 0, 0],
+          "arm": [7, -9, 12],
+          "elbow": [-19, 0, 0],
+          "arm.pos": [0.002, -0.006, 0.002],
+          "label": "Stand tall"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["torso", "legs"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 63,
+        "elevDeg": 11
+      }
     },
     {
       "id": "dance-shoulder-bounce",
@@ -441,22 +491,71 @@
       ],
       "poses": [
         {
-          "armL.pos": [0, 0.065, 0],
-          "neck": [0, 0, -10],
-          "elbow": [-40, 0, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [2, 0, -12],
+          "armL": [3, -21, 14],
+          "elbowL": [-41, 0, 0],
+          "armL.pos": [0.002, 0.065, 0],
+          "armR": [6, -11, 11],
+          "elbowR": [-36, 0, 0],
+          "armR.pos": [0.003, -0.019, 0],
+          "label": "Left shoulder up"
         },
         {
-          "elbow": [-40, 0, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [-1, 0, 0],
+          "arm": [6, -16, 11],
+          "elbow": [-37, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Relax"
         },
         {
-          "armR.pos": [0, 0.065, 0],
-          "neck": [0, 0, 10],
-          "elbow": [-40, 0, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [2, 0, 12],
+          "armL": [6, -11, 11],
+          "elbowL": [-36, 0, 0],
+          "armL.pos": [0.003, -0.019, 0],
+          "armR": [3, -21, 14],
+          "elbowR": [-41, 0, 0],
+          "armR.pos": [0.002, 0.065, 0],
+          "label": "Right shoulder up"
         },
         {
-          "elbow": [-40, 0, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [-1, 0, 0],
+          "arm": [6, -16, 11],
+          "elbow": [-37, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Relax"
         }
-      ]
+      ],
+      "focus": ["armL", "armR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 7,
+        "elevDeg": 9
+      }
     },
     {
       "id": "dance-arm-wave",
@@ -1081,27 +1180,49 @@
       ],
       "poses": [
         {
-          "arm": [0, 90, 65],
-          "elbow": [-120, 0, 0],
-          "hand": [-50, 0, 0],
-          "leg": [-10, 0, 0],
-          "knee": [20, 0, 0],
-          "foot": [-10, 0, 0]
+          "hips": [1, 0, 0],
+          "pos": [0, 0, -0.038],
+          "leg": [-23.99, 13.63, 12.73],
+          "knee": [40, 0, 0],
+          "foot": [-14.55, -9.59, -6.04],
+          "spine": [4, 0, 0],
+          "neck": [-5, 0, 0],
+          "arm": [0, 90, 62],
+          "elbow": [-117, 8, 0],
+          "arm.pos": [0, -0.005, 0],
+          "hand": [-86, 0, 0],
+          "fingers": "open",
+          "label": "Palms up"
         },
         {
-          "arm": [0, 90, 125],
-          "elbow": [-45, 0, 0],
-          "hand": [-50, 0, 0],
-          "neck": [-8, 0, 0]
+          "leg": [-6.57, 16.58, 8.82],
+          "knee": [12, 0, 0],
+          "foot": [-3.13, -9.59, -6.51],
+          "spine": [0, 0, 0],
+          "neck": [-11, 0, 0],
+          "arm": [0, 90, 139],
+          "elbow": [-40, 8, 0],
+          "arm.pos": [0.004, 0.037, 0.006],
+          "hand": [-86, 0, 0],
+          "fingers": "open",
+          "label": "Push up"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -15,
+        "elevDeg": 16
+      }
     },
     {
       "id": "dance-rap-swag-nod",
       "name": "Rap hands with head nod",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.667,
+      "beat": 0.33333,
       "view": "upper",
       "bpm": 90,
       "amount": "16 beats",
@@ -1112,23 +1233,49 @@
       ],
       "poses": [
         {
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
           "neck": [-4, 0, 0],
-          "armR": [-50, 0, 15],
-          "elbowR": [-100, 0, 0],
-          "handR": [-25, 0, 0],
-          "armL": [-15, 0, 10],
-          "elbowL": [-60, 0, 0]
+          "armL": [3, -8, 12],
+          "elbowL": [-42, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-41, -19, 14],
+          "elbowR": [-90, 0, 0],
+          "handR": [-21, 0, 0],
+          "armR.pos": [0.002, 0.002, 0.011],
+          "fingersR": "open",
+          "label": "Hand up"
         },
         {
-          "neck": [16, 0, 0],
-          "armR": [-45, 0, 15],
-          "elbowR": [-55, 0, 0],
-          "handR": [35, 0, 0],
-          "armL": [-20, 0, 10],
-          "elbowL": [-60, 0, 0],
-          "spine": [5, 0, 0]
+          "hips": [2.0999999999999996, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-12.72, 16.07, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.18, -9.59, -5.79],
+          "spine": [3.9000000000000004, 0, 0],
+          "neck": [13, 0, 0],
+          "armL": [-8, -8, 12],
+          "elbowL": [-42, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-66, -25, 14],
+          "elbowR": [-37, 0, 0],
+          "handR": [44, 0, 0],
+          "armR.pos": [0.002, 0.002, 0.035],
+          "fingersR": "open",
+          "label": "Nod and flick"
         }
-      ]
+      ],
+      "focus": ["elbowR", "handR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -34,
+        "elevDeg": 20
+      }
     },
     {
       "id": "dance-step-touch-clap",
@@ -2389,7 +2536,7 @@
       "name": "Pump it",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.577,
+      "beat": 0.28846,
       "bpm": 104,
       "amount": "16 beats",
       "steps": [
@@ -2399,23 +2546,46 @@
       ],
       "poses": [
         {
-          "armR": [-150, 0, 25],
-          "elbowR": [-20, 0, 0],
-          "armL": [-20, 0, 10],
-          "elbowL": [-80, 0, 0],
-          "neck": [-8, 0, 0]
+          "leg": [-6.57, 16.58, 8.82],
+          "knee": [12, 0, 0],
+          "foot": [-3.13, -9.59, -6.51],
+          "spine": [0, 0, 0],
+          "neck": [-8, 0, 0],
+          "armL": [-13, -12, 14],
+          "elbowL": [-69, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-155, 23, 29],
+          "elbowR": [-13, 27, 0],
+          "armR.pos": [0, 0.042, 0.005],
+          "fingersR": "fist",
+          "label": "Fist high"
         },
         {
-          "armR": [-110, 0, 25],
-          "elbowR": [-110, 0, 0],
-          "armL": [-20, 0, 10],
-          "elbowL": [-80, 0, 0],
-          "neck": [10, 0, 0],
-          "leg": [-12, 0, 0],
-          "knee": [24, 0, 0],
-          "foot": [-12, 0, 0]
+          "hips": [1, 0, 0],
+          "pos": [0, 0, -0.038],
+          "leg": [-23.49, 13.74, 12.59],
+          "knee": [39, 0, 0],
+          "foot": [-14.06, -9.59, -6.02],
+          "spine": [4, 0, 0],
+          "neck": [9, 0, 0],
+          "armL": [-21, -12, 14],
+          "elbowL": [-61, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-45, -2, 32],
+          "elbowR": [-129, 14, 0],
+          "armR.pos": [0, -0.01, 0.003],
+          "fingersR": "fist",
+          "label": "Pull down and bounce"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["armR", "elbowR", "handR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -24,
+        "elevDeg": 11
+      }
     },
     {
       "id": "dance-drop-the-mouse",
@@ -2531,7 +2701,7 @@
       "name": "Side-to-side sway",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.667,
+      "beat": 0.66667,
       "bpm": 90,
       "amount": "16 beats",
       "steps": [
@@ -2541,28 +2711,84 @@
       ],
       "poses": [
         {
-          "pos": [0.07, 0, 0],
-          "kneeR": [30, 0, 0],
-          "legR": [-14, 0, 0],
-          "footR": [-14, 0, 0],
-          "spine": [0, 0, 12],
-          "elbow": [-80, 0, 0],
-          "neck": [0, 0, -5],
-          "armL": [-20, 0, 35],
-          "armR": [-20, 0, -5]
+          "pos": [0.114, 0, 0.014],
+          "hips": [0, 0, 0],
+          "contacts": ["toeL", "toeR"],
+          "legL": [-8.571, 7.086, -0.054],
+          "kneeL": [18, 0, 0],
+          "footL": [-9.5, 0, 1.106],
+          "legR": [-20.226, 0.977, 17.052],
+          "kneeR": [33.311, 0, 0],
+          "footR": [12.834, -6.487, -14.237],
+          "spine": [1, 7, -7],
+          "neck": [0, -5, 4],
+          "armL": [-18, 10, 42],
+          "elbowL": [-72, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-18, -28, 6],
+          "elbowR": [-68, 0, 0],
+          "armR.pos": [0.008, -0.01, 0],
+          "via": [
+            {
+              "pos": [0, 0, 0.004],
+              "hips": [0, 0, 0],
+              "contacts": ["toeL", "toeR"],
+              "leg": [-19.712, 4.117, 9.12],
+              "knee": [39, 0, 0],
+              "foot": [-18.521, 0, -7.158],
+              "spine": [6, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [5, -16, 11],
+              "elbow": [-52, 0, 0],
+              "arm.pos": [0.008, -0.01, 0]
+            }
+          ],
+          "label": "Sway left"
         },
         {
-          "pos": [-0.07, 0, 0],
-          "kneeL": [30, 0, 0],
-          "legL": [-14, 0, 0],
-          "footL": [-14, 0, 0],
-          "spine": [0, 0, -12],
-          "elbow": [-80, 0, 0],
-          "neck": [0, 0, 5],
-          "armR": [-20, 0, 35],
-          "armL": [-20, 0, -5]
+          "pos": [-0.114, 0, 0.014],
+          "hips": [0, 0, 0],
+          "contacts": ["toeR", "toeL"],
+          "legL": [-20.226, 0.977, 17.052],
+          "kneeL": [33.311, 0, 0],
+          "footL": [12.834, -6.487, -14.237],
+          "legR": [-8.571, 7.086, -0.054],
+          "kneeR": [18, 0, 0],
+          "footR": [-9.5, 0, 1.106],
+          "spine": [1, -7, 7],
+          "neck": [0, 5, -4],
+          "armL": [-18, -28, 6],
+          "elbowL": [-68, 0, 0],
+          "armL.pos": [0.008, -0.01, 0],
+          "armR": [-18, 10, 42],
+          "elbowR": [-72, 0, 0],
+          "armR.pos": [0.008, -0.01, 0],
+          "via": [
+            {
+              "pos": [0, 0, 0.004],
+              "hips": [0, 0, 0],
+              "contacts": ["toeR", "toeL"],
+              "leg": [-19.712, 4.117, 9.12],
+              "knee": [39, 0, 0],
+              "foot": [-18.521, 0, -7.158],
+              "spine": [6, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [5, -16, 11],
+              "elbow": [-52, 0, 0],
+              "arm.pos": [0.008, -0.01, 0]
+            }
+          ],
+          "label": "Sway right"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["torso", "legs"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 17,
+        "elevDeg": 12
+      }
     },
     {
       "id": "dance-heel-tap",
@@ -3086,20 +3312,45 @@
       ],
       "poses": [
         {
-          "arm": [-30, 0, 30],
-          "elbow": [-80, 0, 0],
-          "armL.pos": [0, 0, 0.05],
-          "armR.pos": [0, 0, -0.05],
-          "spine": [0, 20, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [-1, 0, 0],
+          "armL": [-21, -7, 31],
+          "elbowL": [-75, 0, 0],
+          "armL.pos": [0.004, 0.003, 0.065],
+          "armR": [-15, -1, 31],
+          "elbowR": [-79, 0, 0],
+          "armR.pos": [0.004, 0.005, -0.065],
+          "label": "Left shoulder forward"
         },
         {
-          "arm": [-30, 0, 30],
-          "elbow": [-80, 0, 0],
-          "armR.pos": [0, 0, 0.05],
-          "armL.pos": [0, 0, -0.05],
-          "spine": [0, -20, 0]
+          "hips": [0.35, 0, 0],
+          "pos": [0, 0, -0.015],
+          "leg": [-10.86, 16.09, 9.26],
+          "knee": [18, 0, 0],
+          "foot": [-5.28, -9.59, -5.83],
+          "spine": [0.65, 0, 0],
+          "neck": [-1, 0, 0],
+          "armL": [-15, -1, 31],
+          "elbowL": [-79, 0, 0],
+          "armL.pos": [0.004, 0.005, -0.065],
+          "armR": [-21, -7, 31],
+          "elbowR": [-75, 0, 0],
+          "armR.pos": [0.004, 0.003, 0.065],
+          "label": "Right shoulder forward"
         }
-      ]
+      ],
+      "focus": ["armL", "armR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 47,
+        "elevDeg": 30
+      }
     },
     {
       "id": "dance-chest-pop",
@@ -3117,29 +3368,50 @@
       ],
       "poses": [
         {
-          "spine": [-8, 0, 0],
-          "arm.pos": [0, 0, -0.03],
-          "neck": [6, 0, 0],
-          "arm": [-15, 0, 15],
-          "elbow": [-70, 0, 0],
-          "hips": [0, -55, 0]
+          "pos": [0, 0, 0.011],
+          "leg": [-10.05, 16.03, 9.72],
+          "knee": [21, 0, 0],
+          "foot": [-8.58, -9.59, -6.41],
+          "spine": [10, 0, 0],
+          "neck": [-11, 0, 0],
+          "arm": [-11, -13, 15],
+          "elbow": [-52, 0, 0],
+          "arm.pos": [0.001, 0.003, -0.055],
+          "neck.pos": [0, 0, -0.039],
+          "label": "Chest forward",
+          "hold": 0.064,
+          "transition": 0.323
         },
         {
-          "spine": [8, 0, 0],
-          "arm.pos": [0, 0, 0.02],
-          "neck": [-4, 0, 0],
-          "arm": [-15, 0, 15],
-          "elbow": [-70, 0, 0],
-          "hips": [0, -55, 0]
+          "pos": [0, 0, -0.027],
+          "leg": [-12.79, 15.76, 9.68],
+          "knee": [21, 0, 0],
+          "foot": [-6, -9.59, -5.6],
+          "spine": [-7, 0, 0],
+          "neck": [8, 0, 0],
+          "arm": [5, -13, 15],
+          "elbow": [-52, 0, 0],
+          "arm.pos": [0.001, -0.009, 0.049],
+          "neck.pos": [0, 0, 0.037],
+          "label": "Relax",
+          "hold": 0.08,
+          "transition": 0.158
         }
-      ]
+      ],
+      "focus": ["torso"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 67,
+        "elevDeg": 9
+      }
     },
     {
       "id": "dance-head-bob",
       "name": "Head bob",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.652,
+      "beat": 0.32609,
       "view": "head",
       "bpm": 92,
       "amount": "16 beats",
@@ -3150,13 +3422,36 @@
       ],
       "poses": [
         {
-          "neck": [18, 0, 0],
-          "neck.pos": [0, 0, 0.015]
+          "leg": [-9.41, 16.19, 9.28],
+          "knee": [18, 0, 0],
+          "foot": [-6.31, -9.59, -6.15],
+          "spine": [0, 0, 0],
+          "neck": [21, 0, 0],
+          "arm": [1, -19, 12],
+          "elbow": [-30, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "neck.pos": [0, 0, 0.022],
+          "label": "Chin down"
         },
         {
-          "neck": [-4, 0, 0]
+          "leg": [-9.41, 16.19, 9.28],
+          "knee": [18, 0, 0],
+          "foot": [-6.31, -9.59, -6.15],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [1, -19, 12],
+          "elbow": [-30, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Chin level"
         }
-      ]
+      ],
+      "focus": ["neck"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 51,
+        "elevDeg": 7
+      }
     },
     {
       "id": "dance-rolling-hands",
@@ -3206,7 +3501,7 @@
       "name": "Hands up sway",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.667,
+      "beat": 0.66667,
       "bpm": 90,
       "amount": "16 beats",
       "steps": [
@@ -3216,18 +3511,84 @@
       ],
       "poses": [
         {
-          "arm": [-160, 0, 25],
-          "elbow": [-15, 0, 0],
-          "spine": [0, 0, 14],
-          "neck": [0, 0, 6]
+          "pos": [0.114, 0, 0.014],
+          "hips": [0, 0, 0],
+          "contacts": ["toeL", "toeR"],
+          "legL": [-8.571, 7.086, -0.054],
+          "kneeL": [18, 0, 0],
+          "footL": [-9.5, 0, 1.106],
+          "legR": [-20.226, 0.977, 17.052],
+          "kneeR": [33.311, 0, 0],
+          "footR": [12.834, -6.487, -14.237],
+          "spine": [1, 7, -12],
+          "neck": [0, -5, 4],
+          "armL": [-152, 38, 34],
+          "elbowL": [-12, 0, 0],
+          "armL.pos": [0.004, 0.033, 0.011],
+          "armR": [-152, 38, 18],
+          "elbowR": [-12, 0, 0],
+          "armR.pos": [0.004, 0.033, 0.011],
+          "via": [
+            {
+              "pos": [0, 0, 0.004],
+              "hips": [0, 0, 0],
+              "contacts": ["toeL", "toeR"],
+              "leg": [-19.712, 4.117, 9.12],
+              "knee": [39, 0, 0],
+              "foot": [-18.521, 0, -7.158],
+              "spine": [6, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [-152, 38, 26],
+              "elbow": [-12, 0, 0],
+              "arm.pos": [0.004, 0.033, 0.011]
+            }
+          ],
+          "label": "Sway left"
         },
         {
-          "arm": [-160, 0, 25],
-          "elbow": [-15, 0, 0],
-          "spine": [0, 0, -14],
-          "neck": [0, 0, -6]
+          "pos": [-0.114, 0, 0.014],
+          "hips": [0, 0, 0],
+          "contacts": ["toeR", "toeL"],
+          "legL": [-20.226, 0.977, 17.052],
+          "kneeL": [33.311, 0, 0],
+          "footL": [12.834, -6.487, -14.237],
+          "legR": [-8.571, 7.086, -0.054],
+          "kneeR": [18, 0, 0],
+          "footR": [-9.5, 0, 1.106],
+          "spine": [1, -7, 12],
+          "neck": [0, 5, -4],
+          "armL": [-152, 38, 18],
+          "elbowL": [-12, 0, 0],
+          "armL.pos": [0.004, 0.033, 0.011],
+          "armR": [-152, 38, 34],
+          "elbowR": [-12, 0, 0],
+          "armR.pos": [0.004, 0.033, 0.011],
+          "via": [
+            {
+              "pos": [0, 0, 0.004],
+              "hips": [0, 0, 0],
+              "contacts": ["toeR", "toeL"],
+              "leg": [-19.712, 4.117, 9.12],
+              "knee": [39, 0, 0],
+              "foot": [-18.521, 0, -7.158],
+              "spine": [6, 0, 0],
+              "neck": [-5, 0, 0],
+              "arm": [-152, 38, 26],
+              "elbow": [-12, 0, 0],
+              "arm.pos": [0.004, 0.033, 0.011]
+            }
+          ],
+          "label": "Sway right"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -7,
+        "elevDeg": 8
+      }
     },
     {
       "id": "dance-shopping-cart",
@@ -4451,7 +4812,7 @@
       "name": "Overhead clap",
       "category": "dance",
       "source": "desk-break",
-      "beat": 0.6,
+      "beat": 0.3,
       "bpm": 100,
       "amount": "16 beats",
       "steps": [
@@ -4462,18 +4823,41 @@
       ],
       "poses": [
         {
-          "arm": [-145, 0, 45],
-          "elbow": [-10, 0, 0],
-          "leg": [-10, 0, 0],
-          "knee": [20, 0, 0],
-          "foot": [-10, 0, 0]
+          "hips": [1, 0, 0],
+          "pos": [0, 0, -0.038],
+          "leg": [-23.49, 13.74, 12.59],
+          "knee": [39, 0, 0],
+          "foot": [-14.06, -9.59, -6.02],
+          "spine": [4, 0, 0],
+          "neck": [-4, 0, 0],
+          "arm": [-151, 36, 47],
+          "elbow": [-12, 0, 0],
+          "arm.pos": [0.003, 0.022, 0],
+          "fingers": "open",
+          "label": "Arms open"
         },
         {
-          "arm": [-165, 0, -22],
-          "elbow": [-10, 0, 0],
-          "neck": [-10, 0, 0]
+          "leg": [-6.57, 16.58, 8.82],
+          "knee": [12, 0, 0],
+          "foot": [-3.13, -9.59, -6.51],
+          "spine": [0, 0, 0],
+          "neck": [-11, 0, 0],
+          "arm.pos": [-0.019, 0.034, 0.024],
+          "arm": [-161.8, -45.8, -7.7],
+          "elbow": [-31.6, 105, 0],
+          "hand": [-24.8, 20.7, 16.9],
+          "fingers": "open",
+          "label": "Clap"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 13,
+        "elevDeg": 13
+      }
     }
   ]
 }
