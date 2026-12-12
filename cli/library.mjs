@@ -1,0 +1,41 @@
+// two custom moves share an id with Desk Break. keep both entries and use
+// the custom version first, just like the stretching page.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
+
+export function loadLibrary(root = ROOT) {
+  const customDir = join(root, 'moves', 'custom');
+  const dbDir = join(root, 'moves', 'desk-break');
+  const catalog = json(join(dbDir, 'catalog.json'));
+  const custom = readdirSync(customDir)
+    .filter((name) => name.endsWith('.json')).sort()
+    .map((name) => ({ ...json(join(customDir, name)), category: 'custom' }));
+  return {
+    attribution: catalog.attribution,
+    categories: [
+      { id: 'custom', name: 'Custom (Mike’s stretching)' },
+      ...catalog.categories.map(({ id, name }) => ({ id, name })),
+    ],
+    moves: [...custom, ...catalog.categories.flatMap(({ file }) => json(join(dbDir, file)).moves)],
+  };
+}
+
+export function readMove(file, id) {
+  const raw = json(file);
+  const items = raw.exercises ?? raw.moves;
+  if (!Array.isArray(items)) return raw;
+  if (!id) throw new Error(`File "${file}" contains ${items.length} moves. Pass --id <move-id>`);
+  const found = items.find((m) => m.id === id);
+  if (!found) throw new Error(`Move id "${id}" not found in "${file}"`);
+  return found;
+}
+
+export function byId(moves, key) {
+  const move = moves.find((m) => m.id === key || `${m.category}/${m.id}` === key);
+  if (!move) throw new Error(`Unknown move "${key}"`);
+  return move;
+}

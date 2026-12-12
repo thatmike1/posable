@@ -12,6 +12,12 @@
     "build": "node cli/build-bundle.mjs",
     "test": "node --test test/*.test.mjs",
     "import:desk-break": "node cli/import-desk-break.mjs",
-    "check": "node cli/check-move.mjs"
+    "check": "node cli/check-move.mjs",
+    "render": "node cli/render.mjs",
+    "audit:moves": "node cli/audit.mjs",
+    "test:browser": "node --test --test-concurrency=1 test/browser/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.1"
   }
 }

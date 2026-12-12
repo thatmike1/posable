@@ -7,7 +7,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 - **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player:** one ~93 KB raw (~25.3 KB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
+- **Drop-in static player:** one 110.6 KiB raw (30.5 KiB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
 - **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
 - **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/posable.js` and the moves it uses through its own `figure/vendor.mjs`.
 
@@ -82,6 +82,23 @@ The face fades out as the head turns away from the camera. `Posable.listFaces()`
 ## Driving the figure from your own clock
 
 A page with its own timer (an interval timer, a workout) should not let the player keep its own time. Mount with `autoplay: false` and call `player.setTime(seconds)` from the page's frame loop with a time worked out from the page's clock; the figure then stays in step after a pause or a hidden tab. `player.getSolved().poseTimes` gives each pose's start (`time`) and the end of its hold (`holdEnd`), which is enough to map "ease into pose 1 and hold it" or "one rep per 5 seconds" onto the move. Call `destroy()` before removing the mount.
+
+## Watch a move before accepting it
+
+Install the development tools with `npm ci`. Rendering uses headless Chromium (set `POSABLE_CHROME` to an executable if necessary). Only video output needs FFmpeg with libx264. Neither is used by the static player.
+
+```bash
+npm run build
+node cli/render.mjs bird-dog --look round --palette sandstone --out .check/bird.mp4
+node cli/render.mjs moves/custom/bird-dog.json --look both --time 2.8 --out .check/reach.png
+node cli/render.mjs --all
+npm run audit:moves
+npm run test:browser
+```
+
+The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Add `--before /path/to/built/checkout` to a library id to see both versions at the same phase, old on the left. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
+
+`--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` directly to `node cli/audit.mjs` for individual findings. An error exits 1. Browser tests also need ffprobe.
 
 ## CLI commands
 

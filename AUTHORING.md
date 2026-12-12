@@ -22,6 +22,8 @@ Use this guide when turning a written exercise description into a verified `move
    Read every diagnostic line **and open the contact sheet PNG**. Inspect both the primary view (all key poses + midpoints) and the secondary depth-check view. Fix every `ERROR` and any visual flaw (wrong limb order, arm crossing the face, floating palm, hunched spine, hidden limb), then re-run.
    *Done when:* the command exits `0` (`[PASS]`), every declared contact reports acceptable slide and lift, and every tile in both rows of the contact sheet reads cleanly as the described exercise without relying on text labels.
 
+5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs moves/custom/<id>.json --look both --out .check/<id>.mp4`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png` and try a second `--view`. A checker pass alone misses a planted foot that never rises during a heel raise.
+
 ## Move schema
 
 ```json
