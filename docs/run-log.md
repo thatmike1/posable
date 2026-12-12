@@ -341,3 +341,9 @@ I ran the stretching page's own vendor step again at 941c5e2 in the unmodified c
 The old yoga child's pose passed the checker even with both knees above the floor. I watched both versions of the stretch and the rock-back beside main. The resting head now ends 5 mm above the mat. In the rock-back the figure keeps its back long and the head high. Both shins, wrists and ankles stayed within 2 mm of the starting positions throughout all three. The importer changed exactly those three moves. All three passed at 15, 30 and 60 Hz. Node passed 137/137.
 
 Next separate the forearm, hand and full plank positions and check each transfer of weight. It would be easy to get a straight back in the hold while pulling the hands or knees along the floor to get there.
+
+## 12 December · Forearms and palms do different jobs
+
+I watched the two kneeling planks against main. The forearm version starts with the elbows down, then places the shoulders above them. The yoga version puts the shoulders over the wrists instead. The hips finish within 3 mm of a line from knee to head in profile. The bearing elbows, wrists and knees stayed within 2 mm of the mat and of their starting locations. Both passed at three rates. Exactly two records changed. Node passed 138/138. The audit gave 51 errors on 20 moves and 32 warnings on 24.
+
+In a full plank trial with both hands and both shoes planted, a 4° knee finished at 16°. I measured an unintended 8 mm root shift as a knee left the floor. The solver tries to pin the shin too, then leaves slack for a standing knee. Next I will test giving named contacts priority in this situation. This is a solver change with a risk to standing squats, seated legs and other floor moves. Compare the entire catalog before accepting it.

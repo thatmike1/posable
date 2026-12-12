@@ -109,3 +109,30 @@ test('rocking back keeps both shins in place and only the resting stretch lowers
     }
   }
 });
+
+function distanceFromLine([, y, z], [, ay, az], [, by, bz]) {
+  const dy = by - ay, dz = bz - az;
+  return Math.abs((y - ay) * dz - (z - az) * dy) / Math.hypot(dy, dz);
+}
+
+test('the kneeling planks lengthen into a line on the forearms or on the palms', () => {
+  for (const id of ['knee-plank', 'plank-on-knees']) {
+    const s = solve(id);
+    const start = key(s, 0), end = key(s, 1);
+    const low = id === 'knee-plank';
+    assert.ok(distanceFromLine(end.hips, end.kneeL, end.head) < 0.003);
+    assert.ok(end.hips[1] < start.hips[1] - 0.15);
+    assert.ok(Math.abs(end.armL[2] - (low ? end.elbowL[2] : end.handL[2])) < 0.002);
+    for (const frame of s.frames) {
+      const { points, lowestY } = measure(frame);
+      for (const side of ['L', 'R']) {
+        for (const joint of low ? ['hand', 'elbow', 'knee'] : ['hand', 'knee']) {
+          const bone = joint + side;
+          assert.ok(Math.abs(lowestY[bone]) < 0.002, id + ' ' + bone);
+          assert.ok(v3Dist(points[bone], start[bone]) < 0.002, id + ' ' + bone);
+        }
+        if (!low) assert.ok(lowestY['elbow' + side] > 0.1);
+      }
+    }
+  }
+});
