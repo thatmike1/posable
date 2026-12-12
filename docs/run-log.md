@@ -1043,3 +1043,11 @@ The new footprint helper supplied the legs for both step-and-clap motions, the d
 Only those four imported moves changed. The two new tests and all 324 Node tests passed. No findings at 15, 30, 60 or 120 Hz.
 
 Next finish the grapevine and shuffle. The first attempt crossed the legs too closely on the grapevine and moved one hand too abruptly as the shuffle changed direction.
+
+## 12 December · A step behind and three steps each way
+
+The grapevine now crosses the trailing foot behind the other leg, steps out again and closes the gap. A front view and a single highlighted leg show what passes behind. I watched it alongside the original, caught a double arm swing and slowed the arms to match the steps. The shuffle now takes three quick steps each way, with the knees bent, and changes direction smoothly.
+
+At 30 Hz the shins stayed over 11 cm apart on the grapevine. The shuffle had six lifts and landings per foot and no crossover. The four travelling-step tests and all 326 Node tests passed. Only the two intended moves changed. Both checked cleanly at 15, 30, 60 and 120 Hz.
+
+Next check the pyramid fold and standing hamstring stretch. The first calls for hands on a shin and the second on a thigh. The second previously showed one side even though the cue says to switch. Keep existing indices on the first side and check the page has no mapping to the additional poses.
