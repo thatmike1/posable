@@ -1439,3 +1439,11 @@ The offline move library and `node cli/find.mjs` now search the same names, full
 All 456 qualified IDs found their own entry first. I saved the Desk Break bird dog outside the checkout. The strict checker passed its four poses and 8.8 seconds. Tests verified the full notice, the custom version for a bare ID, and that partial names and existing files do not get overwritten. Re-importing all 435 moves left their files unchanged. All 17 targeted Node tests and all nine browser tests passed. The first runs caught a command parser missing its positional arguments and Enter reopening the search on a phone after selecting a move. I fixed both. One browser launch also timed out in the external quiet-machine wait. On the rerun I waited before Playwright starts its launch timer as well.
 
 Next apply the four tested steps and taps, then verify the portable device page.
+
+## 12 December · Four more exercises get a real step
+
+I checked the toe taps, Warrior I, crossed-leg stretch and back step to knee drive against the preceding versions. The new shoe contact regression failed on the previous library. Each side now lifts its free foot between floor contacts, including when it crosses behind. In the first revision of the reverse lunge, the head accelerated into the weight transfer. An extra step between the two soles meeting and the toe rolling away reduced the peak head speed from 1.22 to 0.84 m/s. I watched it from the front and its own angle in both looks. I deleted both review videos.
+
+All four pass at 15, 30, 60 and 120 Hz and the playback check at four substeps. All 47 balance, yoga, upright and limb-crossing tests passed. Neither shoe travels 10 mm during any single floor contact in those samples.
+
+Next verify the single-file phone check described above away from the rest of the checkout.

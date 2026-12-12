@@ -363,3 +363,24 @@ test('the side step takes the weight on landing and the clock taps lift between 
     }
   }
 });
+
+test('the moving shoe clears the floor on a step, a tap and a lunge', () => {
+  for (const id of ['forward-toe-taps', 'cross-leg-side-stretch', 'warrior-1-gentle', 'reverse-lunge-knee-drive']) {
+    const s = solve(id);
+    const frames = playbackFrames(s);
+    const { footL, footR, offFloor, maxGap } = trackFeet(frames);
+    assert.equal(offFloor, 0, id);
+    assert.ok(maxGap.metres < 0.1, id + ' steps beyond the planted foot');
+    for (const foot of [footL, footR]) {
+      assert.ok(foot.maxSlide.travel < 0.01, id + ' drags a shoe');
+      assert.ok(foot.maxLift.metres > 0.073, id + ' skips a step');
+    }
+    if (id === 'reverse-lunge-knee-drive') {
+      for (let i = 1; i < frames.length; i++) {
+        const a = frames[i - 1], b = frames[i];
+        const d = v3Dist(measure(a).points.head, measure(b).points.head);
+        assert.ok(d < 0.9 * (b.time - a.time), 'head lurches into the lunge');
+      }
+    }
+  }
+});
