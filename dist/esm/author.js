@@ -1,5 +1,5 @@
 import { PALM } from './support.js';
-import { closestOnSegment, HEAD_OFFSET } from './body.js';
+import { closestOnSegment, HEAD_OFFSET, segmentDistance } from './body.js';
 import { balancePoint } from './flight.js';
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
 import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Dist, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
@@ -167,6 +167,12 @@ export function measure(frame) {
         planted: [...frame.planted], declared: frame.declaredContacts?.slice(),
     };
 }
+function getPoint(points, key) {
+    const position = points[key];
+    if (!Array.isArray(position))
+        throw new RangeError(`Unknown or unavailable point "${key}"`);
+    return position;
+}
 function range() {
     return { min: { metres: Infinity, time: 0 }, max: { metres: -Infinity, time: 0 } };
 }
@@ -175,6 +181,20 @@ function include(values, metres, time) {
         values.min = { metres, time };
     if (metres > values.max.metres)
         values.max = { metres, time };
+}
+export function trackGap(frames, first, second) {
+    if (!frames.length)
+        throw new RangeError('Choose at least one frame to track');
+    for (const segment of [first, second]) {
+        if (!Array.isArray(segment) || segment.length !== 2)
+            throw new RangeError('A segment needs two points');
+    }
+    const distance = range();
+    for (const frame of frames) {
+        const { points, time } = measure(frame);
+        include(distance, segmentDistance(getPoint(points, first[0]), getPoint(points, first[1]), getPoint(points, second[0]), getPoint(points, second[1])), time);
+    }
+    return { segments: [first, second], distance };
 }
 export function trackPoint(frames, point, relativeTo) {
     if (!frames.length)
@@ -185,12 +205,7 @@ export function trackPoint(frames, point, relativeTo) {
     let first, previous, travel = 0;
     for (const frame of frames) {
         const { points, time } = measure(frame);
-        const get = (key) => {
-            const position = points[key];
-            if (!Array.isArray(position))
-                throw new RangeError(`Unknown or unavailable point "${key}"`);
-            return position;
-        };
+        const get = (key) => getPoint(points, key);
         const p = get(point);
         first ?? (first = p);
         const reference = relativeTo === undefined ? undefined : typeof relativeTo === 'string'

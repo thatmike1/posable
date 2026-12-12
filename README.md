@@ -191,7 +191,7 @@ The renderer plays one cycle from the built classic script. PNGs default to the 
 
 The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error. Add `--strict` to fail on warnings.
 
-Use `--track heelL` to see how far the heel travels, where it peaks and when. [Track a palm relative to the knee or the nearest part of the thigh](AUTHORING.md#measure-a-whole-move) to check a grip. Repeat `--track` to compare points in one run.
+Use `--track heelL` to see how far the heel travels, where it peaks and when. [Track a palm relative to the knee or the nearest part of the thigh](AUTHORING.md#measure-a-whole-move) to check a grip. Use `--track elbowL,handL,elbowR,handR` to find when the forearms come closest. Repeat `--track` to compare points in one run.
 
 Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
 

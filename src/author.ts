@@ -1,7 +1,7 @@
 // authoring helpers. return ordinary pose data and stay out of the browser player.
 import type { Frame } from './solver.js';
 import { PALM } from './support.js';
-import { closestOnSegment, HEAD_OFFSET } from './body.js';
+import { closestOnSegment, HEAD_OFFSET, segmentDistance } from './body.js';
 import { balancePoint } from './flight.js';
 import {
   BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES,
@@ -181,7 +181,14 @@ export function measure(frame: Frame) {
 }
 
 export type PointName = keyof ReturnType<typeof measure>['points'];
-export type Reference = PointName | readonly [PointName, PointName];
+export type Segment = readonly [PointName, PointName];
+export type Reference = PointName | Segment;
+
+function getPoint(points: ReturnType<typeof measure>['points'], key: PointName) {
+  const position = points[key];
+  if (!Array.isArray(position)) throw new RangeError(`Unknown or unavailable point "${key}"`);
+  return position;
+}
 
 function range() {
   return { min: { metres: Infinity, time: 0 }, max: { metres: -Infinity, time: 0 } };
@@ -189,6 +196,24 @@ function range() {
 function include(values: ReturnType<typeof range>, metres: number, time: number) {
   if (metres < values.min.metres) values.min = { metres, time };
   if (metres > values.max.metres) values.max = { metres, time };
+}
+
+// measure the closest approach between two moving segments. the nearest
+// points can slide along either segment as the limbs turn.
+export function trackGap(frames: readonly Frame[], first: Segment, second: Segment) {
+  if (!frames.length) throw new RangeError('Choose at least one frame to track');
+  for (const segment of [first, second]) {
+    if (!Array.isArray(segment) || segment.length !== 2) throw new RangeError('A segment needs two points');
+  }
+  const distance = range();
+  for (const frame of frames) {
+    const { points, time } = measure(frame);
+    include(distance, segmentDistance(
+      getPoint(points, first[0]), getPoint(points, first[1]),
+      getPoint(points, second[0]), getPoint(points, second[1]),
+    ), time);
+  }
+  return { segments: [first, second] as const, distance };
 }
 
 // with no reference the axes are world coordinates and distance is drift
@@ -201,11 +226,7 @@ export function trackPoint(frames: readonly Frame[], point: PointName, relativeT
   let first: Vec3 | undefined, previous: Vec3 | undefined, travel = 0;
   for (const frame of frames) {
     const { points, time } = measure(frame);
-    const get = (key: PointName) => {
-      const position = points[key];
-      if (!Array.isArray(position)) throw new RangeError(`Unknown or unavailable point "${key}"`);
-      return position;
-    };
+    const get = (key: PointName) => getPoint(points, key);
     const p = get(point);
     first ??= p;
     const reference = relativeTo === undefined ? undefined : typeof relativeTo === 'string'

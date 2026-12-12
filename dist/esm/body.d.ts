@@ -29,6 +29,7 @@ export declare const HEAD_OFFSET: Vec3;
 export declare function bodyVolumes(fk: FK): Volume[];
 export declare function armSpheres(fk: FK, side: Side): ArmSphere[];
 export declare function closestOnSegment(p: Vec3, a: Vec3, b: Vec3): Vec3;
+export declare function segmentDistance(a: Vec3, b: Vec3, c: Vec3, d: Vec3): number;
 export declare function volumeDistance(p: Vec3, vol: Volume): {
     dist: number;
     normal: Vec3;

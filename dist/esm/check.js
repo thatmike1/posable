@@ -1,5 +1,6 @@
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldContactPoints, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
 import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
+import { worstCrossing } from './limb-crossing.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
 import { curlChange, handGeometry } from './hands.js';
@@ -107,6 +108,7 @@ export function checkSolvedMove(solved) {
     let changeBone = 'hips';
     let changeTime = 0;
     const selfClipWorst = new Map();
+    let arms = null, legs = null;
     for (let f = 0; f < frames.length; f++) {
         const frame = frames[f];
         const { fk } = frame;
@@ -200,6 +202,8 @@ export function checkSolvedMove(solved) {
                 checkSpeed(bone, dDeg, frame.time, dt);
             }
         }
+        arms = worstCrossing(fk, frame.time, 'arms', arms);
+        legs = worstCrossing(fk, frame.time, 'legs', legs);
         const vols = bodyVolumes(fk);
         for (const side of SIDES) {
             const hit = armPenetration(fk, side, { vols });
@@ -306,6 +310,16 @@ export function checkSolvedMove(solved) {
             bone: clip.endBone,
             time: clip.time,
             message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
+        });
+    }
+    for (const hit of [arms, legs]) {
+        if (!hit)
+            continue;
+        const { left, right } = hit;
+        const time = Number(hit.time.toFixed(3)), gapCm = Number((hit.gap * 100).toFixed(2));
+        warnings.push({
+            code: 'limb-crossing', bone: left.bone, otherBone: right.bone, time, gapCm,
+            message: `Left ${left.name} and right ${right.name} overlap at t=${time}s (centre lines ${gapCm} cm apart). Separate them in depth or add a via pose.`,
         });
     }
     const missed = new Map();

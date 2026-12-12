@@ -805,3 +805,11 @@ The Macarena now sends one arm forward at a time, then to the opposite shoulders
 I watched all five against main in both looks. The first angle hid the opening hand over the shirt, so I turned it to show the silhouette and checked again. The release in the dance version now falls on a beat. All five checked clean at 15, 30 and 60 Hz. `npm test` passed 253/253. A repeat of the experimental distance scan found no centre lines passing through each other at 30 Hz.
 
 Next add the crossing warning and a way to measure the gap between two segments. The risk is a false alarm on a deliberate touch. Compare synthetic failures and restored old poses with the full catalog, including prayer hands, crossed legs and both new families of grips.
+
+## 12 December · Crossing checks between key poses
+
+The checker now reports the deepest overlap of the two arms and of the two legs, including palms and shoes. The new `trackGap` helper and four-point `--track` option measure the distance between two line segments. I compared the distance calculation against an independent search over 8,000 pairs, including degenerate and nearly parallel lines. Maximum disagreement was below 0.00000002 m.
+
+Two clear poses that swap the forearms now trigger a warning halfway through. A guide pose keeps them apart. The check also caught a narrow-stance pivot test where both toes stayed put but the heels changed sides. I kept that failure and tested a wider stance in the same turn. `npm test` passed 260/260 and `npm run test:browser` passed 33/33. All 451 moves checked clean at 15, 30 and 60 Hz.
+
+At 120 Hz there were still no crossings or errors, but the existing jump checks gave 22 warnings on 21 moves. All pointed to knees. Next trace those jumps. Changing contact handling risks moving the planted feet or changing unrelated exercises. Compare against this commit, measure the foot paths and keep the warning thresholds intact.

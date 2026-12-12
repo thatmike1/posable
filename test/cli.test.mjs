@@ -61,9 +61,17 @@ test('tracks report metres and seconds, with repeated --track measured over the 
   assert.equal(pair.relativeTo, 'heelL');
   assert.ok(Math.abs(pair.distance.max.metres - 0.2) < 1e-6);
   assert.deepEqual(segment.relativeTo, ['footL', 'kneeL']);
-  for (const bad of ['ankle', 'handL,', 'footL,footR,head,hips']) {
+  for (const bad of ['ankle', 'handL,', 'footL,footR,head,hips,neck']) {
     assert.match(check(tmpdir(), 2, 'toe-raise', '--track', bad).error, /point/);
   }
+});
+
+test('four points measure the gap between moving forearms, in metres and seconds', () => {
+  const report = check(tmpdir(), 0, 'open-close-swings', '--track', 'elbowL, handL, elbowR, handR');
+  const [gap] = report.tracks;
+  assert.deepEqual(gap.segments, [['elbowL', 'handL'], ['elbowR', 'handR']]);
+  assert.ok(gap.distance.min.metres > 0.09 && gap.distance.min.metres < 0.11);
+  assert.ok(gap.distance.min.time > 0 && gap.distance.min.time < report.duration);
 });
 
 test('strict mode makes a warning fail the authoring command without changing its severity', t => {

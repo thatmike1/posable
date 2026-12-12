@@ -1,5 +1,5 @@
 import { SIDES } from './figure.js';
-import { m3MulVec, m3Transpose, v3Add, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
+import { clamp, m3MulVec, m3Transpose, v3Add, v3Dist, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
 export const HEAD_RADIUS = 0.132;
 export const HEAD_OFFSET = [0, 0.186, 0.01];
 const CHEST_OFFSET = [0, 0.215, 0];
@@ -42,6 +42,20 @@ export function closestOnSegment(p, a, b) {
     const len2 = v3Dot(ab, ab);
     const t = len2 > 1e-12 ? Math.max(0, Math.min(1, v3Dot(v3Sub(p, a), ab) / len2)) : 0;
     return v3Add(a, v3Scale(ab, t));
+}
+export function segmentDistance(a, b, c, d) {
+    const u = v3Sub(b, a), v = v3Sub(d, c), w = v3Sub(c, a);
+    const uu = v3Dot(u, u), vv = v3Dot(v, v), uv = v3Dot(u, v);
+    if (!uu)
+        return v3Dist(a, closestOnSegment(a, c, d));
+    if (!vv)
+        return v3Dist(c, closestOnSegment(c, a, b));
+    const uw = v3Dot(u, w), vw = v3Dot(v, w);
+    const det = uu * vv - uv * uv;
+    const s = det > Number.EPSILON * uu * vv ? clamp((uw * vv - uv * vw) / det, 0, 1) : 0;
+    const t = clamp((s * uv - vw) / vv, 0, 1);
+    const nearest = clamp((uw + t * uv) / uu, 0, 1);
+    return v3Dist(v3Lerp(a, b, nearest), v3Lerp(c, d, t));
 }
 export function volumeDistance(p, vol) {
     if (vol.type === 'sphere' || vol.type === 'capsule') {

@@ -74,7 +74,21 @@ export declare function measure(frame: Frame): {
     declared: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[] | undefined;
 };
 export type PointName = keyof ReturnType<typeof measure>['points'];
-export type Reference = PointName | readonly [PointName, PointName];
+export type Segment = readonly [PointName, PointName];
+export type Reference = PointName | Segment;
+export declare function trackGap(frames: readonly Frame[], first: Segment, second: Segment): {
+    segments: readonly [Segment, Segment];
+    distance: {
+        min: {
+            metres: number;
+            time: number;
+        };
+        max: {
+            metres: number;
+            time: number;
+        };
+    };
+};
 export declare function trackPoint(frames: readonly Frame[], point: PointName, relativeTo?: Reference): {
     point: "armL" | "armR" | "balance" | "elbowL" | "elbowR" | "footL" | "footR" | "handL" | "handR" | "head" | "heelL" | "heelR" | "hips" | "indexL" | "indexR" | "kneeL" | "kneeR" | "legL" | "legR" | "littleL" | "littleR" | "middleL" | "middleR" | "neck" | "palmL" | "palmR" | "ringL" | "ringR" | "spine" | "thumbL" | "thumbR" | "toeL" | "toeR";
     relativeTo: Reference | undefined;

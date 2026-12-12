@@ -12,7 +12,7 @@ type ArmSphere = { part: 'upperArm' | 'elbow' | 'forearm' | 'hand'; p: Vec3; r: 
 // checker can flag a limb that passes through it. Sizes follow the round look (the fuller of the
 // two), slightly trimmed so a hand resting on the head or a thigh counts as touching, not inside.
 
-import { m3MulVec, m3Transpose, v3Add, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
+import { clamp, m3MulVec, m3Transpose, v3Add, v3Dist, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
 
 export const HEAD_RADIUS = 0.132;
 export const HEAD_OFFSET: Vec3 = [0, 0.186, 0.01];
@@ -64,6 +64,24 @@ export function closestOnSegment(p: Vec3, a: Vec3, b: Vec3) {
   const len2 = v3Dot(ab, ab);
   const t = len2 > 1e-12 ? Math.max(0, Math.min(1, v3Dot(v3Sub(p, a), ab) / len2)) : 0;
   return v3Add(a, v3Scale(ab, t));
+}
+
+// minimum distance between finite segments, including when the closest
+// points are both in the middle (two shins crossing, for example).
+export function segmentDistance(a: Vec3, b: Vec3, c: Vec3, d: Vec3) {
+  const u = v3Sub(b, a), v = v3Sub(d, c), w = v3Sub(c, a);
+  const uu = v3Dot(u, u), vv = v3Dot(v, v), uv = v3Dot(u, v);
+  if (!uu) return v3Dist(a, closestOnSegment(a, c, d));
+  if (!vv) return v3Dist(c, closestOnSegment(c, a, b));
+  const uw = v3Dot(u, w), vw = v3Dot(v, w);
+  const det = uu * vv - uv * uv;
+  // start at one end for parallel segments. for skew lines, project
+  // their closest point onto the first segment. if the second parameter
+  // clamps to an end, project that end back onto the first segment.
+  const s = det > Number.EPSILON * uu * vv ? clamp((uw * vv - uv * vw) / det, 0, 1) : 0;
+  const t = clamp((s * uv - vw) / vv, 0, 1);
+  const nearest = clamp((uw + t * uv) / uu, 0, 1);
+  return v3Dist(v3Lerp(a, b, nearest), v3Lerp(c, d, t));
 }
 
 /**

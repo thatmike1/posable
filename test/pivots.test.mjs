@@ -58,9 +58,11 @@ test('a sliding pivot cannot pass the checker by moving its ankle with it', () =
 
 test('a turn keeps the centre of the named edge still while the other end sweeps clear', () => {
   for (const [fixed, free, pitch] of [['heel', 'toe', -16], ['toe', 'heel', 17]]) {
+    // a turn on both toes swings the heels inward. give them room.
+    const start = fixed === 'toe' ? { leg: [0, 0, 9], foot: [0, 0, -9] } : {};
     const m = normalizeMove({
       contacts: [fixed + 'L', fixed + 'R'],
-      poses: [{}, { leg: [0, 54, 0], foot: [pitch, 0, 0] }],
+      poses: [start, { leg: [0, 54, 0], foot: [pitch, 0, 0] }],
     });
     for (const fps of [15, 30, 60]) {
       const s = solveMove(m, { fps });
@@ -80,6 +82,30 @@ test('a turn keeps the centre of the named edge still while the other end sweeps
         assert.deepEqual(report.metrics.contacts[name], { maxSlideCm: 0, maxLiftCm: 0 });
       }
     }
+  }
+});
+
+test('a narrow two-toe turn can plant both toes and still cross the shins', () => {
+  const m = normalizeMove({ contacts: ['toeL', 'toeR'], poses: [{}, { leg: [0, 54, 0], foot: [17, 0, 0] }] });
+  for (const fps of [15, 30, 60]) {
+    const s = solveMove(m, { fps });
+    const report = checkSolvedMove(s);
+    assert.deepEqual(report.errors, []);
+    assert.deepEqual(report.warnings.map(w => w.code), ['limb-crossing']);
+    const [hit] = report.warnings;
+    assert.deepEqual([hit.bone, hit.otherBone], ['kneeL', 'kneeR']);
+    const first = measure(s.frames[0]).points;
+    for (const side of ['L', 'R']) {
+      const name = 'toe' + side;
+      assert.deepEqual(report.metrics.contacts[name], { maxSlideCm: 0, maxLiftCm: 0 });
+      for (const f of s.frames) {
+        const { points, lowestY, planted } = measure(f);
+        assert.ok(planted.includes(name) && v3Dist(points[name], first[name]) < 1e-8);
+        assert.ok(Math.abs(lowestY['foot' + side]) < 1e-8);
+      }
+    }
+    const p = measure(s.sampleAt(hit.time)).points;
+    assert.ok(p.footL[0] < p.footR[0]);
   }
 });
 

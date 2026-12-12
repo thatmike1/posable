@@ -106,9 +106,12 @@ Check the action the cue describes. A heel can stay planted without the toes eve
 ```bash
 node cli/check-move.mjs toe-raise --no-sheet --track heelL --track toeL
 node cli/check-move.mjs seated-cat-cow --no-sheet --track palmL,kneeL --track palmL,legL,kneeL
+node cli/check-move.mjs open-close-swings --no-sheet --track elbowL,handL,elbowR,handR
 ```
 
 With one name, the checker prints world coordinates and drift from the first frame. With two, it subtracts the reference point at each sample. Three names measure from the nearest point on a segment, such as the thigh from hip to knee. Distance to the joint centre includes the thickness of the leg. Inspect the height and sideways offset too. The path length adds up the travel in the same coordinates.
+
+Four names measure the shortest distance between two moving segments. The example uses the two forearms from elbow to wrist. Their closest points can be partway along both bones. Use `trackGap(solved.frames, ['elbowL', 'handL'], ['elbowR', 'handR']).distance.min` from `posable/author` to find the tightest crossing and its time. This measures the gap between centre lines, including any thickness of the two limbs.
 
 The text uses centimetres. Add `--json` for `tracks` in metres with the time of each extreme in seconds. Use `--time` to see that frame, or `--fps 60` for closer sampling. The default check fails on errors. Add `--strict` to fail on warnings too. Taking measurements adds no automatic limits.
 
@@ -174,6 +177,7 @@ The elbow or knee guide must sit off the line from shoulder or hip to target. Th
 - **`wall-penetration`** means part of the figure goes through the wall. Move the stance back or reduce the lean. Check the head and toes even if the palms stay planted.
 - **`contact-hover`**: a hand or knee placed to bear weight (knee under a hanging thigh, hand under low shoulders on a straight-down forearm, arm lying beside a body that lies down) is parked 1.5 to 13 cm above the floor. Retune the pose so it touches and add it to `contacts`, or lift it clearly.
 - **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.
+- **`limb-crossing`** means the two arms or the two legs overlap in 3D. The checker compares thin cylinders with rounded ends inside each limb, including the palms and shoes. This leaves room for a deliberate touch. It reports the deepest overlap for each pair, the two bones, their centre line gap and the time. Inspect that frame from a second angle. If the end poses look right, add a `via` pose that takes one limb around the other. See [the crossing tests](test/limb-crossing.test.mjs).
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
 - **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
 - **`path-jump`** flags a change in a joint's velocity greater than 3.6 m/s from one baked step to the next, including across a loop. A foot can snap sideways even when each joint turns only a little. Watch just before and after the timestamp. Check which contacts are planted there and guide the free limb through a `via` pose if needed. The report gives the largest step in centimetres and the largest velocity change in m/s.

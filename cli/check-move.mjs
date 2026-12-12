@@ -10,7 +10,8 @@ const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--
   --strict         fail on warnings too
   --track point    measure a point over the full move, e.g. toeL
   --track p,q      measure p relative to q, e.g. palmL,kneeL
-  --track p,a,b    measure p relative to segment a to b, e.g. palmL,kneeL,legL`;
+  --track p,a,b    measure p relative to segment a to b, e.g. palmL,kneeL,legL
+  --track a,b,c,d  measure the gap between segments a to b and c to d`;
 
 async function main() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
@@ -36,11 +37,12 @@ async function main() {
   const report = api.checkSolvedMove(solved);
   if (args.strict && report.warnings.length) report.ok = false;
   const time = sampleTime(args, solved);
-  const { measure, trackPoint } = await import('../dist/esm/author.js');
+  const { measure, trackPoint, trackGap } = await import('../dist/esm/author.js');
   const sample = time === undefined ? undefined : measure(solved.sampleAt(time));
   const tracks = args.track?.map(spec => {
     const names = spec.split(',').map(p => p.trim());
-    if (names.some(p => !p) || names.length > 3) throw new Error('--track needs one, two or three point names');
+    if (names.some(p => !p) || names.length > 4) throw new Error('--track needs one to four point names');
+    if (names.length === 4) return trackGap(solved.frames, names.slice(0, 2), names.slice(2));
     return trackPoint(solved.frames, names[0], names.length === 3 ? names.slice(1) : names[1]);
   });
   let contactSheet = null;
@@ -66,10 +68,15 @@ async function main() {
       console.log(`  contact ${bone}: maxSlide=${maxSlideCm}cm, maxLift=${maxLiftCm}cm`);
     }
     for (const t of tracks ?? []) {
+      const mark = m => `${(m.metres * 100).toFixed(2)} cm at ${m.time.toFixed(3)}s`;
+      if (t.segments) {
+        console.log(`  gap between ${t.segments.map(pair => pair.join(' to ')).join(' and ')}`);
+        console.log(`    distance: ${mark(t.distance.min)} to ${mark(t.distance.max)}`);
+        continue;
+      }
       const relative = Array.isArray(t.relativeTo) ? t.relativeTo.join(' to ') : t.relativeTo;
       const label = relative ? `${t.point} relative to ${relative}` : `${t.point} in world space`;
       console.log(`  ${label} · path ${(t.travel * 100).toFixed(2)} cm`);
-      const mark = m => `${(m.metres * 100).toFixed(2)} cm at ${m.time.toFixed(3)}s`;
       for (const axis of ['x', 'y', 'z', 'distance']) {
         const key = !relative && axis === 'distance' ? 'drift' : axis;
         console.log(`    ${key}: ${mark(t[axis].min)} to ${mark(t[axis].max)}`);

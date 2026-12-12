@@ -1,5 +1,5 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
-import { aimLimb, mirrorPose, measure, trackPoint, type ReachGoal } from 'posable/author';
+import { aimLimb, mirrorPose, measure, trackGap, trackPoint, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
@@ -25,3 +25,6 @@ if (inAir.airborne) Math.round(inAir.points.balance[1]);
 trackPoint([frame], 'thumbL', ['kneeR', 'legR']).distance.max.metres.toFixed(2);
 // @ts-expect-error use a named point, including its side
 trackPoint([frame], 'knee');
+trackGap([frame], ['elbowL', 'handL'], ['elbowR', 'handR']).distance.min.time.toFixed(3);
+// @ts-expect-error a segment requires both endpoints
+trackGap([frame], ['elbowL'], ['elbowR', 'handR']);

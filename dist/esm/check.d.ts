@@ -39,6 +39,12 @@ export type Diagnostic = {
     time: number;
     distanceCm: number;
 } | {
+    code: 'limb-crossing';
+    bone: Bone;
+    otherBone: Bone;
+    time: number;
+    gapCm: number;
+} | {
     code: 'loop-seam-world';
     bone: Bone;
 } | {

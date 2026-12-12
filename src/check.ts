@@ -16,6 +16,7 @@ import {
   lowestContactY,
 } from './figure.js';
 import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
+import { worstCrossing, type Crossing } from './limb-crossing.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 
 import type { Bone, FK } from './figure.js';
@@ -36,6 +37,7 @@ export type Diagnostic = { message: string } & (
   | { code: 'sudden-jump' | 'self-collision' | 'contact-hover'; bone: Bone; time: number }
   | { code: 'path-jump'; bone: Bone; time: number; speedChange: number }
   | { code: 'arm-detour'; bone: Bone; time: number; distanceCm: number }
+  | { code: 'limb-crossing'; bone: Bone; otherBone: Bone; time: number; gapCm: number }
   | { code: 'loop-seam-world'; bone: Bone }
   | { code: 'support-miss'; bone: Contact; time: number; distanceCm: number }
   | { code: 'contact-slide'; bone: Contact; time: number; slideCm: number }
@@ -162,6 +164,7 @@ export function checkSolvedMove(solved: SolvedMove) {
   let changeBone: Bone = 'hips';
   let changeTime = 0;
   const selfClipWorst = new Map<string, { endBone: Bone; part: string; target: string; depth: number; time: number }>();
+  let arms: Crossing | null = null, legs: Crossing | null = null;
 
   for (let f = 0; f < frames.length; f++) {
     const frame = frames[f];
@@ -271,6 +274,8 @@ export function checkSolvedMove(solved: SolvedMove) {
     // 6. Self-intersection. Arms: elbow, forearm and hand against the head, torso and legs, with
     // the body volumes the solver pushes them out of (src/body.ts), so anything left inside is a
     // pose the solver could not fix. Feet: tip against the chest and head centres.
+    arms = worstCrossing(fk, frame.time, 'arms', arms);
+    legs = worstCrossing(fk, frame.time, 'legs', legs);
     const vols = bodyVolumes(fk);
     for (const side of SIDES) {
       const hit = armPenetration(fk, side, { vols });
@@ -383,6 +388,16 @@ export function checkSolvedMove(solved: SolvedMove) {
       bone: clip.endBone,
       time: clip.time,
       message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
+    });
+  }
+
+  for (const hit of [arms, legs]) {
+    if (!hit) continue;
+    const { left, right } = hit;
+    const time = Number(hit.time.toFixed(3)), gapCm = Number((hit.gap * 100).toFixed(2));
+    warnings.push({
+      code: 'limb-crossing', bone: left.bone, otherBone: right.bone, time, gapCm,
+      message: `Left ${left.name} and right ${right.name} overlap at t=${time}s (centre lines ${gapCm} cm apart). Separate them in depth or add a via pose.`,
     });
   }
 
