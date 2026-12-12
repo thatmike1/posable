@@ -1155,3 +1155,11 @@ The crescent now keeps the palm centres within 2 mm. The overhead side stretch a
 I watched all four against main in both looks. All 356 Node tests passed, including three for the grips, reach and hold. Only those four moves changed and all four checked clean at 15, 30, 60 and 120 Hz.
 
 Next distinguish shifting the hips from bending the trunk while keeping the palms in place.
+
+## 12 December · Four ways to move sideways
+
+One exercise now keeps the hips still, one moves the hips and head in opposite directions and one glides the hips 14.8 cm with less than 4 mm of movement at either shoulder or the head. All three keep the hands on the waist. The fourth raises one arm overhead while the other palm slides 13 cm down the thigh. A short pause upright fixed a wrist that dipped into the leg when changing sides.
+
+I watched all four against main in both looks. All 358 Node tests passed with no findings at four rates on these four moves. The other 431 imported moves were unchanged.
+
+Next give the hip gate exercises both sides, check what the shoes do before each lift, and look at the related balance exercise. The original gate opener and closer animate only one leg despite the cues. These two moves will gain pose indices. They are outside the timer set.

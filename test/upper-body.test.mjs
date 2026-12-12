@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure, trackPoint } from 'posable/author';
+import { measure, pointOn, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
 
@@ -215,4 +215,48 @@ test('the C curve reaches forward with the hands together while tucking the chin
   const wrists = trackPoint(s.frames, 'handL', 'handR').distance;
   assert.ok(wrists.min.metres > 0.15 && wrists.max.metres < 0.16);
   assert.ok(trackPoint(s.frames, 'palmL', 'palmR').distance.max.metres < 0.05);
+});
+
+test('side bends and hip shifts move different joints while the hands stay on the waist', () => {
+  const bend = solve('hands-on-hips-side-bend');
+  const stretch = solve('hip-shift-side-stretch');
+  const shift = solve('hip-side-shift');
+  for (const s of [bend, stretch, shift]) {
+    assert.equal(s.armCorrection, undefined);
+    for (const side of sides) {
+      for (const point of ['heel', 'toe']) {
+        assert.ok(trackPoint(s.frames, point + side).distance.max.metres < 0.001);
+      }
+      const marker = [side === 'L' ? 0.168 : -0.168, 0.041, 0.018];
+      for (const f of s.frames) {
+        const waist = pointOn(f.fk, 'hips', marker);
+        assert.ok(v3Dist(measure(f).points['palm' + side], waist) < 0.003);
+      }
+    }
+  }
+  stableBase(bend);
+  assert.ok(key(bend, 1).head[0] < -0.21 && key(bend, 3).head[0] > 0.21);
+  for (const [i, sign] of [[1, 1], [3, -1]]) {
+    const { hips, head } = key(stretch, i);
+    assert.ok(hips[0] * sign > 0.12 && head[0] * sign < -0.06);
+  }
+  assert.ok(trackPoint(shift.frames, 'hips').distance.max.metres > 0.14);
+  for (const point of ['head', 'armL', 'armR']) {
+    assert.ok(trackPoint(shift.frames, point).distance.max.metres < 0.004);
+  }
+});
+
+test('the standing bend slides one hand down the thigh while reaching over the head', () => {
+  const s = solve('standing-side-bend-reach');
+  assert.equal(s.armCorrection, undefined);
+  for (const [i, high, low, sign] of [[0, 'L', 'R', -1], [2, 'R', 'L', 1]]) {
+    const start = s.poseTimes[i].time, stop = s.poseTimes[i + 2]?.time ?? s.duration;
+    const frames = s.frames.filter(f => f.time >= start && f.time <= stop);
+    const gap = trackPoint(frames, 'palm' + low, ['leg' + low, 'knee' + low]).distance;
+    assert.ok(gap.min.metres > 0.08 && gap.max.metres < 0.10);
+    const p = key(s, i + 1);
+    assert.ok(key(s, i)['palm' + low][1] - p['palm' + low][1] > 0.12);
+    assert.ok(p['palm' + high][1] > p.head[1] + 0.32);
+    assert.ok((p['palm' + high][0] - p.head[0]) * sign > 0.08);
+  }
 });
