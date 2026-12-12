@@ -1075,3 +1075,11 @@ The first skater revision passed the knee and no-hop checks but drew the trailin
 The longest contact travel was below 1.2 cm across 15, 30, 60 and 120 Hz. Both knees stayed within 2 cm of the loaded shoe in the side-to-side direction at 30 Hz. All four swing tests and 329 Node tests passed with no new findings. Only the skater data changed.
 
 Next compare the two heel taps and low front kicks. In particular the heel dig leaves both shoes off the floor for 20 of the sampled frames.
+
+## 12 December · Four forward steps
+
+Both heel taps now reach with the opposite hand as the heel lands. The dance points one finger. The heel dig closes the hand, brings the other palm up and keeps one foot down throughout the one-second loop. Both low kicks have a visible gap under the shoe and a bend at the knee. The dance swings the arms while the cardio version keeps both hands up.
+
+I watched all four against main. The dance kick was hard to distinguish from a tap in the first pass, so I raised the shoe, moved the cameras closer to a side view and watched again. The heel taps raise the toes about 10 cm with the heel on the floor. The kicks lift the heel about 16 and 17 cm. The original loop lengths and key order are intact. The four checks were clean at all four rates. The 14 cardio tests and all 331 Node tests passed.
+
+Next check the four remaining unadjusted cardio moves, including the heel roll, the toe pivot and the direction of the arm swing.

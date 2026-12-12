@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeMove, solveMove } from 'posable';
+import { handGeometry, normalizeMove, solveMove } from 'posable';
 import { measure, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
@@ -225,6 +225,49 @@ test('each sideways hamstring curl rows both elbows back as the trailing heel ri
     for (const side of ['L', 'R']) {
       assert.ok(open['palm' + side][2] > open.hips[2] + 0.6);
       assert.ok(pull['elbow' + side][2] < pull.hips[2] - 0.12);
+    }
+  }
+});
+
+test('heel digs touch down on the beat as the opposite hand reaches forward', () => {
+  for (const id of ['dance-heel-tap', 'heel-dig-punch']) {
+    const s = stepping(id, 0.035);
+    const dance = id === 'dance-heel-tap';
+    assert.ok(Math.abs(s.duration - (dance ? 2.4 : 1)) < 0.001);
+    for (const [i, foot, reach] of [[0, 'L', 'R'], [dance ? 2 : 1, 'R', 'L']]) {
+      const p = key(s, i), frame = s.sampleAt(s.poseTimes[i].time);
+      assert.ok(Math.abs(p['heel' + foot][1]) < 0.001);
+      assert.ok(p['toe' + foot][1] > 0.09 && p['toe' + foot][2] > 0.4);
+      assert.ok(Math.abs(p['heel' + reach][1]) < 0.001 && Math.abs(p['toe' + reach][1]) < 0.001);
+      assert.ok(p['palm' + reach][2] - p['arm' + reach][2] > 0.54);
+      const { digits } = handGeometry(frame.fk, reach, frame.fingers[reach]);
+      const tip = name => digits.find(d => d.name === name).joints.at(-1);
+      const extension = tip('index')[2] - tip('middle')[2];
+      assert.ok(dance ? extension > 0.08 : Math.abs(extension) < 0.015);
+    }
+    for (const t of [s.duration / 4, s.duration * 3 / 4]) {
+      const { points: p } = measure(s.sampleAt(t));
+      for (const corner of ['heelL', 'heelR', 'toeL', 'toeR']) assert.ok(Math.abs(p[corner][1]) < 0.001);
+    }
+  }
+});
+
+test('both low kicks clear the ground and keep a bend at full extension', () => {
+  for (const id of ['dance-small-front-kick', 'low-front-kick']) {
+    const s = stepping(id, 0.02);
+    const dance = id === 'dance-small-front-kick';
+    for (const [i, foot, other] of [[0, 'L', 'R'], [2, 'R', 'L']]) {
+      const p = key(s, dance ? i : i + 1);
+      const toe = p['toe' + foot], base = p['foot' + other];
+      assert.ok(toe[1] > 0.15 && toe[1] < 0.3 && toe[2] - base[2] > 0.56);
+      assert.ok(v3Dist(p['leg' + foot], p['foot' + foot]) < 0.817);
+      assert.ok(Math.abs(p.balance[0] - base[0]) < 0.025);
+      if (dance) assert.ok(p['palm' + other][2] - p['palm' + foot][2] > 0.4);
+      else {
+        for (const palm of [p.palmL, p.palmR]) {
+          assert.ok(Math.abs(palm[1] - p.head[1]) < 0.16 && palm[2] > p.head[2] + 0.12);
+        }
+      }
     }
   }
 });
