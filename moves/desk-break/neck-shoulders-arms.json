@@ -1820,22 +1820,40 @@
       ],
       "poses": [
         {
-          "spine": [35, 0, 0],
-          "leg": [-22, 0, 0],
-          "knee": [26, 0, 0],
-          "pos": [0, 0, -0.04],
-          "arm": [55, 0, 4],
-          "elbow": [-100, 0, 0]
+          "pos": [0, 0, -0.136],
+          "hips": [49, 0, 0],
+          "leg": [-74.719, 4.951, 5.832],
+          "knee": [25, 0, 0],
+          "foot": [1.16, 0, -3.081],
+          "spine": [0, 0, 0],
+          "neck": [-5.1, 0, 0],
+          "arm": [35, 0, 9],
+          "elbow": [-96, 0, 0],
+          "arm.pos": [-0.003, 0, -0.016],
+          "label": "Bend elbows"
         },
         {
-          "spine": [35, 0, 0],
-          "leg": [-22, 0, 0],
-          "knee": [26, 0, 0],
-          "pos": [0, 0, -0.04],
-          "arm": [55, 0, 4],
-          "elbow": [0, 0, 0]
+          "pos": [0, 0, -0.136],
+          "hips": [49, 0, 0],
+          "leg": [-74.719, 4.951, 5.832],
+          "knee": [25, 0, 0],
+          "foot": [1.16, 0, -3.081],
+          "spine": [0, 0, 0],
+          "neck": [-5.1, 0, 0],
+          "arm": [35, 0, 9],
+          "elbow": [-2, 0, 0],
+          "arm.pos": [-0.003, 0, -0.016],
+          "label": "Straighten arms"
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["elbowL", "elbowR", "handL", "handR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 61,
+        "elevDeg": 14
+      }
     },
     {
       "id": "forearm-rotation",

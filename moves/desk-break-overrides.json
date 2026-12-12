@@ -28763,5 +28763,280 @@
       "elevDeg": 22
     },
     "beat": 1.4
+  },
+  "hinge-y-raise": {
+    "view": "full",
+    "focus": ["arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.183],
+        "hips": [64, 0, 0],
+        "leg": [-92.72, 4.857, 5.692],
+        "knee": [23, 0, 0],
+        "foot": [6.122, 0, -2.635],
+        "spine": [0, 0, 0],
+        "neck": [-6.7, 0, 0],
+        "arm": [-64, 0, 1.8],
+        "arm.pos": [0, -0.015, 0.026],
+        "label": "Let arms hang"
+      },
+      {
+        "pos": [0, 0, -0.183],
+        "hips": [64, 0, 0],
+        "leg": [-92.72, 4.857, 5.692],
+        "knee": [23, 0, 0],
+        "foot": [6.122, 0, -2.635],
+        "spine": [0, 0, 0],
+        "neck": [-6.7, 0, 0],
+        "arm": [-172, 0, 37],
+        "arm.pos": [0.005, 0.028, -0.013],
+        "label": "Raise into a Y",
+        "hold": 0.5
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 161,
+      "elevDeg": 34
+    },
+    "beat": 1.2
+  },
+  "hinge-reverse-fly": {
+    "view": "full",
+    "focus": ["arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.16],
+        "hips": [60, 0, 0],
+        "leg": [-87.915, 4.837, 5.808],
+        "knee": [25, 0, 0],
+        "foot": [3.335, 0, -2.844],
+        "spine": [0, 0, 0],
+        "neck": [-6.3, 0, 0],
+        "arm": [-54, 0, 1.8],
+        "arm.pos": [0, -0.015, 0.026],
+        "label": "Let arms hang",
+        "elbow": [-12, 0, 0]
+      },
+      {
+        "pos": [0, 0, -0.16],
+        "hips": [60, 0, 0],
+        "leg": [-87.915, 4.837, 5.808],
+        "knee": [25, 0, 0],
+        "foot": [3.335, 0, -2.844],
+        "spine": [0, 0, 0],
+        "neck": [-6.3, 0, 0],
+        "arm": [0, -48, 94],
+        "elbow": [-12, 0, 0],
+        "arm.pos": [-0.014, 0.002, -0.046],
+        "label": "Open wide",
+        "hold": 0.4
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": -19,
+      "elevDeg": 28
+    },
+    "beat": 1.1
+  },
+  "hinge-row-no-weight": {
+    "view": "full",
+    "focus": ["arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.163],
+        "hips": [54, 0, 0],
+        "leg": [-81.408, 4.892, 5.758],
+        "knee": [24, 0, 0],
+        "foot": [3.827, 0, -2.837],
+        "spine": [0, 0, 0],
+        "neck": [-5.7, 0, 0],
+        "arm": [-54, 0, 1.8],
+        "arm.pos": [0, -0.015, 0.026],
+        "label": "Let arms hang",
+        "via": [
+          {
+            "pos": [0, 0, -0.163],
+            "hips": [54, 0, 0],
+            "leg": [-81.408, 4.892, 5.758],
+            "knee": [24, 0, 0],
+            "foot": [3.827, 0, -2.837],
+            "spine": [0, 0, 0],
+            "neck": [-5.7, 0, 0],
+            "arm": [-14, 0, 9],
+            "elbow": [-47, 0, 0],
+            "arm.pos": [0, -0.007, -0.009]
+          }
+        ]
+      },
+      {
+        "pos": [0, 0, -0.163],
+        "hips": [54, 0, 0],
+        "leg": [-81.408, 4.892, 5.758],
+        "knee": [24, 0, 0],
+        "foot": [3.827, 0, -2.837],
+        "spine": [0, 0, 0],
+        "neck": [-5.7, 0, 0],
+        "arm": [30, 0, 7],
+        "elbow": [-94, 0, 0],
+        "arm.pos": [-0.014, 0, -0.045],
+        "label": "Draw elbows back",
+        "via": {
+          "reverse": 0
+        },
+        "hold": 0.4
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 124,
+      "elevDeg": 18
+    },
+    "beat": 1
+  },
+  "hinge-swimmer": {
+    "view": "full",
+    "focus": ["arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.177],
+        "hips": [61, 0, 0],
+        "leg": [-88.661, 4.937, 5.648],
+        "knee": [22, 0, 0],
+        "foot": [6.069, 0, -2.688],
+        "spine": [0, 0, 0],
+        "neck": [-6.4, 0, 0],
+        "armL": [-175, -8, 8],
+        "armR": [24, 0, 9],
+        "elbowR": [-11, 0, 0],
+        "armL.pos": [0, 0.021, 0.022],
+        "armR.pos": [-0.009, 0, -0.032],
+        "label": "Reach left",
+        "via": [
+          {
+            "pos": [0, 0, -0.177],
+            "hips": [61, 0, 0],
+            "leg": [-88.661, 4.937, 5.648],
+            "knee": [22, 0, 0],
+            "foot": [6.069, 0, -2.688],
+            "spine": [0, 0, 0],
+            "neck": [-6.4, 0, 0],
+            "arm": [-73, -2, 8],
+            "elbow": [-9, 0, 0]
+          }
+        ]
+      },
+      {
+        "pos": [0, 0, -0.177],
+        "hips": [61, 0, 0],
+        "leg": [-88.661, 4.937, 5.648],
+        "knee": [22, 0, 0],
+        "foot": [6.069, 0, -2.688],
+        "spine": [0, 0, 0],
+        "neck": [-6.4, 0, 0],
+        "armL": [24, 0, 9],
+        "armR": [-175, -8, 8],
+        "armL.pos": [-0.009, 0, -0.032],
+        "armR.pos": [0, 0.021, 0.022],
+        "elbowL": [-11, 0, 0],
+        "label": "Reach right",
+        "via": {
+          "reverse": 0
+        }
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 83,
+      "elevDeg": 29
+    },
+    "beat": 1.16
+  },
+  "triceps-kickback": {
+    "view": "full",
+    "focus": ["elbowL", "elbowR", "handL", "handR"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.136],
+        "hips": [49, 0, 0],
+        "leg": [-74.719, 4.951, 5.832],
+        "knee": [25, 0, 0],
+        "foot": [1.16, 0, -3.081],
+        "spine": [0, 0, 0],
+        "neck": [-5.1, 0, 0],
+        "arm": [35, 0, 9],
+        "elbow": [-96, 0, 0],
+        "arm.pos": [-0.003, 0, -0.016],
+        "label": "Bend elbows"
+      },
+      {
+        "pos": [0, 0, -0.136],
+        "hips": [49, 0, 0],
+        "leg": [-74.719, 4.951, 5.832],
+        "knee": [25, 0, 0],
+        "foot": [1.16, 0, -3.081],
+        "spine": [0, 0, 0],
+        "neck": [-5.1, 0, 0],
+        "arm": [35, 0, 9],
+        "elbow": [-2, 0, 0],
+        "arm.pos": [-0.003, 0, -0.016],
+        "label": "Straighten arms"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 61,
+      "elevDeg": 14
+    },
+    "beat": 0.9
+  },
+  "standing-windmill-rotation": {
+    "view": "full",
+    "focus": ["torso", "arms"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "pos": [0, 0, -0.177],
+        "hips": [69, 0, 0],
+        "leg": [-101.17, 1.146, 26.7],
+        "knee": [24, 0, 0],
+        "foot": [11.527, 0, -21.692],
+        "spine": [0, 0, 0],
+        "neck": [-7.2, 0, 0],
+        "arm": [0, 0, 90],
+        "label": "Open arms"
+      },
+      {
+        "pos": [0, 0, -0.177],
+        "hips": [69, 0, 0],
+        "leg": [-101.17, 1.146, 26.7],
+        "knee": [24, 0, 0],
+        "foot": [11.527, 0, -21.692],
+        "spine": [0, 73, 9],
+        "neck": [5, 83, 0],
+        "arm": [0, 0, 90],
+        "label": "Look up to the left",
+        "hold": 0.8
+      },
+      {
+        "copy": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Look up to the right"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 51,
+      "elevDeg": 19
+    },
+    "beat": 1.4
   }
 }

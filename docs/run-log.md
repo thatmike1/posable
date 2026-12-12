@@ -1115,3 +1115,11 @@ The hips move back 16–22 cm as the knees soften. Both feet stay flat and the b
 I watched both looks against main, then moved the camera behind the shoulder on the good morning and overhead reach to separate the arms from the head and watched again. All 341 Node tests passed. No findings on those four at 15, 30, 60 or 120 Hz. The other 431 imported moves were unchanged.
 
 Next separate the arm paths of the Y, fly, row, swimmer and kickback with a still base, then check whether the windmill turns the eyes towards the raised hand.
+
+## 12 December · A Y, a fly and a row have different silhouettes
+
+Six exercises share a stable hinge. The Y reaches forwards and out, the fly opens sideways and the row draws both elbows behind the shoulders. The swimmer passes under the shoulders instead of taking a shortcut behind the back. A stroke now takes 1.16 seconds instead of 0.8 to fit the longer arc. The kickback hinges at the elbow alone. The windmill keeps both soles flat, opens its stance and turns the head towards the high hand.
+
+Watching the first recordings showed the camera turned the Y into another fly. I changed its view, separated the two reaches in the swimmer and widened the windmill, then watched again against main in both looks. No arm correction or checker findings on those six at 15, 30, 60 or 120 Hz. All six hinge tests and 344 Node tests passed. No other move data changed.
+
+Next compare the full and half sun salutations and standing and seated folds. Watch for hands travelling through the legs on the way down and the head unwinding too early on the way up.
