@@ -12720,5 +12720,39 @@
       "elevDeg": 21
     },
     "beat": 0.4
+  },
+  "standing-back-extension": {
+    "view": "upper",
+    "focus": ["handL", "handR"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "label": "Palms on the lower back",
+        "leg": [-7, 0, 6],
+        "knee": [12, 0, 0],
+        "foot": [-4.96, 6.27, -5.96],
+        "arm": [46.6, -55.4, 24.2],
+        "elbow": [-103, -103, 0],
+        "hand": [-20.3, -24.2, -28.3]
+      },
+      {
+        "label": "Lift the chest",
+        "leg": [-7, 0, 6],
+        "knee": [12, 0, 0],
+        "foot": [-4.96, 6.27, -5.96],
+        "spine": [-19, 0, 0],
+        "neck": [17, 0, 0],
+        "pos": [0, 0, 0.032],
+        "hold": 2,
+        "arm": [46.2, -56.2, 26.2],
+        "elbow": [-113.8, -103, 0],
+        "hand": [-41.9, 4.2, -35]
+      }
+    ],
+    "camera": {
+      "azimDeg": 123,
+      "elevDeg": 8
+    },
+    "beat": 1.3
   }
 }

@@ -411,3 +411,11 @@ The wrists in the standing, marching and chair moves now trace a full turn with 
 I watched all six paired against main in both looks. Node passed 149/149. The new tests measure radius, direction, projected travel, head stability and foot contact. Six imported moves changed, all clean at 15, 30 and 60 Hz. The catalog remains at 51 errors and 25 warnings. The timer can still run the small arm circles backwards for the second interval.
 
 Next check hand placement and weight in the standing stretches. A side switch risks swinging a hand through the ribs or dragging a foot. Watch both switches and test the anchors before keeping them.
+
+## 12 December · A hand stays where the instructions put it
+
+In the side stretch the resting palm used to drop 9.2 cm relative to the hip. Now it stays within 5 mm of the same spot throughout the bend and the return. The hips shift 5.5 cm away as the other palm reaches past the head. I made the two sides symmetrical and gave the return 1.4 seconds so the arm can come down without cutting across the torso. Both feet are flat. The back extension now keeps both palms behind the waist within 4 mm of their targets and the gaze level. It holds for the two seconds in the source cue.
+
+I watched both looks against main through the switch and both returns. I tried side, rear and three-quarter views of the back extension. A close rear angle keeps both hands visible on a small screen. The timer still uses the original six and two pose indices. Node passed 151/151 and Chromium 18/18. The two moves passed at 15, 30 and 60 Hz. The audit still reports 51 errors and 25 warnings.
+
+Next the roll-down and squat. A bent torso can make the arms point the wrong way. Measure gravity against the hanging forearms, the order the head and hips move and the direction of the forearms during the squat.

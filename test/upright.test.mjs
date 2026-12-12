@@ -101,3 +101,55 @@ test('shoulders roll in the named direction while the head stays still', () => {
     for (const frame of s.frames) assert.ok(v3Dist(start.head, measure(frame).points.head) < 0.001, id);
   }
 });
+
+function plantedFeet(s) {
+  const start = key(s, 0);
+  for (const f of s.frames) {
+    const { points, lowestY } = measure(f);
+    for (const side of ['L', 'R']) {
+      assert.ok(Math.abs(lowestY['foot' + side]) < 0.001);
+      for (const name of ['heel' + side, 'toe' + side]) {
+        assert.ok(v3Dist(points[name], start[name]) < 0.001);
+        assert.ok(Math.abs(points[name][1]) < 0.001);
+      }
+    }
+  }
+}
+
+test('one hand stays on the hip as the other passes above and beyond the head', () => {
+  const s = solve('standing-side-stretch');
+  plantedFeet(s);
+  assert.equal(s.armCorrection, undefined);
+  for (const [i, arm, other, sign] of [[0, 'L', 'R', 1], [3, 'R', 'L', -1]]) {
+    const start = s.poseTimes[i].time;
+    const end = s.poseTimes[i + 3]?.time ?? s.duration;
+    for (const f of s.frames) {
+      if (f.time < start || f.time > end) continue;
+      const { points } = measure(f);
+      const hand = v3Sub(points['palm' + other], points.hips);
+      assert.ok(v3Dist(hand, [-0.168 * sign, 0.041, 0.018]) < 0.005);
+    }
+    const p = key(s, i + 2);
+    assert.ok(p.hips[0] * sign > 0.05 && p.head[0] * sign < -0.15);
+    const reach = v3Sub(p['palm' + arm], p.head);
+    assert.ok(reach[0] * sign < -0.06 && reach[1] > 0.3);
+  }
+});
+
+test('back extension keeps the gaze level and both palms on the lower back', () => {
+  const s = solve('standing-back-extension');
+  plantedFeet(s);
+  assert.equal(s.armCorrection, undefined);
+  const start = key(s, 0), lean = key(s, 1);
+  assert.ok(lean.head[2] < start.head[2] - 0.09 && lean.hips[2] > start.hips[2] + 0.025);
+  assert.ok(Math.abs(s.poseTimes[1].holdEnd - s.poseTimes[1].time - 2) < 0.001);
+  for (const f of s.frames) {
+    const { points } = measure(f);
+    const gaze = m3MulVec(f.fk.worldRot.neck, [0, 0, 1]);
+    assert.ok(gaze[2] > 0.999);
+    for (const [side, sign] of [['L', 1], ['R', -1]]) {
+      const hand = v3Sub(points['palm' + side], points.hips);
+      assert.ok(v3Dist(hand, [sign * 0.074, 0.12, -0.109]) < 0.004);
+    }
+  }
+});

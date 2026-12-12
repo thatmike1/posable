@@ -241,7 +241,7 @@
       "id": "standing-back-extension",
       "name": "Standing back extension",
       "category": "back-spine",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "back-spine.json"
