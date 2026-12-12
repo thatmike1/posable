@@ -54,3 +54,35 @@ test('the easy reach slides the shoe, the hydrant opens sideways and the kick li
   assert.ok(up.heelR[1] > up.kneeR[1] + 0.43);
   assert.ok(Math.abs(up.kneeR[1] - up.hips[1]) < 0.04);
 });
+
+test('arching, turning and reaching under the chest leave the support points in place', () => {
+  for (const id of ['cat-cow', 'yoga-cat-cow', 'fours-tail-wag', 'thread-the-needle']) {
+    const s = solve(id);
+    const start = key(s, 0), other = key(s, 1);
+    for (const frame of s.frames) {
+      const { points, lowestY, declared } = measure(frame);
+      for (const bone of ['kneeL', 'kneeR', 'handL', 'handR']) {
+        if (bone.startsWith('hand') && !declared.includes(bone)) continue;
+        assert.ok(v3Dist(points[bone], start[bone]) < 0.001, id + ' ' + bone);
+        assert.ok(Math.abs(lowestY[bone]) < 0.002, id + ' ' + bone);
+      }
+    }
+    if (id.includes('cat-cow')) {
+      assert.ok(start.spine[1] > other.spine[1] + 0.08);
+      assert.ok(start.head[1] < other.head[1] - 0.22);
+    } else if (id === 'fours-tail-wag') {
+      for (const bone of ['hips', 'head']) {
+        assert.ok(start[bone][0] < -0.07);
+        assert.ok(other[bone][0] > 0.07);
+      }
+    } else {
+      for (const [i, side, sign] of [[1, 'R', 1], [3, 'L', -1]]) {
+        const { points, lowestY } = measure(s.sampleAt(s.poseTimes[i].time));
+        assert.ok(points['palm' + side][0] * sign > 0.46);
+        assert.ok(Math.abs(lowestY['hand' + side]) < 0.002);
+        assert.ok(points['arm' + side][1] < 0.16);
+        assert.ok(points.head[1] > 0.132);
+      }
+    }
+  }
+});

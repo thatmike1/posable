@@ -327,3 +327,9 @@ I tried a bend in the actual 3D cross-sections of the shirt. Drawing one outline
 I watched paired clips of cat–cow, the rocking hug and the standing roll-down. I compared stills of 18 more poses, including the seated and prone stretches and the page holds. A new Chromium test measures a difference above 4.5 cm between the ink profiles at mid-back in cat and cow. Node passed 135/135 and Chromium 16/16. The same two page moves as before the change led the frame-difference check, single knee hug and hops. I will check those transitions up close. The five-second mobile viewport sample at 656 × 492 backing pixels gave 60.0 fps in both looks and 95th-percentile intervals of 16.7 ms in Round and 16.8 ms in Blocky. The script is 89,795 bytes raw, 36,204 gzip.
 
 Next check the cat–cow contact positions, the forward reach under the chest and the sideways wag.
+
+## 12 December · The reaching arm passes under the chest
+
+I watched both cat–cows, the wag and thread the needle against main. The back now passes through level, palms flat, while the hips and head work in opposite directions in cat–cow. They move together in the wag. The first reach trial pushed the fingers through the floor between keys and lifted both knees 11 cm. The arm now lifts, rolls over and crosses behind the other planted wrist. The new front view shows the hand emerging on either side.
+
+All four are clean at 15, 30 and 60 Hz. At 30 Hz all loaded knees and hands stayed within 1 mm of their anchors through all four. The importer changed exactly the four intended records. Node passed 136/136 and the two Chromium drawing tests passed, including the cat–cow profile. The audit gave 51 errors on 20 moves and 33 warnings on 25. Next compare the seated-back kneeling stretches and planks. The unchanged page also needs its vendor check again after these first two page moves.
