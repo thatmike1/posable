@@ -11,8 +11,8 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 
 ## Licence
 
-- Mike still needs to choose a project licence. There is no `LICENSE` file. The player header now makes no licence claim.
-- The generated demo data script includes the full Desk Break notice from `THIRD_PARTY_NOTICES.md`. Keep that notice in downstream catalogs.
+- Mike still needs to choose a project licence. There is no `LICENSE` file. The player includes a third-party notice specifically for the Desk Break joint layout and pose conventions. It makes no claim about the project licence.
+- The generated demo data script and exports with Desk Break moves include the full Desk Break notice from `THIRD_PARTY_NOTICES.md`. Keep that notice in downstream catalogs.
 
 ## Found while dogfooding
 

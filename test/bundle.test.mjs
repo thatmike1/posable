@@ -43,7 +43,10 @@ test('the offline data script carries the complete Desk Break permission notice'
   const window = {};
   vm.runInNewContext(data, { window });
   assert.equal(window.POSABLE_MOVES.moves.filter((m) => m.source === 'desk-break').length, 435);
-  assert.ok(!fs.readFileSync(path.join(ROOT, 'dist/posable.js'), 'utf8').split('\n')[0].includes('MIT'));
+  const player = fs.readFileSync(path.join(ROOT, 'dist/posable.js'), 'utf8');
+  assert.ok(!player.split('\n')[0].includes('MIT'));
+  assert.match(player, /joint layout and pose conventions derived from Desk Break/);
+  assert.ok(player.includes(notices.split('```text\n')[1].split('```')[0]));
 });
 
 test('the classic script works alone, inside a wrapper and next to non-strict ES2020 code', () => {

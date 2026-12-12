@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { ROOT, loadLibrary } from './library.mjs';
+import { catalogScript, deskBreakNotice } from './catalog.mjs';
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 compile('tsconfig.json');
@@ -20,7 +21,9 @@ const { outputFiles } = await build({
   platform: 'browser',
   target: 'es2020',
   minify: true,
-  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */\n;(function(){` },
+  banner: { js: `/* posable v${pkg.version} • zero-dependency browser player */
+${deskBreakNotice('joint layout and pose conventions')}
+;(function(){` },
   footer: { js: 'if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;})();' },
 });
 
@@ -39,12 +42,7 @@ export {};
 `);
 
 const data = loadLibrary();
-const notices = readFileSync(join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8');
-const notice = notices.match(/\x60{3}text\n([\s\S]*?)\x60{3}/)?.[1];
-if (!notice) throw new Error('Missing Desk Break permission notice');
-// a move saved on its own can take the same notice with it.
-data.attribution.notice = notice.trimEnd();
-emit('demo-moves.js', `/* generated demo catalog. Desk Break data from ${data.attribution.upstream}\n\n${notice}*/\nwindow.POSABLE_MOVES = ${JSON.stringify(data)};\n`);
+emit('demo-moves.js', catalogScript(data));
 emit('demo-moves.d.ts', `import type { Attribution, Move } from './esm/index.js';
 declare global {
   var POSABLE_MOVES: {

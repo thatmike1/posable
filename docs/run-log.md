@@ -749,3 +749,11 @@ The element reads an ID from the local moves catalog or a JSON object from the m
 I ran the two examples straight from the README in offline Chromium, then tried both script orders, both bird dogs, angle changes, bad JSON, an HTML fragment and a replacement on reconnect. `npm run typecheck` passed, `npm test` passed 234/234 and `npm run test:browser` passed 29/29.
 
 Next export small selections as a script or complete offline page. The notice in the repo also covers the joint layout. Include a scoped third-party notice in the standalone script so it travels with the player, with no choice of project licence implied. Check script and HTML escaping, including a literal __proto__ field and local filenames. Keep export writes away from source files.
+
+## 12 December · A routine to take away
+
+`node cli/pack.mjs` takes IDs and local move files in order, validates them, then writes a player with just those moves, a data-only script, or a single HTML file with controls, notes and cues. A three-move HTML trial was 111,018 bytes. Checker errors stop the write and strict mode also stops on warnings. Existing outputs are protected unless explicitly replaced. A single classic player is now 100,434 bytes raw and 40,691 gzip, including the third-party notice for Desk Break’s joint layout. Posable’s own licence remains open.
+
+Seven packing and bundle tests and two offline browser tests passed. The two bird dogs can coexist. A filename containing an apostrophe worked. Closing tags, angle brackets in IDs, an HTML comment and a literal __proto__ field stayed data. The three-move page had no external requests, layout shifts or overflow across five sizes from 320 to 1,280 px. The shared laptop was running Godot through several test windows. One waiting shell ended before its test started. I retried with the same gate and a shorter sleep between checks.
+
+Next bring the same export to the move library. There is a risk in copying a script from disk without a server. Try opting in to a copy of the exact running wrapper via its own script tag, check the bytes against dist and verify the resulting file offline in Chromium and Firefox. Nothing in a move should be interpreted as markup or executable code. Keep the download tools separate from normal embeds.

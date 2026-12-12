@@ -59,6 +59,27 @@ The player fits the whole motion once so a reaching hand stays in view and a sta
 
 `mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
 
+## Take just the moves you need
+
+With Node 22 or later, give the packer library IDs, single-move JSON files, or both. It uses the checked-in player and needs no package install.
+
+```bash
+node cli/pack.mjs custom/bird-dog cat-cow --out .check/routine.js
+node cli/pack.mjs toe-raise examples/finger-roll.json --look round --palette sandstone --title "Desk break" --out .check/desk.html
+```
+
+The HTML file opens on its own, with the player, movement cues and controls. A JS file contains the player and just the selected moves. Put it beside your own HTML page and use it in place of the two scripts in the catalog example.
+
+```html
+<script src="routine.js"></script>
+<posable-player move="cat-cow"></posable-player>
+<posable-player move="custom/bird-dog"></posable-player>
+```
+
+If you already supply the player, add `--data-only` to the JS command for a smaller file that sets `window.POSABLE_MOVES`. Each catalog script replaces that global, so include all your moves together. A local file with no ID uses its filename without the `.json` extension. Desk Break moves carry the upstream notice.
+
+The packer checks the whole selection before writing. Errors stop the export. Add `--strict` to stop on warnings too. Use `--force` when you mean to replace an existing output.
+
 ## TypeScript and ES modules
 
 The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.

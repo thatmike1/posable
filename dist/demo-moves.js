@@ -1,4 +1,5 @@
-/* generated demo catalog. Desk Break data from https://github.com/shlomorsh/desk-break
+/* third-party notice for the move data derived from Desk Break
+https://github.com/shlomorsh/desk-break
 
 MIT License
 
