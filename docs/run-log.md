@@ -453,3 +453,11 @@ The first version broke two existing tests for peak palm speed. I redistributed 
 `npm test` passed 156/156 and `npm run test:browser` passed 18/18. The 451-move sweep at 30 Hz still has 51 errors and 25 warnings. The script is 90,036 bytes, 36,285 gzip.
 
 Next work through the remaining standing, dance and comic moves. Replacing a 90° turnout with one smaller number could leave a heel in midair or twist the planted foot. Use the actual ankle, knee and toe positions and compare the videos. Keep joint limits and checker thresholds intact.
+
+## 12 December · Tree poses show where the foot rests
+
+The kickstand used to leave the hands 37 cm apart, and the calf variants brought the shoe through the other leg. In six adaptations the figure now shifts over the supporting shoe, lifts the other foot, opens the knee and places the heel beside the ankle or the sole at the calf. The palms meet within 1 mm in the chest versions. The low toe is within 1 mm of the floor. The planted heel and toe stay within 1 mm at 30 Hz. I added the other side to easy tree, which said to switch and previously showed one side.
+
+I watched the six paired clips in both looks, checked three angles at the wrist turn, and checked all six at 15, 30 and 60 Hz. `npm test` passed 157/157. At 30 Hz there are now 35 errors on 14 moves, 25 warnings on 19 moves and 421 completely clean.
+
+Next use the same measured weight transfer in open gate and single-leg work. Check which of the other balance exercises actually get the heel or fingers to the target, including ones with no warnings.
