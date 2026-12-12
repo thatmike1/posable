@@ -80,3 +80,16 @@ test('turn and speed work on first connection and after a change', async () => {
     assert.deepEqual(states, [1.2, true, true, true, true, false]);
   }, { body: `<posable-player move='{"loop":false,"poses":[{},{"arm":[-110,0,0]}]}' turn="37" paused speed="-1"></posable-player>` });
 });
+
+test('deferred scripts can supply the catalog after the element upgrades', async () => {
+  const script = name => '<script defer src="dist/' + name + '.js"></script>';
+  const engine = script('posable'), data = script('demo-moves');
+  const player = '<posable-player move="custom/bird-dog" paused></posable-player>';
+  for (const setup of [engine + data, data + engine]) {
+    await inHTML(base + setup + player, async page => {
+      const result = await page.locator('posable-player').evaluate(el =>
+        [el.move?.id, el.player.getSolved()?.move.category, el.player.isPlaying()]);
+      assert.deepEqual(result, ['bird-dog', 'custom', false]);
+    });
+  }
+});

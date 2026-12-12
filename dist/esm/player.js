@@ -5,13 +5,25 @@ import { boundsForView, createCamera, defaultViewFor, isView } from './camera.js
 import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
 export function renderFrameToCanvas(canvas, solved, { time = 0, look = DEFAULT_LOOK, palette = null, face = null, view = null, azimuthOffsetDeg = 0, elevOffsetDeg = 0, width = null, height = null, dpr = null, } = {}) {
     const ratio = dpr || (typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1);
-    const w = width || canvas.clientWidth || canvas.width / ratio || 360;
-    const h = height || canvas.clientHeight || canvas.height / ratio || 270;
-    const pxW = Math.round(w * ratio);
-    const pxH = Math.round(h * ratio);
+    const viewWindow = canvas.isConnected && canvas.ownerDocument.defaultView;
+    const css = viewWindow && (!width || !height) ? viewWindow.getComputedStyle(canvas) : null;
+    const padX = css ? parseFloat(css.paddingLeft) + parseFloat(css.paddingRight) : 0;
+    const padY = css ? parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) : 0;
+    const w = width || Math.max(0, canvas.clientWidth - padX) || canvas.width / ratio || 360;
+    const h = height || Math.max(0, canvas.clientHeight - padY) || canvas.height / ratio || 270;
+    const pxW = Math.round(w * ratio), pxH = Math.round(h * ratio);
     if (canvas.width !== pxW || canvas.height !== pxH) {
+        const box = viewWindow ? css ?? viewWindow.getComputedStyle(canvas) : null;
+        const beforeW = canvas.clientWidth, beforeH = canvas.clientHeight;
+        const cssW = box?.width, cssH = box?.height;
         canvas.width = pxW;
         canvas.height = pxH;
+        if (cssW && cssH && beforeW && beforeH &&
+            (!width || width === beforeW) && (!height || height === beforeH) &&
+            canvas.clientWidth !== beforeW && canvas.clientHeight !== beforeH) {
+            canvas.style.width = cssW;
+            canvas.style.height = cssH;
+        }
     }
     const ctx = canvas.getContext('2d');
     if (!ctx)
@@ -305,6 +317,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
             this._move = null;
             this._player = null;
             this.readMove = () => {
+                this.cancelLookup();
                 const player = this._player;
                 if (!player || this._move)
                     return;
@@ -323,8 +336,9 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
                             ?? moves?.find(m => m.id === key);
                     }
                     if (!input) {
-                        if (document.readyState === 'loading') {
+                        if (document.readyState !== 'complete') {
                             document.addEventListener('DOMContentLoaded', this.readMove, { once: true });
+                            window.addEventListener('load', this.readMove, { once: true });
                             return player.clearMove();
                         }
                         return player.clearMove('Unknown move “' + key + '”');
@@ -343,6 +357,10 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         numberAttribute(name, fallback) {
             const value = this.getAttribute(name)?.trim();
             return value && Number.isFinite(+value) ? +value : fallback;
+        }
+        cancelLookup() {
+            document.removeEventListener('DOMContentLoaded', this.readMove);
+            window.removeEventListener('load', this.readMove);
         }
         connectedCallback() {
             if (this._player)
@@ -406,13 +424,14 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
             }
         }
         disconnectedCallback() {
-            document.removeEventListener('DOMContentLoaded', this.readMove);
+            this.cancelLookup();
             if (this._player) {
                 this._player.destroy();
                 this._player = null;
             }
         }
         set move(m) {
+            this.cancelLookup();
             this._move = m;
             if (this._player)
                 this._player.setMove(m);

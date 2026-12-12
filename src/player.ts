@@ -74,15 +74,30 @@ export function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, {
   dpr = null,
 }: RenderOptions = {}) {
   const ratio = dpr || (typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1);
-  // backing dimensions are already in device pixels when there is no layout size
-  const w = width || canvas.clientWidth || canvas.width / ratio || 360;
-  const h = height || canvas.clientHeight || canvas.height / ratio || 270;
-
-  const pxW = Math.round(w * ratio);
-  const pxH = Math.round(h * ratio);
+  // the mounted player already supplies its layout dimensions. for direct
+  // draws, clientWidth includes padding and the bitmap is in device pixels.
+  const viewWindow = canvas.isConnected && canvas.ownerDocument.defaultView;
+  const css = viewWindow && (!width || !height) ? viewWindow.getComputedStyle(canvas) : null;
+  const padX = css ? parseFloat(css.paddingLeft) + parseFloat(css.paddingRight) : 0;
+  const padY = css ? parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) : 0;
+  const w = width || Math.max(0, canvas.clientWidth - padX) || canvas.width / ratio || 360;
+  const h = height || Math.max(0, canvas.clientHeight - padY) || canvas.height / ratio || 270;
+  const pxW = Math.round(w * ratio), pxH = Math.round(h * ratio);
   if (canvas.width !== pxW || canvas.height !== pxH) {
+    // a bare canvas takes its CSS dimensions from its bitmap. without
+    // this check every redraw on a 2x screen would double the next one.
+    const box = viewWindow ? css ?? viewWindow.getComputedStyle(canvas) : null;
+    const beforeW = canvas.clientWidth, beforeH = canvas.clientHeight;
+    const cssW = box?.width, cssH = box?.height;
     canvas.width = pxW;
     canvas.height = pxH;
+    // leave responsive rules alone, including width:100% with auto height.
+    if (cssW && cssH && beforeW && beforeH &&
+        (!width || width === beforeW) && (!height || height === beforeH) &&
+        canvas.clientWidth !== beforeW && canvas.clientHeight !== beforeH) {
+      canvas.style.width = cssW;
+      canvas.style.height = cssH;
+    }
   }
 
   const ctx = canvas.getContext('2d');
@@ -371,8 +386,14 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
       return value && Number.isFinite(+value) ? +value : fallback;
     }
 
+    private cancelLookup() {
+      document.removeEventListener('DOMContentLoaded', this.readMove);
+      window.removeEventListener('load', this.readMove);
+    }
+
     // a catalog script later in the same document can still supply an id.
     private readMove = () => {
+      this.cancelLookup();
       const player = this._player;
       if (!player || this._move) return;
       const key = this.getAttribute('move')?.trim();
@@ -388,8 +409,10 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
             ?? moves?.find(m => m.id === key);
         }
         if (!input) {
-          if (document.readyState === 'loading') {
+          // defer scripts run while readyState is already interactive.
+          if (document.readyState !== 'complete') {
             document.addEventListener('DOMContentLoaded', this.readMove, { once: true });
+            window.addEventListener('load', this.readMove, { once: true });
             return player.clearMove();
           }
           return player.clearMove('Unknown move “' + key + '”');
@@ -460,13 +483,14 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
       }
     }
     disconnectedCallback() {
-      document.removeEventListener('DOMContentLoaded', this.readMove);
+      this.cancelLookup();
       if (this._player) {
         this._player.destroy();
         this._player = null;
       }
     }
     set move(m: MoveInput | SolvedMove) {
+      this.cancelLookup();
       this._move = m;
       if (this._player) this._player.setMove(m);
     }

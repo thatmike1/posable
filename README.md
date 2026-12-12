@@ -51,7 +51,7 @@ const player = Posable.mountPlayer(containerEl, {
 });
 ```
 
-The element accepts its `move` before or after it connects. The `move`, `look`, `palette`, `face`, `view`, `paused`, `controls`, `turn` (degrees around the figure) and `speed` (playback multiplier) attributes update a running player. Use `controls="false"` to hide the controls. An unknown ID or invalid JSON clears the old exercise and shows a message. The element reads the catalog from `window.POSABLE_MOVES.moves` and never fetches a URL.
+The element accepts its `move` before or after it connects. The `move`, `look`, `palette`, `face`, `view`, `paused`, `controls`, `turn` (degrees around the figure) and `speed` (playback multiplier) attributes update a running player. Use `controls="false"` to hide the controls. An unknown ID or invalid JSON clears the old exercise and shows a message. The element reads the catalog from `window.POSABLE_MOVES.moves` and never fetches a URL. The two scripts can use `defer` in either order. If you load new data after the page has finished loading, set the element’s `move` property directly.
 
 Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
 
@@ -64,6 +64,8 @@ A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg
 The player fits the whole motion once so a reaching hand stays in view and a stationary foot stays at the same spot on screen. `head` and `upper` follow the figure's anatomy, including when seated or lying down. For the same framing in a custom renderer, pass `boundsForView(solved, view)` as the `bounds` option to `createCamera`. Passing `solved.overallBounds` still gives a simple box fit.
 
 `mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
+
+To draw into an existing canvas, call `Posable.renderFrameToCanvas(canvas, solved, { time: seconds })`. The bitmap scales with the display density up to 2×. Give the canvas a CSS width such as `width: 100%` to make it responsive. With no CSS the first draw keeps the canvas at its original display size. For an export, use a detached canvas with `width`, `height` and `dpr: 1` in the render options.
 
 ## Take just the moves you need
 

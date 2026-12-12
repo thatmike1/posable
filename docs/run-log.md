@@ -1231,3 +1231,11 @@ The nod, bounce, hand flick, clap and fist pump now finish a full action on each
 I watched all twelve against main and rewatched the revisions in both looks. The sixteen dance tests passed, including timing against the original bpm, as did all 386 Node tests. All twelve were clean at 15, 30, 60 and 120 Hz. The other 423 imported moves were unchanged.
 
 The browser probes reproduced both issues noted above. At 2×, three direct draws grew a bare 64 × 40 canvas to 512 × 320 CSS pixels. Loading the two scripts with defer in player-first order left the bird dog marked unknown. Next fix and test these on disk before finishing the dances.
+
+## 12 December · A canvas keeps its size across redraws
+
+Drawing repeatedly at 2× now leaves a bare 64 × 40 canvas at 64 × 40 with a 128 × 80 bitmap. At 1.25× it has an 80 × 50 bitmap. The responsive example followed its parent from 64 to 96 and back. Padding stays outside the drawing. A player that upgrades before a deferred catalog can resolve the move at DOMContentLoaded or load. Setting a move directly cancels the lookup.
+
+Both new regression tests failed on the previous build. All five focused browser tests, 386 Node tests and 42 browser tests passed with the fix. I checked the four loading orders on disk, including the missing catalog message. The player is 110,676 bytes, 44,926 gzip.
+
+Next check the timer with this build, then finish the gestures that depend on the angle of the elbow or thumb.
