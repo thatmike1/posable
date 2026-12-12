@@ -1405,3 +1405,11 @@ I watched the two movements against the previous take in both looks. The lead fo
 At 30 Hz, the largest gap between the estimated balance point and the shoes dropped from 162 to 21 mm in the side step. The clock foot used to travel 113 mm close to the floor in one contact. Now the maximum is 2 mm. The new regression failed before the change, then all 15 balance tests passed. Both moves were clean at 15, 30, 60 and 120 Hz and with four subdivisions on the 30 Hz path.
 
 Next inspect the standing hip circle, where both feet drift, and the step between lunges. Fixing a foot without adjusting the knee can distort the arc. Check hands, knees and shoulders through the whole turn, and preserve the original holds.
+
+## 12 December · The hip circle stays centred
+
+The previous animation turned the whole skeleton by 40 degrees and moved the shoes with the pelvis. I separated the camera angle from the exercise. The feet stay planted, the knees flex in turn and the hands follow the waist. One slow circle takes 3.36 seconds instead of 1.8. I tried elbow guides and adjusted forearm roll to avoid a wrist kink and an interpolated joint-limit warning.
+
+From the front quarter and side I watched the new circle in both looks alongside the previous one, then deleted the video. The waist turns on a radius of 104 to 105 mm. The old palms moved up to 97 mm vertically relative to the hips. Each now stays within a millimetre of its target. The test failed on the old version and all 18 upright tests passed on the new one. The four bake rates and four-way playback check were clean.
+
+Next check the long step between the lunges, including the hand on the hip as the pelvis tucks. I’ll watch the crossing foot as well as measuring the floor contacts.

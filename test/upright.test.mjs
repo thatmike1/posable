@@ -371,3 +371,26 @@ for (const [id, onShin] of [['pyramid-pose-soft', true], ['standing-hamstring-st
     }
   });
 }
+
+test('standing hip circles go around the waist with both shoes still and both hands in place', () => {
+  const s = solve('standing-hip-circles');
+  assert.equal(s.armCorrection, undefined);
+  for (const side of ['L', 'R']) {
+    for (const point of ['heel', 'toe']) {
+      assert.ok(trackPoint(s.frames, point + side).distance.max.metres < 0.001);
+    }
+  }
+  const start = key(s, 0);
+  assert.ok(start.footL[0] - start.footR[0] > 0.31);
+  assert.ok(start.hips[0] > 0.1 && key(s, 1).hips[2] > 0.1);
+  assert.ok(key(s, 2).hips[0] < -0.1 && key(s, 3).hips[2] < -0.1);
+  for (const f of s.frames) {
+    const { points: p } = measure(f);
+    const radius = Math.hypot(p.hips[0], p.hips[2]);
+    assert.ok(radius > 0.1 && radius < 0.11);
+    assert.ok(v3Dist(start.head, p.head) < 0.05);
+    for (const [hand, sign] of [['palmL', 1], ['palmR', -1]]) {
+      assert.ok(v3Dist(v3Sub(p[hand], p.hips), [sign * 0.168, 0.038, 0.018]) < 0.002);
+    }
+  }
+});
