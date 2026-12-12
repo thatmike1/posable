@@ -1,9 +1,9 @@
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, SIDES, boneLowestY, getWorldContactPoints, JOINT_LIMITS, SEGMENT_LENGTHS, baseBoneName, isRightBone, lowestContactY, } from './figure.js';
-import { armPenetration, bodyVolumes } from './body.js';
+import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 import { offsetLimit } from './move.js';
 import { handGeometry } from './hands.js';
-import { distanceOutside, supportSurface } from './support.js';
+import { supportContact, supportSurface } from './support.js';
 import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand } from './contacts.js';
 const FLOOR_TOLERANCE = -0.018;
 const SLIDE_TOLERANCE = 0.035;
@@ -91,6 +91,16 @@ export function checkSolvedMove(solved) {
     let maxStretch = 0;
     let worstFloorY = 0;
     let worstFloorTime = 0;
+    const surface = supportSurface(move);
+    const wallHit = { bone: 'neck', depth: 0, time: 0 };
+    const checkWall = surface?.kind === 'wall' ? (bone, pos, time, radius = 0) => {
+        const { gap, outside } = supportContact(surface, pos);
+        if (outside > radius)
+            return;
+        const depth = Math.sqrt(radius * radius - outside * outside) - gap;
+        if (depth > wallHit.depth)
+            Object.assign(wallHit, { bone, depth, time });
+    } : null;
     const romWorst = new Map();
     let maxStepJump = { deg: 0, bone: 'hips', time: 0 };
     let maxStep = 0;
@@ -120,13 +130,21 @@ export function checkSolvedMove(solved) {
                 if (!frame.fingers[side])
                     continue;
                 for (const { radius, joints } of handGeometry(fk, side, frame.fingers[side]).digits) {
-                    for (const point of joints)
+                    for (const point of joints) {
                         minY = Math.min(minY, point[1] - radius);
+                        checkWall?.(`hand${side}`, point, frame.time, radius);
+                    }
                 }
             }
         if (minY < worstFloorY) {
             worstFloorY = minY;
             worstFloorTime = frame.time;
+        }
+        if (checkWall) {
+            for (const { bone, pos } of getWorldContactPoints(fk))
+                checkWall(bone, pos, frame.time);
+            const head = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, HEAD_OFFSET));
+            checkWall('neck', head, frame.time, HEAD_RADIUS);
         }
         for (const bone of BONE_NAMES) {
             const base = baseBoneName(bone);
@@ -221,6 +239,14 @@ export function checkSolvedMove(solved) {
             depthCm: Number((-worstFloorY * 100).toFixed(1)),
         });
     }
+    if (wallHit.depth > -FLOOR_TOLERANCE) {
+        const depthCm = Number((wallHit.depth * 100).toFixed(1)), time = Number(wallHit.time.toFixed(2));
+        const part = wallHit.bone === 'neck' ? 'Head' : wallHit.bone;
+        errors.push({
+            code: 'wall-penetration', bone: wallHit.bone, depthCm, time,
+            message: `${part} extends ${depthCm} cm through the wall at t=${time}s`,
+        });
+    }
     for (const item of romWorst.values()) {
         const entry = {
             code: 'joint-limit',
@@ -273,7 +299,6 @@ export function checkSolvedMove(solved) {
             message: `${clip.endBone} (${clip.part}) passes ${(clip.depth * 100).toFixed(1)} cm into the ${clip.target} at t=${clip.time}s`,
         });
     }
-    const surface = supportSurface(move);
     const missed = new Map();
     const contactWindows = new Map();
     const contactMetrics = {};
@@ -286,34 +311,38 @@ export function checkSolvedMove(solved) {
             if (declaredSet.has(bone)) {
                 const target = contactBone(bone);
                 const pos = contactOrigin(frame.fk, bone, win?.original);
-                let minY = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
+                let u = pos[0], v = pos[2];
+                let gap = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
                 const onSupport = isSupportHand(bone) || (bone === 'hips' && move.seated);
                 if (surface && onSupport) {
-                    minY = (bone === 'hips' ? minY : pos[1]) - surface.height;
-                    const miss = Math.max(-minY, distanceOutside(surface, pos));
+                    const point = supportContact(surface, pos);
+                    u = point.u;
+                    v = point.v;
+                    gap = bone === 'hips' ? gap - surface.height : point.gap;
+                    const miss = Math.max(-gap, point.outside);
                     if (miss > 0.005 && miss > (missed.get(bone)?.distance ?? 0)) {
                         missed.set(bone, { time: frame.time, distance: miss });
                     }
                 }
                 if (!win) {
                     contactWindows.set(bone, {
-                        startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
-                        surface: onSupport ? 'support' : 'floor',
+                        startPos: [u, v], original: frame.fk.worldRot[target],
+                        surface: !onSupport ? 'floor' : surface?.kind === 'wall' ? 'wall' : 'support',
                         startTime: frame.time,
                         maxSlide: 0,
                         maxSlideTime: frame.time,
-                        maxLift: Math.max(0, minY),
+                        maxLift: Math.max(0, gap),
                         maxLiftTime: frame.time,
                     });
                 }
                 else {
-                    const slide = Math.hypot(pos[0] - win.startPos[0], pos[2] - win.startPos[1]);
+                    const slide = Math.hypot(u - win.startPos[0], v - win.startPos[1]);
                     if (slide > win.maxSlide) {
                         win.maxSlide = slide;
                         win.maxSlideTime = frame.time;
                     }
-                    if (minY > win.maxLift) {
-                        win.maxLift = minY;
+                    if (gap > win.maxLift) {
+                        win.maxLift = gap;
                         win.maxLiftTime = frame.time;
                     }
                 }
@@ -331,7 +360,7 @@ export function checkSolvedMove(solved) {
         const distanceCm = Number((distance * 100).toFixed(1));
         errors.push({
             code: 'support-miss', bone, time, distanceCm,
-            message: `${bone} is ${distanceCm} cm outside or below the ${move.support} at t=${time.toFixed(2)}s`,
+            message: `${bone} is ${distanceCm} cm outside or through the ${move.support} at t=${time.toFixed(2)}s`,
         });
     }
     const hoverRuns = new Map();
@@ -464,12 +493,13 @@ function recordContactWindow(bone, win, metrics, errors) {
         });
     }
     if (win.maxLift > LIFT_TOLERANCE) {
+        const direction = win.surface === 'wall' ? 'away from the wall' : `above the ${win.surface}`;
         errors.push({
             code: 'contact-lift',
             bone,
             time: Number(win.maxLiftTime.toFixed(2)),
             liftCm,
-            message: `Planted ${bone} hovers ${liftCm} cm above the ${win.surface} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+            message: `Planted ${bone} hovers ${liftCm} cm ${direction} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
         });
     }
 }

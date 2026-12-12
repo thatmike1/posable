@@ -96,3 +96,38 @@ test('a sideways or diagonal trunk orients the mat even when the arms span a wid
     for (const axes of samples) assert.deepEqual(axes, [true, false]);
   });
 });
+
+test('the wall is visible from either side without hiding the figure', async () => {
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(() => {
+      const wall = Posable.solveMove(Posable.normalizeMove({
+        support: 'wall', contacts: ['footL', 'footR', 'supportHandL', 'supportHandR'],
+        poses: [{ arm: [-66, 0, 0], elbow: [-43, 0, 0] }],
+      }));
+      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const results = [];
+      for (const look of ['round', 'blocky']) for (const azimuthOffsetDeg of [0, 38, 180]) {
+        const pixels = (chair, torso) => {
+          Posable.renderFrameToCanvas(canvas, wall, {
+            look, view: 'front', azimuthOffsetDeg, width: 360, height: 320, dpr: 1, palette: { chair, torso },
+          });
+          return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        };
+        const before = pixels('#ff0000', '#0000ff');
+        const panel = pixels('#00ff00', '#0000ff');
+        const body = pixels('#ff0000', '#00ff00');
+        let wallPixels = 0, shirtPixels = 0;
+        for (let i = 0; i < before.length; i += 4) {
+          if (panel[i + 1] > before[i + 1] + 20) wallPixels++;
+          if (body[i + 1] > before[i + 1] + 70) shirtPixels++;
+        }
+        results.push({ look, azimuthOffsetDeg, wallPixels, shirtPixels });
+      }
+      return results;
+    });
+    for (const sample of samples) {
+      assert.ok(sample.wallPixels > 2000, JSON.stringify(sample));
+      assert.ok(sample.shirtPixels > 1000, JSON.stringify(sample));
+    }
+  });
+});

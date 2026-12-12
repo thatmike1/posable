@@ -17,6 +17,11 @@ export type Diagnostic = {
     code: 'floor-penetration';
     time: number;
     depthCm: number;
+} | {
+    code: 'wall-penetration';
+    bone: Bone;
+    time: number;
+    depthCm: number;
 } | ({
     code: 'joint-limit';
 } & JointLimit) | {

@@ -818,12 +818,12 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
 
       // a free toe dipping during a pelvis drop should bend its own knee.
       // lifting the planted leg instead makes that knee pop at touchdown.
-      if (surface?.kind === 'chair-back' || (drop > 0 && !declared)) {
+      if ((surface && !move.seated) || (drop > 0 && !declared)) {
         for (const [li, limb] of LIMBS.entries()) {
           if (limb.kind !== 'leg' || goals.has(li)) continue;
           const clearance = boneLowestY(finalFk, limb.end);
           // smoothly approach the floor over the last few millimetres. keep
-          // exact toe height for a swing with a braced hand on a chair back.
+          // exact toe height for a swing with a braced hand.
           const radius = surface ? 0 : Math.min(drop, 0.006);
           if (clearance >= radius) continue;
           const raise = clearance <= -radius ? -clearance : (radius - clearance) ** 2 / (4 * radius);

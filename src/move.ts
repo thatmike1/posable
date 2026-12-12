@@ -322,7 +322,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     }
   }
   const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
-  const seated = !!support && support !== 'chair-back';
+  const seated = support === 'chair' || support === 'stool' || support === 'couch';
   if (raw.support !== undefined && !isSupport(raw.support)) errors.push(`move.support: unknown support "${raw.support}"`);
   if (typeof raw.seated === 'boolean' && raw.seated !== seated) errors.push('move.seated conflicts with move.support');
   const braced = (p: NormalizedWaypoint) => p.contacts?.some(isSupportHand);

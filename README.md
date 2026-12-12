@@ -89,7 +89,7 @@ Posable.registerPalette({ id: 'clay', name: 'Clay & rust', base: 'sandstone', ac
 | `torso`, `pelvis`, `waist`, `head` | the body |
 | `nearSide`, `nearLower`, `farSide`, `farLower` | limbs on the camera's side and the far side (upper and lower segments) |
 | `accentNear`, `accentNearLower`, `accentFar`, `accentFarLower`, `jointFocused` | the limbs a move puts in focus |
-| `joint`, `chair`, `grid`, `axis`, `shadow`, `mat`, `matBorder` | joints, the chair prop and the floor |
+| `joint`, `chair`, `grid`, `axis`, `shadow`, `mat`, `matBorder` | joints, the support (chair, stool, couch or wall) and the floor |
 
 `mode: 'light' | 'dark'` is informational: pick a light palette for a light page.
 

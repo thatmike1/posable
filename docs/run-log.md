@@ -519,3 +519,11 @@ Warrior I and both standing lunges passed on main, despite the entire front shoe
 I watched all five against main in both looks. Tests verify the front shoe and rear toe stay within 1 mm during the bend and the base foot holds through the high knee or reach. All five pass at 15, 30 and 60 Hz. `npm test` passed 176/176. The catalog diagnostics are unchanged.
 
 Next add a wall for the calf stretch. The old cue explicitly says both hands on the wall and back heel down. In the old bend there was no wall and the heel stayed 10 cm up. A vertical support changes the axes for palm slide and lift. Check both axes at several wall angles, avoid hiding the figure behind the panel and compare all old solves and diagnostics before adapting the move.
+
+## 12 December · A wall for standing exercises
+
+A wall can now support a standing figure. It takes its heading from the first pose. The palms flatten, the fingers point up and the first touch sets their height and spacing. Both looks draw the same plane, with shadows beneath the palms. The wall is translucent so the figure remains visible when you turn the camera. The checker measures slide along the wall and lift away from it. It also checks for penetration, even with both palms exactly planted.
+
+All 451 frame hashes and full reports match the pre-wall scan. I tried five headings and deliberately introduced 8 cm of vertical drift, 10 cm of lift and a miss off the edge. The checker distinguished them and caught a head pushing through the wall by over 5 cm in a deeper lean. Pixel checks from 0°, 38° and 180° found both wall and shirt in each look. `npm test` passed 179/179, `npm run test:browser` passed 19/19. The classic script is 92,953 bytes, 37,414 gzip.
+
+Next apply this to the calf stretch, planting the back toe and front sole as the rear heel comes down and keeping both palms fixed through the change of side.

@@ -17,7 +17,7 @@ One animated physical exercise stored as pure data: a sequence of timed poses, p
 _Avoid_: Exercise, clip, animation, sequence, routine
 
 **Look**:
-A swappable visual rendering layer that draws a posed figure and its supporting floor or seat onto a 2D canvas without touching move data or kinematics.
+A swappable visual rendering layer that draws a posed figure and its surroundings onto a 2D canvas without touching move data or kinematics.
 _Avoid_: Theme, style, skin, renderer, shader
 
 **Player**:
@@ -25,7 +25,7 @@ The embeddable widget that plays a move through a look on a web page, with play/
 _Avoid_: Viewer, widget, preview, canvas
 
 **Contact**:
-A point on the figure that stays planted on the floor, seat or chair back. A whole foot can stay put, rock from heel to toe, or turn about one named edge.
+A point on the figure that stays planted on the floor, seat, chair back or wall. A whole foot can stay put, rock from heel to toe, or turn about one named edge.
 _Avoid_: Anchor, pin, ground lock
 
 **Contact sheet**:

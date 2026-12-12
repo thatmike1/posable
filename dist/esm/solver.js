@@ -644,7 +644,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 posOffsets: sample.raw.posOffsets,
                 rootOffset: finalRoot,
             });
-            if (surface?.kind === 'chair-back' || (drop > 0 && !declared)) {
+            if ((surface && !move.seated) || (drop > 0 && !declared)) {
                 for (const [li, limb] of LIMBS.entries()) {
                     if (limb.kind !== 'leg' || goals.has(li))
                         continue;

@@ -15,13 +15,13 @@ import {
   isRightBone,
   lowestContactY,
 } from './figure.js';
-import { armPenetration, bodyVolumes } from './body.js';
+import { armPenetration, bodyVolumes, HEAD_OFFSET, HEAD_RADIUS } from './body.js';
 import { DEG, EULER_SINGULARITY, m3MulVec, m3ToEulerYZX, quatAngleDeg, v3Add, v3Dist, v3Len } from './math.js';
 
 import type { Bone, FK } from './figure.js';
 import { offsetLimit } from './move.js';
 import { handGeometry, type Fingers } from './hands.js';
-import { distanceOutside, supportSurface } from './support.js';
+import { supportContact, supportSurface } from './support.js';
 import { CONTACTS, contactBone, contactOrigin, isEdge, isSupportHand, type Contact } from './contacts.js';
 import type { SolvedMove } from './solver.js';
 import type { Mat3, Vec3 } from './math.js';
@@ -31,6 +31,7 @@ type JointLimit = { bone: Bone; axis: Axis; value: number; limit: [number, numbe
 export type Diagnostic = { message: string } & (
   | { code: 'schema' | 'bone-stretch' | 'loop-seam' | 'motion-locked' }
   | { code: 'floor-penetration'; time: number; depthCm: number }
+  | { code: 'wall-penetration'; bone: Bone; time: number; depthCm: number }
   | ({ code: 'joint-limit' } & JointLimit)
   | { code: 'sudden-jump' | 'self-collision' | 'contact-hover'; bone: Bone; time: number }
   | { code: 'path-jump'; bone: Bone; time: number; speedChange: number }
@@ -44,15 +45,15 @@ export type CheckReport = ReturnType<typeof checkSolvedMove>;
 type ContactMetrics = Partial<Record<Contact, { maxSlideCm: number; maxLiftCm: number }>>;
 type ContactWindow = {
   startPos: [number, number]; startTime: number; original: Mat3;
-  surface: 'floor' | 'support';
+  surface: 'floor' | 'support' | 'wall';
   maxSlide: number; maxSlideTime: number; maxLift: number; maxLiftTime: number;
 };
 type HoverRun = { start: number; end: number; maxY: number; maxTime: number };
 
 const FLOOR_TOLERANCE = -0.018;      // metres below y = 0
-const SLIDE_TOLERANCE = 0.035;       // metres XZ drift while declared planted
+const SLIDE_TOLERANCE = 0.035;       // metres along the contact surface
 const SELF_CLIP_DEPTH = 0.025;      // metres an arm may sit inside a body volume (solver skin is 1.2 cm)
-const LIFT_TOLERANCE = 0.035;        // metres Y above floor while declared planted
+const LIFT_TOLERANCE = 0.035;        // metres away from the contact surface
 const LENGTH_TOLERANCE = 0.002;      // metres bone stretch tolerance
 const MAX_STEP_DEG = 55;             // max rotation jump in 1/30s frame (~1650 deg/s)
 const MAX_SPEED_CHANGE = 3.6;        // m/s change in a joint's velocity from one baked step to the next
@@ -148,6 +149,14 @@ export function checkSolvedMove(solved: SolvedMove) {
   let maxStretch = 0;
   let worstFloorY = 0;
   let worstFloorTime = 0;
+  const surface = supportSurface(move);
+  const wallHit: { bone: Bone; depth: number; time: number } = { bone: 'neck', depth: 0, time: 0 };
+  const checkWall = surface?.kind === 'wall' ? (bone: Bone, pos: Vec3, time: number, radius = 0) => {
+    const { gap, outside } = supportContact(surface, pos);
+    if (outside > radius) return;
+    const depth = Math.sqrt(radius * radius - outside * outside) - gap;
+    if (depth > wallHit.depth) Object.assign(wallHit, { bone, depth, time });
+  } : null;
   const romWorst = new Map<string, JointLimit & { over: number; poseLabel: string }>();
   let maxStepJump: { deg: number; bone: Bone; time: number } = { deg: 0, bone: 'hips', time: 0 };
   let maxStep = 0;
@@ -178,12 +187,21 @@ export function checkSolvedMove(solved: SolvedMove) {
     if (frame.fingers) for (const side of SIDES) {
       if (!frame.fingers[side]) continue;
       for (const { radius, joints } of handGeometry(fk, side, frame.fingers[side]).digits) {
-        for (const point of joints) minY = Math.min(minY, point[1] - radius);
+        for (const point of joints) {
+          minY = Math.min(minY, point[1] - radius);
+          checkWall?.(`hand${side}`, point, frame.time, radius);
+        }
       }
     }
     if (minY < worstFloorY) {
       worstFloorY = minY;
       worstFloorTime = frame.time;
+    }
+    if (checkWall) {
+      // the hands can stay planted even when the head or toes pass through the wall.
+      for (const { bone, pos } of getWorldContactPoints(fk)) checkWall(bone, pos, frame.time);
+      const head = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, HEAD_OFFSET));
+      checkWall('neck', head, frame.time, HEAD_RADIUS);
     }
 
     // 4. Anatomical ROM limits (check solved local rotation in left-side convention,
@@ -290,6 +308,15 @@ export function checkSolvedMove(solved: SolvedMove) {
     });
   }
 
+  if (wallHit.depth > -FLOOR_TOLERANCE) {
+    const depthCm = Number((wallHit.depth * 100).toFixed(1)), time = Number(wallHit.time.toFixed(2));
+    const part = wallHit.bone === 'neck' ? 'Head' : wallHit.bone;
+    errors.push({
+      code: 'wall-penetration', bone: wallHit.bone, depthCm, time,
+      message: `${part} extends ${depthCm} cm through the wall at t=${time}s`,
+    });
+  }
+
   for (const item of romWorst.values()) {
     // minor overshoot (< 15 deg) is a warning (flexible stretch); major overshoot is an error
     const entry: Diagnostic = {
@@ -348,7 +375,6 @@ export function checkSolvedMove(solved: SolvedMove) {
 
   // 7. Declared planted contact drift & lift checks
   // track each continuous window where a bone is declared in `contacts`
-  const surface = supportSurface(move);
   const missed = new Map<Contact, { time: number; distance: number }>();
   const contactWindows = new Map<Contact, ContactWindow>();
   const contactMetrics: ContactMetrics = {};
@@ -363,33 +389,37 @@ export function checkSolvedMove(solved: SolvedMove) {
       if (declaredSet.has(bone)) {
         const target = contactBone(bone);
         const pos = contactOrigin(frame.fk, bone, win?.original);
-        let minY = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
+        let u = pos[0], v = pos[2];
+        let gap = isEdge(bone) ? pos[1] : boneLowestY(frame.fk, target);
         const onSupport = isSupportHand(bone) || (bone === 'hips' && move.seated);
         if (surface && onSupport) {
-          minY = (bone === 'hips' ? minY : pos[1]) - surface.height;
-          const miss = Math.max(-minY, distanceOutside(surface, pos));
+          const point = supportContact(surface, pos);
+          u = point.u;
+          v = point.v;
+          gap = bone === 'hips' ? gap - surface.height : point.gap;
+          const miss = Math.max(-gap, point.outside);
           if (miss > 0.005 && miss > (missed.get(bone)?.distance ?? 0)) {
             missed.set(bone, { time: frame.time, distance: miss });
           }
         }
         if (!win) {
           contactWindows.set(bone, {
-            startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
-            surface: onSupport ? 'support' : 'floor',
+            startPos: [u, v], original: frame.fk.worldRot[target],
+            surface: !onSupport ? 'floor' : surface?.kind === 'wall' ? 'wall' : 'support',
             startTime: frame.time,
             maxSlide: 0,
             maxSlideTime: frame.time,
-            maxLift: Math.max(0, minY),
+            maxLift: Math.max(0, gap),
             maxLiftTime: frame.time,
           });
         } else {
-          const slide = Math.hypot(pos[0] - win.startPos[0], pos[2] - win.startPos[1]);
+          const slide = Math.hypot(u - win.startPos[0], v - win.startPos[1]);
           if (slide > win.maxSlide) {
             win.maxSlide = slide;
             win.maxSlideTime = frame.time;
           }
-          if (minY > win.maxLift) {
-            win.maxLift = minY;
+          if (gap > win.maxLift) {
+            win.maxLift = gap;
             win.maxLiftTime = frame.time;
           }
         }
@@ -407,7 +437,7 @@ export function checkSolvedMove(solved: SolvedMove) {
     const distanceCm = Number((distance * 100).toFixed(1));
     errors.push({
       code: 'support-miss', bone, time, distanceCm,
-      message: `${bone} is ${distanceCm} cm outside or below the ${move.support} at t=${time.toFixed(2)}s`,
+      message: `${bone} is ${distanceCm} cm outside or through the ${move.support} at t=${time.toFixed(2)}s`,
     });
   }
 
@@ -544,12 +574,13 @@ function recordContactWindow(bone: Contact, win: ContactWindow, metrics: Contact
     });
   }
   if (win.maxLift > LIFT_TOLERANCE) {
+    const direction = win.surface === 'wall' ? 'away from the wall' : `above the ${win.surface}`;
     errors.push({
       code: 'contact-lift',
       bone,
       time: Number(win.maxLiftTime.toFixed(2)),
       liftCm,
-      message: `Planted ${bone} hovers ${liftCm} cm above the ${win.surface} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+      message: `Planted ${bone} hovers ${liftCm} cm ${direction} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
     });
   }
 }

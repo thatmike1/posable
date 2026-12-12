@@ -1,6 +1,6 @@
 import { SEAT_HEIGHT, SIDES } from '../figure.js';
 import { m3FromEulerYZX, m3MulVec, v3Add, v3Lerp } from '../math.js';
-import { PALM, supportSurface } from '../support.js';
+import { PALM, supportContact, supportSurface } from '../support.js';
 import { drawHandView } from './hands.js';
 import { buildBoxMesh, projectMesh, scaleHexColor, tracePoly, traceRoundedPoly } from './primitives.js';
 const orientations = new WeakMap();
@@ -102,10 +102,62 @@ function shadows(ctx, { camera, fk }, P) {
     patch(at('neck', [0, 0.186, 0.01]), 0.22, 0.35);
     return patch;
 }
-function buildSupport({ camera, move }, { chair: color, outline }, patch) {
+function wall({ camera, fk }, surface, P) {
+    const { rotation, halfWidth: w, height: h, front } = surface;
+    const at = (x, y) => camera.project(m3MulVec(rotation, [x, y, front]));
+    const corners = [at(-w, 0), at(w, 0), at(w, h), at(-w, h)];
+    return {
+        depth: Infinity,
+        draw(ctx) {
+            if (corners.some(p => p.depth < 0.15))
+                return;
+            ctx.save();
+            const top = at(0, h), bottom = at(0, 0);
+            const wash = ctx.createLinearGradient(top.x, top.y, bottom.x, bottom.y);
+            wash.addColorStop(0, P.bgTop);
+            wash.addColorStop(1, P.chair);
+            tracePoly(ctx, corners);
+            ctx.fillStyle = wash;
+            ctx.globalAlpha = 0.67;
+            ctx.fill();
+            ctx.strokeStyle = P.outline;
+            ctx.lineWidth = Math.max(0.9, Math.min(1.6, bottom.scale * 0.007));
+            ctx.globalAlpha = 0.45;
+            ctx.stroke();
+            ctx.clip();
+            tracePoly(ctx, [corners[0], corners[1], at(w, 0.065), at(-w, 0.065)]);
+            ctx.fillStyle = P.outline;
+            ctx.globalAlpha = 0.14;
+            ctx.fill();
+            for (const side of SIDES) {
+                const hand = `hand${side}`;
+                const palm = v3Add(fk.worldPos[hand], m3MulVec(fk.worldRot[hand], PALM));
+                const { u, v, gap } = supportContact(surface, palm);
+                if (Math.abs(gap) >= 0.15)
+                    continue;
+                const c = at(u, v), x = at(u + 0.11, v), y = at(u, v + 0.14);
+                ctx.save();
+                ctx.transform(x.x - c.x, x.y - c.y, y.x - c.x, y.y - c.y, c.x, c.y);
+                const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+                shadow.addColorStop(0, P.shadow);
+                shadow.addColorStop(1, 'transparent');
+                ctx.globalAlpha = 1 - Math.abs(gap) / 0.15;
+                ctx.fillStyle = shadow;
+                ctx.fillRect(-1, -1, 2, 2);
+                ctx.restore();
+            }
+            ctx.restore();
+        },
+    };
+}
+function buildSupport(state, palette, patch) {
+    const { camera, move } = state;
+    const { chair: color, outline } = palette;
     const surface = supportSurface(move);
     if (!surface)
         return [];
+    if (surface.kind === 'wall')
+        return [wall(state, surface, palette)];
     const { kind, rotation, centerX, halfWidth, height, back, front } = surface;
     const drawables = [];
     function part(local, half, tone = 1, rounding = 0, behind = 0.045) {

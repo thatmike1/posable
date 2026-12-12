@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contactBone, normalizeMove, solveMove, checkSolvedMove, supportSurface, contactOrigin } from 'posable';
+import { contactBone, normalizeMove, solveMove, checkSolvedMove, supportSurface, supportContact, contactOrigin } from 'posable';
 import { boneLowestY } from '../dist/esm/figure.js';
-import { v3Dist } from '../dist/esm/math.js';
-import { distanceOutside } from '../dist/esm/support.js';
+import { m3MulVec, v3Add, v3Dist } from '../dist/esm/math.js';
 import { loadLibrary } from '../cli/library.mjs';
 
 const { moves } = loadLibrary();
@@ -19,8 +18,8 @@ function checkBraced(solved) {
     const start = contactOrigin(solved.frames[0].fk, contact);
     for (const f of solved.frames) {
       const p = contactOrigin(f.fk, contact);
-      assert.ok(Math.abs(p[1] - surface.height) < 0.001, contact + ' suspended or sunken at ' + f.time);
-      assert.ok(distanceOutside(surface, p) < 0.001, contact + ' outside surface at ' + f.time);
+      assert.ok(Math.abs(supportContact(surface, p).gap) < 0.001, contact + ' suspended or sunken at ' + f.time);
+      assert.ok(supportContact(surface, p).outside < 0.001, contact + ' outside surface at ' + f.time);
       assert.ok(v3Dist(start, p) < 0.001, contact + ' slid at ' + f.time);
     }
   }
@@ -46,7 +45,7 @@ test('chair compatibility, a backless stool and a couch share the seated height'
     assert.equal(surface.kind, kind);
     assert.ok(Math.abs(boneLowestY(solved.frames[0].fk, 'hips') - surface.height) < 1e-6);
   }
-  for (const invalid of [{ support: 'sofa' }, { support: 'chair-back', seated: true }, { contacts: ['supportHandL'] },
+  for (const invalid of [{ support: 'sofa' }, { support: 'wall', seated: true }, { support: 'chair-back', seated: true }, { contacts: ['supportHandL'] },
     { support: 'stool', contacts: ['handL', 'supportHandL'] }]) {
     assert.ok(normalizeMove({ ...invalid, poses: [{}] }).schemaErrors.length);
   }
@@ -129,4 +128,53 @@ test('the figure-four ankle stays over the thigh and both timer ranges close wit
       assert.ok(ankle[1] - knee[1] > 0.08 && ankle[1] - knee[1] < 0.12);
     }
   }
+});
+
+function wallPress(yaw, bend = 20) {
+  const hips = [0, yaw, 0];
+  return solveMove(normalizeMove({
+    support: 'wall',
+    contacts: ['footL', 'footR', 'supportHandL', 'supportHandR'],
+    poses: [
+      { hips, arm: [-66, 0, 0], elbow: [-43, 0, 0] },
+      { hips, spine: [bend, 0, 0], arm: [-56 - bend, 0, 0], elbow: [-76, 0, 0] },
+    ],
+  }));
+}
+
+test('wall bracing respects the initial heading and keeps fingers up as elbows bend', () => {
+  for (const yaw of [0, 30, 87, -60, -148]) {
+    const s = wallPress(yaw);
+    assert.equal(s.move.seated, false);
+    checkBraced(s);
+    const angle = yaw * Math.PI / 180;
+    for (const { fk } of s.frames) {
+      for (const side of ['L', 'R']) {
+        const [x, , z] = contactOrigin(fk, 'supportHand' + side);
+        assert.ok(Math.abs(x * Math.sin(angle) + z * Math.cos(angle) - 0.54) < 1e-6);
+        assert.ok(Math.abs(fk.worldRot['hand' + side][4] + 1) < 1e-6);
+      }
+    }
+  }
+});
+
+test('the checker separates vertical slide, lift and missing the edge of a rotated wall', () => {
+  const s = wallPress(63), { rotation } = supportSurface(s.move);
+  function nudge(i, hand, delta) {
+    const pos = s.frames[i].fk.worldPos;
+    pos[hand] = v3Add(pos[hand], m3MulVec(rotation, delta));
+  }
+  nudge(4, 'handR', [0, 0.08, 0]);
+  nudge(6, 'handL', [0, 0, -0.1]);
+  nudge(8, 'handL', [0.56, 0, 0]);
+  const { errors } = checkSolvedMove(s);
+  assert.ok(errors.some(e => e.code === 'contact-slide' && e.bone === 'supportHandR' && e.slideCm === 8));
+  assert.ok(errors.some(e => e.code === 'contact-lift' && e.bone === 'supportHandL' && e.liftCm === 10));
+  assert.ok(errors.some(e => e.code === 'support-miss' && e.bone === 'supportHandL'));
+});
+
+test('the head cannot pass through a wall even with both palms planted', () => {
+  const { errors } = checkSolvedMove(wallPress(-60, 50));
+  assert.ok(errors.some(e => e.code === 'wall-penetration' && e.bone === 'neck' && e.depthCm > 5));
+  assert.ok(!errors.some(e => e.code === 'contact-slide' || e.code === 'contact-lift'));
 });
