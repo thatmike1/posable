@@ -2503,7 +2503,7 @@
       "name": "Standing knee hug",
       "category": "hips-legs",
       "source": "desk-break",
-      "beat": 1.2,
+      "beat": 1.75,
       "amount": "10 seconds each leg",
       "steps": [
         "You can stand next to a wall for balance.",
@@ -2512,17 +2512,101 @@
       ],
       "poses": [
         {
-          "hips": [0, -70, 0]
+          "contacts": ["footL", "footR"],
+          "leg": [-6.75, 4.66, 3.16],
+          "knee": [12, 0, 0],
+          "foot": [-5, -1, -2.58],
+          "arm": [-2, 0, 11],
+          "elbow": [-11, 0, 0],
+          "label": "Both feet down",
+          "hold": 0.26,
+          "via": [
+            {
+              "pos": [-0.086, 0, 0],
+              "legR": [-10.16, 5.53, -2.55],
+              "kneeR": [19, 0, 0],
+              "footR": [-9.11, -1, 3.47],
+              "contacts": ["footL", "footR"],
+              "legL": [-5.88, 6.99, 9.37],
+              "kneeL": [10.13, 0, 0],
+              "footL": [-3.07, -4, -8.52],
+              "arm": [-3, 0, 16],
+              "elbow": [-22, 0, 0]
+            },
+            {
+              "pos": [-0.127, 0, -0.019],
+              "legR": [-8.62, 4.89, -5.77],
+              "kneeR": [13, 0, 0],
+              "footR": [-4.85, 0, 6.42],
+              "contacts": ["footR"],
+              "legL": [-72, 0, 5],
+              "kneeL": [95, 0, 0],
+              "footL": [6, 0, 0],
+              "focus": ["legL"],
+              "arm": [-8, 0, 17],
+              "elbow": [-49, 0, 0]
+            }
+          ]
         },
         {
-          "hips": [0, -70, 0],
-          "legL": [-110, 0, 0],
-          "kneeL": [120, 0, 0],
-          "arm": [-50, 0, -14],
-          "elbow": [-20, 0, 0],
-          "hold": 2
+          "pos": [-0.135, 0, -0.03],
+          "legR": [-7.93, 4.9, -6.43],
+          "kneeR": [10, 0, 0],
+          "footR": [-2.59, 0, 7.02],
+          "contacts": ["footR"],
+          "spine": [2, 0, 1],
+          "neck": [7, 0, 0],
+          "legL": [-127, 0, -3],
+          "kneeL": [135, 0, 0],
+          "footL": [10, 0, 0],
+          "focus": ["legL"],
+          "armL.pos": [0.006, -0.024, 0.021],
+          "armL": [-26.8, -43, 17],
+          "elbowL": [-70.3, 90, 0],
+          "handL": [1.3, 1.6, -9.5],
+          "armR": [-32.4, -62.4, 3.4],
+          "elbowR": [-54.1, 100, 0],
+          "handR": [1.4, 0.7, -0.7],
+          "armR.pos": [-0.026, -0.024, 0.048],
+          "label": "Hold the left knee",
+          "hold": 2,
+          "via": [
+            {
+              "pos": [-0.127, 0, -0.019],
+              "legR": [-8.62, 4.89, -5.77],
+              "kneeR": [13, 0, 0],
+              "footR": [-4.85, 0, 6.42],
+              "contacts": ["footR"],
+              "legL": [-72, 0, 5],
+              "kneeL": [95, 0, 0],
+              "footL": [6, 0, 0],
+              "focus": ["legL"],
+              "arm": [-8, 0, 17],
+              "elbow": [-49, 0, 0]
+            },
+            {
+              "pos": [-0.086, 0, 0],
+              "legR": [-10.16, 5.53, -2.55],
+              "kneeR": [19, 0, 0],
+              "footR": [-9.11, -1, 3.47],
+              "contacts": ["footL", "footR"],
+              "legL": [-5.88, 6.99, 9.37],
+              "kneeL": [10.13, 0, 0],
+              "footL": [-3.07, -4, -8.52],
+              "arm": [-3, 0, 16],
+              "elbow": [-22, 0, 0]
+            }
+          ]
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["legs"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 62,
+        "elevDeg": 12
+      }
     },
     {
       "id": "cross-leg-side-stretch",

@@ -23987,5 +23987,304 @@
     },
     "beat": 0.8,
     "definingPose": 2
+  },
+  "standing-knee-hug": {
+    "view": "full",
+    "focus": ["legs"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.75, 4.66, 3.16],
+        "knee": [12, 0, 0],
+        "foot": [-5, -1, -2.58],
+        "arm": [-2, 0, 11],
+        "elbow": [-11, 0, 0],
+        "label": "Both feet down",
+        "hold": 0.26,
+        "via": [
+          {
+            "pos": [-0.086, 0, 0],
+            "legR": [-10.16, 5.53, -2.55],
+            "kneeR": [19, 0, 0],
+            "footR": [-9.11, -1, 3.47],
+            "contacts": ["footL", "footR"],
+            "legL": [-5.88, 6.99, 9.37],
+            "kneeL": [10.13, 0, 0],
+            "footL": [-3.07, -4, -8.52],
+            "arm": [-3, 0, 16],
+            "elbow": [-22, 0, 0]
+          },
+          {
+            "pos": [-0.127, 0, -0.019],
+            "legR": [-8.62, 4.89, -5.77],
+            "kneeR": [13, 0, 0],
+            "footR": [-4.85, 0, 6.42],
+            "contacts": ["footR"],
+            "legL": [-72, 0, 5],
+            "kneeL": [95, 0, 0],
+            "footL": [6, 0, 0],
+            "focus": ["legL"],
+            "arm": [-8, 0, 17],
+            "elbow": [-49, 0, 0]
+          }
+        ]
+      },
+      {
+        "pos": [-0.135, 0, -0.03],
+        "legR": [-7.93, 4.9, -6.43],
+        "kneeR": [10, 0, 0],
+        "footR": [-2.59, 0, 7.02],
+        "contacts": ["footR"],
+        "spine": [2, 0, 1],
+        "neck": [7, 0, 0],
+        "legL": [-127, 0, -3],
+        "kneeL": [135, 0, 0],
+        "footL": [10, 0, 0],
+        "focus": ["legL"],
+        "armL.pos": [0.006, -0.024, 0.021],
+        "armL": [-26.8, -43, 17],
+        "elbowL": [-70.3, 90, 0],
+        "handL": [1.3, 1.6, -9.5],
+        "armR": [-32.4, -62.4, 3.4],
+        "elbowR": [-54.1, 100, 0],
+        "handR": [1.4, 0.7, -0.7],
+        "armR.pos": [-0.026, -0.024, 0.048],
+        "label": "Hold the left knee",
+        "hold": 3,
+        "via": [
+          {
+            "pos": [-0.127, 0, -0.019],
+            "legR": [-8.62, 4.89, -5.77],
+            "kneeR": [13, 0, 0],
+            "footR": [-4.85, 0, 6.42],
+            "contacts": ["footR"],
+            "legL": [-72, 0, 5],
+            "kneeL": [95, 0, 0],
+            "footL": [6, 0, 0],
+            "focus": ["legL"],
+            "arm": [-8, 0, 17],
+            "elbow": [-49, 0, 0]
+          },
+          {
+            "pos": [-0.086, 0, 0],
+            "legR": [-10.16, 5.53, -2.55],
+            "kneeR": [19, 0, 0],
+            "footR": [-9.11, -1, 3.47],
+            "contacts": ["footL", "footR"],
+            "legL": [-5.88, 6.99, 9.37],
+            "kneeL": [10.13, 0, 0],
+            "footL": [-3.07, -4, -8.52],
+            "arm": [-3, 0, 16],
+            "elbow": [-22, 0, 0]
+          }
+        ]
+      },
+      {
+        "mirror": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Hold the right knee"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 42,
+      "elevDeg": 10
+    },
+    "beat": 1.75
+  },
+  "knee-to-chest-hip-stretch": {
+    "view": "full",
+    "focus": ["legs"],
+    "contacts": ["footL", "footR"],
+    "poses": [
+      {
+        "contacts": ["footL", "footR"],
+        "leg": [-6.75, 4.66, 3.16],
+        "knee": [12, 0, 0],
+        "foot": [-5, -1, -2.58],
+        "arm": [-2, 0, 11],
+        "elbow": [-11, 0, 0],
+        "label": "Both feet down",
+        "hold": 0.26,
+        "via": [
+          {
+            "pos": [-0.086, 0, 0],
+            "legR": [-10.16, 5.53, -2.55],
+            "kneeR": [19, 0, 0],
+            "footR": [-9.11, -1, 3.47],
+            "contacts": ["footL", "footR"],
+            "legL": [-5.88, 6.99, 9.37],
+            "kneeL": [10.13, 0, 0],
+            "footL": [-3.07, -4, -8.52],
+            "arm": [-3, 0, 16],
+            "elbow": [-22, 0, 0]
+          },
+          {
+            "pos": [-0.127, 0, -0.019],
+            "legR": [-8.62, 4.89, -5.77],
+            "kneeR": [13, 0, 0],
+            "footR": [-4.85, 0, 6.42],
+            "contacts": ["footR"],
+            "legL": [-72, 0, 5],
+            "kneeL": [95, 0, 0],
+            "footL": [6, 0, 0],
+            "focus": ["legL"],
+            "arm": [-8, 0, 17],
+            "elbow": [-49, 0, 0]
+          }
+        ]
+      },
+      {
+        "pos": [-0.135, 0, -0.03],
+        "legR": [-7.93, 4.9, -6.43],
+        "kneeR": [10, 0, 0],
+        "footR": [-2.59, 0, 7.02],
+        "contacts": ["footR"],
+        "spine": [2, 0, 1],
+        "neck": [7, 0, 0],
+        "legL": [-127, 0, -3],
+        "kneeL": [135, 0, 0],
+        "footL": [10, 0, 0],
+        "focus": ["legL"],
+        "armL.pos": [0.006, -0.024, 0.021],
+        "armL": [-26.8, -43, 17],
+        "elbowL": [-70.3, 90, 0],
+        "handL": [1.3, 1.6, -9.5],
+        "armR": [-32.4, -62.4, 3.4],
+        "elbowR": [-54.1, 100, 0],
+        "handR": [1.4, 0.7, -0.7],
+        "armR.pos": [-0.026, -0.024, 0.048],
+        "label": "Hold the left knee",
+        "hold": 2,
+        "via": [
+          {
+            "pos": [-0.127, 0, -0.019],
+            "legR": [-8.62, 4.89, -5.77],
+            "kneeR": [13, 0, 0],
+            "footR": [-4.85, 0, 6.42],
+            "contacts": ["footR"],
+            "legL": [-72, 0, 5],
+            "kneeL": [95, 0, 0],
+            "footL": [6, 0, 0],
+            "focus": ["legL"],
+            "arm": [-8, 0, 17],
+            "elbow": [-49, 0, 0]
+          },
+          {
+            "pos": [-0.086, 0, 0],
+            "legR": [-10.16, 5.53, -2.55],
+            "kneeR": [19, 0, 0],
+            "footR": [-9.11, -1, 3.47],
+            "contacts": ["footL", "footR"],
+            "legL": [-5.88, 6.99, 9.37],
+            "kneeL": [10.13, 0, 0],
+            "footL": [-3.07, -4, -8.52],
+            "arm": [-3, 0, 16],
+            "elbow": [-22, 0, 0]
+          }
+        ]
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 62,
+      "elevDeg": 12
+    },
+    "beat": 1.75
+  },
+  "chair-knee-hug": {
+    "view": "full",
+    "focus": ["legs"],
+    "contacts": ["hips", "footL", "footR"],
+    "poses": [
+      {
+        "hips": [5, 0, 0],
+        "spine": [-2, 0, 0],
+        "neck": [2, 0, 0],
+        "leg": [-91.45, -0.67, 3.88],
+        "knee": [85.94, 0, 0],
+        "foot": [0.51, 1.17, -0.91],
+        "arm.pos": [0.004, -0.043, 0.011],
+        "arm": [-19.8, -24.5, 2.5],
+        "elbow": [-47.1, 25, 0],
+        "hand": [-22.2, 2.4, 6.5],
+        "contacts": ["hips", "footL", "footR"],
+        "label": "Sit tall",
+        "hold": 0.26,
+        "via": [
+          {
+            "hips": [5, 0, 0],
+            "spine": [-1, 0, 0],
+            "neck": [7, 0, 0],
+            "leg": [-91.45, -0.67, 3.88],
+            "knee": [85.94, 0, 0],
+            "foot": [0.51, 1.17, -0.91],
+            "contacts": ["hips", "footR"],
+            "legL": [-111, 0, 5],
+            "kneeL": [109, 0, 0],
+            "footL": [10, 0, 0],
+            "focus": ["legL"],
+            "arm": [-9, 0, 13],
+            "elbow": [-82, 0, 0]
+          }
+        ]
+      },
+      {
+        "hips": [5, 0, 0],
+        "spine": [-3, 0, 1],
+        "neck": [7, 0, 0],
+        "leg": [-91.45, -0.67, 3.88],
+        "knee": [85.94, 0, 0],
+        "foot": [0.51, 1.17, -0.91],
+        "contacts": ["hips", "footR"],
+        "legL": [-136, 0, -3],
+        "kneeL": [137, 0, 0],
+        "footL": [10, 0, 0],
+        "focus": ["legL"],
+        "armL.pos": [0.006, -0.024, 0.021],
+        "armL": [-22.3, -42.5, 20.8],
+        "elbowL": [-83.6, 90, 0],
+        "handL": [-0.4, 0.7, -3.4],
+        "armR": [-30.3, -65.7, 8.5],
+        "elbowR": [-68.8, 100, 0],
+        "handR": [-3.8, 1.1, 6.8],
+        "armR.pos": [-0.026, -0.024, 0.048],
+        "label": "Hold the left knee",
+        "hold": 1.5,
+        "via": [
+          {
+            "hips": [5, 0, 0],
+            "spine": [-1, 0, 0],
+            "neck": [7, 0, 0],
+            "leg": [-91.45, -0.67, 3.88],
+            "knee": [85.94, 0, 0],
+            "foot": [0.51, 1.17, -0.91],
+            "contacts": ["hips", "footR"],
+            "legL": [-111, 0, 5],
+            "kneeL": [109, 0, 0],
+            "footL": [10, 0, 0],
+            "focus": ["legL"],
+            "arm": [-9, 0, 13],
+            "elbow": [-82, 0, 0]
+          }
+        ]
+      },
+      {
+        "mirror": 0
+      },
+      {
+        "mirror": 1,
+        "label": "Hold the right knee"
+      }
+    ],
+    "curve": "smooth",
+    "camera": {
+      "azimDeg": 38,
+      "elevDeg": 16
+    },
+    "beat": 1.38
   }
 }

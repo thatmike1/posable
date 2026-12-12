@@ -311,3 +311,34 @@ test('the side stretch steps behind before the hips push out and the arm reaches
     }
   }
 });
+
+test('both hands wrap the raised shin while the planted foot stays down through each knee hug', () => {
+  for (const [id, seconds] of [['standing-knee-hug', 3], ['knee-to-chest-hip-stretch', 2], ['chair-knee-hug', 1.5]]) {
+    const s = solve(id);
+    assert.equal(s.armCorrection, undefined, id);
+    if (s.move.seated) assert.ok(trackPoint(s.frames, 'hips').distance.max.metres < 0.001);
+    for (let i = 1; i < s.poseTimes.length; i += 2) {
+      const [lift, support] = i === 1 ? ['L', 'R'] : ['R', 'L'];
+      const { time, holdEnd } = s.poseTimes[i];
+      const first = s.poseTimes[i - 1].time, last = s.poseTimes[i + 1]?.time ?? s.duration;
+      const cycle = s.frames.filter(f => f.time >= first && f.time <= last);
+      for (const shoe of ['heel', 'toe']) {
+        assert.ok(trackPoint(cycle, shoe + support).distance.max.metres < 0.001, id);
+      }
+      assert.ok(Math.abs(holdEnd - time - seconds) < 0.001, id);
+      const hold = cycle.filter(f => f.time >= time && f.time <= holdEnd);
+      const shin = ['knee' + lift, 'foot' + lift];
+      for (const palm of ['palmL', 'palmR']) {
+        const grip = trackPoint(hold, palm, shin);
+        assert.ok(grip.distance.min.metres > 0.065 && grip.distance.max.metres < 0.09, id);
+        assert.ok(grip.z.min.metres > 0.035, id);
+      }
+      const p = key(s, i), knee = p[shin[0]];
+      assert.ok(knee[1] > p.hips[1] + 0.19 && p['foot' + lift][1] > 0.3);
+      if (!s.move.seated) {
+        const foot = p['foot' + support];
+        assert.ok(Math.abs(foot[0] - p.balance[0]) < 0.025 && Math.abs(foot[2] - p.balance[2]) < 0.055);
+      }
+    }
+  }
+});

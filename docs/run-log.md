@@ -897,3 +897,11 @@ The new Strength section has a hammer curl, a supported row, a seated press, a b
 I watched all five motions in both looks. I adjusted the row until the viewer can see both the moving weight and the chair hand, then watched the row and press again. The tests measure the grip, elbow path, press height, band span, palm on the rail, planted feet and landing. The 16 strength and dance tests, four browser library tests and all 286 Node tests passed. All 456 moves were clean at 15, 30, 60 and 120 Hz, including 65,041 frames at 30 Hz.
 
 Next check the unchanged timer and refine three more knee hugs. A hand can miss the leg while still passing mechanical checks, so measure each palm against the upper shin. Check that the standing figure shifts weight onto the foot that stays down.
+
+## 12 December · Two standing grips and a chair grip
+
+I watched both new looks alongside main. In the chair hug, the right palm used to stay at least 31 cm from the axis of the lifted left shin. Both palms now hold it about 8 cm from the axis. The alternating standing hug shifts weight to the planted shoe and follows its three-second cue. The one-sided hip stretch still uses its two-second hold. No automatic arm correction was needed. All three moves passed at 15, 30, 60 and 120 Hz, and the 287 Node tests passed.
+
+I ran the timer's unmodified vendor script from a scratch copy at `ae5396a`. With its original 20 moves there were 1,596 successful draws across both looks and reduced motion, no clock differences and no failures. A separate copy with the six optional data mappings covered 29 of 29 exercises with 26 moves and 1,890 successful draws.
+
+Next look at chair exercises where the heel should touch down or the foot should trace a circle. Check each contact across the transition, since a locked heel can turn a tap into a slide.
