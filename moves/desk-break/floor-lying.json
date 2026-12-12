@@ -4109,7 +4109,8 @@
             }
           ],
           "curve": "smooth",
-          "label": "Ankle across the knee"
+          "label": "Ankle across the knee",
+          "transition": 1.7
         },
         {
           "hips": [

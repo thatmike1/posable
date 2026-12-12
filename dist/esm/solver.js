@@ -279,16 +279,10 @@ function sampleRawAt(timeline, t, linear) {
     const posOffsets = {};
     if (curve === 'smooth' && !a.holdStart) {
         const n = keyframes.length;
-        let p0 = keyframes[idx - 1];
-        let p3 = keyframes[idx + 2];
-        if (!p0)
-            p0 = timeline.loop && n > 2 ? keyframes[n - 2] : a;
-        if (!p3)
-            p3 = timeline.loop && n > 2 ? keyframes[1] : b;
-        if (a.held || p0.holdStart)
-            p0 = a;
-        if (b.holdStart)
-            p3 = b;
+        const fromRest = a.held || (idx === 0 && !timeline.loop);
+        const toRest = b.holdStart || (idx + 2 === n && (!timeline.loop || keyframes[0].holdStart));
+        const p0 = fromRest ? b : (keyframes[idx - 1] ?? keyframes[n - 2]);
+        const p3 = toRest ? a : (keyframes[idx + 2] ?? keyframes[1]);
         for (const bone of BONE_NAMES) {
             quats[bone] = quatCatmullRom(p0.quats[bone], a.quats[bone], b.quats[bone], p3.quats[bone], u);
             const pa = a.posOffsets[bone];
@@ -301,7 +295,8 @@ function sampleRawAt(timeline, t, linear) {
                 posOffsets[bone] = length > limit ? v3Scale(offset, limit / length) : offset;
             }
         }
-        return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
+        const blend = u + u * (1 - u) * ((toRest ? u : 0) - (fromRest ? 1 - u : 0));
+        return finishRaw(a, b, rawU, blend, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
     }
     for (const bone of BONE_NAMES) {
         quats[bone] = quatSlerp(a.quats[bone], b.quats[bone], u);

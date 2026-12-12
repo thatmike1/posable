@@ -2161,7 +2161,8 @@
           }
         ],
         "curve": "smooth",
-        "label": "Ankle across the knee"
+        "label": "Ankle across the knee",
+        "transition": 1.7
       },
       {
         "hips": [-90, 0, 0],
@@ -2253,7 +2254,8 @@
     "camera": {
       "azimDeg": 68,
       "elevDeg": 26
-    }
+    },
+    "beat": 1.4
   },
   "reclined-pigeon": {
     "poses": [
@@ -2335,7 +2337,8 @@
           }
         ],
         "curve": "smooth",
-        "label": "Ankle across the knee"
+        "label": "Ankle across the knee",
+        "transition": 1.7
       },
       {
         "hips": [-90, 0, 0],
@@ -2427,7 +2430,8 @@
     "camera": {
       "azimDeg": -68,
       "elevDeg": 26
-    }
+    },
+    "beat": 1.5
   },
   "reclined-butterfly": {
     "view": "overhead",
@@ -3002,7 +3006,7 @@
       "azimDeg": -8,
       "elevDeg": 16
     },
-    "beat": 1.4
+    "beat": 2
   },
   "floor-cross-legged-forward-walk": {
     "view": "floor",
@@ -3741,7 +3745,7 @@
       "azimDeg": 8,
       "elevDeg": 15
     },
-    "beat": 1.5
+    "beat": 2
   },
   "seated-twist-easy": {
     "view": "floor",
@@ -4649,7 +4653,7 @@
       "azimDeg": 6,
       "elevDeg": 23
     },
-    "beat": 1.4
+    "beat": 2
   },
   "floor-soft-knee-forward-fold": {
     "view": "floor",
@@ -12161,7 +12165,7 @@
       "azimDeg": 48,
       "elevDeg": 11
     },
-    "beat": 1.5
+    "beat": 2
   },
   "gate-pose-kneeling": {
     "view": "floor",
@@ -12191,9 +12195,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legL": [-3, 0, 60],
+            "legL": [-3, 8, 70],
             "kneeL": [75, 0, 0],
-            "footL": [43, 0, 0],
+            "footL": [33, 0, 0],
             "contacts": ["kneeR"],
             "arm": [-5, 0, 48],
             "elbow": [-11, 0, 0],
@@ -12205,9 +12209,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legL": [-3, 28, 77],
-            "kneeL": [28, 0, 0],
-            "footL": [40, -5, -4],
+            "legL": [-3, 42, 77],
+            "kneeL": [37, 0, 0],
+            "footL": [36, -5, -10],
             "contacts": ["kneeR"],
             "arm": [-5, 0, 66],
             "elbow": [-11, 0, 0],
@@ -12230,8 +12234,7 @@
             "elbowL": [-6, 0, 0],
             "armR": [0, 0, 103],
             "elbowR": [-8, 0, 0],
-            "contacts": ["kneeR", "footL"],
-            "curve": "ease"
+            "contacts": ["kneeR", "footL"]
           },
           {
             "foot": [63.8, 0, 0],
@@ -12246,8 +12249,7 @@
             "elbowL": [-6, 0, 0],
             "armR": [0, 0, 137],
             "elbowR": [-8, 0, 0],
-            "contacts": ["kneeR", "footL"],
-            "curve": "ease"
+            "contacts": ["kneeR", "footL"]
           }
         ],
         "hold": 0.2
@@ -12280,8 +12282,7 @@
             "elbowL": [-6, 0, 0],
             "armR": [0, 0, 137],
             "elbowR": [-8, 0, 0],
-            "contacts": ["kneeR", "footL"],
-            "curve": "ease"
+            "contacts": ["kneeR", "footL"]
           },
           {
             "foot": [63.8, 0, 0],
@@ -12296,14 +12297,13 @@
             "elbowL": [-6, 0, 0],
             "armR": [0, 0, 103],
             "elbowR": [-8, 0, 0],
-            "contacts": ["kneeR", "footL"],
-            "curve": "ease"
+            "contacts": ["kneeR", "footL"]
           },
           {
             "foot": [63.8, 0, 0],
-            "legL": [-3, 28, 77],
-            "kneeL": [28, 0, 0],
-            "footL": [40, -5, -4],
+            "legL": [-3, 42, 77],
+            "kneeL": [37, 0, 0],
+            "footL": [36, -5, -10],
             "contacts": ["kneeR"],
             "arm": [-5, 0, 66],
             "elbow": [-11, 0, 0],
@@ -12315,9 +12315,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legL": [-3, 0, 60],
+            "legL": [-3, 8, 70],
             "kneeL": [75, 0, 0],
-            "footL": [43, 0, 0],
+            "footL": [33, 0, 0],
             "contacts": ["kneeR"],
             "arm": [-5, 0, 48],
             "elbow": [-11, 0, 0],
@@ -12368,9 +12368,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legR": [-3, 0, 60],
+            "legR": [-3, 8, 70],
             "kneeR": [75, 0, 0],
-            "footR": [43, 0, 0],
+            "footR": [33, 0, 0],
             "contacts": ["kneeL"],
             "arm": [-5, 0, 48],
             "elbow": [-11, 0, 0],
@@ -12382,9 +12382,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legR": [-3, 28, 77],
-            "kneeR": [28, 0, 0],
-            "footR": [40, -5, -4],
+            "legR": [-3, 42, 77],
+            "kneeR": [37, 0, 0],
+            "footR": [36, -5, -10],
             "contacts": ["kneeL"],
             "arm": [-5, 0, 66],
             "elbow": [-11, 0, 0],
@@ -12407,8 +12407,7 @@
             "elbowR": [-6, 0, 0],
             "armL": [0, 0, 103],
             "elbowL": [-8, 0, 0],
-            "contacts": ["kneeL", "footR"],
-            "curve": "ease"
+            "contacts": ["kneeL", "footR"]
           },
           {
             "foot": [63.8, 0, 0],
@@ -12456,8 +12455,7 @@
             "elbowR": [-6, 0, 0],
             "armL": [0, 0, 137],
             "elbowL": [-8, 0, 0],
-            "contacts": ["kneeL", "footR"],
-            "curve": "ease"
+            "contacts": ["kneeL", "footR"]
           },
           {
             "foot": [63.8, 0, 0],
@@ -12476,9 +12474,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legR": [-3, 28, 77],
-            "kneeR": [28, 0, 0],
-            "footR": [40, -5, -4],
+            "legR": [-3, 42, 77],
+            "kneeR": [37, 0, 0],
+            "footR": [36, -5, -10],
             "contacts": ["kneeL"],
             "arm": [-5, 0, 66],
             "elbow": [-11, 0, 0],
@@ -12490,9 +12488,9 @@
           },
           {
             "foot": [63.8, 0, 0],
-            "legR": [-3, 0, 60],
+            "legR": [-3, 8, 70],
             "kneeR": [75, 0, 0],
-            "footR": [43, 0, 0],
+            "footR": [33, 0, 0],
             "contacts": ["kneeL"],
             "arm": [-5, 0, 48],
             "elbow": [-11, 0, 0],
@@ -12525,7 +12523,7 @@
       "azimDeg": 9,
       "elevDeg": 11
     },
-    "beat": 1.8
+    "beat": 2.4
   },
   "yoga-happy-baby": {
     "view": "floor",

@@ -101,3 +101,34 @@ test('a smooth move holds still for the entire authored hold', () => {
     for (const bone of BONE_NAMES) assert.ok(v3Dist(f.fk.worldPos[bone], start[bone]) < 1e-6, bone);
   }
 });
+
+test('a smooth path slows to rest on both sides of a hold, including the loop boundary', () => {
+  const low = { arm: [0, 0, 35], fingers: 'open', hold: 0.5 };
+  const high = { arm: [0, 0, 125], fingers: 'fist', pos: [0.1, 0, 0], focus: ['arms'], hold: 0.5 };
+  const s = solveMove(normalizeMove({
+    curve: 'smooth', contacts: [], beat: 1, poses: [low, high],
+  }), { fps: 100 });
+  assert.equal(s.duration, 3);
+  for (const [t, dt] of [[0, -0.01], [0.5, 0.01], [1.5, -0.01], [2, 0.01]]) {
+    const stop = s.sampleAt(t), near = s.sampleAt(t + dt), far = s.sampleAt(t + 2 * dt);
+    const step = frame => v3Dist(stop.fk.worldPos.handL, frame.fk.worldPos.handL);
+    assert.ok(step(near) < 0.0004 && step(far) > 3.5 * step(near), String(t));
+    assert.ok(v3Dist(stop.fk.worldPos.hips, near.fk.worldPos.hips) < 0.00005);
+    assert.ok(Math.abs(stop.fingers.L[0] - near.fingers.L[0]) < 0.04);
+    assert.ok(Math.abs((stop.focusWeights.handL ?? 0) - (near.focusWeights.handL ?? 0)) < 0.001);
+  }
+});
+
+test('smooth one-shots start and finish at rest but pass through a waypoint', () => {
+  const s = solveMove(normalizeMove({
+    curve: 'smooth', loop: false, beat: 2, contacts: [],
+    poses: [
+      { arm: [0, 0, 20], via: [{ arm: [0, 0, 90] }] },
+      { arm: [0, 0, 160] },
+    ],
+  }), { fps: 100 });
+  const wrist = t => s.sampleAt(t).fk.worldPos.handL;
+  assert.ok(v3Dist(wrist(0), wrist(0.01)) < 0.00025);
+  assert.ok(v3Dist(wrist(1.99), wrist(2)) < 0.00025);
+  assert.ok(v3Dist(wrist(0.99), wrist(1.01)) > 0.01);
+});

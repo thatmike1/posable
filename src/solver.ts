@@ -380,15 +380,13 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
   const posOffsets: Offsets = {};
   // a hold repeats the pose exactly, without tangents from either neighbour.
   if (curve === 'smooth' && !a.holdStart) {
-    // catmull-Rom through the neighbouring keyframes; a neighbour across a hold (or past the end of
-    // a one-shot) is the keyframe itself, which gives that end a zero tangent so it arrives at rest
     const n = keyframes.length;
-    let p0 = keyframes[idx - 1];
-    let p3 = keyframes[idx + 2];
-    if (!p0) p0 = timeline.loop && n > 2 ? keyframes[n - 2] : a;
-    if (!p3) p3 = timeline.loop && n > 2 ? keyframes[1] : b;
-    if (a.held || p0.holdStart) p0 = a;
-    if (b.holdStart) p3 = b;
+    const fromRest = a.held || (idx === 0 && !timeline.loop);
+    const toRest = b.holdStart || (idx + 2 === n && (!timeline.loop || keyframes[0].holdStart));
+    // the tangents are (b - p0) / 2 and (p3 - a) / 2. reuse the
+    // opposite endpoint to zero a tangent, including at the loop seam.
+    const p0 = fromRest ? b : (keyframes[idx - 1] ?? keyframes[n - 2]);
+    const p3 = toRest ? a : (keyframes[idx + 2] ?? keyframes[1]);
     for (const bone of BONE_NAMES) {
       quats[bone] = quatCatmullRom(p0.quats[bone], a.quats[bone], b.quats[bone], p3.quats[bone], u);
       const pa = a.posOffsets[bone];
@@ -402,7 +400,10 @@ function sampleRawAt(timeline: Timeline, t: number, linear: boolean): RawSample 
         posOffsets[bone] = length > limit ? v3Scale(offset, limit / length) : offset;
       }
     }
-    return finishRaw(a, b, rawU, u, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
+    // lift, fingers and highlight use a scalar blend. give them the
+    // same stops while keeping the blend within the two authored values.
+    const blend = u + u * (1 - u) * ((toRest ? u : 0) - (fromRest ? 1 - u : 0));
+    return finishRaw(a, b, rawU, blend, quats, posOffsets, v3CatmullRom(p0.rootOffset, a.rootOffset, b.rootOffset, p3.rootOffset, u));
   }
   for (const bone of BONE_NAMES) {
     quats[bone] = quatSlerp(a.quats[bone], b.quats[bone], u);

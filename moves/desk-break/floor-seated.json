@@ -2802,7 +2802,7 @@
       "name": "Straddle side reach",
       "category": "floor-seated",
       "source": "desk-break",
-      "beat": 1.4,
+      "beat": 2,
       "view": "floor",
       "amount": "15 seconds each side",
       "steps": [
@@ -4647,7 +4647,7 @@
       "name": "Cross-legged side bend",
       "category": "floor-seated",
       "source": "desk-break",
-      "beat": 1.4,
+      "beat": 2,
       "view": "floor",
       "amount": "15 seconds each side",
       "steps": [

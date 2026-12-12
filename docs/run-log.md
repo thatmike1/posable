@@ -443,3 +443,13 @@ At 9ff99d7 I ran the archived stretching page's own vendor command against the c
 The frames on either side of 4.158 s in the single knee hug show no layer swap. The moving wrist was still covering 20 mm in the last 1/30 s before the pause at 4.2 s, followed by no movement. In moves that use smooth curves, 77 of 172 arrivals and departures I measured at holds or one-shot ends had a joint travel over 10 mm on that nearest step. The median was 8.75 mm. The reason is in the interpolation. Repeating the end pose on one side of a Catmull–Rom segment halves its tangent. It does not give a zero tangent as the comment says.
 
 Next prototype an actual stop. The risk is higher peak speed elsewhere in the segment or losing a grip as two joints travel different paths. I saved the 451 pre-change hashes and measurements before editing. Compare hold speeds, time codes, contacts, diagnostic counts, paired videos and tests. Keep the public timer boundaries intact.
+
+## 12 December · A hold starts with a slowdown
+
+The new curve sets both tangents to zero at a hold, including a hold across the loop boundary. One-shots ease out of rest and back into it. Finger bends, lift and focus share the slowdown. Of 172 smooth arrivals and departures in 45 moves, the number with a joint still covering more than 1 cm on the nearest frame fell from 77 to zero. Median travel fell from 8.75 to 2.71 mm, the 95th percentile from 31.51 to 7.01 mm at 30 Hz.
+
+The first version broke two existing tests for peak palm speed. I redistributed the reach in the single knee hug without moving the timer boundaries, gave the crossed-leg grips and five long side or kneeling reaches more time and kept the tests intact. The supporting knee in gate pose lifted 5.1 mm after taking out intermediate stops. I altered how the other leg unfolds. The knee and ankle are now within 0.9 mm of their starting points at 15, 30 and 60 Hz. I watched all eight reworked moves beside main in both looks. The figure plants the stepping foot before the bend and doesn't snap to a halt on the return.
+
+`npm test` passed 156/156 and `npm run test:browser` passed 18/18. The 451-move sweep at 30 Hz still has 51 errors and 25 warnings. The script is 90,036 bytes, 36,285 gzip.
+
+Next work through the remaining standing, dance and comic moves. Replacing a 90° turnout with one smaller number could leave a heel in midair or twist the planted foot. Use the actual ankle, knee and toe positions and compare the videos. Keep joint limits and checker thresholds intact.
