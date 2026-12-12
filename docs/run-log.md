@@ -461,3 +461,13 @@ The kickstand used to leave the hands 37 cm apart, and the calf variants brought
 I watched the six paired clips in both looks, checked three angles at the wrist turn, and checked all six at 15, 30 and 60 Hz. `npm test` passed 157/157. At 30 Hz there are now 35 errors on 14 moves, 25 warnings on 19 moves and 421 completely clean.
 
 Next use the same measured weight transfer in open gate and single-leg work. Check which of the other balance exercises actually get the heel or fingers to the target, including ones with no warnings.
+
+## 12 December · The clock taps actually touch down
+
+On the first tap of clock reach the lowest point on the moving shoe was 12.4 cm above the floor, despite a clean report. All three taps now reach within 2 mm. The shoe clears the floor by more than 6 cm in between. The support leg and spine stay within 1 mm. The opposite palm in single-leg cross reach used to miss the knee centre by 18 cm. It now rests 7.3 cm above it and clears the chest on the way.
+
+I watched 11 balances side by side in both looks. Reframing the clock separates the forward and side taps. In open gate the thigh turns about the hip at a consistent height. The instruction says five per leg, so the sequence now shows both legs. The knee raise holds three seconds as written. The first airborne heel and airplane paths lifted the support heel by 1 to 2 cm. I adjusted how the toe comes off the floor and checked both support edges throughout each rep.
+
+All 11 pass at 15, 30 and 60 Hz. `npm test` passed 161/161. At 30 Hz 423 moves are clean with 34 errors on 13 moves and 24 warnings on 18 moves.
+
+Next check the heel-to-toe sequences, side steps and hand supports. The risk in placing one foot in front of the other is sliding the rear foot to make room. Verify both steps and the loop seam.

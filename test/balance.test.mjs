@@ -59,3 +59,77 @@ test('tree poses shift the weight first and rest the heel on the ankle or the so
     }
   }
 });
+
+test('the opposite palm meets the lifted knee after the weight shifts', () => {
+  const s = solve('single-leg-cross-reach');
+  for (const [i, base, raised] of sides) {
+    planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 2]?.time);
+    const p = key(s, i + 1);
+    const gap = v3Dist(p['palm' + base], p['knee' + raised]);
+    assert.ok(gap > 0.05 && gap < 0.08 && p['palm' + base][1] > p['knee' + raised][1]);
+    assert.ok(p['knee' + raised][2] > 0.35);
+  }
+  assert.equal(s.armCorrection, undefined);
+});
+
+test('open gate turns the raised thigh from front to side at a steady height on each leg', () => {
+  const s = solve('knee-raise-open-gate');
+  for (const [i, base, raised, sign] of [[0, 'R', 'L', 1], [3, 'L', 'R', -1]]) {
+    planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 3]?.time);
+    const knee = 'knee' + raised;
+    const front = key(s, i + 1)[knee], out = key(s, i + 2)[knee];
+    assert.ok(front[2] > 0.35 && out[2] < 0.15 && (out[0] - front[0]) * sign > 0.35);
+    for (const f of s.frames) {
+      if (f.time < s.poseTimes[i + 1].time || f.time > s.poseTimes[i + 2].time) continue;
+      assert.ok(Math.abs(f.fk.worldPos[knee][1] - front[1]) < 0.01);
+    }
+  }
+});
+
+test('the three clock taps reach the floor and lift clear between directions', () => {
+  const s = solve('clock-reach-foot');
+  planted(s, 'R');
+  assert.ok(key(s, 1).toeL[2] > 0.4 && key(s, 2).toeL[0] > 0.35 && key(s, 3).toeL[2] < -0.35);
+  for (const i of [1, 2, 3]) {
+    const p = key(s, i), { via } = s.poseTimes[i];
+    assert.ok(Math.abs(p.toeL[1]) < 0.002 && p.heelL[1] > 0.08);
+    assert.ok(measure(s.sampleAt(via[0].time)).lowestY.footL > 0.06);
+  }
+  const start = key(s, 0);
+  for (const f of s.frames) {
+    for (const b of ['kneeR', 'hips', 'neck']) assert.ok(v3Dist(f.fk.worldPos[b], start[b]) < 0.001);
+  }
+});
+
+test('single-leg holds keep the heel and toe planted while the active limb moves', () => {
+  for (const id of ['balance-single-leg-stand', 'balance-foot-behind-hold',
+    'balance-knee-raise-hold', 'balance-slow-march', 'balance-airplane-mild']) {
+    const s = solve(id);
+    for (const [i, base, raised] of sides) {
+      planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 2]?.time);
+      const p = key(s, i + 1);
+      const hold = s.poseTimes[i + 1];
+      assert.ok(Math.abs(p.hips[0] - p['foot' + base][0]) < 0.025);
+      assert.ok(measure(s.sampleAt(hold.time)).lowestY['foot' + raised] > 0.04);
+      if (id === 'balance-knee-raise-hold') {
+        assert.ok(Math.abs(p['leg' + raised][1] - p['knee' + raised][1]) < 0.01);
+        assert.ok(Math.abs(hold.holdEnd - hold.time - 3) < 0.001);
+      }
+      if (id === 'balance-foot-behind-hold') {
+        assert.ok(v3Dist(p.kneeL, p.kneeR) < 0.13 && p['foot' + raised][2] < -0.25);
+      }
+      if (id === 'balance-airplane-mild') {
+        assert.ok(p.head[2] - p.hips[2] > 0.24 && p['foot' + raised][2] < -0.5);
+      }
+    }
+  }
+  for (const id of ['clock-reach-arm', 'single-leg-arms-overhead', 'single-leg-head-turns']) {
+    const s = solve(id);
+    planted(s, 'R');
+    const start = key(s, 0);
+    for (const f of s.frames) {
+      assert.ok(v3Dist(start.footL, f.fk.worldPos.footL) < 0.001);
+      assert.ok(measure(f).lowestY.footL > 0.04);
+    }
+  }
+});
