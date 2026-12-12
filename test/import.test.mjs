@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ROOT, loadLibrary, readMove } from '../cli/library.mjs';
@@ -141,4 +141,59 @@ test('reject invalid, missing, empty or future return paths at import', () => {
     const poses = [{}, { via: [] }, { via: [{}] }, { via }, { via: [{}] }];
     assert.throws(() => applyOverrides({ id: 'toe' }, { poses }), /toe.*pose 3.*via\.reverse.*earlier/);
   }
+});
+
+test('offline regeneration from original poses and local overrides reproduces every file', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'posable-offline-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const db = join(ROOT, 'moves', 'desk-break');
+  execFileSync(process.execPath, [join(ROOT, 'cli/import-desk-break.mjs'), '--out', dir]);
+  assert.deepEqual(readdirSync(dir).sort(), readdirSync(db).sort());
+  for (const file of readdirSync(dir)) {
+    assert.ok(readFileSync(join(dir, file)).equals(readFileSync(join(db, file))),
+      file + ' is stale. Edit the override and run npm run import:desk-break');
+  }
+});
+
+test('refreshing the saved source never bakes in an override or drops one on partial input', t => {
+  // run in an isolated copy so the test cannot change the real library.
+  const dir = mkdtempSync(join(tmpdir(), 'posable-refresh-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const file of ['package.json', 'cli/import-desk-break.mjs', 'cli/library.mjs', 'cli/overrides.mjs', 'dist/esm']) {
+    cpSync(join(ROOT, file), join(dir, file), { recursive: true });
+  }
+  mkdirSync(join(dir, 'moves'));
+  const upstream = join(dir, 'upstream');
+  const input = join(upstream, 'library', 'exercises');
+  mkdirSync(input, { recursive: true });
+  const original = { id: 'nod', en: 'Nod', keys: [{ neck: [12, 0, 0] }] };
+  const writeInput = exercise => writeFileSync(join(input, 'head.json'), JSON.stringify({
+    category: { id: 'head', en: 'Head' }, exercises: [exercise],
+  }));
+  const run = (...args) => execFileSync(process.execPath, [join(dir, 'cli/import-desk-break.mjs'), ...args], { stdio: 'pipe' });
+  const source = join(dir, 'moves/desk-break-source.json');
+  const override = join(dir, 'moves/desk-break-overrides.json');
+  const out = join(dir, 'moves/desk-break/head.json');
+  const revised = [{ neck: [20, 0, 0] }];
+  writeInput({ ...original, he: 'עוד' });
+  assert.throws(() => run(upstream, '--out', input), /separate from the source/);
+  writeFileSync(override, JSON.stringify({ nod: { poses: revised } }));
+  run(upstream);
+  const bytes = readFileSync(source);
+  assert.throws(() => run(input, '--out', join(dir, 'moves/desk-break')), /preview directory outside/);
+  assert.deepEqual(JSON.parse(bytes).categories[0].exercises, [original]);
+  assert.deepEqual(readMove(out, 'nod').poses, revised);
+
+  writeInput({ ...original, id: 'other' });
+  assert.throws(() => run(upstream), /No matching exercise for nod/);
+  const preview = join(dir, 'preview');
+  run(input, '--out', preview);
+  assert.equal(readMove(join(preview, 'head.json'), 'other').id, 'other');
+  writeInput({ ...original, keys: [] });
+  assert.throws(() => run(input), /Missing keys for "nod"/);
+  assert.deepEqual(readFileSync(source), bytes);
+  assert.deepEqual(readMove(out, 'nod').poses, revised);
+  writeFileSync(override, '{}');
+  run();
+  assert.deepEqual(readMove(out, 'nod').poses, original.keys);
 });

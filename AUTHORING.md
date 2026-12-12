@@ -287,4 +287,8 @@ In the override file only, a replacement `poses` list can reuse an earlier pose 
 
 The importer resolves references first, then applies `poseChanges`. The output is ordinary move JSON. Use `mirrorPose` directly when writing custom moves.
 
-Check a fresh import with `node cli/import-desk-break.mjs /path/to/desk-break --out .check/import` and inspect the diff before replacing the catalog.
+After an edit, run `npm run import:desk-break`, then `npm test`. The first command applies your edits to the saved originals. The second rebuilds the demo catalog and checks that every generated file matches a fresh import. No other checkout is required.
+
+The saved source contains the original poses, timings and English text used by the importer, taken from [Desk Break at 8d475aa](https://github.com/shlomorsh/desk-break/tree/8d475aa476b2c0e9ec6d09d8558faf17161e19ef/library/exercises). It is only used for development.
+
+To try an upstream update, run `node cli/import-desk-break.mjs /path/to/desk-break --out .check/import` and inspect the diff. Omit `--out` to refresh both the saved source and generated moves. This requires an upstream exercise for every local edit. If the source changes, update the revision here and check the attribution.

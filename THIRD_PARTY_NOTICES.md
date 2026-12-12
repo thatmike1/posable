@@ -2,7 +2,7 @@
 
 ## Desk Break Exercise Animation Library
 
-The imported move catalog in `moves/desk-break/` and the underlying 15-bone joint layout and Euler-YZX pose conventions are derived from **Desk Break** (`https://github.com/shlomorsh/desk-break`), licensed under the MIT License:
+The saved exercise data in `moves/desk-break-source.json`, the adapted moves in `moves/desk-break/` and `moves/desk-break-overrides.json`, and the underlying 15-bone joint layout and Euler-YZX pose conventions are derived from **Desk Break** (`https://github.com/shlomorsh/desk-break`), licensed under the MIT License:
 
 ```text
 MIT License

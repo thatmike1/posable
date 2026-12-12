@@ -9,7 +9,8 @@ import { applyOverrides } from './overrides.mjs';
 import { normalizeMove } from '../dist/esm/move.js';
 
 const { values, positionals } = parseArgs({ options: { out: { type: 'string' } }, allowPositionals: true });
-const OUT_DIR = values.out ? path.resolve(values.out) : path.join(ROOT, 'moves', 'desk-break');
+const DEFAULT_DIR = path.join(ROOT, 'moves', 'desk-break');
+const OUT_DIR = values.out ? path.resolve(values.out) : DEFAULT_DIR;
 
 const ATTRIBUTION = {
   source: 'desk-break',
@@ -19,25 +20,53 @@ const ATTRIBUTION = {
 };
 
 const [inputArg] = positionals;
-if (!inputArg || positionals.length !== 1) {
-  console.error('Usage: node cli/import-desk-break.mjs <desk-break-repo-or-exercises-dir> [--out dir]');
+if (positionals.length > 1 || values.out === '' || inputArg === '') {
+  console.error('Usage: node cli/import-desk-break.mjs [desk-break-repo-or-exercises-dir] [--out dir]');
   process.exit(2);
 }
 
-const resolvedInput = path.resolve(inputArg);
-const exercisesDir = fs.existsSync(path.join(resolvedInput, 'library', 'exercises'))
-  ? path.join(resolvedInput, 'library', 'exercises')
-  : resolvedInput;
+// keep the original poses and English fields for offline edits. a field
+// removed from an override must fall back to the original, never the last build.
+const source = path.join(ROOT, 'moves', 'desk-break-source.json');
+const fields = ['id', 'en', 'beat', 'linear', 'once', 'seated', 'view', 'bpm', 'amount_en', 'steps_en', 'keys'];
 
-const files = fs
-  .readdirSync(exercisesDir)
-  .filter((f) => f.endsWith('.json'))
-  .sort();
-
-if (files.length === 0) {
-  console.error(`No .json files found in ${exercisesDir}`);
-  process.exit(1);
+function readSource(input) {
+  if (!input) return JSON.parse(fs.readFileSync(source, 'utf8')).categories;
+  const dir = path.join(input, 'library', 'exercises');
+  const root = fs.existsSync(dir) ? dir : input;
+  if (fs.existsSync(OUT_DIR) && fs.realpathSync(root) === fs.realpathSync(OUT_DIR)) {
+    throw new Error('Choose an output directory separate from the source exercises.');
+  }
+  return fs.readdirSync(root).filter(name => name.endsWith('.json')).sort().map(file => {
+    const { category, exercises } = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    if (!Array.isArray(exercises)) throw new Error('Missing exercises in ' + file);
+    const id = category?.id || path.basename(file, '.json');
+    return {
+      category: { id, en: category?.en || id },
+      exercises: exercises.map((ex, index) => {
+        if (!ex || typeof ex !== 'object') throw new Error(`Invalid exercise at index ${index} in ${file}`);
+        return Object.fromEntries(fields.filter(key => Object.hasOwn(ex, key)).map(key => [key, ex[key]]));
+      }),
+    };
+  });
 }
+
+// one record per line keeps upstream changes easy to review.
+function snapshot(categories) {
+  const groups = categories.map(({ category, exercises }) => {
+    const rows = exercises.map(ex => '      ' + JSON.stringify(ex));
+    return '    { "category": ' + JSON.stringify(category) + ', "exercises": [\n' + rows.join(',\n') + '\n    ] }';
+  });
+  return '{\n  "attribution": ' + JSON.stringify(ATTRIBUTION) + ',\n  "categories": [\n' + groups.join(',\n') + '\n  ]\n}\n';
+}
+
+const live = OUT_DIR === DEFAULT_DIR || (fs.existsSync(OUT_DIR) && fs.existsSync(DEFAULT_DIR)
+  && fs.realpathSync(OUT_DIR) === fs.realpathSync(DEFAULT_DIR));
+if (inputArg && values.out && live) {
+  throw new Error('Choose a preview directory outside the library, or omit --out to update the source too.');
+}
+const categories = readSource(inputArg);
+if (!categories?.length) throw new Error('No categories in ' + (inputArg || source));
 
 const outputs = new Map();
 
@@ -47,22 +76,22 @@ const catalogCategories = [];
 const catalogMoves = [];
 const seenIds = new Set();
 
-for (const file of files) {
-  const raw = JSON.parse(fs.readFileSync(path.join(exercisesDir, file), 'utf8'));
-  const catId = raw.category?.id || path.basename(file, '.json');
+for (const raw of categories) {
+  const catId = raw.category.id;
   if (typeof catId !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(catId) || catId === 'catalog' || outputs.has(catId)) {
-    throw new Error(`Invalid or duplicate category id "${catId}" in ${file}`);
+    throw new Error(`Invalid or duplicate category id "${catId}"`);
   }
-  if (!Array.isArray(raw.exercises)) throw new Error(`Missing exercises in ${file}`);
+  if (!Array.isArray(raw.exercises)) throw new Error(`Missing exercises in ${catId}`);
   const catName = raw.category?.en || catId;
   const converted = [];
 
   for (const ex of raw.exercises) {
-    if (typeof ex.id !== 'string' || !ex.id) throw new Error(`Missing exercise id in ${file}`);
+    if (typeof ex.id !== 'string' || !ex.id) throw new Error(`Missing exercise id in ${catId}`);
     if (seenIds.has(ex.id)) {
       throw new Error(`Duplicate Desk Break move id "${ex.id}"`);
     }
     seenIds.add(ex.id);
+    if (!Array.isArray(ex.keys) || !ex.keys.length) throw new Error(`Missing keys for "${ex.id}"`);
 
     // keep the compact keys in the Posable move shape
     const move = applyOverrides({
@@ -79,7 +108,7 @@ for (const file of files) {
       ...(ex.amount_en ? { amount: ex.amount_en } : {}),
       ...(ex.steps_en ? { steps: ex.steps_en } : {}),
       poses: ex.keys,
-    }, OVERRIDES[ex.id]);
+    }, Object.hasOwn(OVERRIDES, ex.id) ? OVERRIDES[ex.id] : undefined);
 
     // check the final move after applying local edits
     const norm = normalizeMove(move);
@@ -108,6 +137,11 @@ for (const file of files) {
 outputs.set('catalog', {
   attribution: ATTRIBUTION, totalMoves: catalogMoves.length, categories: catalogCategories, moves: catalogMoves,
 });
+if (live) {
+  const missing = Object.keys(OVERRIDES).filter(id => !id.startsWith('_') && !seenIds.has(id));
+  if (missing.length) throw new Error('No matching exercise for ' + missing.join(', ') + '. Preview a partial import with --out.');
+  if (inputArg) fs.writeFileSync(source, snapshot(categories));
+}
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const [id, data] of outputs) {
   // keep angles and lists of joint names on one line. only match simple

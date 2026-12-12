@@ -1265,3 +1265,11 @@ I watched the six in both looks against main, including both sides of the flamin
 All six passed at 15, 30, 60 and 120 Hz. The support test assumed only one move stood beside a chair without holding it. It now checks both, including that the hands stay clear of the rail. All 406 Node tests passed. No other imported moves changed. All 435 entries now have local adaptations.
 
 Next make those edits rebuildable offline as planned. After that, check an authoring shortcut for comparing a draft against a library move from the same checkout. Risks include picking the wrong bird dog and scaling the old and new movements to different times.
+
+## 12 December · One checkout is enough to edit a move
+
+Saved the original keys, timings and English fields from the same 11 Desk Break files at `8d475aa` with their attribution. `npm run import:desk-break` now applies local edits to that data. An external checkout can still preview an update with `--out` or replace the saved source. A missing exercise with an override stops a refresh before it writes. I tested a partial source in a separate copy and checked that removing an override brings the original pose back.
+
+Running the external importer produced no diff in the catalog or exercise files. The offline import into a fresh directory then matched those 12 files byte for byte. All 11 import tests and all 408 Node tests passed. `npm run typecheck` covered 456 current moves and 435 upstream records. The additional 233,920 bytes are only in the source file. The build left every file in dist unchanged.
+
+Next compare a draft directly with a named exercise and record two angles in one clip. Verify the four tiles against independent renders, including the two different moves called bird dog.

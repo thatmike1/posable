@@ -218,11 +218,14 @@ npm run build
 # Check any move JSON and generate a multi-angle contact sheet PNG
 node cli/check-move.mjs moves/custom/bird-dog.json --look blocky --out .check/bird-dog.png
 
-# Re-import Desk Break's library from a local checkout
+# rebuild locally after editing an imported move
+npm run import:desk-break
+
+# preview a new Desk Break checkout in a separate directory
 node cli/import-desk-break.mjs /path/to/desk-break --out .check/import
 ```
 
-Omit `--out` to update the imported library in place. Put adaptations in `moves/desk-break-overrides.json` so they survive re-imports.
+Put [local edits](AUTHORING.md#editing-imported-moves) in `moves/desk-break-overrides.json`. The importer can rebuild all 435 moves offline from `moves/desk-break-source.json`. Supplying a checkout without `--out` updates both the saved source and the imported library. Run `npm test` afterwards to rebuild the demo catalog and check the result.
 
 ## Docs
 
