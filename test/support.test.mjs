@@ -192,3 +192,28 @@ test('the head cannot pass through a wall even with both palms planted', () => {
   assert.ok(errors.some(e => e.code === 'wall-penetration' && e.bone === 'neck' && e.depthCm > 5));
   assert.ok(!errors.some(e => e.code === 'contact-slide' || e.code === 'contact-lift'));
 });
+
+test('a chair follows a single bracing hand even when it touches only between numbered poses', () => {
+  const feet = ['footL', 'footR'];
+  const pose = { arm: [-20, 0, 33], elbow: [-46, 0, 0], hand: [-24, 0, 0] };
+  for (const [side, x] of [['L', 0.45], ['R', -0.45]]) {
+    const hand = 'supportHand' + side;
+    const touch = { ...pose, contacts: [...feet, hand] };
+    const first = { ...pose, via: [touch, touch] };
+    const s = solveMove(normalizeMove({ support: 'chair-back', contacts: feet, beat: 2, poses: [first, pose] }));
+    const surface = supportSurface(s.move);
+    assert.equal(surface.centerX, x);
+    const report = checkSolvedMove(s);
+    assert.deepEqual([...report.errors, ...report.warnings], []);
+    const point = contactOrigin(s.sampleAt(1).fk, hand);
+    const { gap, outside } = supportContact(surface, point);
+    assert.ok(Math.abs(gap) < 0.001 && outside === 0);
+    // a hand inherited from the move also counts, unless explicitly released.
+    const other = side === 'R' ? 'supportHandL' : 'supportHandR';
+    const chair = contacts => supportSurface(normalizeMove({
+      support: 'chair-back', contacts: [...feet, other], poses: [{ ...touch, via: [{ ...pose, contacts }] }, touch],
+    }));
+    assert.equal(chair(undefined).centerX, 0);
+    assert.equal(chair(feet).centerX, x);
+  }
+});

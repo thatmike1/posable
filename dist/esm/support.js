@@ -13,8 +13,9 @@ export function supportSurface(move) {
     switch (kind) {
         case 'wall': return { kind, rotation, centerX: 0, height: 1.8, halfWidth: 0.48, back: 0.54, front: 0.54 };
         case 'chair-back': {
-            const hands = new Set(move.poses.flatMap((p) => p.contacts ?? move.contacts ?? []));
-            const centerX = 0.45 * (Number(hands.has('supportHandL')) - Number(hands.has('supportHandR')));
+            const holds = (pose) => pose.contacts ?? move.contacts;
+            const braced = (hand) => move.poses.some(p => holds(p)?.includes(hand) || p.via?.some(v => holds(v)?.includes(hand)));
+            const centerX = 0.45 * (Number(braced('supportHandL')) - Number(braced('supportHandR')));
             return { kind, rotation, centerX, height: 1.05, halfWidth: 0.29, back: 0.35, front: 0.41 };
         }
         case 'couch': return { kind, rotation, centerX: 0, height: SEAT_HEIGHT, halfWidth: 0.58, back: -0.5, front: 0.09 };
