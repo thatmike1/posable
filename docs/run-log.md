@@ -679,3 +679,9 @@ The cartwheel now crosses from one foot onto one hand, both hands, the opposite 
 `npm test` passed 218/218. It now fails on a diagnostic from an imported move at 15 or 30 Hz, including a warning. The separate custom-move test already rejects warnings. `node cli/audit.mjs --strict --details` printed **451 moves, 451 clean. 0 errors on 0 moves, 0 warnings on 0 moves.** I also ran a rate sweep. All 451 passed at 15 Hz (31,617 frames), 30 Hz (62,729 frames) and 60 Hz (124,998 frames) without warnings. This checks the figure's mechanics. It cannot certify form or instruction.
 
 Next fix the little grid that ends before the cartwheel lands. Extend it for long travel without changing the floor on ordinary exercises. Bound the drawing cost for very large positions. Then work on browsing and inspecting the moves.
+
+## 12 December · A longer floor when needed
+
+The cartwheel spans 5.3 metres. The previous grid ended in the middle of the approach. It now covers the full distance, anchored in one place, with a bound on line count for unusually long paths. I watched the new version against main in both looks. A first change reordered the grid lines and affected 2,159 reference images. I kept the original order at the crossings. Of 2,706 comparisons in Chromium against the last build, only the six cartwheel frames now differ. `npm run test:browser` passed 21/21, including the grid on a 200 m test path. The script is 97,756 bytes, 39,411 gzip.
+
+Next the offline demo. The old search prompt says 438, and a bare ID can highlight both versions of bird dog or glute bridge. Keep direct links and give each variant its own address. Opening a local move must treat it as data, preserve the last working preview on a bad file and never send it over the network. Test literal markup, invalid joints, reduced motion and a narrow screen.

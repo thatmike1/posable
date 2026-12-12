@@ -131,3 +131,44 @@ test('the wall is visible from either side without hiding the figure', async () 
     }
   });
 });
+
+test('the floor covers both ends of a travelling move with a bounded number of strokes', async () => {
+  const wheel = byId(loadLibrary().moves, 'funny-cartwheel');
+  await inPlayerPage(async page => {
+    const results = await page.evaluate(wheel => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient.bind(ctx);
+      const shade = ctx.createRadialGradient.bind(ctx);
+      const path = x => ({ contacts: [], poses: [{}, { pos: [x, 0, 0] }] });
+      return [path(0), wheel, path(200)].map(raw => {
+        const motion = Posable.solveMove(Posable.normalizeMove(raw));
+        const lines = [];
+        let ground = true;
+        ctx.createLinearGradient = (...args) => {
+          if (ground) lines.push(args);
+          return gradient(...args);
+        };
+        ctx.createRadialGradient = (...args) => {
+          ground = false;
+          return shade(...args);
+        };
+        let xs;
+        const look = {
+          id: 'grid-size',
+          render(context, state) {
+            const { camera, worldBounds } = state;
+            xs = [worldBounds.min[0], worldBounds.max[0]].map(x => camera.project([x, 0, worldBounds.center[2]]).x);
+            Posable.getLook('round').render(context, state);
+          },
+        };
+        Posable.renderFrameToCanvas(canvas, motion, { look, width: 400, height: 300, dpr: 1, view: 'front' });
+        lines.shift(); // skip the canvas background
+        return { count: lines.length, spans: lines.some(([x1, , x2]) => x1 < xs[0] && x2 > xs[1]) };
+      });
+    }, wheel);
+    assert.equal(results[0].count, 14);
+    assert.ok(results[1].count > results[0].count);
+    for (const { count, spans } of results) assert.ok(spans && count <= 46);
+  });
+});

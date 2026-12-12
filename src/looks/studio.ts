@@ -33,19 +33,32 @@ function matAxis(move: NormalizedMove, bounds: Bounds): [number, number] {
 function floor(ctx: Context, camera: Camera, P: Palette, bounds: Bounds, mat: NormalizedMove | null) {
   const [x, , z] = bounds.center;
   const point = (dx: number, dz: number) => camera.project([x + dx, 0, z + dz]);
-  const span = 1.28;
+  // keep the same grid spacing under both ends of a travelling move.
+  // for very long paths enlarge the cells instead of drawing unbounded lines.
+  const width = bounds.max[0] - bounds.min[0], depth = bounds.max[2] - bounds.min[2];
+  const step = Math.max(0.32, width / 22, depth / 22);
+  const cells = (extent: number) => extent <= 2.56 ? 4 : Math.ceil(extent / (2 * step)) + 1;
+  const across = cells(width), back = cells(depth);
   ctx.save();
   ctx.lineWidth = Math.min(1.15, Math.max(0.7, camera.height / 290));
-  for (let i = -3; i <= 3; i++) {
-    const d = i * 0.32;
+  const limit = Math.max(across, back) - 1;
+  for (let i = -limit; i <= limit; i++) {
+    const d = i * step;
     const colour = i === 0 ? P.axis : P.grid;
-    ctx.globalAlpha = (mat ? 0.32 : 0.78) * (1 - 0.08 * i * i) * (i ? 1 : 0.72);
-    for (const [a, b] of [[point(d, -span), point(d, span)], [point(-span, d), point(span, d)]]) {
+    for (const alongX of [false, true]) {
+      const count = (alongX ? back : across) - 1;
+      if (Math.abs(i) > count) continue;
+      const span = (alongX ? across : back) * step;
+      const distance = 3 * i / count;
+      ctx.globalAlpha = (mat ? 0.32 : 0.78) * (1 - 0.08 * distance * distance) * (i ? 1 : 0.72);
+      const a = alongX ? point(-span, d) : point(d, -span);
+      const b = alongX ? point(span, d) : point(d, span);
       if (a.depth < 0.15 || b.depth < 0.15) continue;
       const fade = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
       fade.addColorStop(0, 'transparent');
-      fade.addColorStop(0.33, colour);
-      fade.addColorStop(0.67, colour);
+      const edge = Math.min(0.33, step * 2 / span);
+      fade.addColorStop(edge, colour);
+      fade.addColorStop(1 - edge, colour);
       fade.addColorStop(1, 'transparent');
       ctx.strokeStyle = fade;
       ctx.beginPath();
