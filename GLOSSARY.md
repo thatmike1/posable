@@ -16,6 +16,10 @@ _Avoid_: Keyframe, frame, posture, stance
 One animated physical exercise stored as pure data: a sequence of timed poses, pacing, loop mode, camera view hint, and contact declarations.
 _Avoid_: Exercise, clip, animation, sequence, routine
 
+**Focus**
+
+The parts of the figure a move highlights. A pose or waypoint can change the focus. The optional close-up fits all the highlights in one steady view.
+
 **Look**:
 A swappable visual rendering layer that draws a posed figure and its surroundings onto a 2D canvas without touching move data or kinematics.
 _Avoid_: Theme, style, skin, renderer, shader

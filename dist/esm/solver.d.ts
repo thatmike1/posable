@@ -3,7 +3,8 @@ import { type ArmCorrection } from './arm-clearance.js';
 import type { Bounds, FK } from './figure.js';
 import type { Contact, NormalizedMove } from './move.js';
 import { type Playback } from './timing.js';
-import { type FocusWeights, type PoseTime, type Sample } from './timeline.js';
+import { type FocusWeights } from './focus.js';
+import { type PoseTime, type Sample } from './timeline.js';
 export { solveTwoBoneIK } from './ik.js';
 export type { PoseTime } from './timeline.js';
 export type Frame = Sample & {

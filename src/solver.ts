@@ -42,10 +42,11 @@ import {
   contactBone, contactOrigin, edgeOffset, edgeRotation, isEdge, pivotFor, pivotOffset, type Pivot,
 } from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
+import { lerpFocusWeights, type FocusWeights } from './focus.js';
 import { interpolateFingers } from './hands.js';
 import { solveTwoBoneIK } from './ik.js';
 import {
-  buildTimeline, floorBeforeIK, lerpFocusWeights, sampleRawAt, type FocusWeights, type PoseTime, type Sample,
+  buildTimeline, floorBeforeIK, sampleRawAt, type PoseTime, type Sample,
 } from './timeline.js';
 
 export { solveTwoBoneIK } from './ik.js';

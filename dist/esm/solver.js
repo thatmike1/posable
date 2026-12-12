@@ -6,9 +6,10 @@ import { clamp, m3FromQuat, m3Mul, m3MulVec, m3Transpose, quatFromM3, quatIdenti
 import { braceHand, supportSurface } from './support.js';
 import { contactBone, contactOrigin, edgeOffset, edgeRotation, isEdge, pivotFor, pivotOffset, } from './contacts.js';
 import { makeClock } from './timing.js';
+import { lerpFocusWeights } from './focus.js';
 import { interpolateFingers } from './hands.js';
 import { solveTwoBoneIK } from './ik.js';
-import { buildTimeline, floorBeforeIK, lerpFocusWeights, sampleRawAt, } from './timeline.js';
+import { buildTimeline, floorBeforeIK, sampleRawAt, } from './timeline.js';
 export { solveTwoBoneIK } from './ik.js';
 export { ARM_SKIN } from './arm-clearance.js';
 export const BAKE_FPS = 30;

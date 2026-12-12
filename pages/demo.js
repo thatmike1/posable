@@ -18,7 +18,7 @@
   let active = moves.find(m => matches(m, param('move'))) ?? moves[0];
   let page = Math.floor(moves.indexOf(active) / pageSize), version = 0, currentSource;
   let look = Posable.listLooks().find(l => l.id === param('look'))?.id ?? Posable.DEFAULT_LOOK;
-  const viewNames = { 'three-quarter': 'Three-quarter', upper: 'Upper body' };
+  const viewNames = { 'three-quarter': 'Three-quarter', upper: 'Upper body', focus: 'Close-up' };
   const displayView = id => viewNames[id] || id[0].toUpperCase() + id.slice(1);
   const timeLabel = seconds => Number(seconds.toFixed(3)) + 's';
 

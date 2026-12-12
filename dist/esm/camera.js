@@ -10,6 +10,7 @@ export const VIEW_PRESETS = {
     overhead: { azimDeg: 0, elevDeg: 68, fovDeg: 33 },
     upper: { azimDeg: 16, elevDeg: 7, fovDeg: 31, cropY: [0.85, 1.80] },
     head: { azimDeg: 16, elevDeg: 5, fovDeg: 27, cropY: [1.32, 1.82] },
+    focus: { azimDeg: 18, elevDeg: 9, fovDeg: 19 },
     hands: { azimDeg: 0, elevDeg: 13, fovDeg: 20 },
     feet: { azimDeg: 37, elevDeg: 22, fovDeg: 25 },
 };
@@ -88,12 +89,13 @@ export function createCamera({ view = 'full', angles, bounds, width, height, azi
 function fitBox(bounds, view, dir, right, up, halfTanH, halfTanV) {
     let minY = bounds.min[1];
     let maxY = bounds.max[1];
+    const detail = view === 'hands' || view === 'feet' || view === 'focus';
     if (view === 'head' || view === 'upper') {
         const preset = VIEW_PRESETS[view];
         minY = Math.max(minY, preset.cropY[0]);
         maxY = Math.max(minY + 0.35, Math.min(maxY + 0.08, preset.cropY[1]));
     }
-    else if (view !== 'hands' && view !== 'feet') {
+    else if (!detail) {
         minY = Math.min(minY, 0);
     }
     const target = [
@@ -101,7 +103,6 @@ function fitBox(bounds, view, dir, right, up, halfTanH, halfTanV) {
         (minY + maxY) * 0.5,
         bounds.center[2],
     ];
-    const detail = view === 'hands' || view === 'feet';
     const margin = detail ? 0.006 : 0.08;
     const xs = [bounds.min[0] - margin, bounds.max[0] + margin];
     const ys = [minY - margin / 2, maxY + margin];
@@ -127,6 +128,8 @@ function fitBox(bounds, view, dir, right, up, halfTanH, halfTanV) {
     return { target, distance: reqDist };
 }
 export function secondaryViewFor(primaryView) {
+    if (primaryView === 'focus')
+        return 'full';
     if (primaryView === 'side')
         return 'front';
     if (primaryView === 'front')

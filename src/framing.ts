@@ -1,3 +1,4 @@
+import type { FocusWeights } from './focus.js';
 import type { View } from './camera.js';
 import { SEAT_HEIGHT, SIDES, type Bounds, type Bone } from './figure.js';
 import { propBounds } from './equipment.js';
@@ -9,13 +10,27 @@ import { supportSurface } from './support.js';
 // centres and radii of the parts to keep visible, in world metres. the camera
 // fits these across the whole motion, including the return to the first pose.
 export type ViewBounds = Bounds & { envelope?: Float32Array };
-type Region = 'full' | 'upper' | 'head' | 'hands' | 'feet';
+type Region = 'full' | 'upper' | 'head' | 'hands' | 'feet' | 'focus';
 const regions = new WeakMap<SolvedMove, Partial<Record<Region, ViewBounds>>>();
 
 export function boundsForView(solved: SolvedMove, view: View): ViewBounds {
-  const region = view === 'hands' || view === 'feet' || view === 'head' || view === 'upper' ? view : 'full';
+  const region = view === 'focus' || view === 'hands' || view === 'feet' || view === 'head' || view === 'upper'
+    ? view : 'full';
   const cache = regions.get(solved) ?? {};
   if (cache[region]) return cache[region];
+  regions.set(solved, cache);
+
+  // include both sides through a change in highlights. a moving camera would
+  // hide a subtle weight shift, even if it kept the working joint centred.
+  const focus: FocusWeights | null = region === 'focus' ? {} : null;
+  if (focus) {
+    for (const { focusWeights } of solved.frames) Object.assign(focus, focusWeights);
+    if (!Object.keys(focus).length) {
+      cache.focus = boundsForView(solved, 'full');
+      return cache.focus;
+    }
+  }
+  const visible = (bone: Bone) => !focus || !!focus[bone];
 
   const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
   const points: number[] = [];
@@ -28,7 +43,13 @@ export function boundsForView(solved: SolvedMove, view: View): ViewBounds {
   };
 
   for (const { fk, fingers, props } of solved.frames) {
-    if (props && region !== 'feet' && region !== 'head') propBounds(props, include);
+    if (props && region !== 'feet' && region !== 'head') {
+      const held = focus ? props.filter(p => {
+        if (p.kind === 'band' || p.heldBy === 'hands') return focus.handL || focus.handR;
+        return p.heldBy && focus[p.heldBy];
+      }) : props;
+      propBounds(held, include);
+    }
     const w = fk.worldPos;
     const local = (bone: Bone, offset: Vec3, radius: number) =>
       include(v3Add(w[bone], m3MulVec(fk.worldRot[bone], offset)), radius);
@@ -44,35 +65,57 @@ export function boundsForView(solved: SolvedMove, view: View): ViewBounds {
     }
 
     if (region !== 'feet') {
-      local('neck', [0, 0.186, 0.01], 0.158);
-      include(w.neck, 0.061);
-      include(w.armL, 0.075);
-      include(w.armR, 0.075);
+      if (visible('neck')) {
+        local('neck', [0, 0.186, 0.01], 0.158);
+        include(w.neck, 0.061);
+      }
+      for (const side of SIDES) {
+        const shoulder = `arm${side}` as const;
+        if (visible('neck') || visible('spine') || visible(shoulder)) include(w[shoulder], 0.075);
+      }
       if (region === 'head') {
         local('spine', [0, 0.25, 0], 0.06);
         continue;
       }
-      include(w.spine, 0.152);
+      if (visible('spine')) include(w.spine, 0.152);
+      if (focus?.spine) include(w.neck, 0.068);
       for (const side of SIDES) {
-        include(w[`elbow${side}`], 0.061);
-        include(w[`hand${side}`], 0.06);
-        local(`hand${side}`, [0, -0.10, 0.01], 0.075);
+        const elbow = `elbow${side}` as const, wrist = `hand${side}` as const;
+        if (visible(elbow)) {
+          include(w[elbow], 0.061);
+          include(w[wrist], 0.06);
+        } else if (visible(wrist)) {
+          include(w[wrist], 0.06);
+          include(v3Lerp(w[wrist], w[elbow], 0.32), 0.054);
+        }
+        if (!visible(wrist)) continue;
+        local(wrist, [0, -0.10, 0.01], 0.075);
         if (fingers?.[side]) {
           const { digits } = handGeometry(fk, side, fingers[side]);
           for (const { joints, radius } of digits) for (const p of joints) include(p, radius);
         }
       }
       if (region === 'upper') continue;
-      include(w.hips, 0.184);
+      if (visible('hips')) include(w.hips, 0.184);
+      if (focus?.hips) {
+        // include torso and thigh references to tell which way the waist tilts.
+        local('spine', [0, 0.15, 0], 0.11);
+        for (const side of SIDES) include(v3Lerp(w[`leg${side}`], w[`knee${side}`], 0.55), 0.08);
+      }
     }
     for (const side of SIDES) {
       const foot = `foot${side}` as const;
-      const knee = w[`knee${side}`];
-      if (region === 'feet') include(v3Lerp(w[foot], knee, 0.4), 0.06);
-      else {
-        include(w[`leg${side}`], 0.085);
-        include(knee, 0.077);
+      const knee = `knee${side}` as const;
+      const hip = `leg${side}` as const;
+      if (region !== 'feet') {
+        if (visible(hip)) include(w[hip], 0.085);
+        if (visible(knee)) {
+          include(w[knee], 0.077);
+          if (!visible(foot)) include(w[foot], 0.069);
+        }
       }
+      if (!visible(foot)) continue;
+      if (region === 'feet' || focus) include(v3Lerp(w[foot], w[knee], 0.4), 0.06);
       include(w[foot], 0.072);
       local(foot, [0, -0.04, -0.018], 0.089);
       local(foot, [0, -0.04, 0.128], 0.089);
@@ -92,7 +135,6 @@ export function boundsForView(solved: SolvedMove, view: View): ViewBounds {
   }
   const result = { min, max, center: v3Lerp(min, max, 0.5), envelope: Float32Array.from(points) };
   cache[region] = result;
-  regions.set(solved, cache);
   return result;
 }
 

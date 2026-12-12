@@ -1,6 +1,7 @@
 import { type BoneMap, type FK, type Offsets } from './figure.js';
 import { type Quat, type Vec3 } from './math.js';
 import { type Contact, type Curve, type Focus, type NormalizedMove, type NormalizedPose } from './move.js';
+import { type FocusWeights } from './focus.js';
 import { type Fingers } from './hands.js';
 export type PoseTime = {
     index: number;
@@ -12,7 +13,6 @@ export type PoseTime = {
         time: number;
     }[];
 };
-export type FocusWeights = Partial<BoneMap<number>>;
 export type Sample = {
     poseIndex: number;
     label: string;
@@ -46,6 +46,5 @@ type Timeline = {
 };
 export declare function floorBeforeIK(fk: FK, contacts: Contact[] | null): number;
 export declare function buildTimeline(move: NormalizedMove): Timeline;
-export declare function lerpFocusWeights(wa: FocusWeights, wb: FocusWeights, u: number): Partial<BoneMap<number>>;
 export declare function sampleRawAt(timeline: Timeline, idx: number, t: number, linear: boolean): RawSample;
 export {};

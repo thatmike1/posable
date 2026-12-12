@@ -1,6 +1,7 @@
 import type { Camera, Projection } from '../camera.js';
 import type { Bone } from '../figure.js';
 import type { Vec3, Mat3 } from '../math.js';
+import { focusListToWeights } from '../focus.js';
 import type { Focus } from '../move.js';
 import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 
@@ -434,16 +435,5 @@ export function boneFocusWeight(bone: Bone, state: RenderState) {
 }
 
 export function isBoneFocused(bone: Bone, focusList: Focus[] | null) {
-  if (!focusList || focusList.length === 0) return false;
-  for (const f of focusList) {
-    if (f === bone) return true;
-    if (f === 'armL' && (bone === 'armL' || bone === 'elbowL' || bone === 'handL')) return true;
-    if (f === 'armR' && (bone === 'armR' || bone === 'elbowR' || bone === 'handR')) return true;
-    if (f === 'legL' && (bone === 'legL' || bone === 'kneeL' || bone === 'footL')) return true;
-    if (f === 'legR' && (bone === 'legR' || bone === 'kneeR' || bone === 'footR')) return true;
-    if (f === 'arms' && (bone.startsWith('arm') || bone.startsWith('elbow') || bone.startsWith('hand'))) return true;
-    if (f === 'legs' && (bone.startsWith('leg') || bone.startsWith('knee') || bone.startsWith('foot'))) return true;
-    if (f === 'torso' && (bone === 'hips' || bone === 'spine')) return true;
-  }
-  return false;
+  return !!focusListToWeights(focusList)[bone];
 }

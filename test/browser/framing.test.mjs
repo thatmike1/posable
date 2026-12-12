@@ -42,3 +42,30 @@ test('full-body silhouettes stay inside a thumbnail and a tall, narrow canvas', 
     assert.deepEqual(clipped, []);
   });
 });
+
+test('a close-up keeps the authored camera direction and stays still as the highlights change', async () => {
+  const { moves } = loadLibrary();
+  const raw = ['standing-pelvic-tilt', 'couch-figure-four', 'chair-neck-nod'].map(id => byId(moves, id));
+  await inPlayerPage(async page => {
+    const samples = await page.evaluate(moves => {
+      const canvas = document.createElement('canvas');
+      let camera;
+      const look = { id: 'probe', render: (_, state) => { camera = state.camera; } };
+      return moves.map(raw => {
+        const s = Posable.solveMove(Posable.normalizeMove(raw));
+        const get = (view, time) => {
+          Posable.renderFrameToCanvas(canvas, s, { width: 320, height: 210, dpr: 1, look, time, view, azimuthOffsetDeg: 8 });
+          return { pos: camera.pos, direction: camera.forward, scale: camera.project(camera.target).scale };
+        };
+        return { full: get('auto', 0), close: s.poseTimes.map(({ time }) => get('focus', time)) };
+      });
+    }, raw);
+    for (const { full, close } of samples) {
+      for (const shot of close) {
+        assert.deepEqual(shot, close[0]);
+        assert.deepEqual(shot.direction, full.direction);
+      }
+    }
+    assert.ok(samples[0].close[0].scale > samples[0].full.scale * 2.3);
+  });
+});

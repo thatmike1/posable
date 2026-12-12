@@ -124,3 +124,17 @@ test('search finds a weight by equipment and a supported move by its furniture',
     assert.match(page.url(), /#move=strength%2Fsupported-row/);
   }, { viewport: { width: 1280, height: 880 }, reducedMotion: 'reduce' });
 });
+
+test('the close-up of the standing tilt can be shared and switched back to the full exercise', async () => {
+  await inStaticPage('demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone', async page => {
+    const close = await image(page);
+    assert.equal(await page.inputValue('#view'), 'focus');
+    assert.match(await page.textContent('#move-sub'), /Close-up/);
+    await page.selectOption('#view', 'auto');
+    assert.ok(await image(page) !== close);
+    await page.selectOption('#view', 'focus');
+    assert.match(page.url(), /view=focus/);
+    assert.ok(await image(page) === close);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }, phone);
+});

@@ -1,7 +1,7 @@
 // put the authored poses, holds and waypoints on a single clock. these
 // samples are the intended movement, before planting and collision checks.
 import {
-  BONE_NAMES, SEAT_HEIGHT, boneLowestY, evaluateFK, filledBones, isBone, lowestContactY,
+  BONE_NAMES, SEAT_HEIGHT, boneLowestY, evaluateFK, filledBones, lowestContactY,
   type BoneMap, type FK, type Offsets,
 } from './figure.js';
 import {
@@ -9,13 +9,13 @@ import {
   v3Len, v3Lerp, v3Scale, type Quat, type Vec3,
 } from './math.js';
 import { offsetLimit, type Contact, type Curve, type Focus, type NormalizedMove, type NormalizedPose } from './move.js';
+import { focusListToWeights, lerpFocusWeights, type FocusWeights } from './focus.js';
 import { interpolateFingers, type Fingers } from './hands.js';
 
 export type PoseTime = {
   index: number; label: string; time: number; holdEnd: number;
   via?: { label: string; time: number }[];
 };
-export type FocusWeights = Partial<BoneMap<number>>;
 export type Sample = {
   poseIndex: number;
   label: string;
@@ -132,37 +132,6 @@ export function buildTimeline(move: NormalizedMove): Timeline {
 
   const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;
   return { keyframes, poseTimes, duration, loop: move.loop };
-}
-
-function focusListToWeights(list: Focus[] | null) {
-  const w: FocusWeights = {};
-  if (!list || list.length === 0) return w;
-  for (const f of list) {
-    if (f === 'armL') { w.armL = 1; w.elbowL = 1; w.handL = 1; }
-    else if (f === 'armR') { w.armR = 1; w.elbowR = 1; w.handR = 1; }
-    else if (f === 'legL') { w.legL = 1; w.kneeL = 1; w.footL = 1; }
-    else if (f === 'legR') { w.legR = 1; w.kneeR = 1; w.footR = 1; }
-    else if (f === 'arms') {
-      w.armL = 1; w.elbowL = 1; w.handL = 1;
-      w.armR = 1; w.elbowR = 1; w.handR = 1;
-    } else if (f === 'legs') {
-      w.legL = 1; w.kneeL = 1; w.footL = 1;
-      w.legR = 1; w.kneeR = 1; w.footR = 1;
-    } else if (f === 'torso') { w.hips = 1; w.spine = 1; }
-    else { w[f] = 1; }
-  }
-  return w;
-}
-
-export function lerpFocusWeights(wa: FocusWeights, wb: FocusWeights, u: number) {
-  const out: FocusWeights = {};
-  const keys = new Set([...Object.keys(wa), ...Object.keys(wb)]);
-  for (const k of keys) {
-    if (!isBone(k)) continue;
-    const val = (wa[k] || 0) * (1 - u) + (wb[k] || 0) * u;
-    if (val > 0.005) out[k] = val;
-  }
-  return out;
 }
 
 /**

@@ -46,7 +46,7 @@ const containerEl = document.body.appendChild(document.createElement('div'));
 const player = Posable.mountPlayer(containerEl, {
   move: { name: 'Reach', poses: [{}, { arm: [-90, 0, 0], hold: 1 }] },
   look: 'blocky',   // 'blocky' | 'round'
-  view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands', 'feet'
+  view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands', 'feet', 'focus'
   controls: true,
 });
 ```
@@ -59,7 +59,9 @@ The [strength moves](pages/demo.html?move=strength/hammer-curl&look=round&palett
 
 To add a pair of weights or a band, set `equipment: 'dumbbells'` or `equipment: 'band'` on a move. Both looks draw the grip and follow the wrists. See [holding an object](AUTHORING.md#holding-a-weight-a-band-or-a-ball) for single weights, a ball and how to let go.
 
-A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. An explicit player view overrides that angle. Use `player.setView('auto')` to follow the move again.
+A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. Choosing a preset such as `side` overrides that angle. Use `player.setView('auto')` to follow the move again.
+
+Choose **Close-up** in the [move library](pages/demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone) or use `player.setView('focus')` to see the highlighted area from the move’s own angle. The view stays still even when the highlight changes sides. A move without highlights shows the whole figure.
 
 The player fits the whole motion once so a reaching hand stays in view and a stationary foot stays at the same spot on screen. `head` and `upper` follow the figure's anatomy, including when seated or lying down. For the same framing in a custom renderer, pass `boundsForView(solved, view)` as the `bounds` option to `createCamera`. Passing `solved.overallBounds` still gives a simple box fit.
 

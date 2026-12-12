@@ -1281,3 +1281,11 @@ The renderer takes an exercise ID, a single JSON file or a built checkout after 
 All seven renderer tests passed. The two-angle test compared the decoded PNG with four independent draws, pixel by pixel. A draft from the imported bird dog selected that variant when paired with a checkout. I watched it next to the timer’s bird dog and saw the different limb order in both views. The original toe raise beside the corrected one worked at both angles in both looks.
 
 Next check small movements like the standing pelvic tilt. An optional close view of the highlighted parts could make them easier to see. The risk is zooming or cutting off a moving joint when the highlight changes. Fit the union of the highlighted parts for the whole motion. Compare all existing views before adopting any new default for a move. I also spotted that chair placement reads only numbered poses, which could miss a hand that braces partway through a reach. Reproduce that separately.
+
+## 12 December · A steady close-up on what moves
+
+Select Close-up in the move library or use `view: 'focus'`. The crop covers every highlighted part of the movement, including a hand-held weight and either side of a switch. It keeps the original camera direction. A move without highlights shows the whole figure.
+
+I watched the toe raise and standing pelvic tilt in the full and close views in both looks. The small rotation of the waist is clearer up close, but I kept the original full views to show stance and setup. The tilt test measures over 2.3 times the scale at the hips. I projected body surface and finger points from all 70,703 frames at three sizes and angles. None of the 6,655,893 samples were cropped. Of 456 moves, 405 use highlights and 51 fall back to the full bounds. All 2,736 images compared at the old settings were pixel-identical. Type checking, 411 Node and 46 browser tests passed. The script is 110,913 bytes, 45,068 gzip.
+
+I measured the joint positions, angles and highlights at both ends of all 19 repeated ranges in the timer and the six extra mappings. No jumps at the precision of the comparison (0.00001 mm and 0.00001°). Next fix a separate chair bug. In a two-waypoint grip the chair stayed straight ahead, putting the palm 16.8 cm beyond the rail. Moving it can affect every existing one-handed balance. Test both sides, inherited contacts and the whole catalog.

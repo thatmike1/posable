@@ -1,3 +1,4 @@
+import { focusListToWeights } from '../focus.js';
 import { convexHull2D, m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
 export const WARM_PALETTE = {
     id: 'warm',
@@ -375,25 +376,5 @@ export function boneFocusWeight(bone, state) {
     return isBoneFocused(bone, state.focus) ? 1 : 0;
 }
 export function isBoneFocused(bone, focusList) {
-    if (!focusList || focusList.length === 0)
-        return false;
-    for (const f of focusList) {
-        if (f === bone)
-            return true;
-        if (f === 'armL' && (bone === 'armL' || bone === 'elbowL' || bone === 'handL'))
-            return true;
-        if (f === 'armR' && (bone === 'armR' || bone === 'elbowR' || bone === 'handR'))
-            return true;
-        if (f === 'legL' && (bone === 'legL' || bone === 'kneeL' || bone === 'footL'))
-            return true;
-        if (f === 'legR' && (bone === 'legR' || bone === 'kneeR' || bone === 'footR'))
-            return true;
-        if (f === 'arms' && (bone.startsWith('arm') || bone.startsWith('elbow') || bone.startsWith('hand')))
-            return true;
-        if (f === 'legs' && (bone.startsWith('leg') || bone.startsWith('knee') || bone.startsWith('foot')))
-            return true;
-        if (f === 'torso' && (bone === 'hips' || bone === 'spine'))
-            return true;
-    }
-    return false;
+    return !!focusListToWeights(focusList)[bone];
 }
