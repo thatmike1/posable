@@ -1003,3 +1003,11 @@ The checker can now measure both shoes even when no contact is declared. `--foot
 I tried both CLI commands, including a strict moonwalk. The new tests cover pivots, a step through the air, a round trip, one planted shoe and no support. `npm run typecheck` checked browser, Node and 456 moves. All 311 Node and 39 browser tests passed. A comparison with 209de6c matched all 2,736 rendered samples. The helper is an authoring export only. The classic script is still 109,943 bytes (44,624 gzip).
 
 Next fix the short taps and jacks first, checking travel after each change. Then look at heel kicks, moving steps, the low shuffle, the grapevine and the pyramid fold.
+
+## 12 December · Six taps, jacks and lifts
+
+I watched the toe taps, step jack, half jack and side leg raise beside main, with both looks. The moving foot now comes off the floor before a tap. At the end of the step the toes land on their own, the jack lands flat and the side leg stays raised. I turned the two views of the back step until I could see both heels. The step jack first had too abrupt an arm swing at 15 Hz. Easing that swing brought it through the check.
+
+The reverse tap's longest slide went from 101 cm to 0.51 cm at 30 Hz, with 6.40 cm clearance. Ten targeted tests and all 313 Node tests passed. Only six imported records changed and all six checked cleanly at 15, 30, 60 and 120 Hz.
+
+Next reduce the risk of editing the outward path while forgetting its return. I found 125 returns that simply repeat the intermediates in reverse order. A mistake converting those references would affect up to 104 exercises. Compare each expanded sequence and then require byte-identical regenerated moves and demo data before keeping the change.

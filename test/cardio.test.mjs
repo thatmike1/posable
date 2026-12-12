@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure, trackPoint } from 'posable/author';
+import { measure, trackFeet, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist } from '../dist/esm/math.js';
 
@@ -152,4 +152,49 @@ test('waypoints keep the active side highlighted through a knee lift', () => {
   for (const frame of solve('twist-march').frames) {
     assert.ok(frame.focusWeights.spine > 0.99);
   }
+});
+
+function stepping(id, gap = 0.07) {
+  const s = solve(id), gait = trackFeet(s.frames);
+  assert.equal(gait.offFloor, 0, id);
+  assert.ok(gait.maxGap.metres < gap, id);
+  for (const foot of [gait.footL, gait.footR]) {
+    assert.ok(foot.maxLift.metres > 0.055, id);
+    assert.ok(foot.maxSlide.travel < 0.02, id);
+  }
+  return s;
+}
+
+test('the taps set just the toes down, with arms reaching overhead, staying at the waist or opening sideways', () => {
+  const reach = stepping('reverse-toe-tap-reach'), back = stepping('back-toe-taps'), side = stepping('side-step-taps');
+  for (const [i, foot, sign] of [[0, 'L', 1], [2, 'R', -1]]) {
+    const over = key(reach, i), waist = key(back, i + 1), out = key(side, i);
+    for (const p of [over, waist, out]) {
+      const toe = p['toe' + foot];
+      assert.ok(Math.abs(toe[1]) < 0.001 && p['heel' + foot][1] > 0.09);
+      if (p === out) assert.ok(toe[0] * sign > 0.43);
+      else assert.ok(toe[2] < -0.3);
+    }
+    for (const hand of ['palmL', 'palmR']) {
+      assert.ok(over[hand][1] > over.head[1] + 0.32);
+      assert.ok(v3Dist(waist[hand], waist.hips) < 0.18);
+    }
+    assert.ok(out.palmL[0] - out.palmR[0] > 1.45);
+  }
+});
+
+test('the jack lands flat, the raise keeps the leg off the ground and the half jack only bends the knees', () => {
+  const jack = stepping('step-jack'), raise = stepping('side-leg-raise-arms'), half = solve('half-jack-arms');
+  for (const [i, side] of [[1, 'L'], [3, 'R']]) {
+    const step = key(jack, i), lift = key(raise, i);
+    assert.ok(step.footL[0] - step.footR[0] > 0.55);
+    for (const edge of ['heel', 'toe']) {
+      assert.ok(Math.abs(step[edge + side][1]) < 0.001);
+      assert.ok(lift[edge + side][1] > 0.15);
+      assert.ok(trackPoint(half.frames, edge + side).distance.max.metres < 0.001);
+    }
+    assert.ok(lift.palmL[0] - lift.palmR[0] > 1.55);
+    for (const p of [step, key(half, 1)]) assert.ok(p['palm' + side][1] > p.head[1] + 0.34);
+  }
+  assert.ok(key(half, 0).hips[1] > key(half, 1).hips[1] + 0.015);
 });
