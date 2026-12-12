@@ -1361,3 +1361,13 @@ I checked 113,602 frames across 456 moves in both looks at 24 fps. I used the la
 The new test failed on the old path. All nine walk and importer tests now pass. All three walks passed at 15, 30, 60 and 120 Hz and between baked frames at 30 Hz.
 
 Next review the soles of the standing exercises. The movement report includes intentional slides and pivots. Prioritise leg swings and raises where the cue calls for a free foot. Lifting a shoe too early can spoil the braced hands, tilt the wrong knee or leave the figure unsupported. Measure the support foot and hands as well as the moving leg and preserve the timing.
+
+## 12 December · A free leg clears the floor
+
+In the two standing swings and the leg circles the moving sole used to travel 25 to 26 cm within 6 mm of the floor. All three now stay at least 2 cm clear. Turning the camera around the chair shows the crossing foot and the circle. The five standing raises, curls and stretches now take the weight on the other shoe first. The quad stretch grips the ankle with the free hand. The palm centre is 5.5 cm from the ankle joint.
+
+I watched the new swings beside 6d17793, changed two views, then watched the eight complete cycles in both looks. My first attempt at the lifts left too much travel until the end. In the revised paths, the fastest of 32 equal intervals travels less than twice the average on each rise. The moving soles travel less than 4 mm per contact in those five exercises at 15, 30, 60 and 120 Hz. Both looks keep the same beat, hold and pose count. I deleted the recordings.
+
+All five new tests failed on the previous data. All 16 rail and support tests now pass. The eight moves passed the four rates and four subdivisions of the 30 Hz playback path without findings.
+
+Next check the unsupported marches, knee taps and balances. Moving a contact boundary could change when both feet carry the weight. Preserve the high points, grip, step timing and passing stance, and check the whole transition at several rates.
