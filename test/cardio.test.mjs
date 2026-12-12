@@ -99,3 +99,39 @@ test('the twist turns toward the knee, the climber reaches across sides and the 
     assert.ok(high['palm' + side][1] > high.head[1] + 0.35);
   }
 });
+
+test('the standing knee raise pauses at hip height with hands on the waist', () => {
+  const s = solve('standing-knee-raise');
+  alternating(s, (leg, support, p, i) => {
+    assert.ok(Math.abs(p['knee' + leg][1] - p.hips[1]) < 0.02);
+    assert.ok(s.poseTimes[i].holdEnd - s.poseTimes[i].time > 0.5);
+  });
+  for (const palm of ['palmL', 'palmR']) {
+    const d = trackPoint(s.frames, palm, 'hips');
+    assert.ok(d.distance.min.metres > 0.15 && d.distance.max.metres < 0.19);
+    assert.ok(d.z.max.metres < 0.04);
+  }
+});
+
+test('each seated marching arm swings past the opposite knee as it rises', () => {
+  const s = solve('chair-march');
+  alternating(s, (leg, support, p) => {
+    assert.ok(p['knee' + leg][1] > p.hips[1] + 0.12);
+    assert.ok(p['palm' + support][2] > p['knee' + leg][2] + 0.12);
+    assert.ok(p['palm' + leg][2] < p.hips[2] - 0.09);
+  });
+});
+
+test('the standing and seated pull-downs bring both palms from overhead to just above the raised knee', () => {
+  for (const id of ['chair-knee-lift-arms-up', 'knee-lift-pull-down']) {
+    const s = solve(id);
+    alternating(s, (leg, support, p, i) => {
+      const knee = p['knee' + leg], start = key(s, i - 1);
+      for (const palm of ['palmL', 'palmR']) {
+        assert.ok(start[palm][1] > start.head[1] + 0.28);
+        assert.ok(p[palm][1] > knee[1] + 0.09 && p[palm][1] < knee[1] + 0.135);
+        assert.ok(v3Dist(p[palm], knee) < 0.18);
+      }
+    });
+  }
+});

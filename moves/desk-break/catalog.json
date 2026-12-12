@@ -907,7 +907,7 @@
       "id": "chair-march",
       "name": "Seated marching",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 4,
       "file": "chair.json"

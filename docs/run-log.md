@@ -953,3 +953,11 @@ I watched the marching, walking and climbing loops in both looks alongside main.
 The new tests check foot heights, the approximate balance point at each lift, arm direction and knee height. All 300 Node tests passed. The six moves had no findings at 15, 30, 60 or 120 Hz.
 
 Next check the seated march and the knee lifts with hands at the waist or pulling down from overhead.
+
+## 12 December · Four knee lifts
+
+I watched the standing and seated lifts next to main in both looks. The standing raise pauses at hip height with hands on the waist. The seated march swings the opposite arm. The two pull-downs bring both palms from overhead to just above the raised knee. The tests now measure those targets and the supporting foot throughout each turn.
+
+Only those four imported moves changed. All seven cardio tests and all 303 Node tests passed. No findings at 15, 30, 60 or 120 Hz on the four moves.
+
+Next inspect the wrist stretches. A forearm can turn while a mitten still looks stationary. Check that the palms turn the right way, the other hand actually meets the fingers and the close-up shows the action.
