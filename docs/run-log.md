@@ -1191,3 +1191,11 @@ The trunk rotation now turns around still hips. The upper-back lift raises the a
 I watched all six in both looks against main. The arm obscured the head during the lift at 63°. I moved to 39° and watched again. The rounded hug also exposed a palm crossing and the push-pull a chest collision in early trials. Both now check clean at 15, 30, 60 and 120 Hz, as do the other four. All 368 Node tests passed with no other move changes.
 
 Next check the grip on the raised elbow, the fingertips on the shoulders and the orientation of the fists during curls.
+
+## 12 December · One palm on the elbow, four fingertips on the shoulder
+
+Used aimPalm for the overhead stretch and watched it from behind so the hand sliding down the back stays visible. The other palm reaches within 6 cm of the raised elbow joint on both sides. The standing and seated shoulder touches now bring each fingertip within 8.5 cm of the shoulder joint. In the first curl trial the palms faced away at the top. With the new forearm and wrist angles the palms face in, 10.7 cm in front of the shoulders, and the elbows stay put.
+
+I watched all five against main in both looks. All 371 Node tests passed with no findings at four rates on those five and no other imported move changes.
+
+Next check arm raises and rotations. In the first comparison the lateral raise and the T looked much alike. Try different viewing angles and look at the elbow bend.

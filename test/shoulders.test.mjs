@@ -74,3 +74,64 @@ test('scapular push-pull moves the hands through the shoulders and keeps the arm
     assert.ok(key(s, 0)[hand][2] > key(s, 1)[hand][2] + 0.11);
   }
 });
+
+test('one hand drops behind the head as the opposite palm comes to the raised elbow', () => {
+  const s = solve('overhead-triceps-stretch');
+  steady(s);
+  for (const [i, raised, pressing] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+    const { time, holdEnd } = s.poseTimes[i];
+    for (const f of s.frames) {
+      if (f.time < time || f.time > holdEnd) continue;
+      const p = measure(f).points, elbow = p['elbow' + raised];
+      const behind = p['palm' + raised], press = p['palm' + pressing];
+      assert.ok(elbow[1] > p.head[1] + 0.11 && press[1] > elbow[1] + 0.04);
+      assert.ok(v3Dist(elbow, press) < 0.06);
+      assert.ok(behind[1] < p.head[1] - 0.12 && behind[2] < p.head[2] - 0.18);
+      assert.ok(Math.abs(behind[0] - p.head[0]) < 0.1);
+    }
+  }
+});
+
+test('both hands touch the shoulders with the fingertips and then extend in the cued direction', () => {
+  for (const id of ['hands-to-shoulders', 'chair-hands-to-shoulders']) {
+    const s = solve(id);
+    steady(s);
+    for (const side of sides) {
+      const arm = 'arm' + side;
+      for (const i of s.move.seated ? [0, 2] : [1]) {
+        const p = key(s, i);
+        for (const digit of ['index', 'middle', 'ring', 'little']) {
+          const gap = v3Dist(p[digit + side], p[arm]);
+          assert.ok(gap > 0.06 && gap < 0.085, id + ' ' + digit);
+        }
+      }
+      if (s.move.seated) {
+        const up = key(s, 1), low = key(s, 3);
+        assert.ok(up['middle' + side][1] > up.head[1] + 0.36);
+        assert.ok(low['middle' + side][1] < low.hips[1]);
+      } else {
+        const wide = key(s, 0);
+        assert.ok(Math.abs(wide['middle' + side][0] - wide[arm][0]) > 0.7);
+        assert.ok(trackPoint(s.frames, 'elbow' + side).distance.max.metres < 0.001);
+      }
+    }
+  }
+});
+
+test('both curls keep the elbows tucked and turn the closed hands towards the shoulders', () => {
+  for (const id of ['biceps-curl', 'chair-biceps-curl']) {
+    const s = solve(id);
+    steady(s);
+    const top = s.sampleAt(s.poseTimes[1].time), p = measure(top).points;
+    for (const side of sides) {
+      const arm = 'arm' + side, elbow = 'elbow' + side;
+      assert.ok(trackPoint(s.frames, elbow).distance.max.metres < 0.001);
+      assert.ok(Math.abs(p[elbow][0] - p[arm][0]) < 0.07);
+      assert.ok(m3MulVec(top.fk.worldRot['hand' + side], [0, 0, -1])[2] < -0.8);
+      assert.ok(v3Dist(p['palm' + side], p[arm]) < 0.13);
+      assert.ok(v3Dist(p['middle' + side], p['palm' + side]) < 0.055);
+      assert.ok(key(s, 0)['palm' + side][1] < p[arm][1] - 0.55);
+    }
+    assert.ok(s.duration - s.poseTimes[1].holdEnd >= 1.5);
+  }
+});

@@ -3319,7 +3319,7 @@
       "id": "overhead-triceps-stretch",
       "name": "Overhead triceps stretch",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "neck-shoulders-arms.json"
@@ -3508,7 +3508,7 @@
       "id": "biceps-curl",
       "name": "Elbow curls",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3562,7 +3562,7 @@
       "id": "hands-to-shoulders",
       "name": "Hands to shoulders and extend",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
