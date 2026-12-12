@@ -1131,3 +1131,11 @@ Both sun salutations now fold below the hips. The full sequence rises halfway be
 I watched all five in both looks against main. The first mountain pose trial sent the palms 28 cm ahead of the shoulders between two good frames. I adjusted their rotation and watched again. The entire arc is now within 4.2 cm of the shoulder plane. All five checked clean at 15, 30, 60 and 120 Hz. All nine hinge tests and 347 Node tests passed. Only those five moves changed.
 
 Next check the seated folds, extension and windmill, especially where the arms cross the knees.
+
+## 12 December · Four seated motions stay on the chair
+
+Both seated folds start with the hands resting on the thighs, drop between the knees and come back up head last. The first path had a 16 cm wrist detour around the chest. The revised path has no arm correction and the forearm axes stay at least 14 cm from the shins. The extension opens the elbows while the palms cradle the head. In the windmill the reaching palm comes within 16 cm of the opposite toes on each side.
+
+I watched all four against main in both looks. All 350 Node tests passed, including three new tests for those paths, and no findings at 15, 30, 60 or 120 Hz. No other move data changed.
+
+Next compare the seated reaches to the side and across the body and check the resting hand against the thigh.

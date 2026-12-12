@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, checkSolvedMove, contactOrigin } from 'posable';
-import { trackPoint } from 'posable/author';
+import { measure, trackGap, trackPoint } from 'posable/author';
 import { bodyVolumes, volumeDistance } from '../dist/esm/body.js';
 import { boneLowestY, getWorldContactPoints } from '../dist/esm/figure.js';
 import { v3Add, v3Dist, m3MulVec } from '../dist/esm/math.js';
@@ -130,6 +130,54 @@ test('the seated figure four lifts clear, rests the ankle above the thigh and se
           }
         }
       }
+    }
+  }
+});
+
+test('the seated folds clear both shins and drop the hands between the knees', () => {
+  for (const id of ['chair-forward-fold', 'seated-forward-fold']) {
+    const s = seated(id);
+    assert.equal(s.armCorrection, undefined);
+    const low = measure(s.sampleAt(s.poseTimes[1].time)).points;
+    assert.ok(low.kneeL[0] - low.kneeR[0] > 0.53 && low.head[2] > 0.54);
+    for (const side of ['L', 'R']) {
+      const forearm = ['elbow' + side, 'hand' + side];
+      const shin = ['knee' + side, 'foot' + side];
+      assert.ok(trackGap(s.frames, forearm, shin).distance.min.metres > 0.14);
+      const [x, y] = low['palm' + side];
+      assert.ok(Math.abs(x) < 0.1 && y < 0.24);
+    }
+    const rising = s.sampleAt(s.duration - 0.43).fk.worldRot;
+    assert.ok(rising.spine[4] > 0.99 && rising.neck[4] < 0.94);
+  }
+});
+
+test('both hands cradle the head as the elbows open and the chest lifts', () => {
+  const s = seated('seated-back-extension');
+  assert.equal(s.armCorrection, undefined);
+  for (const f of s.frames) {
+    const { points: p } = measure(f);
+    for (const side of ['L', 'R']) {
+      const hand = p['palm' + side];
+      assert.ok(hand[2] < p.head[2] - 0.025 && Math.abs(v3Dist(hand, p.head) - 0.16) < 0.006);
+    }
+  }
+  const start = at(s, 0), end = at(s, 1);
+  assert.ok(end.worldPos.elbowL[0] > start.worldPos.elbowL[0] + 0.12);
+  assert.ok(end.worldPos.neck[2] < start.worldPos.neck[2] - 0.14);
+});
+
+test('the chair windmill reaches towards the opposite toes without crossing a shin', () => {
+  const s = seated('chair-windmill');
+  assert.equal(s.armCorrection, undefined);
+  for (const [index, side, opposite] of [[1, 'R', 'L'], [3, 'L', 'R']]) {
+    const { points: p } = measure(s.sampleAt(s.poseTimes[index].time));
+    assert.ok(v3Dist(p['palm' + side], p['toe' + opposite]) < 0.17);
+    assert.ok(p['palm' + opposite][1] > 1.24);
+    const arm = ['elbow' + side, 'hand' + side];
+    for (const foot of ['L', 'R']) {
+      const shin = ['knee' + foot, 'foot' + foot];
+      assert.ok(trackGap(s.frames, arm, shin).distance.min.metres > 0.13);
     }
   }
 });
