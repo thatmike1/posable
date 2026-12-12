@@ -135,3 +135,113 @@ test('both curls keep the elbows tucked and turn the closed hands towards the sh
     assert.ok(s.duration - s.poseTimes[1].holdEnd >= 1.5);
   }
 });
+
+test('the Y points both thumbs up and the T draws the shoulders back after the arms rise', () => {
+  const y = solve('y-raise'), t = solve('t-raise');
+  steady(y);
+  steady(t);
+  const end = key(y, 1), wide = key(t, 1);
+  const sideLift = measure(t.sampleAt(t.poseTimes[0].via.at(-1).time)).points;
+  for (const side of sides) {
+    const arm = 'arm' + side, hand = 'hand' + side;
+    assert.ok(end['thumb' + side][1] > end[hand][1] + 0.11);
+    assert.ok(Math.abs(end[hand][0] - end[arm][0]) > 0.29);
+    assert.ok(end[hand][1] > end[arm][1] + 0.42);
+    assert.ok(Math.abs(wide[hand][0] - wide[arm][0]) > 0.539);
+    assert.ok(Math.abs(wide[hand][1] - wide[arm][1]) < 0.001);
+    assert.ok(wide[arm][2] < sideLift[arm][2] - 0.04);
+  }
+});
+
+test('both front and lateral raises stop at shoulder height and lower more slowly', () => {
+  for (const chair of ['', 'chair-']) {
+    for (const direction of ['front', 'lateral']) {
+      const id = chair + direction + '-raise';
+      const s = solve(id);
+      steady(s);
+      for (const side of sides) {
+        const arm = 'arm' + side, hand = 'hand' + side;
+        const low = key(s, 0), high = key(s, 1);
+        assert.ok(low[hand][1] < low[arm][1] - 0.49, id);
+        assert.ok(Math.abs(high[hand][1] - high[arm][1]) < 0.002, id);
+        if (direction === 'front') {
+          assert.ok(high[hand][2] - high[arm][2] > 0.53, id);
+        } else {
+          assert.ok(Math.abs(high[hand][0] - high[arm][0]) > 0.525, id);
+          const bend = high[hand][2] - high['elbow' + side][2];
+          assert.ok(chair ? Math.abs(bend) < 0.001 : bend > 0.06 && bend < 0.08, id);
+        }
+      }
+      assert.ok(s.duration - s.poseTimes[1].holdEnd > s.poseTimes[1].time);
+    }
+  }
+});
+
+test('the seated breathing cycle opens wide on the way up and again on the way down', () => {
+  const s = solve('chair-breathing-arms');
+  steady(s);
+  for (const i of [1, 3]) {
+    const p = key(s, i);
+    assert.ok(p.handL[0] - p.handR[0] > 1.49);
+  }
+  const top = key(s, 2);
+  assert.ok(top.handL[1] > top.head[1] + 0.3 && top.handR[1] > top.head[1] + 0.3);
+  assert.ok(s.poseTimes[2].time > 3 && s.duration - s.poseTimes[2].holdEnd > 3.5);
+});
+
+test('the forearms rotate around fixed elbows at shoulder height or by the sides', () => {
+  for (const id of ['goalpost-rotation', 'external-rotation']) {
+    const s = solve(id);
+    steady(s);
+    const start = key(s, 0), end = key(s, 1);
+    for (const side of sides) {
+      const arm = 'arm' + side, elbow = 'elbow' + side, hand = 'hand' + side;
+      assert.ok(trackPoint(s.frames, elbow).distance.max.metres < 0.001);
+      assert.ok(start[hand][2] > start[elbow][2] + 0.249);
+      if (id === 'goalpost-rotation') {
+        assert.ok(Math.abs(start[arm][1] - start[elbow][1]) < 0.001);
+        assert.ok(end[hand][1] > end[elbow][1] + 0.249);
+      } else {
+        assert.ok(Math.abs(start[arm][0] - start[elbow][0]) < 0.03);
+        assert.ok(Math.abs(end[hand][0] - end[elbow][0]) > 0.22);
+      }
+    }
+  }
+});
+
+test('the snow angel and the seated press keep the forearms upright throughout the slide', () => {
+  for (const id of ['standing-snow-angel', 'chair-shoulder-press']) {
+    const s = solve(id);
+    steady(s);
+    for (const side of sides) {
+      const hand = 'hand' + side, elbow = 'elbow' + side;
+      for (const f of s.frames) {
+        const w = f.fk.worldPos;
+        assert.ok(w[hand][1] > w[elbow][1] + 0.248);
+      }
+      const low = key(s, 0), high = key(s, 1);
+      assert.ok(low[elbow][1] < low['arm' + side][1] - 0.16);
+      assert.ok(high[hand][1] - low[hand][1] > 0.45);
+    }
+  }
+});
+
+test('the arms spread level on the pull-apart and the elbows go behind the torso on the seated row', () => {
+  const spread = solve('pull-aparts'), row = solve('chair-rowing');
+  steady(spread);
+  steady(row);
+  const a = key(spread, 0), b = key(spread, 1);
+  assert.ok(a.handL[0] - a.handR[0] < 0.35);
+  assert.ok(b.handL[0] - b.handR[0] > 1.45);
+  for (const side of sides) {
+    const arm = 'arm' + side, hand = 'hand' + side;
+    for (const f of spread.frames) {
+      const w = f.fk.worldPos;
+      assert.ok(Math.abs(w[arm][1] - w[hand][1]) < 0.001);
+    }
+    const reach = key(row, 0), pull = key(row, 1);
+    assert.ok(reach[hand][2] > reach[arm][2] + 0.53);
+    assert.ok(pull['elbow' + side][2] < pull[arm][2] - 0.13);
+    assert.ok(pull[arm][2] < reach[arm][2] - 0.15);
+  }
+});

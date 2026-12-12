@@ -4278,7 +4278,7 @@
       "name": "Seated shoulder press",
       "category": "chair",
       "source": "desk-break",
-      "beat": 1,
+      "beat": 1.22,
       "seated": true,
       "amount": "10 times",
       "steps": [
@@ -4288,29 +4288,74 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [0, 90, 88],
-          "elbow": [-90, 0, 0]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 90, 54],
+          "elbow": [-123, 0, 0],
+          "arm.pos": [-0.01, -0.009, 0.002],
+          "label": "Make a W",
+          "hold": 0.48,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [0, 90, 105],
+              "elbow": [-73, 0, 0],
+              "arm.pos": [0.004, 0.012, 0.001]
+            }
+          ]
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [-165, 0, 20],
-          "elbow": [-10, 0, 0]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 90, 158],
+          "elbow": [-18, 0, 0],
+          "arm.pos": [0, 0.034, 0.011],
+          "label": "Press up",
+          "hold": 0.34,
+          "transition": 1.54,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [0, 90, 105],
+              "elbow": [-73, 0, 0],
+              "arm.pos": [0.004, 0.012, 0.001]
+            }
+          ]
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 21,
+        "elevDeg": 10
+      }
     },
     {
       "id": "chair-front-raise",
       "name": "Seated front raise",
       "category": "chair",
       "source": "desk-break",
-      "beat": 1,
+      "beat": 1.2,
       "seated": true,
       "amount": "10 times",
       "steps": [
@@ -4320,29 +4365,78 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [-15, 0, 6]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [-3, 19, 12],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0.01, 0, 0],
+          "hand": [0, 0, 0],
+          "label": "Arms low",
+          "hold": 0.18,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [-42, 8, 10],
+              "elbow": [0, 0, 0],
+              "arm.pos": [0.024, 0.003, 0.042],
+              "hand": [0, 0, 0]
+            }
+          ]
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
           "arm": [-90, 0, 0],
-          "elbow": [-3, 0, 0],
-          "hold": 0.4
+          "elbow": [0, 0, 0],
+          "arm.pos": [0.007, 0.006, 0.02],
+          "hand": [0, 0, 0],
+          "label": "Shoulder height",
+          "hold": 0.5,
+          "transition": 1.75,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [-42, 8, 10],
+              "elbow": [0, 0, 0],
+              "arm.pos": [0.024, 0.003, 0.042],
+              "hand": [0, 0, 0]
+            }
+          ]
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 52,
+        "elevDeg": 15
+      }
     },
     {
       "id": "chair-lateral-raise",
       "name": "Seated lateral raise",
       "category": "chair",
       "source": "desk-break",
-      "beat": 1,
+      "beat": 1.2,
       "seated": true,
       "amount": "10 times",
       "steps": [
@@ -4352,31 +4446,80 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [0, 0, 14]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 20, 12],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0.005, 0, 0.01],
+          "hand": [0, 0, 0],
+          "label": "Arms low",
+          "hold": 0.18,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [3, 14, 49],
+              "elbow": [0, 0, 0],
+              "arm.pos": [0.006, 0.007, 0.006],
+              "hand": [0, 0, 0]
+            }
+          ]
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [0, 0, 88],
-          "elbow": [-3, 0, 0],
-          "hold": 0.4
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [3, 3, 90],
+          "elbow": [0, 0, 0],
+          "arm.pos": [0.004, 0.012, 0.008],
+          "hand": [0, 0, 0],
+          "label": "Shoulder height",
+          "hold": 0.5,
+          "transition": 1.75,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-5, 0, 0],
+              "neck": [0, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [3, 14, 49],
+              "elbow": [0, 0, 0],
+              "arm.pos": [0.006, 0.007, 0.006],
+              "hand": [0, 0, 0]
+            }
+          ]
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": -11,
+        "elevDeg": 9
+      }
     },
     {
       "id": "chair-rowing",
       "name": "Seated rowing",
       "category": "chair",
       "source": "desk-break",
-      "beat": 0.9,
+      "beat": 1.04,
       "seated": true,
-      "view": "floor",
+      "view": "full",
       "amount": "12 times",
       "steps": [
         "Reach your arms forward.",
@@ -4385,25 +4528,69 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [-85, 0, 0],
+          "hips": [5, 0, 0],
+          "spine": [4, 0, 0],
+          "neck": [-7, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [-94, -4, 4],
           "elbow": [-5, 0, 0],
-          "spine": [8, 0, 0]
+          "arm.pos": [0.012, 0.003, 0.048],
+          "fingers": "fist",
+          "label": "Reach forwards",
+          "hold": 0.2,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-2, 0, 0],
+              "neck": [-2, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [-29, -4, 13],
+              "elbow": [-73, 0, 0],
+              "arm.pos": [0.016, 0.003, 0.021],
+              "fingers": "fist"
+            }
+          ]
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [25, 0, 12],
-          "elbow": [-100, 0, 0],
-          "arm.pos": [0, 0, -0.03],
-          "spine": [-4, 0, 0]
+          "hips": [5, 0, 0],
+          "spine": [-8, 0, 0],
+          "neck": [3, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [31, -3, 16],
+          "elbow": [-117, 0, 0],
+          "arm.pos": [-0.012, -0.008, -0.049],
+          "fingers": "fist",
+          "label": "Pull the elbows back",
+          "hold": 0.5,
+          "via": [
+            {
+              "hips": [5, 0, 0],
+              "spine": [-2, 0, 0],
+              "neck": [-2, 0, 0],
+              "leg": [-91.45, -0.67, 3.88],
+              "knee": [85.94, 0, 0],
+              "foot": [0.51, 1.17, -0.91],
+              "arm": [-29, -4, 13],
+              "elbow": [-73, 0, 0],
+              "arm.pos": [0.016, 0.003, 0.021],
+              "fingers": "fist"
+            }
+          ]
         }
-      ]
+      ],
+      "focus": ["arms"],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 48,
+        "elevDeg": 17
+      }
     },
     {
       "id": "chair-wrist-circles",
@@ -4800,35 +4987,66 @@
       ],
       "poses": [
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [2, 64, 14],
+          "elbow": [-6, 0, 0],
+          "arm.pos": [0.003, 0, 0.007],
+          "label": "Breathe in",
+          "hold": 0.25
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [0, 0, 88]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 87, 90],
+          "elbow": [-4, 0, 0],
+          "arm.pos": [0.009, 0.014, 0.003],
+          "label": "Arms wide"
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [-170, 0, 12],
-          "neck": [-10, 0, 0],
-          "hold": 0.8
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [-11, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 94, 163],
+          "elbow": [-5, 0, 0],
+          "arm.pos": [0.003, 0.043, 0.005],
+          "label": "Breathe out",
+          "hold": 0.8,
+          "transition": 1.85
         },
         {
-          "legL": [-90, 0, 4],
-          "legR": [-90, 0, 4],
-          "kneeL": [90, 0, 0],
-          "kneeR": [90, 0, 0],
-          "arm": [0, 0, 88]
+          "hips": [5, 0, 0],
+          "spine": [-5, 0, 0],
+          "neck": [0, 0, 0],
+          "leg": [-91.45, -0.67, 3.88],
+          "knee": [85.94, 0, 0],
+          "foot": [0.51, 1.17, -0.91],
+          "arm": [0, 87, 90],
+          "elbow": [-4, 0, 0],
+          "arm.pos": [0.009, 0.014, 0.003],
+          "label": "Lower slowly",
+          "transition": 1.85
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["hips", "footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 19,
+        "elevDeg": 11
+      }
     },
     {
       "id": "chair-reach-up-stretch",

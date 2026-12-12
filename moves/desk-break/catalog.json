@@ -1330,7 +1330,7 @@
       "id": "chair-rowing",
       "name": "Seated rowing",
       "category": "chair",
-      "view": "floor",
+      "view": "full",
       "seated": true,
       "poseCount": 2,
       "file": "chair.json"
@@ -3328,7 +3328,7 @@
       "id": "y-raise",
       "name": "Y raise",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3337,7 +3337,7 @@
       "id": "t-raise",
       "name": "T raise",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3355,7 +3355,7 @@
       "id": "goalpost-rotation",
       "name": "Goalpost rotation",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3364,7 +3364,7 @@
       "id": "standing-snow-angel",
       "name": "Standing snow angel",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3373,7 +3373,7 @@
       "id": "front-raise",
       "name": "Front raise",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3382,7 +3382,7 @@
       "id": "lateral-raise",
       "name": "Lateral raise",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3391,7 +3391,7 @@
       "id": "external-rotation",
       "name": "Shoulder external rotation",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3436,7 +3436,7 @@
       "id": "pull-aparts",
       "name": "Pull-aparts",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"

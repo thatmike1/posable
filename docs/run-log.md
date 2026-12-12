@@ -1199,3 +1199,11 @@ Used aimPalm for the overhead stretch and watched it from behind so the hand sli
 I watched all five against main in both looks. All 371 Node tests passed with no findings at four rates on those five and no other imported move changes.
 
 Next check arm raises and rotations. In the first comparison the lateral raise and the T looked much alike. Try different viewing angles and look at the elbow bend.
+
+## 12 December · Thirteen raises, turns and pulls
+
+The Y now shows two raised thumbs. The T reaches shoulder height before the shoulders draw back. A higher view shows straight elbows on the T and a slight bend on the lateral raise. Both front raises now show the path in front of the thighs. The seated breathing cycle opens wide on each pass. Two forearm rotations keep the elbows still. The snow angel and seated press start in a W with upright forearms. Pull-aparts keep both wrists at shoulder height and the seated row brings the elbows behind the ribs.
+
+I watched all 13 in both looks against main and rewatched the T and lateral raise from the new angles. The 13 shoulder tests and all 377 Node tests passed. All 13 moves were clean at 15, 30, 60 and 120 Hz and the other 422 imported moves were unchanged.
+
+Next check the last nine standing and seated arm exercises. The first video loses a swinging arm behind the body and foreshortens one forward reach.
