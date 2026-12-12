@@ -621,3 +621,11 @@ A declared knee now anchors at its centre once it touches down. In an isolated l
 A 13 mm adjustment to the shoulders as the chest lowers and rises kept the wrists in range. The palms stay within 1 mm and the knees within 2 mm on the forward axis through this change at 15, 30 and 60 Hz. I watched it and the shorter flow in both looks. `npm test` passed 208/208, `npm run test:browser` passed 20/20. No new issues in the audit. The script is 94,547 bytes, 38,066 gzip.
 
 Next finish the faint with the stable knee and check that avoiding the head does not push the lower hand through the floor.
+
+## 12 December · A supported faint
+
+The old body finished with the hip joint 44 cm up and the hand beside the hip. The gesture now reaches the brow, keeps both toes steady through the kneel and rolls over the left knee. The head rests on the extended arm. I changed the angle of that arm during the turn so the shoulder clears the head on the way down. In both looks the ending reads from the front and the side. The hip, arm, hand and lower shoe all finish within 2 mm of the floor. Knee drift during the roll was under 1 mm.
+
+I watched it against main. `npm test` passed 209/209, including the brow and toe positions at 15, 30 and 60 Hz. The 30 Hz audit has 448 clean entries, no errors and six warnings on three moves.
+
+Next the staged falls and flips. These are watch-only examples in the source. Keep their cautions. The danger in fitting a rotation to floor height is that a swinging limb changes the path of the whole airborne body. Check height, travel, the order of contacts and the frame either side of landing. If a change to the solver is useful for other jumps, isolate it from moves that do not ask for it.

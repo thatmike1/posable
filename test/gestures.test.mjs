@@ -146,3 +146,28 @@ test('the fast high steps alternate toe strikes with short flights and knee flex
     }
   }
 });
+
+test('the faint keeps a hand on the brow, then settles on the other arm', () => {
+  for (const fps of [15, 30, 60]) {
+    const s = solve('dramatic-faint', fps);
+    const start = points(at(s, 0));
+    const kneel = points(at(s, 2));
+    const end = measure(at(s, 3));
+    for (const f of s.frames) {
+      const p = points(f);
+      if (f.time >= s.poseTimes[1].time) {
+        const back = pointOn(f.fk, 'handR', [0, -0.06, 0.025]);
+        const brow = pointOn(f.fk, 'neck', [-0.05, 0.27, 0.125]);
+        assert.ok(v3Dist(back, p.head) < 0.16 && v3Dist(back, brow) < 0.035);
+      }
+      if (f.time <= s.poseTimes[2].time) {
+        for (const foot of ['toeL', 'toeR']) assert.ok(v3Dist(p[foot], start[foot]) < 0.002);
+      } else {
+        const k = p.kneeL;
+        assert.ok(Math.hypot(k[0] - kneel.kneeL[0], k[2] - kneel.kneeL[2]) < 0.001);
+      }
+    }
+    assert.ok(end.points.head[0] > end.points.hips[0] + 0.65 && end.points.head[1] < 0.24);
+    for (const b of ['armL', 'handL', 'hips', 'footL']) assert.ok(Math.abs(end.lowestY[b]) < 0.002);
+  }
+});
