@@ -7,6 +7,10 @@ export type PoseTime = {
     label: string;
     time: number;
     holdEnd: number;
+    via?: {
+        label: string;
+        time: number;
+    }[];
 };
 type FocusWeights = Partial<BoneMap<number>>;
 type Sample = {

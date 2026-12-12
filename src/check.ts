@@ -70,7 +70,8 @@ function wrapDeg(a: number) {
 function motionLocked({ move, frames }: SolvedMove) {
   const first = move.poses[0];
   const zero: Vec3 = [0, 0, 0];
-  const intended = move.poses.some((p) => Math.abs(p.lift - first.lift) > 0.01 || BONE_NAMES.some((bone) =>
+  const intended = move.poses.flatMap((p) => [p, ...(p.via ?? [])]).some((p) =>
+    Math.abs(p.lift - first.lift) > 0.01 || BONE_NAMES.some((bone) =>
     v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
     v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
   if (!intended) return false;

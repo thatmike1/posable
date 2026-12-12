@@ -21,3 +21,11 @@ test('fast transitions and holds get their actual midpoint, one-shots have no re
   assert.equal(schedule.primary.at(-1).pose, 2);
   assert.equal(sampleSchedule(solveMove(normalizeMove({ poses: [{}] }))).primary.length, 1);
 });
+
+test('each waypoint gets two views and its neighbouring midpoints, even in a one-pose loop', () => {
+  const solved = solveMove(normalizeMove({ beat: 2, poses: [{ via: [{ label: 'Up', arm: [-90, 0, 0] }] }] }));
+  const schedule = sampleSchedule(solved);
+  assert.deepEqual(schedule.primary.map((p) => p.time), [0, 0.5, 1, 1.5]);
+  assert.deepEqual(schedule.secondary.map((p) => p.time), [0, 1]);
+  assert.equal(schedule.secondary[1].label, 'Via · Up');
+});

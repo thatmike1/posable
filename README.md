@@ -7,7 +7,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 - **Pure-data moves:** every exercise is a small JSON file of timed **poses** (joint angles in degrees) plus planted **contacts**. Fixed bone lengths mean limbs cannot stretch.
 - **Desk Break library built in:** all 435 MIT-licensed exercises from [Desk Break](https://github.com/shlomorsh/desk-break) import directly and play on the same 15-bone skeleton.
 - **Agent-first check loop:** one CLI command checks anatomical range of motion, floor penetration, planted contact slide/lift, bone length invariance, and loop seams, and renders a multi-angle **contact sheet** PNG for visual review.
-- **Drop-in static player:** one 63.1 KiB raw (24.4 KiB gzip) classic script (`dist/posable.js`), zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, honours `prefers-reduced-motion`.
+- **Drop-in static player.** A single classic script (`dist/posable.js`) has zero runtime dependencies, works straight from `file://` at 360 CSS px phone width and desktop viewports, and honours `prefers-reduced-motion`. The build reports its raw and compressed sizes.
 - **Swappable look layer & data-driven palettes:** two built-in looks — **`blocky`** (current default) and **`round`** — plus `registerLook()`, `registerPalette()` and palette objects (see Colours) without touching moves, skeleton, or player code.
 - **First real use:** Mike's stretching page (`ccChat-general/life/stretching`) plays these moves in its interval timer with the round look and the sandstone palette; it copies `dist/posable.js` and the moves it uses through its own `figure/vendor.mjs`.
 
@@ -114,7 +114,7 @@ function showStretch(elapsed, seconds, side) {
 }
 ```
 
-Indices start at zero. Use the number of poses for the end of the move, including a loop's return. `solved.poseTimes` lists each pose's `time` and `holdEnd`. A single range works too.
+Indices start at zero. Use the number of poses for the end of the move, including a loop's return. `solved.poseTimes` lists each pose's `time` and `holdEnd`. A pose's optional `via` list gives its intermediate waypoints and times without changing those indices. A single range works too.
 
 | Pattern | What the timer shows |
 |---|---|

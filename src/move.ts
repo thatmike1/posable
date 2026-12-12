@@ -17,7 +17,6 @@ type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
 type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
   label?: string;
-  hold?: number;
   lift?: number;
   pos?: Vec3;
   contacts?: Contact[];
@@ -26,7 +25,8 @@ type PoseOptions = {
   prop?: string | Vec3;
   propRot?: Vec3;
 };
-export type Pose = PoseOptions & (BoneInput | { bones: BoneInput });
+export type Waypoint = PoseOptions & (BoneInput | { bones: BoneInput });
+export type Pose = Waypoint & { hold?: number; transition?: number; via?: Waypoint[] };
 
 type MoveOptions = {
   id?: string;
@@ -54,7 +54,7 @@ export type DeskBreakMove = MoveOptions & {
 };
 export type MoveInput = Move | DeskBreakMove;
 
-export interface NormalizedPose {
+export interface NormalizedWaypoint {
   index: number;
   label: string;
   hold: number;
@@ -64,6 +64,11 @@ export interface NormalizedPose {
   rotDeg: Offsets;
   posOffsets: Offsets;
   curve: Curve | null;
+}
+
+export interface NormalizedPose extends NormalizedWaypoint {
+  transition?: number;
+  via?: NormalizedWaypoint[];
 }
 
 export interface NormalizedMove {
@@ -88,7 +93,7 @@ export interface NormalizedMove {
 }
 
 const RESERVED_POSE_KEYS = new Set([
-  'label', 'hold', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
+  'label', 'hold', 'transition', 'via', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
 ]);
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -247,19 +252,44 @@ export function normalizeMove(raw: unknown): NormalizedMove {
   const defining = raw.definingPose;
   const validIndex = typeof defining === 'number' && Number.isInteger(defining) && defining >= 0 && defining < source.length;
   if (defining !== undefined && !validIndex) errors.push(`move.definingPose must be an index from 0 to ${source.length - 1}`);
-  const poses: NormalizedPose[] = Array.from(source, (pose: unknown, index: number) => {
+  const loop = raw.loop !== undefined ? Boolean(raw.loop) : !raw.once;
+  const normalizePose = (pose: unknown, index: number, where: string, fallback: string): NormalizedPose => {
     const { errors: problems, label, ...data } = expandPose(pose, { useRestPose: raw.restPose !== 'zero' });
-    const where = `pose[${index}]`;
     for (const error of problems) errors.push(`${where}: ${error}`);
     const curve = curveOf(record(pose) ? pose.curve : undefined, where, errors);
-    return { index, ...data, label: label || `Pose ${index + 1}`, curve };
+    return { index, ...data, label: label || fallback, curve };
+  };
+  const poses = Array.from(source, (pose: unknown, index: number) => {
+    const where = `pose[${index}]`;
+    const p = normalizePose(pose, index, where, `Pose ${index + 1}`);
+    if (!record(pose)) return p;
+    if (!loop && index === source.length - 1 && (pose.transition !== undefined || pose.via !== undefined)) {
+      errors.push(`${where}: the last pose of a one-shot has no outgoing transition`);
+    }
+    if (pose.transition !== undefined) {
+      if (typeof pose.transition === 'number' && Number.isFinite(pose.transition) && pose.transition > 0) {
+        p.transition = pose.transition;
+      } else errors.push(`${where}.transition must be a positive number of seconds`);
+    }
+    if (pose.via !== undefined) {
+      if (!Array.isArray(pose.via)) errors.push(`${where}.via must be an array of intermediate poses`);
+      else p.via = Array.from(pose.via, (point: unknown, i: number) => {
+        const path = `${where}.via[${i}]`;
+        if (record(point) && ('hold' in point || 'via' in point || 'transition' in point)) {
+          errors.push(`${path}: put hold, via and transition on the numbered pose`);
+        }
+        return normalizePose(point, index, path, `Via ${i + 1}`);
+      });
+    }
+    return p;
   });
   const contacts = contactsOf(raw.contacts, 'move.contacts', errors);
   const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
   const seated = !!support && support !== 'chair-back';
   if (raw.support !== undefined && !isSupport(raw.support)) errors.push(`move.support: unknown support "${raw.support}"`);
   if (typeof raw.seated === 'boolean' && raw.seated !== seated) errors.push('move.seated conflicts with move.support');
-  if (!support && (contacts?.some(isSupportHand) || poses.some((p) => p.contacts?.some(isSupportHand)))) {
+  const braced = (p: NormalizedWaypoint) => p.contacts?.some(isSupportHand);
+  if (!support && (contacts?.some(isSupportHand) || poses.some((p) => braced(p) || p.via?.some(braced)))) {
     errors.push('supportHandL and supportHandR require a support or seated: true');
   }
   const steps = Array.isArray(raw.steps_en) ? raw.steps_en : raw.steps;
@@ -271,7 +301,7 @@ export function normalizeMove(raw: unknown): NormalizedMove {
     source: typeof raw.source === 'string' ? raw.source : raw.he ? 'desk-break' : 'custom',
     steps: Array.isArray(steps) ? steps.filter((s): s is string => typeof s === 'string') : [],
     beat: typeof raw.beat === 'number' && raw.beat > 0 && Number.isFinite(raw.beat) ? raw.beat : 1.2,
-    loop: raw.loop !== undefined ? Boolean(raw.loop) : !raw.once,
+    loop,
     linear,
     curve: curveOf(raw.curve, 'move', errors) || (linear ? 'linear' : 'ease'),
     seated, support,

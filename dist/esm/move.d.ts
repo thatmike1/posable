@@ -14,7 +14,6 @@ type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
 type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
     label?: string;
-    hold?: number;
     lift?: number;
     pos?: Vec3;
     contacts?: Contact[];
@@ -23,9 +22,14 @@ type PoseOptions = {
     prop?: string | Vec3;
     propRot?: Vec3;
 };
-export type Pose = PoseOptions & (BoneInput | {
+export type Waypoint = PoseOptions & (BoneInput | {
     bones: BoneInput;
 });
+export type Pose = Waypoint & {
+    hold?: number;
+    transition?: number;
+    via?: Waypoint[];
+};
 type MoveOptions = {
     id?: string;
     name?: string;
@@ -58,7 +62,7 @@ export type DeskBreakMove = MoveOptions & {
     steps_en?: string[];
 };
 export type MoveInput = Move | DeskBreakMove;
-export interface NormalizedPose {
+export interface NormalizedWaypoint {
     index: number;
     label: string;
     hold: number;
@@ -68,6 +72,10 @@ export interface NormalizedPose {
     rotDeg: Offsets;
     posOffsets: Offsets;
     curve: Curve | null;
+}
+export interface NormalizedPose extends NormalizedWaypoint {
+    transition?: number;
+    via?: NormalizedWaypoint[];
 }
 export interface NormalizedMove {
     id: string;

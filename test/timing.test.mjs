@@ -61,3 +61,31 @@ test('mistyped clock inputs fail at the call site', () => {
   assert.throws(() => timeAt({}, Infinity), RangeError);
   assert.throws(() => timeAt({}, 1, -3), RangeError);
 });
+
+test('intermediate poses shape the path, leaving the numbered poses and timer spans intact', () => {
+  const turn = solveMove(normalizeMove({
+    beat: 1.5, poses: [
+      { hold: 0.3, via: [{ label: 'Reach', armL: [-90, 0, 0] }, { label: 'Open', armL: [0, 0, 85] }] },
+      { transition: 1, via: [{ label: 'Other hand', armR: [-90, 0, 0] }] },
+    ],
+  }));
+  assert.equal(turn.poseTimes.length, 2);
+  assert.deepEqual(turn.poseTimes[0].via.map((p) => p.time), [0.8, 1.3]);
+  assert.equal(turn.poseTimes[1].via[0].time, 2.3);
+  assert.equal(turn.timeAt({ rep: [1, 2] }, 0.5), 2.3);
+  assert.ok(turn.sampleAt(0.8).fk.worldPos.handL[2] > 0.5);
+  assert.ok(turn.sampleAt(1.3).fk.worldPos.handL[0] > 0.7);
+  assert.ok(turn.sampleAt(2.3).fk.worldPos.handR[2] > 0.5);
+  assert.equal(turn.sampleAt(2.3).label, 'Other hand');
+});
+
+test('bad waypoints identify their field, including on the loop return', () => {
+  const move = normalizeMove({ poses: [{}, { transition: 0, via: [
+    { arm: [0] }, { via: [{}] }, { contacts: ['foootL'] }, { contacts: ['supportHandR'] }, { hold: 1 },
+  ] }] });
+  for (const field of ['transition', 'via[0]', 'via[1]', 'via[2]', 'supportHandR', 'via[4]']) {
+    assert.ok(move.schemaErrors.some((e) => e.includes(field)), field);
+  }
+  assert.ok(normalizeMove({ loop: false, poses: [{ via: [{}] }] }).schemaErrors.length);
+  assert.ok(normalizeMove({ poses: [{ via: 1 }] }).schemaErrors.length);
+});

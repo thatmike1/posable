@@ -13,10 +13,17 @@ export function sampleSchedule(solved) {
     primary.push(item);
     secondary.push(item);
     const next = (i + 1) % poseTimes.length;
-    if (poseTimes.length === 1 || (!next && !move.loop)) continue;
+    if ((!pose.via && poseTimes.length === 1) || (!next && !move.loop)) continue;
     const end = next ? poseTimes[next].time : duration;
+    let start = pose.holdEnd;
+    for (const { label, time } of pose.via ?? []) {
+      const via = { time, label: `Via · ${label}`, from: i, to: next };
+      primary.push({ ...via, time: (start + time) / 2, label: `Into · ${label}` }, via);
+      secondary.push(via);
+      start = time;
+    }
     primary.push({
-      time: (pose.holdEnd + end) / 2,
+      time: (start + end) / 2,
       label: `Between ${i + 1} and ${next + 1}${next ? '' : ' · return'}`,
       from: i, to: next,
     });

@@ -81,3 +81,9 @@ The solver, checker and two looks share one seat or rail. The original chair is 
 The test checks every braced palm on every frame within 1 mm and the height of every declared supporting foot to the same tolerance. It also checks unreachable supports. `npm test` passed 55/55 and `npm run test:browser` passed 9/9. The 30 Hz audit still finds 69 errors and 121 warnings.
 
 Next I will build the four missing couch moves from the page's instructions and improve both it already plays. Changing transitions risks breaking its timed sides or passing one shin through the other. Keep the existing pose numbers, measure the weight-bearing points and compare the videos.
+
+In the couch prototype, the 9.5 cm hip lift works, but interpolating directly from one crossed leg to the other puts the shins through one another. The folded-leg switch also passed 5.3 cm below the floor. Adding new numbered poses would break timer ranges such as [0,3] and [4,7]. I will add optional intermediate poses on the path to the next numbered pose. The risk is shifting timing or omitting those poses from inspection, so test exact times, schema, checker and sheet coverage before using the feature.
+
+## 12 December · A path between timed poses
+
+A pose can now give a transition length and a list of waypoints to the next numbered pose. The player and timer keep the same pose numbers. The checker sees the extra contacts and the sheet shows every waypoint twice, plus the midpoints on either side. `npm test` passed 58/58 including the loop return, a one-pose loop, a hold, both hands reaching in turn, invalid fields and precise timer ranges. Browser tests passed 9/9. I compared the complete audit JSON before and after this change with `cmp`. All 445 reports were identical. Next, put the couch transitions through those checks and watch them.

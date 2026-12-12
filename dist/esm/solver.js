@@ -71,13 +71,20 @@ export function solveTwoBoneIK(fk, limb, targetWorld) {
     };
 }
 function buildTimeline(move) {
-    const poseList = move.loop ? [...move.poses, { ...move.poses[0], hold: 0, isLoopClose: true }] : [...move.poses];
+    const poseList = [];
+    for (const pose of move.poses) {
+        const step = (pose.transition ?? move.beat) / (1 + (pose.via?.length ?? 0));
+        poseList.push({ pose, step, numbered: true });
+        for (const point of pose.via ?? [])
+            poseList.push({ pose: point, step, numbered: false });
+    }
+    if (move.loop)
+        poseList.push({ pose: { ...move.poses[0], hold: 0 }, step: 0, numbered: false });
     const keyframes = [];
     const poseTimes = [];
     let t = 0;
     const prevQuats = {};
-    for (let i = 0; i < poseList.length; i++) {
-        const pose = poseList[i];
+    for (const { pose, step, numbered } of poseList) {
         const quats = filledBones(quatIdentity());
         for (const bone of BONE_NAMES) {
             const deg = pose.rotDeg[bone];
@@ -100,12 +107,15 @@ function buildTimeline(move) {
         const rootOffset = [0, rootY, 0];
         const activeContacts = pose.contacts || move.contacts || null;
         const activeFocus = pose.focus || move.focus || null;
-        if (!pose.isLoopClose) {
+        if (numbered) {
             poseTimes.push({
                 index: pose.index,
                 label: pose.label,
                 time: Number(t.toFixed(4)),
                 holdEnd: Number((t + (pose.hold || 0)).toFixed(4)),
+                ...(pose.via?.length ? { via: pose.via.map((point, i) => ({
+                        label: point.label, time: Number((t + pose.hold + step * (i + 1)).toFixed(4)),
+                    })) } : {}),
             });
         }
         keyframes.push({
@@ -138,9 +148,7 @@ function buildTimeline(move) {
             });
             keyframes[keyframes.length - 2].holdStart = true;
         }
-        if (i < poseList.length - 1) {
-            t += move.beat;
-        }
+        t += step;
     }
     const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;
     return { keyframes, poseTimes, duration, loop: move.loop };

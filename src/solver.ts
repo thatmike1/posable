@@ -50,7 +50,10 @@ import { braceHand, supportSurface } from './support.js';
 import { contactOrigin, pivotOffset } from './contacts.js';
 import { makeClock, type Playback } from './timing.js';
 
-export type PoseTime = { index: number; label: string; time: number; holdEnd: number };
+export type PoseTime = {
+  index: number; label: string; time: number; holdEnd: number;
+  via?: { label: string; time: number }[];
+};
 type FocusWeights = Partial<BoneMap<number>>;
 type Sample = {
   poseIndex: number;
@@ -184,7 +187,14 @@ export function solveTwoBoneIK(fk: FK, limb: Limb, targetWorld: Vec3) {
  * build grounded keyframe sequence from a normalized move.
  */
 function buildTimeline(move: NormalizedMove): Timeline {
-  const poseList: (NormalizedPose & { isLoopClose?: boolean })[] = move.loop ? [...move.poses, { ...move.poses[0], hold: 0, isLoopClose: true }] : [...move.poses];
+  // intermediate poses guide the path without renumbering a workout's timed poses.
+  const poseList: { pose: NormalizedPose; step: number; numbered: boolean }[] = [];
+  for (const pose of move.poses) {
+    const step = (pose.transition ?? move.beat) / (1 + (pose.via?.length ?? 0));
+    poseList.push({ pose, step, numbered: true });
+    for (const point of pose.via ?? []) poseList.push({ pose: point, step, numbered: false });
+  }
+  if (move.loop) poseList.push({ pose: { ...move.poses[0], hold: 0 }, step: 0, numbered: false });
 
   const keyframes: Key[] = [];
   const poseTimes: PoseTime[] = [];
@@ -193,8 +203,7 @@ function buildTimeline(move: NormalizedMove): Timeline {
   // pre-compute grounded keyframe quaternions and root offsets
   const prevQuats: Partial<BoneMap<Quat>> = {};
 
-  for (let i = 0; i < poseList.length; i++) {
-    const pose = poseList[i];
+  for (const { pose, step, numbered } of poseList) {
     const quats = filledBones(quatIdentity());
     for (const bone of BONE_NAMES) {
       const deg = pose.rotDeg[bone];
@@ -220,12 +229,15 @@ function buildTimeline(move: NormalizedMove): Timeline {
     const activeContacts = pose.contacts || move.contacts || null;
     const activeFocus = pose.focus || move.focus || null;
 
-    if (!pose.isLoopClose) {
+    if (numbered) {
       poseTimes.push({
         index: pose.index,
         label: pose.label,
         time: Number(t.toFixed(4)),
         holdEnd: Number((t + (pose.hold || 0)).toFixed(4)),
+        ...(pose.via?.length ? { via: pose.via.map((point, i) => ({
+          label: point.label, time: Number((t + pose.hold + step * (i + 1)).toFixed(4)),
+        })) } : {}),
       });
     }
 
@@ -262,9 +274,7 @@ function buildTimeline(move: NormalizedMove): Timeline {
       keyframes[keyframes.length - 2].holdStart = true;
     }
 
-    if (i < poseList.length - 1) {
-      t += move.beat;
-    }
+    t += step;
   }
 
   const duration = keyframes.length > 1 ? keyframes[keyframes.length - 1].time : move.beat;

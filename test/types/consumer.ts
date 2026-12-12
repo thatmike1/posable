@@ -51,3 +51,9 @@ solved.timeAt({ rep: [0, 2], repSecs: 2 }, 0.5);
 solved.timeAt({ loop: true, reverse: [false, true] }, 2);
 // @ts-expect-error a timer cannot be both a hold and a rep
 solved.timeAt({ hold: [0, 1, 2], rep: [0, 2] }, 1);
+
+const smallCircle: Move = { poses: [{
+  transition: 1.5, via: [{ armL: [-45, 0, 10] }, { armL: [-60, 0, 20] }],
+}] };
+// @ts-expect-error a waypoint has no outgoing transition of its own
+smallCircle.poses[0].via = [{ transition: 0.4 }];
