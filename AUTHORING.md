@@ -19,8 +19,8 @@ Use this guide when turning a written exercise description into a verified `move
    ```bash
    node cli/check-move.mjs moves/custom/<id>.json --out .check/<id>.png
    ```
-   Read every diagnostic line **and open the contact sheet PNG**. Inspect both the primary view (all key poses + midpoints) and the secondary depth-check view. Fix every `ERROR` and any visual flaw (wrong limb order, arm crossing the face, floating palm, hunched spine, hidden limb), then re-run.
-   *Done when:* the command exits `0` (`[PASS]`), every declared contact reports acceptable slide and lift, and every tile in both rows of the contact sheet reads cleanly as the described exercise without relying on text labels.
+   Read every diagnostic line **and open the contact sheet PNG**. Inspect both the primary view (every pose and the midpoint of each transition, including the loop return) and the secondary depth-check view. Fix every `ERROR` and any visual flaw (wrong limb order, arm crossing the face, floating palm, hunched spine, hidden limb), then re-run.
+   *Done when:* the command exits `0` (`[PASS]`), every declared contact reports acceptable slide and lift, and every tile in both views of the contact sheet reads cleanly as the described exercise without relying on text labels.
 
 5. **Watch one cycle at normal speed.** Run `npm run build` then `node cli/render.mjs moves/custom/<id>.json --look both --out .check/<id>.mp4`. Check where the weight goes, that the intended joint actually moves, and that the return is as clear as the outward motion. Pause near a suspect transition with `--time 1.25 --out .check/detail.png` and try a second `--view`. A checker pass alone misses a planted foot that never rises during a heel raise.
 
@@ -93,4 +93,4 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - **`self-collision`**: an arm stays more than 2.5 cm inside the head, torso or legs even after the solver's push-out (usually a planted hand, which the push-out leaves alone), or a foot reaches into the chest or head. Move the hand to the near surface of what it touches.
 - **`floor-penetration`**: for `seated: true`, bend `leg` and `knee` so feet land at `y = 0` rather than hanging below the floor.
 - **`sudden-jump`**: add an intermediate pose whenever a joint rotates more than ~150° between neighbouring poses so shortest-path slerp takes the intended arc (e.g., lifting an arm out to the side before reaching overhead).
-- **Depth illusion on contact sheet**: always read the second row (secondary view). If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.
+- **Depth illusion on contact sheet**: always read all the depth checks. If a limb hides behind the torso or reaches backward when it should reach forward, adjust the sign of `X` or `Z` and switch `view` to `"three-quarter"` or `"floor"`.

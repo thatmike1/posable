@@ -117,6 +117,8 @@ The renderer plays one cycle from the built classic script. PNGs default to the 
 
 `--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` directly to `node cli/audit.mjs` for individual findings. An error exits 1. Browser tests also need ffprobe.
 
+The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error.
+
 ## CLI commands
 
 ```bash
@@ -130,8 +132,10 @@ npm run build
 node cli/check-move.mjs moves/custom/bird-dog.json --look blocky --out .check/bird-dog.png
 
 # Re-import Desk Break's library from a local checkout
-node cli/import-desk-break.mjs /path/to/desk-break
+node cli/import-desk-break.mjs /path/to/desk-break --out .check/import
 ```
+
+Omit `--out` to update the imported library in place. Put adaptations in `moves/desk-break-overrides.json` so they survive re-imports.
 
 ## Docs
 

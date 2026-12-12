@@ -6,8 +6,8 @@ What the first real use (the stretching page, 11 Dec 2026) left open. Nothing he
 
 - **#6 detached limbs pass the checker.** Any known bone accepts a `.pos` offset, FK adds it and the checker skips that joint, so a translated elbow reads `PASS, stretch=0cm` with the arm visibly split. Limit offsets to the root and the bounded shoulder and neck translations the imported library uses, and reject the rest as a schema error.
 - **#7 covered.** Contact names are checked in both places. The diagnostic identifies the field, index and value.
-- **#8 the contact sheet hides transitions.** Crowded schedules drop the midpoints, the loop's return is never drawn and the depth row stops before the second side. Wrap tiles onto more rows, include the return, show both sides in the depth row.
-- **#9 has overrides in the importer.** Verify that re-importing keeps the adapted poses.
+- **#8 covered.** Sheets wrap, show every transition including the loop return and show every pose from a second angle.
+- **#9 covered.** The importer applies the local overrides before validation. A regression test covers both knee hugs.
 
 ## Licence
 
