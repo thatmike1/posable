@@ -5,6 +5,7 @@ import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY
 import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Dist, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
 import { handGeometry } from './hands.js';
+export { trackFeet } from './footwork.js';
 function swap(source, left, right) {
     const l = source[left], r = source[right];
     if (l === undefined)

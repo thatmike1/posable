@@ -34,3 +34,7 @@ export declare function quatDot(a: Quat, b: Quat): number;
 export declare function quatNeg(q: Quat): Quat;
 export declare function quatSlerp(a: Quat, b: Quat, t: number): Quat;
 export declare function quatAngleDeg(a: Quat, b: Quat): number;
+export declare function convexHull2D<T extends {
+    x: number;
+    y: number;
+}>(points: T[]): T[];

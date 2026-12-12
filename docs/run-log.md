@@ -989,3 +989,17 @@ The wrist fix prompted a scan of all intermediate poses. I watched changes on si
 Two new tests failed on the previous moves. The targeted 19 tests and all 307 Node tests passed on the updated moves. No findings at four bake rates. Only the six named records changed in the imported data.
 
 Next measure the unreviewed upright moves for two common visual problems, feet sliding across the floor and a supporting foot too far from the weight. Use video to tell a deliberate slide or quick step from a defect.
+
+## 12 December · Measure undeclared steps before changing them
+
+I watched the six examples with long floor travel or a large gap between the balance point and the grounded shoe. The toe tap slides through its return and the sideways shuffle never travels along the floor as a person would. A slide can also be the exercise, as on the moonwalk. A large balance gap can be intentional during a quick step, a jump or a hand-supported stretch.
+
+Next add optional foot measurements to the checker and audit. Keep them out of the pass criteria. I plan to share the two-dimensional hull calculation between silhouettes and the footprint. A change to the order of its points could affect outlines. Check rendered pixels across both looks against this commit, and keep the measurement code out of the player.
+
+## 12 December · Optional footwork report
+
+The checker can now measure both shoes even when no contact is declared. `--footwork` gives peak lift and travel in one continuous brush with the floor, along with a timestamp for the largest gap between the balance point and the area under the shoes. It ignores other supports and momentum. The strict check stays separate. The audit’s top ten include deliberate heel slides and the moonwalk, alongside the 101 cm I measured on the reverse toe tap.
+
+I tried both CLI commands, including a strict moonwalk. The new tests cover pivots, a step through the air, a round trip, one planted shoe and no support. `npm run typecheck` checked browser, Node and 456 moves. All 311 Node and 39 browser tests passed. A comparison with 209de6c matched all 2,736 rendered samples. The helper is an authoring export only. The classic script is still 109,943 bytes (44,624 gzip).
+
+Next fix the short taps and jacks first, checking travel after each change. Then look at heel kicks, moving steps, the low shuffle, the grapevine and the pyramid fold.

@@ -1,4 +1,4 @@
-import { m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
+import { convexHull2D, m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
 export const WARM_PALETTE = {
     id: 'warm',
     name: 'Warm stone & terracotta',
@@ -314,30 +314,6 @@ export function buildBoxMesh(half, { topScaleX = 1, topScaleZ = 1, botScaleX = 1
         return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
     });
     return { verts, faces: BOX_FACES.map(idx => meshFace(verts, idx)) };
-}
-export function convexHull2D(points) {
-    if (points.length <= 3)
-        return points;
-    const pts = [...points].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
-    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
-    const lower = [];
-    for (const p of pts) {
-        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
-            lower.pop();
-        }
-        lower.push(p);
-    }
-    const upper = [];
-    for (let i = pts.length - 1; i >= 0; i--) {
-        const p = pts[i];
-        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
-            upper.pop();
-        }
-        upper.push(p);
-    }
-    upper.pop();
-    lower.pop();
-    return lower.concat(upper);
 }
 export function tracePoly(ctx, pts) {
     if (pts.length < 3)

@@ -14,6 +14,7 @@ import {
 import type { Pose } from './move.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
 import { handGeometry, type Digit } from './hands.js';
+export { trackFeet } from './footwork.js';
 
 function swap<T, K extends keyof T>(source: T, left: K, right: K) {
   const l = source[left], r = source[right];

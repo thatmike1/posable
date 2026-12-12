@@ -1,10 +1,10 @@
 import { LIMBS } from '../figure.js';
 import { thumbSide } from '../hands.js';
-import { clamp, m3ToEulerYZX, smoothstep } from '../math.js';
+import { clamp, convexHull2D, m3ToEulerYZX, smoothstep } from '../math.js';
 import { paint, span } from './depth.js';
 import { drawFace } from './faces.js';
 import { handLayers } from './hands.js';
-import { boneFocusWeight, convexHull2D, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
+import { boneFocusWeight, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
 import { at, chest, colours, ellipses, palm, pelvis, pen, projectRings, shoe, sectionPath, silhouette } from './solids.js';
 import { drawStudio } from './studio.js';
 const torso = ellipses(chest);

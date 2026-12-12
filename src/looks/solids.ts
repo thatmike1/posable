@@ -1,7 +1,7 @@
 import type { Projection } from '../camera.js';
 import { BONE_OFFSETS, type Bone, type FK, type Side } from '../figure.js';
-import { m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub, type Vec3 } from '../math.js';
-import { boneFocusWeight, convexHull2D, lerpHexColor, meshFace, type Palette } from './primitives.js';
+import { convexHull2D, m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub, type Vec3 } from '../math.js';
+import { boneFocusWeight, lerpHexColor, meshFace, type Palette } from './primitives.js';
 import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 
 export function at(fk: FK, bone: Bone, v: Vec3) {

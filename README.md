@@ -184,6 +184,7 @@ node cli/render.mjs moves/custom/bird-dog.json --look both --time 2.8 --out .che
 node cli/check-move.mjs bird-dog --pose 2 --look round
 node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json
 node cli/check-move.mjs toe-raise --track heelL --track toeL --no-sheet --strict
+node cli/check-move.mjs funny-moonwalk --footwork --no-sheet
 node cli/render.mjs --all
 npm run audit:moves
 npm run test:browser
@@ -198,6 +199,8 @@ The separate 30 Hz audit counts checker errors, warnings and affected entries. A
 The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error. Add `--strict` to fail on warnings.
 
 Use `--track heelL` to see how far the heel travels, where it peaks and when. [Track a palm relative to the knee or the nearest part of the thigh](AUTHORING.md#measure-a-whole-move) to check a grip. Use `--track elbowL,handL,elbowR,handR` to find when the forearms come closest. Repeat `--track` to compare points in one run.
+
+Add [`--footwork`](AUTHORING.md#check-what-stays-on-the-floor) to see how far each shoe travels while touching the ground, including when a move declares no contacts. `node cli/audit.mjs --footwork` lists the ten biggest slides. A deliberate glide can be exactly right, so these measurements don’t change the verdict.
 
 Use `--pose 2` (zero-based) or `--time 2.71` (seconds) on the checker or on a PNG render. The checker marks the selected time in both views and prints world positions and contacts. On the checker and audit, `--fps 60` sets the solver's bake rate. On the renderer it sets the output frame rate.
 

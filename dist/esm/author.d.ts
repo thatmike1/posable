@@ -2,6 +2,7 @@ import type { Frame } from './solver.js';
 import { type Bone, type FK, type Limb } from './figure.js';
 import { type Vec3 } from './math.js';
 import type { Pose } from './move.js';
+export { trackFeet } from './footwork.js';
 export declare function mirrorPose(pose: Pose): Pose;
 export type ReachGoal = {
     end: Limb['end'];

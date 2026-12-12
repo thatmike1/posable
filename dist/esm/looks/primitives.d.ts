@@ -87,12 +87,6 @@ export declare function buildBoxMesh(half: Vec3, { topScaleX, topScaleZ, botScal
     topScaleX?: number | undefined;
     topScaleZ?: number | undefined;
 }): Mesh;
-export declare function convexHull2D(points: Projection[]): {
-    x: number;
-    y: number;
-    depth: number;
-    scale: number;
-}[];
 export declare function tracePoly(ctx: Context, pts: Projection[]): void;
 export declare function traceRoundedPoly(ctx: Context, pts: Projection[], r: number): void;
 export declare function scaleHexColor(hex: string, factor: number): string;

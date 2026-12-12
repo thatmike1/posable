@@ -1,5 +1,5 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
-import { aimLimb, mirrorPose, measure, trackGap, trackPoint, type ReachGoal } from 'posable/author';
+import { aimLimb, mirrorPose, measure, trackFeet, trackGap, trackPoint, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
@@ -22,6 +22,7 @@ const jumping: Move = { poses: [{ via: [{ airborne: true }] }, { airborne: true 
 const inAir = measure(solveMove(normalizeMove(jumping)).sampleAt(0.2));
 if (inAir.airborne) Math.round(inAir.points.balance[1]);
 
+trackFeet([frame]).footL.maxSlide?.travel.toFixed(2);
 trackPoint([frame], 'thumbL', ['kneeR', 'legR']).distance.max.metres.toFixed(2);
 // @ts-expect-error use a named point, including its side
 trackPoint([frame], 'knee');

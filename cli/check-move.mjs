@@ -8,6 +8,7 @@ import { ROOT, frameRate, loadMove, sampleTime } from './library.mjs';
 const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index | --time seconds]
   [--fps 30] [--look blocky|round] [--palette id] [--out file.png] [--no-sheet] [--json]
   --strict         fail on warnings too
+  --footwork       measure each shoe's lift and travel on the floor
   --track point    measure a point over the full move, e.g. toeL
   --track p,q      measure p relative to q, e.g. palmL,kneeL
   --track p,a,b    measure p relative to segment a to b, e.g. palmL,kneeL,legL
@@ -17,7 +18,7 @@ async function main() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { positionals, values: args } = parseArgs({
     options: { id: string, pose: string, time: string, fps: string, look: string, palette: string, out: string,
-      track: { type: 'string', multiple: true }, strict: flag, json: flag, 'no-sheet': flag, help: flag },
+      track: { type: 'string', multiple: true }, footwork: flag, strict: flag, json: flag, 'no-sheet': flag, help: flag },
     allowPositionals: true,
   });
   if (args.help) return console.log(usage);
@@ -37,7 +38,8 @@ async function main() {
   const report = api.checkSolvedMove(solved);
   if (args.strict && report.warnings.length) report.ok = false;
   const time = sampleTime(args, solved);
-  const { measure, trackPoint, trackGap } = await import('../dist/esm/author.js');
+  const { measure, trackPoint, trackGap, trackFeet } = await import('../dist/esm/author.js');
+  const footwork = args.footwork ? trackFeet(solved.frames) : undefined;
   const sample = time === undefined ? undefined : measure(solved.sampleAt(time));
   const tracks = args.track?.map(spec => {
     const names = spec.split(',').map(p => p.trim());
@@ -58,7 +60,7 @@ async function main() {
     });
   }
   if (args.json) {
-    console.log(JSON.stringify({ ...report, fps: solved.fps, poseTimes: solved.poseTimes, contactSheet, schedule, sample, tracks }, null, 2));
+    console.log(JSON.stringify({ ...report, fps: solved.fps, poseTimes: solved.poseTimes, contactSheet, schedule, sample, tracks, footwork }, null, 2));
   } else {
     const m = report.metrics;
     console.log(`[${report.ok ? 'PASS' : 'FAIL'}] ${move.name} (${move.id}) — ${report.duration}s, ${report.poseCount} poses`);
@@ -67,8 +69,20 @@ async function main() {
     for (const [bone, { maxSlideCm, maxLiftCm }] of Object.entries(m.contacts)) {
       console.log(`  contact ${bone}: maxSlide=${maxSlideCm}cm, maxLift=${maxLiftCm}cm`);
     }
+    const mark = m => `${(m.metres * 100).toFixed(2)} cm at ${m.time.toFixed(3)}s`;
+    if (footwork) {
+      console.log('  Footwork · measurements only, including undeclared steps');
+      for (const foot of ['footL', 'footR']) {
+        const { maxSlide, maxLift } = footwork[foot];
+        const slide = maxSlide
+          ? `${(maxSlide.travel * 100).toFixed(2)} cm on the floor from ${maxSlide.start.toFixed(3)}s to ${maxSlide.end.toFixed(3)}s`
+          : 'no floor contact';
+        console.log(`    ${foot} · peak lift ${mark(maxLift)} · ${slide}`);
+      }
+      console.log(`    ${footwork.offFloor} samples with both feet off the floor`);
+      if (footwork.maxGap) console.log(`    largest balance gap from the soles alone · ${mark(footwork.maxGap)}`);
+    }
     for (const t of tracks ?? []) {
-      const mark = m => `${(m.metres * 100).toFixed(2)} cm at ${m.time.toFixed(3)}s`;
       if (t.segments) {
         console.log(`  gap between ${t.segments.map(pair => pair.join(' to ')).join(' and ')}`);
         console.log(`    distance: ${mark(t.distance.min)} to ${mark(t.distance.max)}`);

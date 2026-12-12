@@ -300,3 +300,28 @@ export function quatAngleDeg(a: Quat, b: Quat): number {
   const d = Math.abs(clamp(quatDot(a, b), -1, 1));
   return 2 * Math.acos(d) * RAD;
 }
+
+// counterclockwise boundary of a set of points in the plane.
+export function convexHull2D<T extends { x: number; y: number }>(points: T[]) {
+  if (points.length <= 2) return points;
+  const pts = [...points].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
+  const cross = (o: T, a: T, b: T) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lower: T[] = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+      lower.pop();
+    }
+    lower.push(p);
+  }
+  const upper: T[] = [];
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+      upper.pop();
+    }
+    upper.push(p);
+  }
+  upper.pop();
+  lower.pop();
+  return lower.concat(upper);
+}

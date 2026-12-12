@@ -140,6 +140,20 @@ The text uses centimetres. Add `--json` for `tracks` in metres with the time of 
 
 In an ES module, `import { trackPoint } from 'posable/author'`. Use `trackPoint(solved.frames, 'palmL', ['legL', 'kneeL']).distance.max` for the farthest separation and when it occurs. Pass a slice of the frames to check a single hold. Any point listed by `--pose 0 --json` under `sample.points` works, including fingertips on a detailed hand.
 
+### Check what stays on the floor
+
+```bash
+node cli/check-move.mjs funny-moonwalk --no-sheet --footwork
+node cli/audit.mjs --footwork --strict
+```
+
+`--footwork` measures what the solved shoes do, including automatic contacts and free steps. For a standing exercise, look for a stationary shoe under the figure while the other one travels. If both shoes move along the ground, check a side view. A deliberate slide is fine. For a step, shift the weight first, plant the support foot and lift the other shoe on a waypoint before it lands. The [moonwalk](moves/desk-break/funny.json) shows about 80 cm of travel on each side.
+
+Use `trackFeet(solved.frames)` from `posable/author` or read `footwork` in the JSON report. All lengths are metres and times are seconds. The observations never change the checker verdict.
+
+- `footL` and `footR` each have `maxLift` and a list of `contacts` with `start`, `end` and `travel`. A contact runs while some part of the shoe is within 6 mm of the floor. Travel adds the horizontal step of the least moving sole sample that touches on both frames, including heel and toe midpoints. A pivot can stay put. Out and back both count. Each run stops at a lift or the end of the supplied frames. `maxSlide` is the run with the most travel, or `null`.
+- `offFloor` counts samples with neither shoe down. `maxGap` records the largest horizontal distance of the figure’s approximate balance point outside the area spanned by the touching shoe samples. It is zero inside that area and `null` if both feet stay off the ground. It ignores other supports, carried loads and momentum. Use it to find a frame worth watching on a standing move, especially a hold.
+
 ## Aim a hand or foot
 
 Measure the current version first. After building, `node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json` gives the pose times and a `sample` with the right hand and left knee planted. Use `--pose 2` to inspect the third pose, or replace the id with a JSON filename. Leave off `--no-sheet` to mark the requested sample in both views. The indices on the sheet match `poses` and the timer.

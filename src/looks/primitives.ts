@@ -4,7 +4,7 @@ import type { Vec3, Mat3 } from '../math.js';
 import type { Focus } from '../move.js';
 import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 
-import { m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
+import { convexHull2D, m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
 
 // shared warm stone & terracotta palette (blocky's current default until Mike picks from palettes.html)
 export const WARM_PALETTE = {
@@ -375,30 +375,6 @@ export function buildBoxMesh(half: Vec3, { topScaleX = 1, topScaleZ = 1, botScal
     return [sx * half[0] * fx, sy * half[1], sz * half[2] * fz];
   });
   return { verts, faces: BOX_FACES.map(idx => meshFace(verts, idx)) };
-}
-
-export function convexHull2D(points: Projection[]) {
-  if (points.length <= 3) return points;
-  const pts = [...points].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
-  const cross = (o: Projection, a: Projection, b: Projection) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
-  const lower: Projection[] = [];
-  for (const p of pts) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
-      lower.pop();
-    }
-    lower.push(p);
-  }
-  const upper: Projection[] = [];
-  for (let i = pts.length - 1; i >= 0; i--) {
-    const p = pts[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
-      upper.pop();
-    }
-    upper.push(p);
-  }
-  upper.pop();
-  lower.pop();
-  return lower.concat(upper);
 }
 
 export function tracePoly(ctx: Context, pts: Projection[]) {

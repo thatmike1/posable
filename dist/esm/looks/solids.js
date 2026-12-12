@@ -1,6 +1,6 @@
 import { BONE_OFFSETS } from '../figure.js';
-import { m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub } from '../math.js';
-import { boneFocusWeight, convexHull2D, lerpHexColor, meshFace } from './primitives.js';
+import { convexHull2D, m3MulVec, m3Transpose, smoothstep, v3Add, v3Scale, v3Sub } from '../math.js';
+import { boneFocusWeight, lerpHexColor, meshFace } from './primitives.js';
 export function at(fk, bone, v) {
     return v3Add(fk.worldPos[bone], m3MulVec(fk.worldRot[bone], v));
 }

@@ -86,3 +86,11 @@ test('strict mode makes a warning fail the authoring command without changing it
   assert.ok(strict.warnings.length > 0);
   assert.deepEqual(normal.warnings, strict.warnings);
 });
+
+test('optional footwork reports a deliberate glide without failing the strict check', () => {
+  const glide = check(tmpdir(), 0, 'funny-moonwalk', '--strict', '--footwork');
+  assert.ok(glide.footwork.footL.maxSlide.travel > 0.77);
+  assert.equal(glide.footwork.offFloor, 0);
+  assert.ok(glide.footwork.maxGap.time > 0);
+  assert.equal(check(tmpdir(), 0, 'funny-moonwalk').footwork, undefined);
+});
