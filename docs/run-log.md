@@ -725,3 +725,11 @@ The mini squat now starts with the arms forward and ankles 38.4 cm apart, close 
 The six passes preserve the pose counts, beats and holds. I watched them against main in both looks, then adjusted the camera for the turns and brought the weight a little forward in the deeper squat. The other 429 imports are unchanged. `npm test` passed 227/227. Both gallery tests passed.
 
 Next compare the remaining supine exercises. Look for an actual grip, low back contact, an obvious hand path and a straight bridge. Keep the two happy baby variants distinct by showing one holding the shins, the other the feet.
+
+## 12 December · Grips on the mat
+
+Happy baby now holds the shins, with the palm marker 6.5 cm from the axis of the lower leg on both sides through the rock. The yoga version still holds the outside of each shoe. Both heads stay within 1.1 mm of the floor. In the hamstring stretch the palms come around the back of the raised thigh from opposite sides, 7.8 cm from its axis. They settle onto the mat between sides. No solver wrist correction is needed.
+
+I watched all three against main in both looks, including the final return to rest. The other 432 imported records are unchanged. `npm test` passed 229/229, including head height, the shin grips, the raised leg and the two-second holds.
+
+Next the arm sweeps. The lying snow angel asks for hands on the floor, but the original hands stay 10.8 cm above it. A straight interpolation of the arm angles may cut through the mat at shoulder height. Try a sweep about the floor normal and test every sample, including when both arms form a T.

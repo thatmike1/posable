@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, createCamera, secondaryViewFor, boundsForView } from 'posable';
+import { measure, trackPoint } from 'posable/author';
 import { boneLowestY, getWorldContactPoints, SIDES } from '../dist/esm/figure.js';
 import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../dist/esm/math.js';
 import { byId, loadLibrary } from '../cli/library.mjs';
@@ -300,6 +301,7 @@ test('happy baby keeps both soles up and a palm on each outer edge throughout th
     assert.ok(key(s, 2).worldPos[foot][0] - key(s, 3).worldPos[foot][0] > 0.2);
     for (const { time, fk } of s.frames) {
       assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.005);
+      assert.ok(Math.abs(boneLowestY(fk, 'neck')) < 0.002);
       if (time < grip.time || time > right.via[0].time) continue;
       const rot = fk.worldRot[foot];
       assert.ok(m3MulVec(rot, [0, -1, 0])[1] > 0.98);
@@ -336,5 +338,49 @@ test('forward folds keep the heels down and take the hands to the shins, toes or
         assert.ok(v3Dist(palm(fk, across ? (side === 'R' ? 'L' : 'R') : side), toe) < 0.09);
       }
     }
+  }
+});
+
+test('the shin grip follows each leg through the rock without lifting the head', () => {
+  const s = solve('happy-baby');
+  const [, grip, , right] = s.poseTimes;
+  const rock = s.frames.filter(f => f.time >= grip.time && f.time <= right.via[0].time);
+  for (const { fk } of s.frames) {
+    assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.005);
+    assert.ok(Math.abs(boneLowestY(fk, 'neck')) < 0.002);
+  }
+  for (const side of SIDES) {
+    const knee = 'knee' + side, ankle = 'foot' + side, palm = 'palm' + side;
+    const axis = trackPoint(rock, palm, [knee, ankle]);
+    assert.ok(axis.distance.min.metres > 0.06 && axis.distance.max.metres < 0.07);
+    assert.ok(trackPoint(rock, palm, knee).distance.min.metres > 0.21);
+    assert.ok(trackPoint(rock, palm, ankle).distance.min.metres > 0.17);
+    const turn = trackPoint(rock, ankle).x;
+    assert.ok(turn.max.metres - turn.min.metres > 0.19);
+  }
+});
+
+test('both hands wrap behind the raised thigh in the lying hamstring stretch', () => {
+  const s = solve('lying-hamstring-stretch');
+  for (const i of [0, 2]) for (const side of SIDES) {
+    assert.ok(Math.abs(boneLowestY(key(s, i), 'hand' + side)) < 0.001);
+  }
+  assert.equal(s.armCorrection, undefined);
+  for (const [i, up, down] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+    const { time, holdEnd } = s.poseTimes[i];
+    const held = s.frames.filter(f => f.time >= time && f.time <= holdEnd);
+    assert.ok(holdEnd - time > 1.99);
+    for (const f of held) {
+      const { points: p, lowestY } = measure(f);
+      const thigh = v3Lerp(p['knee' + up], p['leg' + up], 0.33);
+      assert.ok(p.palmL[0] > thigh[0] && p.palmR[0] < thigh[0]);
+      for (const hand of [p.palmL, p.palmR]) {
+        assert.ok(v3Dist(hand, thigh) < 0.08 && hand[2] > thigh[2] + 0.04);
+      }
+      assert.ok(p['foot' + up][1] > 0.85 && Math.abs(lowestY['foot' + down]) < 0.001);
+    }
+  }
+  for (const { fk } of s.frames) {
+    assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.001 && Math.abs(boneLowestY(fk, 'neck')) < 0.001);
   }
 });
