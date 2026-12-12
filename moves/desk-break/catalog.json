@@ -3454,7 +3454,7 @@
       "id": "alternating-reach-forward",
       "name": "Alternating forward reach",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"
@@ -3472,7 +3472,7 @@
       "id": "overhead-punches",
       "name": "Overhead punches",
       "category": "neck-shoulders-arms",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 2,
       "file": "neck-shoulders-arms.json"

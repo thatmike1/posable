@@ -1207,3 +1207,11 @@ The Y now shows two raised thumbs. The T reaches shoulder height before the shou
 I watched all 13 in both looks against main and rewatched the T and lateral raise from the new angles. The 13 shoulder tests and all 377 Node tests passed. All 13 moves were clean at 15, 30, 60 and 120 Hz and the other 422 imported moves were unchanged.
 
 Next check the last nine standing and seated arm exercises. The first video loses a swinging arm behind the body and foreshortens one forward reach.
+
+## 12 December · Both hands stay in sight
+
+The standing overhead reach now includes a small side bend. The seated version stays tall. The alternating forward reach shows both hands in front, with one leading by 22 cm. The pendulum swings one arm behind the hips while the other goes forward. The diagonal reaches from the opposite hip to an open palm overhead. The four quick extensions pass through two closed hands near the chin or shoulders before changing sides.
+
+I watched all nine against main in both looks. The first pendulum view hid a swinging arm behind the torso and a high view made the forward reach look downward. I compared six angles and watched the revised clips. Both arms are visible at the ends of the swing and the leading hand is clear. All 381 Node tests passed with no findings on these nine at four rates. The other 426 imported moves were unchanged.
+
+Next check rhythm and weight changes in the dance and comic moves. Some cues specify an action on every beat, but moving down and up each take a whole beat. Changing that timing can introduce jumps. Keep the listed tempo, count actual cycles against it and check the fastest changes. None are in the stretching timer.

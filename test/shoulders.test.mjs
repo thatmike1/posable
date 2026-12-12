@@ -245,3 +245,64 @@ test('the arms spread level on the pull-apart and the elbows go behind the torso
     assert.ok(pull[arm][2] < reach[arm][2] - 0.15);
   }
 });
+
+test('the standing reach adds a side bend while the chair reach stays upright', () => {
+  for (const id of ['overhead-reach', 'chair-overhead-reach']) {
+    const s = solve(id);
+    steady(s);
+    for (const [i, side, sign] of [[0, 'L', 1], [2, 'R', -1]]) {
+      const high = key(s, i), low = key(s, i + 1);
+      assert.ok(high['palm' + side][1] > high.head[1] + 0.38);
+      assert.ok(low['palm' + side][1] < low.hips[1]);
+      const lean = (low.head[0] - high.head[0]) * sign;
+      assert.ok(s.move.seated ? Math.abs(lean) < 0.01 : lean > 0.075);
+    }
+  }
+});
+
+test('both hands stay in front for the alternating reach, one goes behind for the pendulum', () => {
+  const reach = solve('alternating-reach-forward'), swing = solve('arm-pendulum');
+  steady(reach);
+  steady(swing);
+  for (const [i, active, rest] of [[0, 'L', 'R'], [1, 'R', 'L']]) {
+    const a = key(reach, i), b = key(swing, i);
+    assert.ok(a['palm' + active][2] > a['palm' + rest][2] + 0.21);
+    assert.ok(a['palm' + rest][2] > a.hips[2] + 0.48);
+    assert.ok(b['palm' + active][2] > b.hips[2] + 0.5);
+    assert.ok(b['palm' + rest][2] < b.hips[2] - 0.4);
+  }
+});
+
+test('the diagonal shoulder exercise starts at the opposite hip and turns the palm outward', () => {
+  const s = solve('sword-draw');
+  steady(s);
+  const a = key(s, 0), b = key(s, 1);
+  assert.ok(a.palmL[0] < -0.11 && Math.abs(a.palmL[1] - a.hips[1]) < 0.01);
+  assert.ok(a.palmL[2] > 0.09 && a.palmL[2] < 0.14);
+  assert.ok(b.palmL[0] > 0.6 && b.palmL[1] > b.head[1] + 0.15);
+  for (const [i, sign] of [[0, -1], [1, 1]]) {
+    const hand = s.sampleAt(s.poseTimes[i].time).fk.worldRot.handL;
+    assert.ok(m3MulVec(hand, [0, 0, -1])[2] * sign > 0.9);
+  }
+});
+
+test('the fists take turns, passing the chin or shoulders together between extensions', () => {
+  for (const id of ['punches', 'chair-punches', 'overhead-punches', 'chair-overhead-punches']) {
+    const s = solve(id);
+    steady(s);
+    const up = id.includes('overhead');
+    for (const [i, side] of [[0, 'L'], [1, 'R']]) {
+      const f = s.sampleAt(s.poseTimes[i].via[1].time), both = measure(f).points;
+      const end = key(s, i), palm = end['palm' + side];
+      for (const arm of sides) {
+        const folded = both['palm' + arm];
+        const from = up ? both['arm' + arm] : both.head;
+        assert.ok(v3Dist(folded, from) < (up ? 0.17 : 0.22));
+        assert.ok(v3Dist(both['middle' + arm], folded) < 0.05);
+      }
+      assert.ok(up ? palm[1] > end.head[1] + 0.38 : palm[2] > end.head[2] + 0.65);
+      const length = v3Dist(end['hand' + side], end['arm' + side]);
+      assert.ok(length < 0.539 && length > 0.53, id);
+    }
+  }
+});
