@@ -2,6 +2,7 @@
 // zero dependencies, works offline from file://, crisp at 360px and desktop widths,
 // honours prefers-reduced-motion, and exposes deterministic time/pose stepping.
 
+import { createPlayerUI } from './player-ui.js';
 import { normalizeMove } from './move.js';
 import { solveMove } from './solver.js';
 import { createCamera, defaultViewFor, isView, type View } from './camera.js';
@@ -10,7 +11,7 @@ import { DEFAULT_LOOK, getLook, getPalette } from './looks/index.js';
 import type { FaceInput, LookInput, PaletteInput } from './looks/index.js';
 import type { BrowserInstance } from './looks/types.js';
 import type { MoveInput } from './move.js';
-import type { Frame, SolvedMove } from './solver.js';
+import type { SolvedMove } from './solver.js';
 
 export interface RenderOptions {
   time?: number;
@@ -25,7 +26,7 @@ export interface RenderOptions {
   dpr?: number | null;
 }
 export interface PlayerOptions extends Omit<RenderOptions, 'width' | 'height' | 'dpr'> {
-  move?: MoveInput;
+  move?: MoveInput | SolvedMove;
   speed?: number;
   autoplay?: boolean;
   controls?: boolean;
@@ -37,8 +38,8 @@ export type Player = ReturnType<typeof mountPlayer>;
 type Canvas = BrowserInstance<'HTMLCanvasElement'>;
 type Container = BrowserInstance<'HTMLElement'>;
 export type PlayerElement = Container & {
-  get move(): MoveInput | null;
-  set move(m: MoveInput);
+  get move(): MoveInput | SolvedMove | null;
+  set move(m: MoveInput | SolvedMove);
   get look(): LookInput;
   set look(value: LookInput);
   get palette(): PaletteInput;
@@ -54,102 +55,6 @@ declare global {
   interface HTMLElementTagNameMap {
     'posable-player': PlayerElement;
   }
-}
-
-const STYLES = `
-.fp-root {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1a1f28;
-  user-select: none;
-}
-.fp-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #f4f3ef;
-}
-.fp-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.fp-pose-tag {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  color: #1a1f28;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  pointer-events: none;
-  backdrop-filter: blur(4px);
-}
-.fp-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding-top: 8px;
-  min-width: 0;
-}
-.fp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 40px;
-  padding: 0 10px;
-  border: 1px solid rgba(26, 31, 40, 0.14);
-  border-radius: 8px;
-  background: #ffffff;
-  color: #1a1f28;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 140ms ease, transform 120ms ease, border-color 140ms ease;
-}
-.fp-btn:hover {
-  background: #f1f5fa;
-  border-color: rgba(26, 31, 40, 0.28);
-}
-.fp-btn:active {
-  transform: scale(0.97);
-}
-.fp-btn:focus-visible {
-  outline: 2px solid var(--fp-accent, #d45534);
-  outline-offset: 2px;
-}
-.fp-scrubber {
-  flex: 1 1 70px;
-  min-width: 0;
-  accent-color: var(--fp-accent, #d45534);
-  cursor: pointer;
-}
-.fp-time {
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: #525d6d;
-  min-width: 34px;
-  text-align: right;
-}
-`;
-
-let stylesInjected = false;
-function ensureStyles() {
-  if (stylesInjected || typeof document === 'undefined') return;
-  const style = document.createElement('style');
-  style.textContent = STYLES;
-  document.head.appendChild(style);
-  stylesInjected = true;
 }
 
 /**
@@ -182,9 +87,6 @@ export function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, {
 
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Posable needs a 2D canvas');
-  ctx.save();
-  ctx.scale(ratio, ratio);
-
   const frame = solved.sampleAt(time);
   const activeView = view && view !== 'auto' ? view : defaultViewFor(solved);
   const camera = createCamera({
@@ -196,319 +98,257 @@ export function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, {
     elevOffsetDeg,
   });
 
-  const lookImpl = getLook(look);
-  lookImpl.render(ctx, {
-    fk: frame.fk,
-    frame,
-    move: solved.move,
-    camera,
-    width: w,
-    height: h,
-    dpr: ratio,
-    focus: frame.focus || solved.move.focus,
-    seated: solved.move.seated,
-    planted: frame.planted,
-    palette,
-    face,
-  });
-
-  ctx.restore();
+  ctx.save();
+  try {
+    ctx.scale(ratio, ratio);
+    const lookImpl = getLook(look);
+    lookImpl.render(ctx, {
+      fk: frame.fk,
+      frame,
+      move: solved.move,
+      camera,
+      width: w,
+      height: h,
+      dpr: ratio,
+      focus: frame.focus || solved.move.focus,
+      seated: solved.move.seated,
+      planted: frame.planted,
+      palette,
+      face,
+    });
+  } finally {
+    ctx.restore();
+  }
   return frame;
 }
 
-/**
- * mount an interactive figure player inside `container`.
- */
+const mounts = new WeakMap<Container, () => void>();
+
+function prepare(move: MoveInput | SolvedMove) {
+  return 'sampleAt' in move && typeof move.sampleAt === 'function' ? move : solveMove(normalizeMove(move));
+}
+
+function clockTime(t: number, solved: SolvedMove | null) {
+  if (!Number.isFinite(t)) throw new RangeError('Expected finite seconds');
+  if (!solved) return t;
+  const { duration, move } = solved;
+  if (t >= 0 && t <= duration) return t;
+  if (!move.loop) return Math.max(0, Math.min(t, duration));
+  return ((t % duration) + duration) % duration;
+}
+
+function playbackSpeed(value: number) {
+  if (!Number.isFinite(value)) throw new RangeError('Expected a finite speed');
+  return value;
+}
+
+/** mount a player with one animation clock. a host can also drive it with setTime. */
 export function mountPlayer(container: Container, options: PlayerOptions = {}) {
-  ensureStyles();
+  const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let solved = options.move ? prepare(options.move) : null;
+  let speed = playbackSpeed(options.speed ?? 1);
+  let automatic = options.autoplay === undefined && speed !== 0;
+  let wantsPlay = (options.autoplay ?? !motion?.matches) && speed !== 0;
+  if (!speed) speed = 1;
+  let ended = false;
+  let destroyed = false;
+  let onscreen = true;
+  let raf: number | null = null;
+  let last: number | null = null;
+  let time = clockTime(options.time ?? initialTime(), solved);
+  let look = options.look || DEFAULT_LOOK;
+  let palette = options.palette || null;
+  let face = options.face || null;
+  let view = options.view;
+  let azimuthOffsetDeg = options.azimuthOffsetDeg ?? 0;
+  let elevOffsetDeg = options.elevOffsetDeg ?? 0;
 
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let currentLook: LookInput = options.look || DEFAULT_LOOK;
-  let currentPalette: PaletteInput = options.palette || null;
-  let currentFace: FaceInput = options.face || null;
-  // 'auto' (or nothing) means: let the move pick its camera, the same rule setView('auto') uses
-  let currentView: View | null = options.view && options.view !== 'auto' ? options.view : null;
-  let speed = typeof options.speed === 'number' ? options.speed : 1;
-  let azimuthOffsetDeg = options.azimuthOffsetDeg || 0;
-  let elevOffsetDeg = options.elevOffsetDeg || 0;
-  let solved = options.move ? solveMove(normalizeMove(options.move)) : null;
-  let time = typeof options.time === 'number'
-    ? options.time
-    : (prefersReduced && solved ? getDefiningTime(solved) : 0);
-  let playing = options.autoplay !== undefined ? Boolean(options.autoplay) : !prefersReduced;
-  // remembers that playback should start once a move arrives, for players mounted without one
-  let wantPlay = playing;
-  let showControls = options.controls !== false;
-  let showLabel = options.showLabel !== false;
-  let rafId: number | null = null;
-  let lastTs: number | null = null;
-
-  container.innerHTML = '';
-  const root = document.createElement('div');
-  root.className = 'fp-root';
-
-  const stage = document.createElement('div');
-  stage.className = 'fp-stage';
-  if (options.aspectRatio) {
-    stage.style.aspectRatio = options.aspectRatio;
-  }
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'fp-canvas';
-  stage.appendChild(canvas);
-
-  const poseTag = document.createElement('div');
-  poseTag.className = 'fp-pose-tag';
-  if (!showLabel) poseTag.style.display = 'none';
-  stage.appendChild(poseTag);
-  root.appendChild(stage);
-
-  let playBtn: HTMLButtonElement | undefined;
-  let scrubber: HTMLInputElement | undefined;
-  let timeLabel: HTMLSpanElement | undefined;
-  if (showControls) {
-    const bar = document.createElement('div');
-    bar.className = 'fp-controls';
-
-    playBtn = document.createElement('button');
-    playBtn.type = 'button';
-    playBtn.className = 'fp-btn';
-    playBtn.setAttribute('aria-label', 'Play or pause');
-
-    const prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'fp-btn';
-    prevBtn.textContent = 'Prev';
-    prevBtn.setAttribute('aria-label', 'Previous pose');
-
-    const nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'fp-btn';
-    nextBtn.textContent = 'Next';
-    nextBtn.setAttribute('aria-label', 'Next pose');
-
-    scrubber = document.createElement('input');
-    scrubber.type = 'range';
-    scrubber.className = 'fp-scrubber';
-    scrubber.min = '0';
-    scrubber.max = '1000';
-    scrubber.value = '0';
-    scrubber.setAttribute('aria-label', 'Move timeline');
-
-    timeLabel = document.createElement('span');
-    timeLabel.className = 'fp-time';
-
-    playBtn.addEventListener('click', () => {
-      if (playing) pause();
-      else play();
-    });
-    prevBtn.addEventListener('click', () => stepPose(-1));
-    nextBtn.addEventListener('click', () => stepPose(1));
-    scrubber.addEventListener('input', () => {
-      if (!solved || !scrubber) return;
+  mounts.get(container)?.();
+  const ui = createPlayerUI(container, {
+    toggle: () => isPlaying() ? pause() : play(),
+    step: stepPose,
+    seek(phase) {
+      if (!solved) return;
       pause();
-      time = (Number(scrubber.value) / 1000) * solved.duration;
-      draw();
-    });
+      setTime(phase * solved.duration);
+    },
+  });
+  const { stage, canvas } = ui;
+  ui.controls(options.controls !== false);
+  ui.tag.hidden = options.showLabel === false;
+  if (options.aspectRatio) stage.style.aspectRatio = options.aspectRatio;
+  applyPalette();
 
-    bar.append(playBtn, prevBtn, nextBtn, scrubber, timeLabel);
-    root.appendChild(bar);
+  function initialTime() {
+    if (!solved) return 0;
+    if (motion?.matches && !wantsPlay) return solved.poseTimes[solved.move.definingPose].time;
+    return speed < 0 && !solved.move.loop ? solved.duration : 0;
   }
-
-  container.appendChild(root);
-
-  function getDefiningTime(s: SolvedMove) {
-    const idx = Math.min(s.poseTimes.length - 1, Math.max(0, s.move.definingPose || 0));
-    return s.poseTimes[idx] ? s.poseTimes[idx].time : 0;
+  function applyPalette() {
+    ui.palette(getPalette(palette) || getLook(look).palette);
   }
-
-  function syncUI(frame?: Frame) {
-    if (showLabel && frame) {
-      poseTag.textContent = frame.label || '';
-      poseTag.style.display = frame.label ? '' : 'none';
-    }
-    if (playBtn) {
-      playBtn.textContent = playing ? 'Pause' : 'Play';
-    }
-    if (scrubber && solved && solved.duration > 0) {
-      scrubber.value = String(Math.round((time / solved.duration) * 1000));
-    }
-    if (timeLabel && solved) {
-      timeLabel.textContent = `${time.toFixed(1)}s`;
-    }
+  function isPlaying() {
+    return !!solved && wantsPlay && !ended && !destroyed;
   }
-
   function draw() {
-    if (!solved) return;
+    if (!solved || destroyed) return;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
-
-    const activePal = getPalette(currentPalette) || getLook(currentLook).palette;
-    if (activePal && activePal.accentNear) {
-      root.style.setProperty('--fp-accent', activePal.accentNear);
-    }
-    // the stage behind the canvas matches the palette, so corners and resizes never flash another colour
-    if (activePal && activePal.bgBottom) stage.style.background = activePal.bgBottom;
     const frame = renderFrameToCanvas(canvas, solved, {
-      time,
-      look: currentLook,
-      palette: currentPalette,
-      face: currentFace,
-      view: currentView,
-      azimuthOffsetDeg,
-      elevOffsetDeg,
-      width,
-      height,
+      time, look, palette, face, view, azimuthOffsetDeg, elevOffsetDeg, width, height,
     });
-    syncUI(frame);
+    ui.frame(solved, frame, time);
   }
-
-  function tick(ts: number) {
-    if (!playing) {
-      rafId = null;
-      return;
+  function schedule() {
+    if (!isPlaying() || !onscreen || document.hidden) {
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = last = null;
+    } else if (raf === null) {
+      raf = requestAnimationFrame(tick);
     }
-    if (lastTs !== null && solved) {
-      const dt = Math.min(0.1, (ts - lastTs) / 1000) * speed;
-      time += dt;
-      if (solved.move.loop && solved.duration > 0) {
-        time = time % solved.duration;
-      } else if (time >= solved.duration) {
-        time = solved.duration;
-        playing = false;
+  }
+  function tick(ts: number) {
+    raf = null;
+    if (!solved || !isPlaying()) return;
+    if (last !== null) {
+      const dt = Math.min(0.1, Math.max(0, (ts - last) / 1000));
+      time = clockTime(time + dt * speed, solved);
+      if (!solved.move.loop && (speed > 0 ? time >= solved.duration : time <= 0)) {
+        ended = true;
+        ui.status(solved, false);
       }
       draw();
     }
-    lastTs = ts;
-    if (playing) {
-      rafId = requestAnimationFrame(tick);
-    } else {
-      rafId = null;
-    }
+    last = ts;
+    schedule();
   }
-
+  function sync() {
+    ui.status(solved, isPlaying());
+    last = null;
+    schedule();
+  }
   function play() {
-    wantPlay = true;
-    if (!solved) return;
-    if (!solved.move.loop && time >= solved.duration - 0.01) time = 0;
-    playing = true;
-    lastTs = null;
-    syncUI();
-    if (!rafId && typeof requestAnimationFrame !== 'undefined') {
-      rafId = requestAnimationFrame(tick);
+    if (destroyed || isPlaying()) return;
+    automatic = false;
+    wantsPlay = true;
+    ended = false;
+    if (solved && !solved.move.loop && (speed > 0 ? time >= solved.duration : time <= 0)) {
+      time = speed > 0 ? 0 : solved.duration;
+      draw();
     }
+    sync();
   }
-
   function pause() {
-    playing = false;
-    wantPlay = false;
-    if (rafId && typeof cancelAnimationFrame !== 'undefined') {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    syncUI();
+    if (destroyed) return;
+    automatic = wantsPlay = false;
+    sync();
   }
-
   function stepPose(delta: number) {
-    if (!solved || solved.poseTimes.length === 0) return;
+    if (!solved || !delta || !Number.isInteger(delta)) return;
     pause();
-    const list = solved.poseTimes;
-    let nearest = 0;
-    let best = Infinity;
-    for (let i = 0; i < list.length; i++) {
-      const d = Math.abs(list[i].time - time);
-      if (d < best) {
-        best = d;
-        nearest = i;
-      }
-    }
-    const nextIdx = (nearest + delta + list.length) % list.length;
-    time = list[nextIdx].time;
+    const poses = solved.poseTimes;
+    const n = poses.length;
+    const next = poses.findIndex((p) => p.time > time + 1e-6);
+    let from = (next < 0 ? n : next) - 1;
+    if (delta < 0 && time - poses[from].time > 1e-6) from++;
+    const index = ((from + delta) % n + n) % n;
+    setTime(poses[index].time);
+  }
+  function setMove(move: MoveInput | SolvedMove, { keepTime = false } = {}) {
+    if (destroyed) return;
+    solved = prepare(move);
+    ended = false;
+    time = keepTime ? clockTime(time, solved) : initialTime();
+    sync();
     draw();
   }
-
-  function setMove(rawMove: MoveInput, { keepTime = false } = {}) {
-    solved = solveMove(normalizeMove(rawMove));
-    if (!keepTime) {
-      time = prefersReduced ? getDefiningTime(solved) : 0;
-    }
-    draw();
-    if (wantPlay) play();
-  }
-
-  function setLook(lookId: LookInput) {
-    currentLook = lookId;
+  function setTime(seconds: number) {
+    time = clockTime(seconds, solved);
+    last = null;
     draw();
   }
-
-  function setPalette(p: PaletteInput) {
-    currentPalette = p || null;
+  function setSpeed(value: number) {
+    if (playbackSpeed(value) === 0) return pause();
+    speed = value;
+  }
+  function setLook(value: LookInput) {
+    look = value;
+    applyPalette();
     draw();
   }
-
-  function setFace(f: FaceInput) {
-    currentFace = f || null;
+  function setPalette(value: PaletteInput) {
+    palette = value;
+    applyPalette();
     draw();
   }
-
-  function setView(viewName: View | 'auto' | null) {
-    currentView = viewName === 'auto' ? null : viewName;
+  function setFace(value: FaceInput) {
+    face = value;
     draw();
   }
-
-  function setTime(t: number) {
-    time = t;
+  function setView(value: View | 'auto' | null) {
+    view = value;
     draw();
   }
-
-  function setSpeed(s: number) {
-    speed = s;
+  function setAngle(azimuth: number, elevation = 0) {
+    if (!Number.isFinite(azimuth) || !Number.isFinite(elevation)) throw new RangeError('Expected finite angles');
+    azimuthOffsetDeg = azimuth;
+    elevOffsetDeg = elevation;
+    draw();
   }
-
-  // keep canvas crisp on container resize
-  let resizeObserver: ResizeObserver | null = null;
-  if (typeof ResizeObserver !== 'undefined') {
-    resizeObserver = new ResizeObserver(() => draw());
-    resizeObserver.observe(stage);
+  function setControls(visible: boolean) {
+    ui.controls(visible);
+    draw();
   }
+  function onMotionChange() {
+    if (!automatic) return;
+    wantsPlay = !motion.matches;
+    if (!wantsPlay) time = initialTime();
+    sync();
+    draw();
+  }
+  const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(draw);
+  const visibility = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((entries) => {
+    onscreen = entries[entries.length - 1].isIntersecting;
+    schedule();
+  });
 
   function destroy() {
-    pause();
-    if (resizeObserver) resizeObserver.disconnect();
-    container.innerHTML = '';
+    if (destroyed) return;
+    destroyed = true;
+    schedule();
+    visibility?.disconnect();
+    resize?.disconnect();
+    document.removeEventListener('visibilitychange', schedule);
+    motion?.removeEventListener?.('change', onMotionChange);
+    ui.root.remove();
+    mounts.delete(container);
   }
 
-  if (solved) {
+  mounts.set(container, destroy);
+  try {
+    resize?.observe(stage);
+    visibility?.observe(stage);
+    document.addEventListener('visibilitychange', schedule);
+    motion?.addEventListener?.('change', onMotionChange);
+    sync();
     draw();
-    if (playing) play();
+  } catch (error) {
+    destroy();
+    throw error;
   }
 
   return {
-    play,
-    pause,
-    stepPose,
-    setMove,
-    setLook,
-    setPalette,
-    setFace,
-    setView,
-    setTime,
-    setSpeed,
-    getSolved: () => solved,
-    getCanvas: (): Canvas => canvas,
-    destroy,
+    play, pause, isPlaying, stepPose, setMove, setTime, setSpeed, setLook, setPalette, setFace, setView, setAngle, setControls,
+    getTime: () => time, getSolved: () => solved, getCanvas: (): Canvas => canvas, destroy,
   };
 }
 
 // register <posable-player> custom element when running in a browser
 if (typeof customElements !== 'undefined' && !customElements.get('posable-player')) {
   class PosablePlayerElement extends HTMLElement implements PlayerElement {
-    private _move: MoveInput | null = null;
+    static observedAttributes = ['look', 'palette', 'face', 'view', 'paused', 'controls'];
+    private _move: MoveInput | SolvedMove | null = null;
     private _player: Player | null = null;
 
     private _look?: LookInput;
@@ -518,6 +358,13 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
 
     connectedCallback() {
       if (this._player) return;
+      // assigning a property before customElements.define creates a shadowing own property.
+      for (const key of ['move', 'look', 'palette', 'face', 'view']) {
+        if (!Object.prototype.hasOwnProperty.call(this, key)) continue;
+        const value = Reflect.get(this, key);
+        Reflect.deleteProperty(this, key);
+        Reflect.set(this, key, value);
+      }
       this._player = mountPlayer(this, {
         move: this._move ?? undefined, look: this.look, palette: this.palette,
         face: this.face, view: this.view, controls: this.getAttribute('controls') !== 'false',
@@ -525,17 +372,44 @@ if (typeof customElements !== 'undefined' && !customElements.get('posable-player
         aspectRatio: this.getAttribute('aspect-ratio') || undefined,
       });
     }
+    attributeChangedCallback(name: string, before: string | null, after: string | null) {
+      if (before === after) return;
+      switch (name) {
+        case 'look':
+          this._look = undefined;
+          this._player?.setLook(this.look);
+          break;
+        case 'palette':
+          this._palette = undefined;
+          this._player?.setPalette(this.palette);
+          break;
+        case 'face':
+          this._face = undefined;
+          this._player?.setFace(this.face);
+          break;
+        case 'view':
+          this._view = undefined;
+          this._player?.setView(this.view);
+          break;
+        case 'controls':
+          this._player?.setControls(after !== 'false');
+          break;
+        case 'paused':
+          if (after === null) this._player?.play();
+          else this._player?.pause();
+      }
+    }
     disconnectedCallback() {
       if (this._player) {
         this._player.destroy();
         this._player = null;
       }
     }
-    set move(m: MoveInput) {
+    set move(m: MoveInput | SolvedMove) {
       this._move = m;
       if (this._player) this._player.setMove(m);
     }
-    get move(): MoveInput | null {
+    get move(): MoveInput | SolvedMove | null {
       return this._move || null;
     }
     get look() {

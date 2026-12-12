@@ -2,7 +2,7 @@ import { type View } from './camera.js';
 import type { FaceInput, LookInput, PaletteInput } from './looks/index.js';
 import type { BrowserInstance } from './looks/types.js';
 import type { MoveInput } from './move.js';
-import type { Frame, SolvedMove } from './solver.js';
+import type { SolvedMove } from './solver.js';
 export interface RenderOptions {
     time?: number;
     look?: LookInput;
@@ -16,7 +16,7 @@ export interface RenderOptions {
     dpr?: number | null;
 }
 export interface PlayerOptions extends Omit<RenderOptions, 'width' | 'height' | 'dpr'> {
-    move?: MoveInput;
+    move?: MoveInput | SolvedMove;
     speed?: number;
     autoplay?: boolean;
     controls?: boolean;
@@ -27,8 +27,8 @@ export type Player = ReturnType<typeof mountPlayer>;
 type Canvas = BrowserInstance<'HTMLCanvasElement'>;
 type Container = BrowserInstance<'HTMLElement'>;
 export type PlayerElement = Container & {
-    get move(): MoveInput | null;
-    set move(m: MoveInput);
+    get move(): MoveInput | SolvedMove | null;
+    set move(m: MoveInput | SolvedMove);
     get look(): LookInput;
     set look(value: LookInput);
     get palette(): PaletteInput;
@@ -44,20 +44,24 @@ declare global {
         'posable-player': PlayerElement;
     }
 }
-export declare function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, { time, look, palette, face, view, azimuthOffsetDeg, elevOffsetDeg, width, height, dpr, }?: RenderOptions): Frame;
+export declare function renderFrameToCanvas(canvas: Canvas, solved: SolvedMove, { time, look, palette, face, view, azimuthOffsetDeg, elevOffsetDeg, width, height, dpr, }?: RenderOptions): import("./solver.js").Frame;
 export declare function mountPlayer(container: Container, options?: PlayerOptions): {
     play: () => void;
     pause: () => void;
+    isPlaying: () => boolean;
     stepPose: (delta: number) => void;
-    setMove: (rawMove: MoveInput, { keepTime }?: {
+    setMove: (move: MoveInput | SolvedMove, { keepTime }?: {
         keepTime?: boolean | undefined;
     }) => void;
-    setLook: (lookId: LookInput) => void;
-    setPalette: (p: PaletteInput) => void;
-    setFace: (f: FaceInput) => void;
-    setView: (viewName: View | 'auto' | null) => void;
-    setTime: (t: number) => void;
-    setSpeed: (s: number) => void;
+    setTime: (seconds: number) => void;
+    setSpeed: (value: number) => void;
+    setLook: (value: LookInput) => void;
+    setPalette: (value: PaletteInput) => void;
+    setFace: (value: FaceInput) => void;
+    setView: (value: View | 'auto' | null) => void;
+    setAngle: (azimuth: number, elevation?: number) => void;
+    setControls: (visible: boolean) => void;
+    getTime: () => number;
     getSolved: () => SolvedMove | null;
     getCanvas: () => Canvas;
     destroy: () => void;

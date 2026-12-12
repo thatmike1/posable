@@ -38,6 +38,10 @@ const player = Posable.mountPlayer(containerEl, {
 });
 ```
 
+The element accepts its `move` before or after it connects. The `look`, `palette`, `face`, `view`, `paused` and `controls` attributes also update a running player. Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
+
+`mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
+
 ## TypeScript and ES modules
 
 The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data. To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog. Keep `dist/esm/` alongside the declarations.
@@ -136,7 +140,7 @@ npm run test:browser
 
 The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Add `--before /path/to/built/checkout` to a library id to see both versions at the same phase, old on the left. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
 
-`--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` directly to `node cli/audit.mjs` for individual findings. An error exits 1. Browser tests also need ffprobe.
+`--all` plays every entry in both looks at 12 fps and reports static images. `--json` includes the number of distinct sampled thumbnails per move. The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` directly to `node cli/audit.mjs` for individual findings. An error exits 1. Browser tests also need ffprobe. [The device check](test/device.html) measures frame intervals and hidden-tab time on the device running it.
 
 The checker draws every pose twice, with a second view to check depth. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error.
 

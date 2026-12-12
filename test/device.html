@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posable on this device</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 430px; padding: 16px; font: 16px/1.5 system-ui,sans-serif; background: #fffaf8; color: #382437 }
+  h1 { font-size: 24px; margin: 0 0 12px; line-height: 1.2 }
+  p { margin: 10px 0 }
+  div, output { display: block }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 12px }
+  button, select { font: inherit; color: inherit; background: #f0e2e8; border: 0; min-height: 44px; padding: 0 12px; transition: background-color .15s, opacity .15s; cursor: pointer }
+  button { background: #752451; color: white; font-weight: 600 }
+  select:enabled:hover { background: #ecd3df }
+  button:enabled:hover { background: #571432 }
+  :disabled { opacity: .6; cursor: default }
+  :focus-visible { outline: 2px solid #752451; outline-offset: 3px }
+  output { min-height: 3em; font-variant-numeric: tabular-nums; font-weight: 600 }
+  @media (prefers-reduced-motion:reduce) { * { transition: none } }
+</style>
+<h1>How smoothly does bird dog play?</h1>
+<div id="player"></div>
+<div class="actions">
+  <select id="look" aria-label="Look"><option>round</option><option>blocky</option></select>
+  <button id="run">Measure 5 seconds</button>
+</div>
+<output id="result">Measures the browser's frame intervals with one figure playing.</output>
+<p>While the figure plays, switch tabs and come back. Its clock should stay still while hidden.</p>
+<output id="tab">No tab switch recorded.</output>
+<script src="../dist/posable.js"></script>
+<script src="../dist/demo-moves.js"></script>
+<script>
+  const byId = id => document.getElementById(id);
+  const look = byId('look'), run = byId('run'), result = byId('result');
+  const move = POSABLE_MOVES.moves.find(m => m.id === 'bird-dog' && m.category === 'custom');
+  const player = Posable.mountPlayer(byId('player'), {move, look: look.value, palette:'sandstone', autoplay:false, showLabel:false});
+  look.onchange = () => {
+    player.setLook(look.value);
+    result.textContent = 'Ready to measure ' + look.value + '.';
+  };
+  let id, hiddenAt;
+  function stop(message) {
+    cancelAnimationFrame(id);
+    run.disabled = look.disabled = false;
+    result.textContent = message;
+  }
+  run.onclick = () => {
+    run.disabled = look.disabled = true;
+    result.textContent = 'Measuring…';
+    player.setTime(0);
+    player.play();
+    const gaps = [];
+    let start, previous;
+    function frame(t) {
+      if (!player.isPlaying()) return stop('Paused. Run the measurement again.');
+      if (previous !== undefined) gaps.push(t - previous);
+      else start = t;
+      previous = t;
+      if (t - start < 5000) id = requestAnimationFrame(frame);
+      else {
+        const c = player.getCanvas();
+        gaps.sort((a,b) => a - b);
+        const fps = (1000 * gaps.length / (t - start)).toFixed(1);
+        const p95 = gaps[Math.ceil(gaps.length * .95) - 1].toFixed(1);
+        stop(look.value + ' at ' + c.width + ' × ' + c.height + ' pixels. ' + fps + ' fps. 95% of frame intervals were ' + p95 + ' ms or shorter.');
+      }
+    }
+    id = requestAnimationFrame(frame);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (run.disabled) stop('Tab hidden. Run the measurement again.');
+      hiddenAt = player.isPlaying() ? player.getTime() : undefined;
+    } else if (hiddenAt !== undefined) {
+      const gap = Math.abs(player.getTime() - hiddenAt);
+      byId('tab').textContent = 'The player advanced ' + (gap * 1000).toFixed(1) + ' ms while hidden.';
+    }
+  });
+</script>
+</html>

@@ -23,3 +23,15 @@ test('a canvas without a layout keeps its backing size across high-DPR draws', (
 
   assert.deepEqual([canvas.width, canvas.height], [480, 360]);
 });
+
+test('an error in a custom look cannot leak the scaled drawing state to the next frame', () => {
+  let saves = 0;
+  const canvas = {
+    width: 100, height: 100,
+    getContext: () => ({ save() { saves++; }, restore() { saves--; }, scale() {} }),
+  };
+  const solved = solveMove(normalizeMove({ poses: [{}] }));
+  const look = { render() { throw new Error('test look'); } };
+  assert.throws(() => renderFrameToCanvas(canvas, solved, { look }), /test look/);
+  assert.equal(saves, 0);
+});
