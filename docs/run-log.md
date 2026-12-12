@@ -503,3 +503,11 @@ Authors can declare `heelL`, `heelR`, `toeL` or `toeR`. The point the solver hol
 I saved a complete frame and report scan before the change. All 451 hashes and diagnostics match after it. In 15, 30 and 60 Hz trials the free edge swept more than 18 cm and rose over 5 cm. The fixed edge stayed within 0.00001 mm. Lifting only the specified edge and leaving the other one down produces a checker error as intended. `npm test` passed 170/170 and `npm run test:browser` passed 18/18. The classic script is 90,795 bytes, 36,583 gzip.
 
 Next apply this to the four wide yoga turns. Check the rear foot through the transfer and test the grips against the limb the cue actually names.
+
+## 12 December · A turn, a bent knee and a reach
+
+The four wide yoga turns now plant both heels, lift one forefoot at a time and go back through standing before the next side. The three bent-knee poses put the knee within 1 mm of the ankle in plan view. Reverse warrior slides a palm 14 cm down the back thigh. In extended side angle the forearm rests across the front thigh and the other arm continues the line of the back leg. In triangle the hand is 17.8 cm along the shin from the knee, 6.7 cm from its axis. A 27° pelvis tilt lets the spine stay within its existing range.
+
+I watched the whole sequences in both looks against main. The side-angle return was quick in the first pass. Another intermediate pose cut the biggest wrist step from 9.6 to 4.4 cm at 30 Hz. The four pass at 15, 30 and 60 Hz. `npm test` passed 173/173. At 30 Hz 430 of 451 are clean with 10 errors on six moves and 23 warnings on 17 moves.
+
+Next forward and reverse lunges. The risk in an upright step is moving the supporting foot to achieve the reach. Track both ends of each shoe and check the loop back to the first side. Then consider a wall support for the standing calf stretch.
