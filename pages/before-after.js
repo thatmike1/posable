@@ -52,9 +52,9 @@
   function current(id) {
     return solve(Posable, catalog.find(m => m.id === id));
   }
-  function draw(canvas, api, motion, time) {
+  function draw(canvas, api, motion, time, camera) {
     api.renderFrameToCanvas(canvas, motion, {
-      time, look, palette, width: canvas.clientWidth, height: canvas.clientHeight,
+      ...camera, time, look, palette, width: canvas.clientWidth, height: canvas.clientHeight,
       dpr: Math.min(2, window.devicePixelRatio || 1),
     });
   }
@@ -75,10 +75,18 @@
     const progress = end > from.holdEnd ? (time - from.holdEnd) / (end - from.holdEnd) : 1;
     return to.holdEnd + progress * (otherEnd - to.holdEnd);
   }
+  // both players know the front and side views. the original player
+  // predates the overhead preset, so tilt its front view to match.
+  const views = {
+    front: { view: 'front' }, side: { view: 'side' },
+    back: { view: 'front', azimuthOffsetDeg: 180 },
+    above: { view: 'front', elevOffsetDeg: Posable.VIEW_PRESETS.overhead.elevDeg - Posable.VIEW_PRESETS.front.elevDeg },
+  };
   function drawPair() {
     const time = phase * pair.right.duration;
-    draw(before, old.api, pair.left, beforeTime(time));
-    draw(after, Posable, pair.right, time);
+    const camera = views[$('angle').value];
+    draw(before, old.api, pair.left, beforeTime(time), camera);
+    draw(after, Posable, pair.right, time, camera);
     seek.value = Math.round(1000 * phase);
     seek.style.setProperty('--progress', phase * 100 + '%');
     seek.setAttribute('aria-valuetext', Math.round(100 * phase) + '%');
@@ -118,8 +126,12 @@
   function choose(i) {
     index = (i + moves.length) % moves.length;
     const raw = moves[index], id = raw.id;
-    if (!cache.has(id)) cache.set(id, { left: solve(old.api, raw), right: current(id) });
-    pair = cache.get(id);
+    // keep recently visited pairs for stepping back without retaining
+    // every frame of every exercise after a trip through the playlist.
+    pair = cache.get(id) ?? { left: solve(old.api, raw), right: current(id) };
+    cache.delete(id);
+    cache.set(id, pair);
+    if (cache.size > 3) cache.delete(cache.keys().next().value);
     const [name, cue] = captions[id];
     before.setAttribute('aria-label', name + ' before');
     after.setAttribute('aria-label', name + ' after');
@@ -164,6 +176,7 @@
 
   for (const { id } of moves) picker.add(new Option(captions[id][0], id));
   picker.onchange = () => selectId(picker.value);
+  $('angle').onchange = drawPair;
   $('forward').onclick = () => step(1);
   $('back').onclick = () => step(-1);
   for (const b of shortcuts) b.onclick = () => selectId(b.dataset.id);

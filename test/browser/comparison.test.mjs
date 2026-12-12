@@ -17,6 +17,9 @@ test('the offline comparison preserves both players, the timer variants and all 
       };
       const mismatches = [];
       const actual = [byId('before'), byId('after')];
+      const field = byId('angle');
+      const angles = { auto: {}, front: { view: 'front' }, side: { view: 'side' },
+        above: { view: 'front', elevOffsetDeg: 62 }, back: { view: 'front', azimuthOffsetDeg: 180 } };
       const ids = [...picker.options].map(option => option.value);
       for (const id of ids) {
         picker.value = id;
@@ -27,13 +30,19 @@ test('the offline comparison preserves both players, the timer variants and all 
           api, solved: api.solveMove(api.normalizeMove(move)),
         }));
         const i = pair[1].solved.move.definingPose;
-        for (const [j, { api, solved }] of pair.entries()) {
-          const c = actual[j];
-          api.renderFrameToCanvas(reference, solved, {
-            look: 'round', palette: 'sandstone', dpr: 1,
-            time: solved.poseTimes[i].time, width: c.clientWidth, height: c.clientHeight,
-          });
-          if (hash(c) !== hash(reference)) mismatches.push([id, j]);
+        const tick = byId('scrub').value;
+        for (const [angle, options] of Object.entries(angles)) {
+          field.value = angle;
+          field.dispatchEvent(new Event('change'));
+          if (field.value !== angle || tick !== byId('scrub').value) mismatches.push([id, angle, 'state']);
+          for (const [j, { api, solved }] of pair.entries()) {
+            const c = actual[j];
+            api.renderFrameToCanvas(reference, solved, {
+              ...options, look: 'round', palette: 'sandstone', dpr: 1,
+              time: solved.poseTimes[i].time, width: c.clientWidth, height: c.clientHeight,
+            });
+            if (hash(c) !== hash(reference)) mismatches.push([id, angle, j]);
+          }
         }
         if (!byId('cue').textContent || location.hash !== '#' + id) mismatches.push([id, 'text']);
       }
@@ -43,12 +52,18 @@ test('the offline comparison preserves both players, the timer variants and all 
         count: new Set(ids).size, mismatches,
         custom: before.moves.filter(m => ['bird-dog', 'glute-bridge'].includes(m.id)).map(m => m.category),
         extras: document.querySelectorAll('#additions button canvas').length,
+        links: [...document.querySelectorAll('.summary a')].map(link => {
+          const params = new URL(link.href).searchParams;
+          const key = params.get('move');
+          const move = POSABLE_MOVES.moves.find(m => m.id === key || m.category + '/' + m.id === key);
+          return move && (params.get('view') ?? move.equipment);
+        }),
         font: [...document.fonts].find(f => f.family === 'Figtree')?.status,
       };
     });
     assert.deepEqual(report, {
       separate: true, button: 'Play', count: 22, mismatches: [],
-      custom: ['custom', 'custom'], extras: 6, font: 'loaded',
+      custom: ['custom', 'custom'], extras: 6, links: ['dumbbells', 'focus'], font: 'loaded',
     });
   }, { reducedMotion: 'reduce', viewport: { width: 360, height: 800 } });
 });

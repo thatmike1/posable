@@ -1,6 +1,10 @@
 .introduction, .appearance, .transport, .navigator, .picker { display: flex; align-items: center }
 .introduction { justify-content: space-between; gap: 16px; margin-block: clamp(24px, 4.2vh, 60px) 28px }
 .appearance { gap: 12px }
+.angles { position: relative; display: flex; align-items: center }
+#angle { height: 50px; width: 124px; padding: 8px 32px 8px 14px; background-color: var(--soft); appearance: none }
+.angles svg { position: absolute; right: 12px; pointer-events: none; width: 17px; color: var(--accent) }
+#angle:hover { background-color: var(--active) }
 #theme { background-color: var(--soft); width: 50px; height: 50px }
 #theme:hover { background-color: var(--active) }
 #theme[aria-pressed="true"] { background: #441449; color: #fee9f9 }
@@ -84,6 +88,11 @@ input[type=range] { height: 44px; margin: 0; min-width: 0; width: 100%; backgrou
   .summary h2 { text-wrap: pretty }
 }
 @media (max-width: 620px) {
+  .appearance { gap: 8px }
+  .choice button { padding-inline: 9px; min-width: 64px }
+  #angle { width: 112px; padding-inline: 10px 24px }
+  .angles svg { right: 8px }
+  #theme { width: 44px }
   .pair { gap: 3px }
   figcaption { padding: 15px 14px 0; font-size: 0.98rem }
   .pair canvas { height: clamp(174px, 52vw, 270px) }
@@ -104,4 +113,9 @@ input[type=range] { height: 44px; margin: 0; min-width: 0; width: 100%; backgrou
   #additions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
   #additions button { font-size: 0.96rem }
   .summary ul { font-size: 1rem }
+}
+@media (max-width: 350px) {
+  .appearance { gap: 5px }
+  .choice button { min-width: 60px; padding-inline: 6px }
+  #angle { width: 104px; padding-left: 8px; font-size: 0.92rem }
 }

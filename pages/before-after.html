@@ -42,6 +42,16 @@
             <button type="button" aria-pressed="true" data-look="round">Round</button>
             <button type="button" aria-pressed="false" data-look="blocky">Blocky</button>
           </div>
+          <label class="angles">
+            <select id="angle" aria-label="View of both figures" title="Use each move’s own view or compare from the same angle">
+              <option value="auto">Auto view</option>
+              <option value="front">Front</option>
+              <option value="side">Side</option>
+              <option value="above">Above</option>
+              <option value="back">Behind</option>
+            </select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
           <button type="button" class="icon" id="theme" aria-label="Dark palette" aria-pressed="false" title="Dark palette">
             <svg aria-hidden="true"><use href="#moon"/></svg>
           </button>
@@ -89,12 +99,12 @@
         <div id="additions"></div>
       </section>
       <section class="summary" aria-labelledby="summary">
-        <h2 id="summary">The page can keep its own clock.</h2>
+        <h2 id="summary">The timer works unchanged.</h2>
         <ul>
-          <li>One script still runs offline. The timer can use the same poses, holds and repetitions as before.</li>
-          <li>Both figures have a more flexible back, steadier framing and shadows where they touch the ground.</li>
-          <li>The checker flags frozen moves and hands that miss a support. Authors can record a silent video to check the whole motion.</li>
-          <li>Posable now ships TypeScript types. Pages using plain JavaScript can keep doing so.</li>
+          <li>The timer still controls every hold and rep. Posable runs offline from one script and now includes TypeScript definitions.</li>
+          <li>Both figures bend through the back, grip <a href="demo.html?move=strength/hammer-curl&amp;look=round&amp;palette=sandstone">weights</a> and cast shadows where they touch the floor.</li>
+          <li>Use <a href="demo.html?move=standing-pelvic-tilt&amp;view=focus&amp;look=round&amp;palette=sandstone">Close-up</a> to see a small movement. Save any exercise as a playable page or a still image.</li>
+          <li>The original 445 moves had 73 errors and 121 warnings. All 456 now pass the movement checks without a warning.</li>
         </ul>
       </section>
     </main>

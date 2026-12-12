@@ -1317,3 +1317,11 @@ The sheet now chooses the second view from the actual camera direction, includin
 I inspected the standing hamstring sheet. The profile shows the hinge and the front view shows both hands around the same thigh. All 13 framing and sheet tests passed, including a real Chromium sheet. All 2,736 primary images comparing the new and previous camera code were pixel-identical.
 
 Next let the comparison page switch both figures to the same angle and limit how many full motions it keeps. In my Chromium test two trips through all 22 pairs left 46.65 MiB on the JavaScript heap after garbage collection. Changing the angle during a pause should leave both figures on the exact same frame. I also noticed the sheet repeats “Via” on unnamed waypoints.
+
+## 12 December · One angle for both figures
+
+The offline comparison now switches both sides to front, side, above or behind. Auto view restores each original angle. The four short notes include links to a weight exercise and a close-up. The page keeps the last three solved pairs for stepping back. Retained JavaScript heap after two passes through all pairs fell from 46.65 to 16.06 MiB at both 360 and 1280 px in headless Chromium. A distant revisit requires solving again. Median selection time on the second pass rose from 2–3 ms to 30–31 ms on this laptop.
+
+The test compared 220 images for all 22 pairs and all five camera settings at the same paused time. All matched. Separately, 440 original images matched archived main. No layout shifts, overflow or external requests at seven sizes from 320 × 640 to 2560 × 1440. All four pages loaded offline in Firefox at phone and desktop sizes, and the standalone HTML download reopened there.
+
+A further check ran the normal 30 Hz player at three intermediate times between every two frames. Across 210,741 extra samples, one move raised two joint-limit errors that checking only the baked frames missed. Both arose in the upward salute at 0.71 s. Next investigate the transition through horizontal arms. Changing the arm angle can twist the palms or take the sweep out of its plane. Recheck the whole path, both directions, including between frames. The crop test found no clipped full-body moves in either look at three sizes. Three foot close-ups intentionally let the legs run out of frame.
