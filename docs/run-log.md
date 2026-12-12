@@ -717,3 +717,11 @@ On both seated versions the palms now stay within 2.5 mm of their starting point
 Only these three of the 435 imports changed. `npm test` passed 224/224, including the grips, feet and head paths at 15, 30 and 60 Hz. Both gallery browser tests passed.
 
 Next line up the knees and toes in the shallower squats. A partly sideways camera can hide a narrow stance or a heel moving under the figure. Check actual spacing on the floor, then the view from the side.
+
+## 12 December · Six squats
+
+The mini squat now starts with the arms forward and ankles 38.4 cm apart, close to the figure's 41 cm shoulder span. It used to stand at 18 cm. The sit-back version drops 29 cm, the small one about 10 cm. The split squat keeps its front shoe and back toe down throughout the dip. The yoga chair pose has a narrower stance. Its twist keeps the knees still and the palms within 1 mm, down from a gap of 38–40 cm. The gallery no longer needs its own muscle highlights.
+
+The six passes preserve the pose counts, beats and holds. I watched them against main in both looks, then adjusted the camera for the turns and brought the weight a little forward in the deeper squat. The other 429 imports are unchanged. `npm test` passed 227/227. Both gallery tests passed.
+
+Next compare the remaining supine exercises. Look for an actual grip, low back contact, an obvious hand path and a straight bridge. Keep the two happy baby variants distinct by showing one holding the shins, the other the feet.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { boundsForView, createCamera, normalizeMove, solveMove } from 'posable';
-import { measure } from 'posable/author';
+import { measure, trackPoint } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { m3MulVec, m3Transpose, v3Dist, v3Sub } from '../dist/esm/math.js';
 
@@ -225,4 +225,49 @@ test('a short hop pushes off the toes and settles over the same footprints', () 
     if (dt < 0.134) assert.ok(Math.abs(top.hips[1] - p.hips[1] - 4.905 * dt ** 2) < 0.004);
   }
   for (const i of [1, 3]) assert.ok(key(s, i).hips[1] < start.hips[1] - 0.06);
+});
+
+test('squats sit back over two feet and the knees track towards the toes', () => {
+  for (const id of ['mini-squat', 'sit-back-squat', 'mini-squat-hold', 'chair-pose-gentle']) {
+    const s = solve(id), rest = key(s, 0), low = key(s, 1);
+    const depth = id === 'sit-back-squat' ? 0.27 : 0.1;
+    assert.ok(rest.hips[1] - low.hips[1] > depth && rest.hips[2] - low.hips[2] > 0.11, id);
+    if (id === 'chair-pose-gentle') {
+      assert.ok(v3Dist(rest.footL, rest.footR) < 0.15 && low.handL[1] > low.head[1] + 0.2);
+    } else {
+      assert.ok(Math.abs(v3Dist(rest.footL, rest.footR) - v3Dist(rest.armL, rest.armR)) < 0.03);
+      assert.ok(Math.abs(low.armL[1] - low.handL[1]) < 0.015);
+    }
+    for (const side of ['L', 'R']) {
+      const knee = 'knee' + side, toe = 'toe' + side, heel = 'heel' + side;
+      assert.ok(Math.abs(low[knee][0] - low[toe][0]) < 0.015, id);
+      for (const f of s.frames) {
+        const { points: p } = measure(f);
+        for (const edge of [toe, heel]) assert.ok(v3Dist(rest[edge], p[edge]) < 0.001 && Math.abs(p[edge][1]) < 0.001);
+        assert.ok(p[knee][2] < p[toe][2], id);
+        assert.ok(p[heel][2] < p.balance[2] && p.balance[2] < p[toe][2], id);
+      }
+    }
+  }
+});
+
+test('the split squat dips between a flat front shoe and a planted back toe', () => {
+  const s = solve('shallow-split-squat'), rest = key(s, 0), low = key(s, 1);
+  assert.ok(rest.hips[1] - low.hips[1] > 0.06);
+  for (const edge of ['toeL', 'heelL', 'toeR']) {
+    const mark = trackPoint(s.frames, edge);
+    assert.ok(mark.distance.max.metres < 0.001 && Math.abs(rest[edge][1]) < 0.001);
+  }
+  assert.ok(trackPoint(s.frames, 'heelR').y.min.metres > 0.08);
+  assert.ok(trackPoint(s.frames, 'kneeL', 'toeL').z.max.metres < 0);
+});
+
+test('the prayer twist keeps both knees still as the joined palms swing across', () => {
+  const { frames } = solve('chair-pose-prayer-twist');
+  assert.ok(trackPoint(frames, 'palmL', 'palmR').distance.max.metres < 0.001);
+  assert.ok(trackPoint(frames, 'palmL').x.min.metres < -0.13);
+  assert.ok(trackPoint(frames, 'palmL').x.max.metres > 0.13);
+  for (const point of ['kneeL', 'kneeR', 'hips', 'heelL', 'heelR']) {
+    assert.ok(trackPoint(frames, point).distance.max.metres < 0.001);
+  }
 });

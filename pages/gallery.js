@@ -8,12 +8,12 @@
     ['custom/glute-bridge', 'Glute bridge', 'Both heels stay down as the hips rise.'],
     ['floor-lying/knee-to-chest-single', 'Knee to chest', 'The hands meet the shin from opposite sides.'],
     ['back-spine/seated-cat-cow', 'Seated cat-cow', 'The back rounds above a fixed seat.', 0],
-    ['hips-legs/mini-squat', 'Mini squat', 'The knees bend over planted feet.', 1, 'legs'],
+    ['hips-legs/mini-squat', 'Mini squat', 'The knees bend over planted feet.', 1],
     ['custom/tendon-glides', 'Finger glides', 'The wrists stay still through five hand shapes.'],
     ['custom/couch-knee-drives', 'Seated knee drives', 'The hands stay on the cushion as the knees alternate.'],
-  ].map(([key, title, description, index, focus]) => {
+  ].map(([key, title, description, index]) => {
     const raw = POSABLE_MOVES.moves.find(m => m.category + '/' + m.id === key);
-    return { key, title, description, index: index ?? raw.definingPose ?? 1, raw, focus };
+    return { key, title, description, index: index ?? raw.definingPose ?? 1, raw };
   });
   const looks = ['blocky', 'round'].map(id => Posable.getLook(id));
   const palettes = ['sandstone', 'aubergine', 'graphite', 'ink', 'linen', 'forest', 'warm', 'sage'].map(id => Posable.getPalette(id));
@@ -27,7 +27,6 @@
     const id = entry.key + (accent ? '/accent' : '');
     if (!solved.has(id)) {
       const move = Posable.normalizeMove(entry.raw);
-      if (entry.focus) move.focus = [entry.focus];
       if (!accent) {
         move.focus = null;
         for (const pose of move.poses) {
