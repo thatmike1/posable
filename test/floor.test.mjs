@@ -173,3 +173,56 @@ test('braced hands bend the elbows before pushing seated hips off the floor', ()
   assert.ok(boneLowestY(lowFoot.frames[0].fk, 'hips') > 0.1);
   assert.ok(boneLowestY(lowFoot.frames[0].fk, 'footR') > -0.001);
 });
+
+test('cross-legged moves rest on the mat with one ankle in front of the other', () => {
+  const crossed = moves.filter(m => m.id.startsWith('floor-cross-legged-') ||
+    ['easy-seat-breath-arms', 'seated-side-bend-cross', 'seated-twist-easy'].includes(m.id));
+  assert.equal(crossed.length, 10);
+  for (const move of crossed) {
+    const s = solve(move.id);
+    for (const { fk, declaredContacts } of s.frames) {
+      assert.ok(declaredContacts.includes('hips'), move.id);
+      assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.001, move.id);
+      const { footL, footR, kneeL, kneeR } = fk.worldPos;
+      assert.ok(footL[0] < 0 && footR[0] > 0 && footR[2] - footL[2] > 0.14);
+      assert.ok(kneeL[0] - kneeR[0] > 0.59);
+      for (const foot of ['footL', 'footR']) {
+        assert.ok(Math.abs(boneLowestY(fk, foot)) < 0.002, move.id);
+        assert.ok(v3Dist(fk.worldPos[foot], s.frames[0].fk.worldPos[foot]) < 0.001, move.id);
+      }
+    }
+  }
+});
+
+test('the hands rest on the knees during cat cow and torso circles, then trade places during a twist', () => {
+  for (const id of ['floor-cross-legged-cat-cow', 'floor-cross-legged-torso-circles']) {
+    for (const { fk } of solve(id).frames) {
+      for (const side of SIDES) {
+        const d = v3Dist(palm(fk, side), fk.worldPos['knee' + side]);
+        assert.ok(d > 0.085 && d < 0.115);
+      }
+    }
+  }
+  for (const id of ['floor-cross-legged-twist', 'seated-twist-easy']) {
+    const s = solve(id);
+    for (const [i, side, across] of [[1, 'L', 'R'], [3, 'R', 'L']]) {
+      const fk = key(s, i);
+      assert.ok(v3Dist(palm(fk, across), fk.worldPos['knee' + side]) < 0.1);
+      assert.ok(palm(fk, side)[2] < -0.15 && Math.abs(boneLowestY(fk, 'hand' + side)) < 0.002);
+    }
+  }
+});
+
+test('walking forward moves the hands one by one while the other palm bears weight', () => {
+  const s = solve('floor-cross-legged-forward-walk');
+  const times = s.poseTimes[0].via.map(p => p.time);
+  const [start, left, step, right] = times.slice(1).map(time => s.sampleAt(time).fk);
+  const finish = key(s, 1);
+  assert.ok(boneLowestY(left, 'handL') > 0.05 && boneLowestY(right, 'handR') > 0.05);
+  assert.ok(v3Dist(start.worldPos.handR, step.worldPos.handR) < 0.001);
+  assert.ok(v3Dist(step.worldPos.handL, finish.worldPos.handL) < 0.001);
+  for (const hand of ['handL', 'handR']) {
+    assert.ok(finish.worldPos[hand][2] > start.worldPos[hand][2] + 0.08);
+    assert.ok(Math.abs(boneLowestY(finish, hand)) < 0.002);
+  }
+});

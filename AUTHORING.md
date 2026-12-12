@@ -91,7 +91,8 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 | Neck nod down / look up / tilt right / turn left | `neck [28, 0, 0]` / `[-25, 0, 0]` / `[0, 0, 22]` / `[0, 50, 0]` |
 | Standing shoulder-width stance | `leg [0, 0, 9]` |
 | Thigh forward 90° + bent shin | `leg [-90, 0, 0]`, `knee [90, 0, 0]` (positive `X` bends knee) |
-| Seated on chair (`"seated": true`) | `leg [-90, 0, 4]`, `knee [90, 0, 0]` |
+| Seated on chair (`"seated": true`), soles flat | `leg [-87.26, 0, 4]`, `knee [87.26, 0, 0]`, `foot [0, -4, 0]` |
+| Sitting cross-legged (`"contacts": ["hips"]`) | Start with the first pose of `floor-cross-legged-twist` in [floor-seated.json](moves/desk-break/floor-seated.json). Keep its six leg, knee and foot angles while moving the upper body. Both feet are flat on their outer edges. The right ankle is in front of the left. |
 | Lying on back, knees bent, feet flat (`"view": "floor"`) | `hips [-90, 0, 0]`, `leg [-44.4, 0, 0]`, `knee [96, 0, 0]`, `foot [38.4, 0, 0]`. For a wider stance use `leg [-44.5, 0, 4]` and `foot [38.4, -2.9, 2.8]` |
 | All fours, hands and knees both down (`"view": "floor"`) | `hips [73.4, 0, 0]`, `spine [8, 0, 0]`, `leg [-73.4, 0, 0]`, `knee [90, 0, 0]`, `foot [75, 0, 0]`, `arm [-81.4, 0, 0]`, `elbow [-4, 0, 0]`, `hand [-76, 0, 0]`. With another spine angle keep thighs and arms vertical (`leg = -hips`, `arm = -(hips + spine)`) and retune `hips` until hands and knees touch together |
 | Lying on back, arms resting beside the body | `arm [10.5, 0, 14]`, `elbow [-6.5, 0, 0]`. For arms out to the sides use `arm [26, 0, 63]`, `elbow [-11.5, 0, 0]`. Add both hands to `contacts` to hold them on the mat even when the elbows touch down. |

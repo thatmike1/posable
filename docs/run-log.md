@@ -171,3 +171,9 @@ A first side-bend trial revealed 13.5 mm of bobbing under both hips and ankles. 
 ## 12 December · Bend the elbow before raising the hips
 
 The side-bend trial now keeps the pelvis on the mat within 0.1 mm at 15, 30 and 60 Hz. The supporting hand stays down and both ankles stay at the same height. A counterexample with an unplanted foot still raises the pelvis instead of burying the foot. The checker's report for all 451 moves stayed byte-identical. Node passed 85/85. Next, complete the crossed-leg reaches and review their silhouettes on film.
+
+## 12 December · Ten stretches sit cross-legged
+
+I watched all ten next to the originals. The arms sweep out to the sides on the way overhead, hands stay on the knees during torso circles and cat cow, the side bend braces one palm, and the forward walk moves each hand 9 cm in turn. The hips stay within 1 mm of the mat and the outer edges of the feet within 2 mm. The near shin is at least 12 cm from the axis of the far shin in both crossed-leg arrangements. The new views make the two legs distinguishable. At the far turn the head still needs a direction cue, and in the knee fold one forearm can draw behind a nearer-looking shoe.
+
+I checked all ten at 15, 30 and 60 Hz. The other 425 imported records did not change. Node passed 88/88 and the audit fell to 69 errors and 87 warnings. Next, sit the five butterflies down with soles together, then address the straight-leg folds and the bent-knee twist. Watch for ankle drift, hands sliding through the shin, and feet passing through each other during side changes. I will keep the pose numbers and use intermediate poses for the transfer.
