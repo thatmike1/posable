@@ -295,3 +295,36 @@ test('both standing balances transfer weight before the free foot moves', () => 
     }
   }
 });
+
+test('the opening and closing hip gates turn in opposite directions and switch legs', () => {
+  for (const id of ['hip-gate-open', 'hip-gate-close']) {
+    const s = solve(id);
+    assert.equal(s.armCorrection, undefined);
+    for (const [i, base, raised, sign] of [[0, 'R', 'L', 1], [3, 'L', 'R', -1]]) {
+      planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 3]?.time);
+      const shift = measure(s.sampleAt(s.poseTimes[i].via[0].time)).points;
+      assert.ok(shift.hips[0] * sign < -0.07 && Math.abs(shift['heel' + raised][1]) < 0.001);
+      const knee = 'knee' + raised, hip = 'leg' + raised;
+      const front = key(s, i + (id === 'hip-gate-open' ? 1 : 2));
+      const out = key(s, i + (id === 'hip-gate-open' ? 2 : 1));
+      assert.ok(front[knee][2] - front[hip][2] > 0.41);
+      assert.ok((out[knee][0] - out[hip][0]) * sign > 0.38);
+      for (const f of s.frames) {
+        if (f.time < s.poseTimes[i + 1].time || f.time > s.poseTimes[i + 2].holdEnd) continue;
+        const p = f.fk.worldPos;
+        assert.ok(Math.abs(p[knee][1] - p[hip][1]) < 0.02);
+      }
+    }
+  }
+});
+
+test('both shoes lift cleanly before turning in all three gate sequences', () => {
+  for (const id of ['hip-gate-open', 'hip-gate-close', 'knee-raise-open-gate']) {
+    const feet = trackFeet(solve(id).frames);
+    assert.equal(feet.offFloor, 0);
+    for (const foot of [feet.footL, feet.footR]) {
+      assert.ok(foot.maxSlide.travel < 0.008, id);
+      assert.ok(foot.maxLift.metres > 0.24);
+    }
+  }
+});

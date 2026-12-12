@@ -1163,3 +1163,15 @@ One exercise now keeps the hips still, one moves the hips and head in opposite d
 I watched all four against main in both looks. All 358 Node tests passed with no findings at four rates on these four moves. The other 431 imported moves were unchanged.
 
 Next give the hip gate exercises both sides, check what the shoes do before each lift, and look at the related balance exercise. The original gate opener and closer animate only one leg despite the cues. These two moves will gain pose indices. They are outside the timer set.
+
+## 12 December · Palm placement risk
+
+Many of these motions need a palm to land at a particular point, facing a surface. I have been solving them in scratch by turning the elbow around the line from shoulder to wrist and sharing twist between the forearm and the hand. Next try giving authors that ability alongside aimLimb. The risks are a right hand facing backwards, reporting success for a grip the solver will move away from the body, or changing the classic script for everyone. Keep the helper in the author module. Reuse the checker's angle and body tests, test both sides and unreachable grips and compare the player bytes.
+
+## 12 December · Both hips take a turn
+
+The gate opener and closer now use the same camera and move in opposite directions, first on the left and then the right. The first four poses are still stand, turn in two stages and stand. Poses 4 and 5 add the second side. The knee stays within 2 cm of hip height during each turn. The moving foot lifted a little late in the first trial. Taking it straight up before the turn cut travel along the floor from 5.9 cm to 5 mm. The same change on the balance exercise reduced it from 4.7 cm to 4 mm.
+
+I watched all three against main in both looks. All 13 balance tests and 360 Node tests passed with no findings at four rates on those three moves. No other move data changed.
+
+Next test the palm placement helper on the grips it took to make these exercises.
