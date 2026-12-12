@@ -181,3 +181,50 @@ test('the chair windmill reaches towards the opposite toes without crossing a sh
     }
   }
 });
+
+test('the seated side bends sweep one arm over the head and the other below the seat', () => {
+  for (const id of ['chair-side-bend', 'seated-side-bend']) {
+    const s = seated(id);
+    assert.equal(s.armCorrection, undefined);
+    for (const [i, side, low, sign] of [[1, 'L', 'R', -1], [3, 'R', 'L', 1]]) {
+      const { points: p } = measure(s.sampleAt(s.poseTimes[i].time));
+      const hand = p['palm' + side], outer = p['palm' + low];
+      assert.ok(hand[1] > p.head[1] + 0.32 && (hand[0] - p.head[0]) * sign > 0.05, id);
+      assert.ok(outer[1] < 0.3 && outer[0] * sign > 0.34);
+      const weights = s.sampleAt(s.poseTimes[i - 1].via[0].time).focusWeights;
+      assert.ok(weights['hand' + side] > 0.99 && !weights['hand' + low]);
+    }
+  }
+});
+
+test('one hand stays on the thigh while the other reaches across or towards the floor', () => {
+  for (const id of ['seated-side-reach-down', 'chair-reach-across']) {
+    const s = seated(id), down = id === 'seated-side-reach-down';
+    assert.equal(s.armCorrection, undefined);
+    for (const [index, sign] of [[1, 1], [3, -1]]) {
+      const active = down === (sign > 0) ? 'L' : 'R', steady = active === 'L' ? 'R' : 'L';
+      const begin = s.poseTimes[index - 1].time, end = s.poseTimes[index + 1]?.time ?? s.duration;
+      const half = s.frames.filter(f => f.time >= begin && f.time <= end);
+      const rest = trackPoint(half, 'palm' + steady);
+      assert.ok(rest.distance.max.metres < 0.004, id);
+      const reach = measure(s.sampleAt(s.poseTimes[index].time)).points['palm' + active];
+      if (down) assert.ok(reach[0] * sign > 0.38 && reach[1] < 0.25);
+      else assert.ok(reach[0] * sign > 0.26 && reach[2] > 0.49 && Math.abs(reach[1] - 0.76) < 0.03);
+    }
+  }
+});
+
+test('a seated star pairs the high hand with the opposite shoe and keeps the other foot down', () => {
+  const s = solveMove(normalizeMove(moves.find(m => m.id === 'chair-star-reach')));
+  for (const [i, side, foot, sign] of [[1, 'L', 'R', 1], [3, 'R', 'L', -1]]) {
+    const p = measure(s.sampleAt(s.poseTimes[i].time)).points;
+    assert.ok(p['palm' + side][0] * sign > 0.55 && p['palm' + side][1] > 1.48);
+    assert.ok(p['foot' + foot][0] * sign < -0.46 && p['heel' + foot][1] < 0.001);
+    const pass = s.sampleAt(s.poseTimes[i - 1].via[0].time);
+    assert.ok(pass.focusWeights['foot' + foot] > 0.99 && !pass.focusWeights['foot' + side]);
+    assert.ok(pass.focusWeights['hand' + side] > 0.99 && !pass.focusWeights['hand' + foot]);
+    const height = measure(pass).lowestY;
+    assert.ok(height['foot' + foot] > 0.06 && height['foot' + side] < 0.001);
+  }
+  assert.ok(trackPoint(s.frames, 'hips').distance.max.metres < 0.001);
+});

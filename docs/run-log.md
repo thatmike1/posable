@@ -1139,3 +1139,11 @@ Both seated folds start with the hands resting on the thighs, drop between the k
 I watched all four against main in both looks. All 350 Node tests passed, including three new tests for those paths, and no findings at 15, 30, 60 or 120 Hz. No other move data changed.
 
 Next compare the seated reaches to the side and across the body and check the resting hand against the thigh.
+
+## 12 December · A reach across and a reach down
+
+The resting palm now stays within 4 mm of its starting point on the thigh during each reach to the floor or across the body. The two overhead side bends bring the high hand over the head and the low one below the seat. The seated star lifts and sets down the shoe opposite the high arm.
+
+I watched all five in both looks against main. The table reach hid its second arm and the star briefly highlighted both legs. I changed the angle, lengthened the reach and kept the active side highlighted through the intermediate poses. I watched those changes again. All 353 Node tests passed with no findings at four rates on those five moves. No other move data changed.
+
+Next compare the two-arm overhead stretches. Check both palms stay together, give a five-second hold to the chair reach as cued, and distinguish moving the hips from leaning the trunk.
