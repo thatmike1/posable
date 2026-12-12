@@ -213,7 +213,7 @@ Repeat `--view` to see multiple angles in one recording. The example above shows
 
 `node cli/render.mjs --all` plays every entry in both looks at 12 fps and reports static images. Add `--strict` to exit 1 if either look stays still. For one move use `node cli/render.mjs toe-raise --strict`. `--json` includes the number of distinct sampled thumbnails in each look. A deliberate hold can be static. Sample a faster motion at a higher `--fps` if the clock keeps hitting the same pose.
 
-The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` to `node cli/audit.mjs` for individual findings. An error exits 1. With `--strict`, a warning does too. Browser tests also need ffprobe. [The device check](test/device.html) measures frame intervals and hidden-tab time on the device running it.
+The separate 30 Hz audit counts checker errors, warnings and affected entries. Add `--details` or `--json` to `node cli/audit.mjs` for individual findings. An error exits 1. With `--strict`, a warning does too. Browser tests also need ffprobe. Copy [the device check](dist/device.html) by itself to a phone. It includes the player and one bird dog. Measure the frame intervals for both looks and check the clock when coming back to the tab.
 
 The checker draws every pose twice. It picks a second view for depth, accounting for custom camera angles. It also draws the midpoint of each transition, including the return. Pass `--json` for the report and sample times, or `--no-sheet` to skip the build and browser. The checker exits 0 on a pass, 1 for a failed check and 2 for a usage or file error. Add `--strict` to fail on warnings.
 

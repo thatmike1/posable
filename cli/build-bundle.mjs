@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
-import { ROOT, loadLibrary } from './library.mjs';
+import { ROOT, byId, loadLibrary } from './library.mjs';
 import { catalogScript, deskBreakNotice } from './catalog.mjs';
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
@@ -50,6 +50,19 @@ export {};
 
 const data = loadLibrary();
 emit('demo-moves.js', catalogScript(data));
+
+// a single file can be copied to a phone with no sibling scripts or server.
+// use the same classic script, one timer move and the working development page.
+const devicePage = readFileSync(join(ROOT, 'test/device.html'), 'utf8');
+const sample = catalogScript({
+  moves: [byId(data.moves, 'custom/bird-dog')],
+  categories: data.categories.filter(c => c.id === 'custom'),
+});
+const scripts = outputFiles[0].text + sample;
+const marker = /<!-- begin device scripts -->[\s\S]*?<!-- end device scripts -->/;
+if (!marker.test(devicePage) || /<\/script|<!--/i.test(scripts)) throw new Error('Cannot inline device check');
+emit('device.html', devicePage.replace(marker, () => '<script>' + scripts + '</script>'));
+
 emit('demo-moves.d.ts', `import type { Attribution, Move } from './esm/index.js';
 declare global {
   var POSABLE_MOVES: {

@@ -1447,3 +1447,11 @@ I checked the toe taps, Warrior I, crossed-leg stretch and back step to knee dri
 All four pass at 15, 30, 60 and 120 Hz and the playback check at four substeps. All 47 balance, yoga, upright and limb-crossing tests passed. Neither shoe travels 10 mm during any single floor contact in those samples.
 
 Next verify the single-file phone check described above away from the rest of the checkout.
+
+## 12 December · One file to take to a phone
+
+The build now emits `dist/device.html` (118,344 bytes) with the actual player and the timer's bird dog. The page measures five seconds at a time, keeps both results on screen and cancels an interrupted sample. The player script remains byte-identical.
+
+Two new browser tests passed from an empty directory in Chromium. They measured both looks and discarded paused or offscreen samples. In a separate run I activated a second tab, froze and resumed the first tab and returned. The clock read 0.016606 s at hide, freeze, resume and show. It advanced to 0.266606 s afterwards. Hidden time reported by the page was 0.0 ms. One laptop sample at 360 CSS px and 2× gave 60.0 fps for Round and 48.2 for Blocky during another check. Repeat separately in the final checks. This is still a laptop.
+
+A direct data comparison with main found seven circles which retain the original pose data and already had smooth curves on main. Having an override was not enough to tell whether their cues had been addressed. Next measure and watch those seven. In particular check hands that should rest on knees or hips, small working joints that can disappear in a long shot, direction changes and whether rolling arms cross. An angle fix risks cropping the other side. Adjust the moves where needed and rerun the full checks afterwards.
