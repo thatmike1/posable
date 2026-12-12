@@ -216,3 +216,42 @@ test('supported swings and balances keep one palm on the chair throughout the tr
     }
   }
 });
+
+test('wide stances bend in the direction of the toes and load the leading leg', () => {
+  for (const id of ['wide-mini-squat', 'goddess-pose-gentle', 'inner-thigh-stretch']) {
+    const s = solve(id);
+    planted(s, 'L');
+    planted(s, 'R');
+    const start = key(s, 0);
+    assert.ok(start.footL[0] - start.footR[0] > 0.60);
+    for (const [i, other, side, sign] of sides) {
+      const shifting = id === 'inner-thigh-stretch';
+      const p = key(s, shifting ? i + 1 : 1);
+      const heel = p['heel' + side], toe = p['toe' + side], knee = p['knee' + side];
+      const dx = toe[0] - heel[0], dz = toe[2] - heel[2];
+      const lateral = ((knee[0] - heel[0]) * dz - (knee[2] - heel[2]) * dx) / Math.hypot(dx, dz);
+      assert.ok(Math.abs(lateral) < 0.006);
+      assert.ok(p.hips[1] < start.hips[1] - 0.07);
+      if (shifting) {
+        assert.ok(p.hips[0] * sign > 0.15);
+        assert.ok(v3Dist(p['leg' + other], p['foot' + other]) > 0.81);
+      }
+      if (id === 'goddess-pose-gentle') {
+        assert.ok(p['hand' + side][1] > p['elbow' + side][1] + 0.23);
+      }
+    }
+  }
+});
+
+test('each forward toe tap touches down with the heel raised and lifts clear on return', () => {
+  const s = solve('forward-toe-taps');
+  for (const [i, base, raised] of sides) {
+    planted(s, base, s.poseTimes[i].time, s.poseTimes[i + 2]?.time);
+    const p = key(s, i + 1);
+    const toe = p['toe' + raised];
+    assert.ok(toe[2] > 0.4 && Math.abs(toe[1]) < 0.001 && p['heel' + raised][1] > 0.1);
+    for (const via of [s.poseTimes[i].via[1], s.poseTimes[i + 1].via[0]]) {
+      assert.ok(measure(s.sampleAt(via.time)).lowestY['foot' + raised] > 0.04);
+    }
+  }
+});

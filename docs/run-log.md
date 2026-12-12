@@ -487,3 +487,11 @@ Five cues call for a steady support. The figure now holds a chair back while shi
 All 26 balance moves are clean at 30 Hz. The five changes also pass at 15 and 60 Hz. `npm test` passed 164/164.
 
 Next the wide squat, goddess, inner thigh and standing toe tap, then the warrior family. Check knee direction, the path of a turning foot, fixed footprints and the contact point of each reaching arm. A straight side bend can also overtax the spine in the model. Use the pelvis to distribute the bend.
+
+## 12 December · A shift onto the bent knee
+
+The inner-thigh stretch now shifts the pelvis 15.8 cm each way. Previously the hips stayed in the centre. The wide squat and goddess lower the hips 7 to 9 cm. The leading knee in all three projects within 6 mm of the centre line of the shoe at the bend. All four sole edges stay within 1 mm. In the toe taps, the forward toe used to stop 11 cm in the air. It now reaches within 1 mm. I watched both directions against main in both looks and switched to a more side-on view to separate the shoes on both taps.
+
+`npm test` passed 166/166. All four pass at 15, 30 and 60 Hz. At 30 Hz 426 of 451 are clean with 26 errors on 10 moves and 24 warnings on 18.
+
+Next try named heel and toe contacts for turns. A fixed shoe locks the heading. A rolling shoe switches edges when the foot goes through flat. Neither describes a turn about one edge. The risk is changing existing solves or claiming contact when the opposite edge touches down. Check all previous frame hashes and diagnostics before using the feature in moves, and test actual toe and heel positions through the whole turn.
