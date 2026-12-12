@@ -107,3 +107,73 @@ test('both floss dances send straight arms against the hips and pass on both sid
     assert.equal(behind.size, 2);
   }
 });
+
+test('the cabbage patch carries two separate fists around one flat circle every two beats', () => {
+  const s = solve('dance-cabbage-patch');
+  fixedShoes(s);
+  assert.ok(Math.abs(s.duration - 120 / byId(moves, s.move.id).bpm) < 0.001);
+  const midpoints = s.poseTimes.map(({ time }) => {
+    const p = measure(s.sampleAt(time)).points;
+    return p.palmL.map((v, i) => (v + p.palmR[i]) / 2);
+  });
+  assert.ok(midpoints[0][0] > 0.17 && midpoints[2][0] < -0.17);
+  assert.ok(midpoints[1][2] - midpoints[3][2] > 0.24);
+  for (const f of s.frames) {
+    const p = measure(f).points;
+    const gap = v3Dist(p.palmL, p.palmR);
+    assert.ok(gap > 0.18 && gap < 0.24);
+    for (const side of ['L', 'R']) {
+      assert.ok(Math.abs(p['palm' + side][1] - midpoints[0][1]) < 0.015);
+      assert.ok(v3Dist(p['middle' + side], p['hand' + side]) < 0.09);
+    }
+  }
+});
+
+test('the wide stance bounce folds the arms and nods as the knees bend', () => {
+  const s = solve('dance-bboy-stance-bounce');
+  fixedShoes(s);
+  const [up, down] = s.poseTimes.map(p => measure(s.sampleAt(p.time)).points);
+  assert.ok(up.footL[0] - up.footR[0] > v3Dist(up.armL, up.armR) + 0.1);
+  assert.ok(up.hips[1] - down.hips[1] > 0.07);
+  assert.ok(down.head[2] - down.neck[2] > up.head[2] - up.neck[2] + 0.08);
+  for (const f of s.frames) {
+    const p = measure(f).points;
+    assert.ok(p.palmL[0] < -0.1 && p.palmR[0] > 0.1 && p.elbowL[1] < p.elbowR[1] - 0.09);
+  }
+});
+
+test('the Macarena reaches one arm at a time, then touches the shoulders, head and hips in order', () => {
+  const s = solve('dance-macarena');
+  fixedShoes(s);
+  assert.ok(Math.abs(s.duration - 12 * 60 / byId(moves, s.move.id).bpm) < 0.003);
+  const p = s.poseTimes.map(t => measure(s.sampleAt(t.time)).points);
+  assert.ok(p[1].palmL[2] > 0.55 && p[1].palmR[2] < 0.05);
+  assert.ok(p[2].palmL[2] > 0.55 && p[2].palmR[2] > 0.55);
+  assert.ok(v3Dist(p[3].palmL, p[3].armR) < 0.09 && p[3].palmR[2] > 0.55);
+  assert.ok(v3Dist(p[4].palmL, p[4].armR) < 0.09 && v3Dist(p[4].palmR, p[4].armL) < 0.09);
+  for (const [i, side] of [[5, 'R'], [6, 'L'], [6, 'R']]) {
+    const hand = p[i]['palm' + side];
+    assert.ok(hand[2] < p[i].head[2] - 0.07 && v3Dist(hand, p[i].head) < 0.2);
+  }
+  for (const pose of p.slice(8)) {
+    assert.ok(v3Dist(pose.palmL, pose.hips) < 0.18 && v3Dist(pose.palmR, pose.hips) < 0.18);
+  }
+  assert.ok(p[9].hips[0] - p[10].hips[0] > 0.2 && p[11].hips[0] > 0.1);
+});
+
+test('both one-shot drops open the hand before folding the arms and looking up or away', () => {
+  for (const [id, i] of [['dance-drop-the-mouse', 0], ['funny-mouse-drop', 1]]) {
+    const s = solve(id);
+    assert.equal(s.move.loop, false);
+    fixedShoes(s);
+    const poses = s.poseTimes.map(p => measure(s.sampleAt(p.time)).points);
+    if (!i) assert.ok(Math.abs(s.poseTimes[1].time - 120 / byId(moves, id).bpm) < 0.002);
+    else assert.ok(poses[1].palmR[1] > poses[0].palmR[1] + 0.23);
+    const [grip, open, drop, fold] = poses.slice(i);
+    assert.ok(v3Dist(grip.middleR, grip.handR) < 0.08 && v3Dist(open.middleR, open.handR) > 0.16);
+    assert.ok(v3Dist(grip.palmR, drop.palmR) < 0.01);
+    assert.ok(fold.palmL[0] < -0.1 && fold.palmR[0] > 0.1);
+    const gaze = s.frames.at(-1).fk.worldRot.neck;
+    assert.ok(i ? gaze[2] > 0.7 : gaze[5] > 0.2);
+  }
+});

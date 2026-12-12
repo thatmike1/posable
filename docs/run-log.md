@@ -797,3 +797,11 @@ The seated figure four sets the foot down before switching legs. The ankle lifts
 I watched all three against main in both looks. I also compared five angles. With both legs highlighted, the side change was hard to follow, so I moved the colour to the active leg and watched again. The minimum measured distance from the middle of the moving shoe to the other thigh in the seated move went from about 4 cm on my first path to just over 10 cm. All three passed at 15, 30 and 60 Hz. `npm test` passed 249/249. The pelvic tilt remains subtle at thumbnail size.
 
 Next check the four remaining overlapping pairs of hands, including the two dance poses that should have different arm heights. The two one-shot mouse drops use an old prop field that the player ignores. Keep it available for a later pass on handheld objects.
+
+## 12 December · One hand at a time
+
+The Macarena now sends one arm forward at a time, then to the opposite shoulders, behind the head and down to the hips, with a sway at the end. The cabbage patch traces one flat circle every two beats with two separate fists. The wide stance bounce folds the arms and nods as the knees bend. The two mouse drops show the fingers opening, then the arms folding and the head looking up or away. The mouse itself still needs drawing.
+
+I watched all five against main in both looks. The first angle hid the opening hand over the shirt, so I turned it to show the silhouette and checked again. The release in the dance version now falls on a beat. All five checked clean at 15, 30 and 60 Hz. `npm test` passed 253/253. A repeat of the experimental distance scan found no centre lines passing through each other at 30 Hz.
+
+Next add the crossing warning and a way to measure the gap between two segments. The risk is a false alarm on a deliberate touch. Compare synthetic failures and restored old poses with the full catalog, including prayer hands, crossed legs and both new families of grips.
