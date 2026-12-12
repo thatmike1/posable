@@ -652,6 +652,9 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 if (boneLowestY(finalFk, b) < 0.025)
                     plantedNow.add(b);
             }
+            if (declared?.has('hips') && Math.abs(boneLowestY(finalFk, 'hips') - (move.seated ? SEAT_HEIGHT : 0)) < 0.025) {
+                plantedNow.add('hips');
+            }
             bakedFrames.push({
                 time: sample.t,
                 poseIndex: sample.raw.poseIndex,

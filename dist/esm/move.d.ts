@@ -111,7 +111,7 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     label: string | null;
     hold: number;
     lift: number;
-    contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR")[] | null;
+    contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR")[] | null;
     focus: Focus[] | null;
     rotDeg: Partial<import("./figure.js").BoneMap<Vec3>>;
     posOffsets: Partial<import("./figure.js").BoneMap<Vec3>>;

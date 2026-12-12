@@ -127,3 +127,24 @@ test('jump detection scales the frame interval at different bake rates', () => {
     }
   }
 });
+
+test('declaring hips measures the floor or seat without forcing the legs through it', () => {
+  const solve = (pose, opts = {}) => solveMove(normalizeMove({ contacts: ['hips'], poses: [pose], ...opts }));
+  const arms = { arm: [-90, 0, 0] };
+  const raised = solve({ ...arms, leg: [-80, 60, 30], knee: [145, 0, 0] });
+  const result = checkSolvedMove(raised);
+  assert.ok(result.errors.some((e) => e.code === 'contact-lift' && e.bone === 'hips' && e.liftCm > 20));
+  assert.ok(!raised.frames[0].planted.includes('hips'));
+  const longSit = solve({ ...arms, leg: [-94, 0, 0] });
+  assert.equal(checkSolvedMove(longSit).ok, true);
+  assert.ok(longSit.frames[0].planted.includes('hips'));
+
+  const seat = { ...arms, leg: [-87.26, 0, 4], knee: [87.26, 0, 0] };
+  const onChair = solve(seat, { seated: true });
+  assert.equal(checkSolvedMove(onChair).ok, true);
+  assert.ok(onChair.frames[0].planted.includes('hips'));
+  const offChair = solve({ ...seat, pos: [0.4, 0, 0] }, { seated: true });
+  assert.ok(checkSolvedMove(offChair).errors.some((e) => e.code === 'support-miss' && e.bone === 'hips'));
+  const above = solve({ ...seat, lift: 0.1 }, { support: 'couch' });
+  assert.ok(checkSolvedMove(above).errors.some((e) => e.code === 'contact-lift' && e.bone === 'hips' && e.liftCm === 10));
+});

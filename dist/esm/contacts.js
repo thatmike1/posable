@@ -2,7 +2,7 @@ import { PALM } from './support.js';
 import { CONTACT_POINTS } from './figure.js';
 import { m3MulVec, v3Add } from './math.js';
 export const CONTACTS = [
-    'footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR',
+    'footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'hips',
     'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR',
 ];
 export function contactBone(contact) {

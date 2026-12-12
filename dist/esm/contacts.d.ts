@@ -1,6 +1,6 @@
 import { type Bone, type FK, type Side } from './figure.js';
 import { type Mat3, type Vec3 } from './math.js';
-export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR'];
+export declare const CONTACTS: readonly ['footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'hips', 'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR'];
 export type Contact = typeof CONTACTS[number];
 export type Foot = `foot${Side}`;
 export declare function contactBone(contact: Contact): Bone;

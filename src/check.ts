@@ -42,6 +42,7 @@ export type CheckReport = ReturnType<typeof checkSolvedMove>;
 type ContactMetrics = Partial<Record<Contact, { maxSlideCm: number; maxLiftCm: number }>>;
 type ContactWindow = {
   startPos: [number, number]; startTime: number; original: Mat3;
+  surface: 'floor' | 'support';
   maxSlide: number; maxSlideTime: number; maxLift: number; maxLiftTime: number;
 };
 type HoverRun = { start: number; end: number; maxY: number; maxTime: number };
@@ -310,8 +311,9 @@ export function checkSolvedMove(solved: SolvedMove) {
         const target = contactBone(bone);
         const pos = contactOrigin(frame.fk, bone, win?.original);
         let minY = boneLowestY(frame.fk, target);
-        if (surface && isSupportHand(bone)) {
-          minY = pos[1] - surface.height;
+        const onSupport = isSupportHand(bone) || (bone === 'hips' && move.seated);
+        if (surface && onSupport) {
+          minY = (bone === 'hips' ? minY : pos[1]) - surface.height;
           const miss = Math.max(-minY, distanceOutside(surface, pos));
           if (miss > 0.005 && miss > (missed.get(bone)?.distance ?? 0)) {
             missed.set(bone, { time: frame.time, distance: miss });
@@ -320,6 +322,7 @@ export function checkSolvedMove(solved: SolvedMove) {
         if (!win) {
           contactWindows.set(bone, {
             startPos: [pos[0], pos[2]], original: frame.fk.worldRot[target],
+            surface: onSupport ? 'support' : 'floor',
             startTime: frame.time,
             maxSlide: 0,
             maxSlideTime: frame.time,
@@ -490,7 +493,7 @@ function recordContactWindow(bone: Contact, win: ContactWindow, metrics: Contact
       bone,
       time: Number(win.maxLiftTime.toFixed(2)),
       liftCm,
-      message: `Planted ${bone} hovers ${liftCm} cm above the ${isSupportHand(bone) ? 'support' : 'floor'} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
+      message: `Planted ${bone} hovers ${liftCm} cm above the ${win.surface} (limit ${(LIFT_TOLERANCE * 100).toFixed(1)} cm) at t=${win.maxLiftTime.toFixed(2)}s`,
     });
   }
 }

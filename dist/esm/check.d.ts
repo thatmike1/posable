@@ -56,7 +56,7 @@ export declare function checkSolvedMove(solved: SolvedMove): {
         maxStepJumpDeg: number;
         loopSeamDeg: number;
         loopSeamCm: number;
-        contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR", {
+        contacts: Partial<Record<"footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR", {
             maxSlideCm: number;
             maxLiftCm: number;
         }>>;

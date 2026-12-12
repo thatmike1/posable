@@ -813,9 +813,12 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
         }
       }
 
-      // also detect knees/back resting on floor for contact reporting
+      // report actual resting contacts without forcing the pelvis or knees down
       for (const b of ['kneeL', 'kneeR'] as const) {
         if (boneLowestY(finalFk, b) < 0.025) plantedNow.add(b);
+      }
+      if (declared?.has('hips') && Math.abs(boneLowestY(finalFk, 'hips') - (move.seated ? SEAT_HEIGHT : 0)) < 0.025) {
+        plantedNow.add('hips');
       }
 
       bakedFrames.push({

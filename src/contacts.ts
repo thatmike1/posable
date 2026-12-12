@@ -3,7 +3,7 @@ import { CONTACT_POINTS, type Bone, type FK, type Side } from './figure.js';
 import { m3MulVec, v3Add, type Mat3, type Vec3 } from './math.js';
 
 export const CONTACTS = [
-  'footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR',
+  'footL', 'footR', 'handL', 'handR', 'kneeL', 'kneeR', 'hips',
   'footPivotL', 'footPivotR', 'supportHandL', 'supportHandR',
 ] as const;
 export type Contact = typeof CONTACTS[number];
