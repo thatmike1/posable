@@ -209,3 +209,9 @@ All four passed at 15, 30 and 60 Hz. The other 431 imports were unchanged. Node 
 The editable Desk Break overrides are down from 21,489 to 5,911 lines. Parsed data compared equal, all 435 moves were unchanged and `diff -qr` on a fresh scratch import printed nothing. I kept generated files in the importer’s existing format to avoid unrelated churn.
 
 Next, check the eight exercises that lean on the hands. Holding both palms in place can shift the hips, and unpinned heels can end up sliding or getting stuck by accident. I will measure both ends of those movements, the clearances in the scissors and the support under the figure four.
+
+## 12 December · Eight seated exercises now bear weight on the hands
+
+I watched all eight pairs. The first camera made one side of the open-close scissors look like one leg. I changed the view, adjusted the chin on the chest opener and the emphasis on the figure four, then watched the three in blocky as well. In the straight leg lift the ankle now reaches the other knee’s height. The heel slide travels more than 40 cm with less than 2 mm of clearance. The wipers roll on both feet, and the ankle settles above the other knee before the seated figure four leans forward.
+
+The tests require two steady wrists, a grounded pelvis and the different sole paths. All eight passed at 15, 30 and 60 Hz. The other 427 imports stayed unchanged. Node passed 94/94. The audit has 67 errors and 60 warnings. Next come the last seated balances and knee hugs. A rigid roll can pivot on the neck or drift across the mat, so I will check where it lands and what the arms hold throughout.

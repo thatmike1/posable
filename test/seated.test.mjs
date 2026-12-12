@@ -48,3 +48,48 @@ test('changing legs clears the opposite thigh and shin, including on the way bac
     }
   }
 });
+
+test('leaning on the hands pins both palms and lets the legs move independently', () => {
+  for (const id of ['floor-lean-back-leg-lift', 'floor-lean-back-marching', 'floor-lean-back-scissors',
+    'floor-lean-back-open-close-scissors', 'floor-heel-slides', 'floor-knee-windshield-wipers',
+    'floor-seated-figure-four', 'floor-seated-chest-opener']) {
+    const s = solve(id);
+    for (const { fk } of s.frames) {
+      for (const bone of ['handL', 'handR', 'hips']) {
+        assert.ok(v3Dist(fk.worldPos[bone], s.frames[0].fk.worldPos[bone]) < 0.002, id);
+        assert.ok(Math.abs(boneLowestY(fk, bone)) < 0.002, id);
+      }
+      for (const side of SIDES) {
+        const height = boneLowestY(fk, 'foot' + side);
+        if (id.endsWith('scissors')) assert.ok(height > 0.04);
+        if (id.endsWith('slides') || id.endsWith('wipers')) assert.ok(Math.abs(height) < 0.002);
+      }
+    }
+    const a = key(s, 0).worldPos, b = key(s, 1).worldPos;
+    if (id.endsWith('leg-lift')) assert.ok(Math.abs(b.footL[1] - b.kneeR[1]) < 0.002);
+    if (id.endsWith('marching')) assert.ok(a.footL[1] - b.footL[1] > 0.2);
+    if (id.endsWith('slides')) assert.ok(a.footL[2] - b.footL[2] > 0.4);
+    if (id.endsWith('wipers')) {
+      for (const side of SIDES) {
+        const corner = s.frames.map(({ fk }) => sole(fk, side));
+        for (let i = 0; i < 4; i++) {
+          const down = corner.map(c => c[i]).filter(p => Math.abs(p[1]) < 0.0001);
+          assert.ok(down.length > 0 && down.every(p => v3Dist(p, down[0]) < 0.001));
+        }
+      }
+      assert.ok(a.kneeL[0] - b.kneeL[0] > 0.2 && a.kneeR[0] - b.kneeR[0] > 0.2);
+    }
+    if (id.endsWith('figure-four')) {
+      const d = v3Dist(b.footR, b.kneeL);
+      assert.ok(d > 0.1 && d < 0.12 && b.footR[1] > b.kneeL[1]);
+      assert.ok(b.armL[2] - a.armL[2] > 0.08);
+    }
+    if (id.endsWith('open-close-scissors')) {
+      assert.ok(a.footL[0] - a.footR[0] > 0.8);
+      assert.ok(b.footL[0] < b.footR[0] && b.footL[1] - b.footR[1] > 0.2);
+    }
+    if (id.endsWith('chest-opener')) {
+      assert.ok(b.armL[1] > a.armL[1] && v3Dist(b.armL, b.armR) - v3Dist(a.armL, a.armR) > 0.04);
+    }
+  }
+});
