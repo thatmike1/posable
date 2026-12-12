@@ -290,6 +290,26 @@ test('both heels stay down when rolling the legs until the toes meet', () => {
   assert.ok(ends[0] > 0.2 && ends[1] < 0.003);
 });
 
+test('happy baby keeps both soles up and a palm on each outer edge throughout the rock', () => {
+  const s = solve('yoga-happy-baby');
+  const [start, grip, left, right] = s.poseTimes;
+  assert.ok(Math.abs(left.time - grip.holdEnd - 1.2) < 0.001);
+  for (const [side, sign] of [['L', 1], ['R', -1]]) {
+    const foot = 'foot' + side;
+    assert.ok(Math.abs(boneLowestY(s.sampleAt(start.time).fk, foot)) < 0.001);
+    assert.ok(key(s, 2).worldPos[foot][0] - key(s, 3).worldPos[foot][0] > 0.2);
+    for (const { time, fk } of s.frames) {
+      assert.ok(Math.abs(boneLowestY(fk, 'hips')) < 0.005);
+      if (time < grip.time || time > right.via[0].time) continue;
+      const rot = fk.worldRot[foot];
+      assert.ok(m3MulVec(rot, [0, -1, 0])[1] > 0.98);
+      const edge = v3Add(fk.worldPos[foot], m3MulVec(rot, [sign * 0.042, -0.03, 0.115]));
+      assert.ok(v3Dist(palm(fk, side), edge) < 0.036);
+      assert.ok(fk.worldPos['knee' + side][0] * sign > 0.25);
+    }
+  }
+});
+
 test('forward folds keep the heels down and take the hands to the shins, toes or floor', () => {
   for (const id of ['floor-soft-knee-forward-fold', 'yoga-seated-fold-soft', 'floor-long-sit-forward-fold',
     'floor-straddle-reach-to-foot', 'floor-straddle-twist', 'floor-straddle-forward-lean', 'wide-leg-seated-fold']) {

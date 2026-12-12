@@ -379,3 +379,11 @@ All three passed at 15, 30 and 60 Hz. The importer changed exactly those three m
 The first side step lifted the supporting knee 17 cm. The hips now shift 8 cm over it before the other leg unfolds. In gate pose the supporting knee and ankle stayed within 0.5 mm of their anchors at 30 Hz, and the low lunge within 2 mm. The low lunge plants the front foot before pressing forward almost 20 cm. I kept all four pose indices and the two- and three-second stretch holds, added a brief upright pause and allowed 1.8 s for the side stretch instead of 1.5 s to slow the arc of the arm.
 
 I watched both sides against main in both looks, including the return. The importer changed exactly the two intended moves. Both passed at 15, 30 and 60 Hz. Node passed 144/144. The full audit now reports 51 errors on 20 moves and 25 warnings on 19. Next check if the hands can meet the feet in happy baby, then finish the offline comparison and the stretches it shows.
+
+## 12 December · A grip the checker could not infer
+
+The source asks for the feet to be held through a gentle rock. The old move passed, yet the palm centre was 57.6 cm from the ankle. Both hands now stay within 3.6 cm of the outer shoe edges through both directions of the rock. The soles face upward, the knees stay wide and the low point of the pelvis stays within 5 mm of the mat. I gave the release time to pass through the centre before lowering the legs. I watched both versions in both looks and tried twelve angles to keep the head visible.
+
+Only happy baby changed on import. It passed at 15, 30 and 60 Hz. Node passed 145/145, browser 16/16 and the full audit still has 51 errors and 25 warnings. The checker cannot tell whether a sentence about holding the feet is true. The new test measures that particular grip.
+
+Next bring the comparison into the tree. The first offline prototype loaded all drawings but a font preload failed on disk. Check the font, layout shifts, both duplicate IDs, mobile sizing, the fixed baseline and scrubbing before keeping it. I will give the remaining timer moves priority before the rest of the catalog, so the review page shows the whole routine first.
