@@ -863,3 +863,11 @@ The solver now includes every pose, hold boundary and waypoint and spaces the in
 Across 451 moves I checked all 2,988 marked times including 491 holds and 984 waypoints. None fell between frames and every label and declared contact matched. On the synthetic swing and twist, the largest wrist discrepancies against 30 Hz fell from 144 and 529 mm to 13 and 5 mm across 15, 24, 45, 60, 90 and 120 Hz. Both tests retain the 40 mm limit. All 451 moves had zero errors and zero warnings at 15, 30, 60 and 120 Hz (32,552, 64,307, 128,151 and 255,750 frames). `npm test` passed 267/267. The first combined run ended with a termination signal during the browser tests. The standalone `npm run test:browser` passed 35/35.
 
 Next recheck both timer configurations. Before adding handheld equipment, separate the authored timeline and two-bone reach calculation from the solver. Moving the code risks a change at the loop seam or a duplicated hold. Compare hashes of every solved frame, timed sample and diagnostic before and after the extraction.
+
+## 12 December · A smaller solver
+
+I ran the stretching page's own vendor command on clean commit `368ee1c` in the scratch copy. All three timer runs matched at 1,596 samples across the original 20 moves. The optional six mappings also matched at all 1,890 samples. Each set covered narrow Round, wide Blocky and narrow Round with reduced motion.
+
+The new timeline module owns authored poses, waypoints, holds and interpolation. The closed-form reach calculation has its own module. The solver still exports the same names. The hashes matched on all 451 moves, covering every complete baked frame, all 2,988 marked times, 16 extra seeks per move and the entire checker report. `npm test` passed 267/267.
+
+Next finish four gestures. A facepalm that covered both eyes hid the head shake on the round figure. Keep one eye in view and check that all the fingers clear the head.

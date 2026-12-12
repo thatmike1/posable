@@ -1,5 +1,6 @@
 import { type Side } from './figure.js';
-import type { Frame, PoseTime } from './solver.js';
+import type { Frame } from './solver.js';
+import type { PoseTime } from './timeline.js';
 export declare const ARM_SKIN = 0.012;
 export type ArmCorrection = {
     bone: `hand${Side}`;

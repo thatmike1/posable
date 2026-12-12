@@ -1,4 +1,4 @@
-import type { PoseTime } from './solver.js';
+import type { PoseTime } from './timeline.js';
 
 type Hold = readonly [from: number, target: number, to: number];
 type Rep = readonly [from: number, to: number];

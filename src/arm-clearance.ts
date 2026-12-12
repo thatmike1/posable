@@ -10,7 +10,8 @@ import {
   clamp, DEG, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, quatFromM3,
   v3Add, v3Cross, v3Dist, v3Dot, v3Len, v3Lerp, v3Norm, v3Scale, v3Sub, type Vec3,
 } from './math.js';
-import type { Frame, PoseTime } from './solver.js';
+import type { Frame } from './solver.js';
+import type { PoseTime } from './timeline.js';
 
 export const ARM_SKIN = 0.012;
 export type ArmCorrection = { bone: `hand${Side}`; time: number; distance: number };
