@@ -355,3 +355,9 @@ The solver now releases an automatic shin anchor when an author plants the corre
 I watched the new full plank through the hold and return beside main. The old solver on this data left the knee bent 16.2° at 30 Hz, with the knee 62 mm off a line from ankle to head. The new one gave 1.8° and 11.3 mm at 15, 30 and 60 Hz. Both ankles and wrists moved less than 1 mm throughout. Only the full plank data changed. Node passed 139/139 and Chromium 16/16. The 30 Hz audit gave 51 errors on 20 moves and 31 warnings on 23. The player is 90,005 bytes raw and 36,261 gzip.
 
 Next check the transitions from plank and all fours to downward dog, including the heel roll. A wrong pivot would move the foot across the mat as the heel comes down.
+
+## 12 December · The heels descend as the hips rise
+
+I watched both routes into downward dog beside main. The old paths folded the arm through the torso or switched its depth. The new paths keep the wrists and both toes within 1 mm of their anchors through the whole loop. The heels drop 14.5 cm from all fours and 12.6 cm from plank. I compared six views and picked a lower angle that keeps the head visible between the arms. The two starting positions are still different.
+
+All three sample rates were clean, the importer changed exactly the two intended records and Node passed 140/140. Next join the kneeling, prone and inverted positions for the longer yoga flows. A risk is that good individual poses can still skate or pop when a foot tucks under or the weight shifts to the belly. Follow the contact points across each handover and the return to plank.

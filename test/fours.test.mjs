@@ -160,3 +160,25 @@ test('the toes take over from the shins without dragging the hips back or buckli
     }
   }
 });
+
+test('downward dog pivots around the toes, starting on knees or in plank', () => {
+  for (const id of ['table-to-downward-dog', 'plank-to-down-dog-flow']) {
+    const s = solve(id);
+    const start = key(s, 0), dog = key(s, 1);
+    assert.ok(id.startsWith('table') ? start.kneeL[1] < 0.06 : start.kneeL[1] > 0.27);
+    assert.ok(dog.hips[1] > start.hips[1] + 0.22);
+    assert.ok(dog.hips[2] < start.hips[2] - 0.17);
+    assert.ok(dog.head[1] < start.head[1] - 0.36);
+    assert.ok(dog.heelL[1] < start.heelL[1] - 0.12);
+    for (const frame of s.frames) {
+      const { points, lowestY } = measure(frame);
+      for (const side of ['L', 'R']) {
+        assert.ok(Math.abs(lowestY['hand' + side]) < 0.002);
+        assert.ok(Math.abs(points['toe' + side][1]) < 0.001);
+        for (const bone of ['hand' + side, 'toe' + side]) {
+          assert.ok(v3Dist(points[bone], start[bone]) < 0.001);
+        }
+      }
+    }
+  }
+});
