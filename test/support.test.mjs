@@ -26,8 +26,10 @@ function checkBraced(solved) {
 }
 
 test('standing raises keep the declared palms on the chair back while the leg moves', () => {
-  const braced = moves.filter((m) => m.support === 'chair-back');
+  const standing = moves.filter((m) => m.support === 'chair-back');
+  const braced = standing.filter((m) => m.contacts?.some(c => c.startsWith('supportHand')));
   assert.ok(braced.length >= 13);
+  assert.deepEqual(standing.filter(m => !braced.includes(m)).map(m => m.id), ['single-leg-balance']);
   for (const raw of braced) {
     const solved = solveMove(normalizeMove(raw));
     checkBraced(solved);

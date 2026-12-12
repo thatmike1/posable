@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure } from 'posable/author';
+import { measure, trackFeet } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist, v3Lerp } from '../dist/esm/math.js';
 
@@ -252,6 +252,46 @@ test('each forward toe tap touches down with the heel raised and lifts clear on 
     assert.ok(toe[2] > 0.4 && Math.abs(toe[1]) < 0.001 && p['heel' + raised][1] > 0.1);
     for (const via of [s.poseTimes[i].via[1], s.poseTimes[i + 1].via[0]]) {
       assert.ok(measure(s.sampleAt(via.time)).lowestY['foot' + raised] > 0.04);
+    }
+  }
+});
+
+test('both standing balances transfer weight before the free foot moves', () => {
+  for (const id of ['single-leg-balance', 'standing-bird-dog']) {
+    const s = solve(id);
+    const feet = trackFeet(s.frames);
+    assert.equal(feet.offFloor, 0);
+    assert.ok(feet.maxGap.metres < 0.01);
+    for (const foot of [feet.footL, feet.footR]) {
+      assert.equal(foot.contacts.length, 2);
+      assert.ok(foot.maxSlide.travel < 0.01);
+    }
+    const balance = id === 'single-leg-balance';
+    if (balance) {
+      // the chair is nearby for this exercise. the arms open freely beside it.
+      assert.equal(s.move.support, 'chair-back');
+      for (const f of s.frames) {
+        const { points: p, declared } = measure(f);
+        assert.ok(!declared.some(c => c.startsWith('supportHand')));
+        assert.ok(p.palmL[2] < 0.1 && p.palmR[2] < 0.1);
+      }
+    }
+    for (const i of [1, 3]) {
+      const [base, active] = (i === 1) === balance ? ['R', 'L'] : ['L', 'R'];
+      planted(s, base, s.poseTimes[i - 1].time, s.poseTimes[i + 1]?.time);
+      const p = key(s, i), foot = p['foot' + base];
+      assert.ok(Math.hypot(p.balance[0] - foot[0], p.balance[2] - foot[2]) < 0.035);
+      assert.ok(p['toe' + active][1] > 0.09);
+      if (balance) {
+        assert.ok(p.palmL[0] - p.palmR[0] > 1.5);
+        assert.ok(p['toe' + active][1] < 0.12);
+      } else {
+        const { time, holdEnd } = s.poseTimes[i];
+        assert.ok(Math.abs(holdEnd - time - 1) < 0.001);
+        assert.ok(p['foot' + active][2] < foot[2] - 0.55);
+        const reach = p['palm' + base];
+        assert.ok(reach[1] > p.head[1] + 0.06 && reach[2] > p.head[2] + 0.45);
+      }
     }
   }
 });

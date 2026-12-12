@@ -1059,3 +1059,11 @@ The pyramid steps back, then forward, before both hands reach the shin. The stan
 Watched both loops against main. The rear leg was hard to see on the first attempt so I moved the camera closer to a side view and checked again. Both palms were about 7.2 cm from the shin axis or 8.1 cm from the thigh axis. Every frame kept a shoe down. Both moves checked cleanly at 15, 30, 60 and 120 Hz. All 17 upright tests and all 328 Node tests passed.
 
 Next check the standing bird dog and the single-leg balance, including the switch the second cue asks for. Adding that second side will lengthen the loop. Neither is mapped by the page. Preserve the existing first two poses and measure the support foot during each hold.
+
+## 12 December · Both feet get a turn
+
+The single-leg balance now has a chair within reach, a small lift and a change of side. The standing bird dog lifts the trailing shoe before reaching the other arm forward. The earlier preview dragged a shoe 42 cm and obscured the head. I changed the path and angle, then watched both loops again alongside main. At 30 Hz, travel during contact dropped to 5 mm or less by the footwork measure. The supporting heel and toe stayed within 1 mm of their marks. The standing bird dog now holds for the full second in the cue.
+
+A test had assumed a chair back always implied a grip. It now checks the new arms-free case explicitly and still checks every braced hold. All 21 support and balance tests and all 329 Node tests passed. Only these two imported moves changed and they had no findings at 15, 30, 60 or 120 Hz.
+
+Next use the same foot tracking on the skater step. Despite reaching the right places, it slides the trailing toe along the floor before it lifts.
