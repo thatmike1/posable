@@ -1,6 +1,19 @@
 import { normalizeMove, solveMove, checkSolvedMove, type Move } from 'posable';
+import { aimLimb, mirrorPose, measure, type ReachGoal } from 'posable/author';
 
 const move: Move = { poses: [{}, { arm: [-90, 0, 0] }] };
 export const ok = checkSolvedMove(solveMove(normalizeMove(move))).ok;
+const frame = solveMove(normalizeMove(move)).frames[0];
+const goal: ReachGoal = {
+  end: 'handR', target: measure(frame).points.palmR,
+  rotation: [-90, 0, 0], marker: [0, -0.06, -0.025], bendToward: [-0.4, 1, 0],
+};
+const result = aimLimb(frame.fk, goal);
+if (result.ok) move.poses.push(mirrorPose(result.angles));
+else Math.abs(result.max - result.distance);
+// @ts-expect-error a marker needs an orientation
+aimLimb(frame.fk, { ...goal, rotation: undefined });
+// @ts-expect-error use along or an absolute rotation
+aimLimb(frame.fk, { ...goal, along: 0.1 });
 // @ts-expect-error a solver import must not introduce DOM globals
 document.createElement('canvas');

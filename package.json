@@ -12,6 +12,10 @@
     "./looks": {
       "types": "./dist/esm/looks/index.d.ts",
       "default": "./dist/esm/looks/index.js"
+    },
+    "./author": {
+      "types": "./dist/esm/author.d.ts",
+      "default": "./dist/esm/author.js"
     }
   },
   "scripts": {

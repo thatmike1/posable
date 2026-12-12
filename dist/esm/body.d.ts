@@ -25,6 +25,7 @@ type ArmSphere = {
     r: number;
 };
 export declare const HEAD_RADIUS = 0.132;
+export declare const HEAD_OFFSET: Vec3;
 export declare function bodyVolumes(fk: FK): Volume[];
 export declare function armSpheres(fk: FK, side: Side): ArmSphere[];
 export declare function volumeDistance(p: Vec3, vol: Volume): {

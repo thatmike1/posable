@@ -15,7 +15,7 @@ type ArmSphere = { part: 'upperArm' | 'elbow' | 'forearm' | 'hand'; p: Vec3; r: 
 import { m3MulVec, m3Transpose, v3Add, v3Dot, v3Len, v3Lerp, v3Scale, v3Sub } from './math.js';
 
 export const HEAD_RADIUS = 0.132;
-const HEAD_OFFSET: Vec3 = [0, 0.186, 0.01];
+export const HEAD_OFFSET: Vec3 = [0, 0.186, 0.01];
 const CHEST_OFFSET: Vec3 = [0, 0.215, 0];
 const CHEST_HALF: Vec3 = [0.196, 0.2, 0.09];
 const CHEST_TAPER: [number, number] = [0.8, 1.06];   // width scale at the bottom and top of the chest, as drawn

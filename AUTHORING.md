@@ -78,7 +78,34 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - A free arm can bend or turn to clear the body. The solver spreads that change across neighbouring frames, keeping a hold still. A planted hand stays on its support. When a grip matters, pose it explicitly. Inspect `solved.armCorrection` for the largest resulting wrist displacement, in metres, with its time and side. If the solver is moving the hand away from the intended target, add a `via` pose with the elbow clear of the obstacle.
 - **Grounding.** The solver brings the lowest point to the floor or the pelvis to the seat, then uses two-bone IK to hold planted contacts without stretching bones. Use `"lift"` in metres for a jump or to lift the hips off a seat. Use `"pos": [x, 0, z]` for horizontal weight shifts. The pelvis can move forward while lifted. A resting pelvis stays anchored on the seat.
 
-### Verified starting angles (left-side convention)
+## Aim a hand or foot
+
+Start from the solved pose so the shoulder or hip is at the right height. Give `aimLimb` a target and a point for the elbow or knee to bend toward. Both use world metres. This example places the left palm face down at table height, then makes the same reach on the right. Run it as an ES module in the checkout after `npm run build`.
+
+```js
+import { normalizeMove, solveMove } from 'posable';
+import { aimLimb, measure, mirrorPose } from 'posable/author';
+
+const solve = pose => solveMove(normalizeMove({ contacts: [], poses: [pose] })).frames[0];
+const base = { leg: [0, 0, 3] };
+const reach = aimLimb(solve(base).fk, {
+  end: 'handL', target: [0.24, 1.05, 0.36], bendToward: [0.34, 1.1, -0.05],
+  rotation: [-90, 0, 0], marker: [0, -0.06, -0.025],
+});
+if (!reach.ok) throw new Error(`Need ${reach.distance} m. Reach is ${reach.min} to ${reach.max} m`);
+const left = { ...base, ...reach.angles };
+const right = mirrorPose(left);
+console.log(measure(solve(left)).points.palmL, measure(solve(right)).points.palmR);
+console.log(JSON.stringify({ poses: [base, left, base, right] }));
+```
+
+The palms land at `[0.24, 1.05, 0.36]` and `[-0.24, 1.05, 0.36]` to floating-point precision. Save the poses as JSON. The helper also accepts `footL` or `footR` as the end. Use `rotation` for the end's world orientation in degrees and `marker` for a local point on that bone. Omit both to aim the wrist or ankle with a straight hand or foot. To extend the forearm's line 5.5 cm into the hand, use `along: 0.055` instead.
+
+The elbow or knee guide must sit off the line from shoulder or hip to target. The result gives the middle joint in metres and the three angles to merge into the pose (inside `bones` if used). A geometric reach can still violate a joint limit or collide with the torso. Solve and check the whole move again after editing.
+
+`measure(frame)` includes joint positions, the head centre, both palms, midpoints of the heel and toe edges, each bone's lowest surface sample (`lowestY`) and contacts. `pointOn(frame.fk, bone, local)` measures any other local point. `mirrorPose` copies the data and swaps the sides, including contacts, focus, finger shapes and waypoints. Update labels that name a side and remember to mirror any contacts or focus set on the whole move.
+
+## Verified starting angles (left-side convention)
 
 | Target posture | Values |
 |---|---|
