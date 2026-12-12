@@ -191,3 +191,9 @@ For three ankle drills, showing the whole figure makes the foot just a few pixel
 I watched all eight updates beside the originals. The three ankle exercises use a new `feet` view. It fits the arc once and keeps the lower shins in view. In the two pumps the knees stay still and both heels stay within 2 mm of the floor. In the circles both ankle joints stay fixed while the toes trace the path. Switching to the side view shows the whole body. I also grounded the two staff poses, two side bends and the leg roll. At the end of the inward roll the inside corners of the toes meet within 3 mm.
 
 The tests cover all shoe corners in four aspect ratios and require visible movement at phone size. All eight moves passed at 15, 30 and 60 Hz. The other 427 imports did not change. Node passed 91/91 and the browser suite 10/10. The full audit now reports 69 errors and 75 warnings. Next, check a two-handed fold, a walk between the legs and a cross-body reach. I will check how far the palms get along the shin and avoid the illusion of a touch in only one projection.
+
+## 12 December · A reach has a destination
+
+I watched seven folds and twists next to their originals, then retested two folds after bringing their arms forward on the descent. The soft versions put the palms on the shins, the long sit reaches both shoes, and the straddle reaches the opposite foot with the centre of the palm within 9 cm of the toes. Both wide forward leans take two distinct hand steps. All seven keep the pelvis and both heels down within 2 mm. Their 15, 30 and 60 Hz runs passed and only the seven imports changed. Node passed 92/92 and the full audit is at 69 errors and 69 warnings.
+
+Next, one leg folds while the other stays extended. The big risk here is a direct interpolation swapping a bent leg through a straight one. I will check the transfer in both directions, including where the last pose returns to the first, and test the gap to the opposite thigh.

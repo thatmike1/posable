@@ -289,3 +289,32 @@ test('both heels stay down when rolling the legs until the toes meet', () => {
   });
   assert.ok(ends[0] > 0.2 && ends[1] < 0.003);
 });
+
+test('forward folds keep the heels down and take the hands to the shins, toes or floor', () => {
+  for (const id of ['floor-soft-knee-forward-fold', 'yoga-seated-fold-soft', 'floor-long-sit-forward-fold',
+    'floor-straddle-reach-to-foot', 'floor-straddle-twist', 'floor-straddle-forward-lean', 'wide-leg-seated-fold']) {
+    const s = solve(id);
+    for (const { fk } of s.frames) {
+      for (const b of ['hips', 'footL', 'footR']) {
+        assert.ok(Math.abs(boneLowestY(fk, b)) < 0.002, id);
+        assert.ok(v3Dist(fk.worldPos[b], s.frames[0].fk.worldPos[b]) < 0.001, id);
+      }
+    }
+    const finish = key(s, 1);
+    for (const side of SIDES) {
+      const knee = finish.worldPos['knee' + side], ankle = finish.worldPos['foot' + side];
+      if (id.includes('soft')) {
+        const d = v3Dist(palm(finish, side), v3Lerp(knee, ankle, 0.65));
+        assert.ok(d > 0.09 && d < 0.12);
+      } else if (id === 'floor-straddle-forward-lean' || id === 'wide-leg-seated-fold') {
+        assert.ok(palm(finish, side)[2] - palm(s.frames[0].fk, side)[2] > 0.15);
+        assert.ok(Math.abs(boneLowestY(finish, 'hand' + side)) < 0.002);
+      } else if (id === 'floor-straddle-reach-to-foot' || id === 'floor-long-sit-forward-fold') {
+        const across = id === 'floor-straddle-reach-to-foot';
+        const fk = across && side === 'R' ? key(s, 3) : finish;
+        const toe = v3Add(fk.worldPos['foot' + side], m3MulVec(fk.worldRot['foot' + side], [0, -0.045, 0.111]));
+        assert.ok(v3Dist(palm(fk, across ? (side === 'R' ? 'L' : 'R') : side), toe) < 0.09);
+      }
+    }
+  }
+});
