@@ -537,3 +537,11 @@ I watched the whole calf stretch against main and went back over the weight tran
 All 451 old frame hashes and diagnostics still matched before I changed the move. Only this one changed on import. It checks cleanly at 15, 30 and 60 Hz. `npm test` passed 180/180 and `npm run test:browser` passed 19/19. The script is 93,028 bytes, 37,443 gzip. The audit still finds 10 errors and 23 warnings across 21 of 451 entries.
 
 Next tackle arm swings, skating steps and knee taps. A straight interpolation from an overhead reach to a backswing can run the wrong way through the shoulder. Guide the path and check where the hands actually pass the torso.
+
+## 12 December · Four swings
+
+The skier now swings down in front of the chest and back past the hips. The old arms took the short way behind the shoulder through a 125° bend. The cross tap meets the opposite knee within 8 cm. In the loose twist the shoulders lead the hands and the arms wrap around opposite sides of the waist. The largest wrist correction fell from 27.2 to 4.9 cm. The skating step moves between a fixed left and right shoe. In the first pass the planted knee drifted almost 10 cm inwards at the handover. Adjusting the direction of the bend brought that below 2.5 cm throughout. Slowing each side to two of the old beats puts the landing on a frame at all three sample rates.
+
+I watched both looks alongside main and changed the skater's angle so the back leg stays visible on both sides. `npm test` passed 184/184. All four pass at 15, 30 and 60 Hz. At 30 Hz 434 of 451 are clean with eight errors on five moves and 20 warnings on 14.
+
+Next the wave, twist, swims, floss and disco moves. A full arm circle can take the shortcut through an impossible shoulder angle. Follow the actual route out to the side and back over the top, then check every intermediate frame.
