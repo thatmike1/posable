@@ -129,3 +129,11 @@ The page's knee rolls now keep both knees about 13 cm apart, and the shoulders m
 I watched paired clips in both looks. `npm test` passed 74/74 and the browser suite passed 10/10. The audit found 69 errors on 25 moves and 94 warnings on 50. Only the five intended imported entries changed in this step.
 
 Next, use the shoulder translation for knee grips. The risk is solving one pose while the hand swings through the chest on the way there, or pulling on the shin instead of behind the knee. Test the distance to the intended segment on both sides, watch the transition, and preserve the clock's pose numbers.
+
+## 12 December · Both hands reach the knee
+
+I measured the centre of each palm against the axis of the intended part of the leg. In the page's behind-knee hug, the far palm was 29.4 cm away. Both palms now land about 10.3 cm away on opposite sides of the raised thigh. In Desk Break's single-knee hug, the far palm moved from 15.5 cm to 10.1 cm from the upper shin. I removed the old 17 cm exception from the test. The arm paths use the existing bounded shoulder offsets. I watched both directions of the single hugs and the rocking double hug alongside the originals. The head stays down and both feet start flat. Only the two intended imported records changed. `npm test` passed 75/75 and the full audit is unchanged at 69 errors, 94 warnings.
+
+The reclined figure four currently reaches into empty space too. Next, place the ankle across the other thigh, keep it attached on the way up, then bring the hands in. Two risks are drawing the leg through the supporting knee and losing the upper hand behind the crossed leg. Check their paths from more than one view.
+
+A prototype also produced a 45 cm wrist jump in one frame with no angle warning. In the catalog the maximum single-frame hand travel was 48.1 cm on the skater step. After the lying grips I will address abrupt collision corrections in the solver and checker. That could change moves across categories, cause new intersections, or introduce drift during holds. Measure per-frame position and acceleration before and after, compare unchanged poses, and check whole loops.

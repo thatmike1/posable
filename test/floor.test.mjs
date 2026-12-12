@@ -2,13 +2,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove, createCamera, secondaryViewFor } from 'posable';
 import { boneLowestY, getWorldContactPoints, SIDES } from '../dist/esm/figure.js';
-import { v3Dist, v3Lerp } from '../dist/esm/math.js';
+import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../dist/esm/math.js';
 import { byId, loadLibrary } from '../cli/library.mjs';
 
 const { moves } = loadLibrary();
 const solve = id => solveMove(normalizeMove(byId(moves, id)));
 const key = (s, i) => s.sampleAt(s.poseTimes[i].time).fk;
 const sole = (fk, side) => getWorldContactPoints(fk, ['foot' + side]).slice(0, 4).map(p => p.pos);
+const palm = (fk, side) => v3Add(fk.worldPos['hand' + side],
+  m3MulVec(fk.worldRot['hand' + side], [0, -0.055, 0]));
+
+test('the behind-knee hug reaches opposite sides of the raised thigh with the head down', () => {
+  const s = solve('single-knee-hug-behind-knee');
+  for (const [i, side] of [[1, 'L'], [3, 'R']]) {
+    const fk = key(s, i);
+    const knee = fk.worldPos['knee' + side];
+    const target = v3Lerp(knee, fk.worldPos['leg' + side], 0.29);
+    assert.ok(palm(fk, 'L')[0] > target[0] && palm(fk, 'R')[0] < target[0]);
+    for (const hand of SIDES) {
+      const p = palm(fk, hand);
+      assert.ok(v3Dist(target, p) < 0.11);
+      assert.ok(p[1] < knee[1] && p[2] > target[2]);
+    }
+  }
+  for (const [i, { fk }] of s.frames.entries()) {
+    assert.ok(Math.abs(boneLowestY(fk, 'neck')) < 0.002);
+    if (i) for (const side of SIDES) {
+      assert.ok(v3Dist(palm(s.frames[i - 1].fk, side), palm(fk, side)) < 0.055);
+    }
+  }
+});
 
 test('resting hands and head stay down during supine leg work and breathing', () => {
   for (const id of [
