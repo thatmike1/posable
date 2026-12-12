@@ -2284,7 +2284,7 @@
       "name": "Whatever shrug",
       "category": "funny",
       "source": "desk-break",
-      "beat": 0.5,
+      "beat": 0.675,
       "loop": false,
       "view": "upper",
       "amount": "Once, it is what it is",
@@ -2294,33 +2294,82 @@
         "Tilt your head: what can I do?"
       ],
       "poses": [
-        {},
         {
-          "arm.pos": [0, 0.05, 0],
-          "arm": [0, 0, 25],
-          "elbow": [-90, 70, 0],
-          "neck": [0, 0, 18],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [6, -15, 11],
+          "elbow": [-14, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "fingers": "open",
+          "label": "Relax"
+        },
+        {
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [1, 3, 14],
+          "arm": [7, 18, 34],
+          "elbow": [-89, -108, 0],
+          "arm.pos": [-0.007, 0.065, 0.003],
+          "hand": [0, -37, 0],
+          "fingers": "open",
+          "label": "Palms up",
           "hold": 1
         },
         {
-          "arm.pos": [0, 0.05, 0],
-          "arm": [0, 0, 25],
-          "elbow": [-90, 70, 0],
-          "neck": [0, 0, -18],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [1, -3, -14],
+          "arm": [7, 18, 34],
+          "elbow": [-89, -108, 0],
+          "arm.pos": [-0.007, 0.065, 0.003],
+          "hand": [0, -37, 0],
+          "fingers": "open",
+          "label": "Tilt the other way",
           "hold": 0.6
         },
         {
-          "neck": [-10, 40, 0],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [-6, 43, 0],
+          "arm": [6, -15, 11],
+          "elbow": [-14, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "fingers": "open",
+          "label": "Look away",
           "hold": 1
         }
-      ]
+      ],
+      "focus": ["armL", "armR"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 16,
+        "elevDeg": 14
+      }
     },
     {
       "id": "funny-dab",
       "name": "Dab",
       "category": "funny",
       "source": "desk-break",
-      "beat": 0.5,
+      "beat": 0.554,
       "amount": "4 times each side",
       "steps": [
         "Stretch one arm straight up on a diagonal.",
@@ -2328,27 +2377,137 @@
         "Switch sides quickly."
       ],
       "poses": [
-        {},
         {
-          "armL": [-130, 0, 55],
-          "elbowL": [-5, 0, 0],
-          "armR": [-105, 0, -60],
-          "elbowR": [-55, 0, 0],
-          "neck": [48, -10, 8],
-          "hold": 0.6,
-          "spine": [8, 0, -6]
+          "pos": [0, 0, -0.015],
+          "leg": [-12, 15.35, 11.65],
+          "knee": [21, 0, 0],
+          "foot": [-6.22, -9.59, -7.78],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [-5, -17, 13],
+          "elbow": [-49, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Centre",
+          "via": [
+            {
+              "pos": [0, 0, -0.015],
+              "leg": [-10.56, 15.64, 11.22],
+              "knee": [18, 0, 0],
+              "foot": [-4.7, -9.59, -7.74],
+              "spine": [1, 0, 0],
+              "neck": [10, -5, 0],
+              "armL": [-69, 14, 48],
+              "elbowL": [-13, 0, 0],
+              "armL.pos": [0.003, 0.014, 0.013],
+              "armR": [-61, 26, 11],
+              "elbowR": [-98, 0, 0],
+              "armR.pos": [0.003, 0.009, 0.038]
+            }
+          ]
         },
-        {},
         {
-          "armR": [-130, 0, 55],
-          "elbowR": [-5, 0, 0],
-          "armL": [-105, 0, -60],
-          "elbowL": [-55, 0, 0],
-          "neck": [48, 10, -8],
+          "pos": [0, 0, -0.015],
+          "leg": [-15.41, 14.6, 12.64],
+          "knee": [28, 0, 0],
+          "foot": [-9.74, -9.59, -7.88],
+          "spine": [6, 6, 2],
+          "neck": [41, -11, -3],
+          "armL": [-134, 12, 52],
+          "elbowL": [-3, 0, 0],
+          "armL.pos": [0.003, 0.028, 0.009],
+          "armR": [-110, 59, -30],
+          "elbowR": [-127, 0, 0],
+          "armR.pos": [-0.021, 0.009, 0.059],
+          "label": "Tuck right",
           "hold": 0.6,
-          "spine": [8, 0, 6]
+          "via": [
+            {
+              "pos": [0, 0, -0.015],
+              "leg": [-10.56, 15.64, 11.22],
+              "knee": [18, 0, 0],
+              "foot": [-4.7, -9.59, -7.74],
+              "spine": [1, 0, 0],
+              "neck": [10, -5, 0],
+              "armL": [-69, 14, 48],
+              "elbowL": [-13, 0, 0],
+              "armL.pos": [0.003, 0.014, 0.013],
+              "armR": [-61, 26, 11],
+              "elbowR": [-98, 0, 0],
+              "armR.pos": [0.003, 0.009, 0.038]
+            }
+          ],
+          "handR": [-10, 0, 0]
+        },
+        {
+          "pos": [0, 0, -0.015],
+          "leg": [-12, 15.35, 11.65],
+          "knee": [21, 0, 0],
+          "foot": [-6.22, -9.59, -7.78],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [-5, -17, 13],
+          "elbow": [-49, 0, 0],
+          "arm.pos": [0.008, -0.01, 0],
+          "label": "Centre",
+          "via": [
+            {
+              "pos": [0, 0, -0.015],
+              "leg": [-10.56, 15.64, 11.22],
+              "knee": [18, 0, 0],
+              "foot": [-4.7, -9.59, -7.74],
+              "spine": [1, 0, 0],
+              "neck": [10, 5, 0],
+              "armL": [-61, 26, 11],
+              "elbowL": [-98, 0, 0],
+              "armL.pos": [0.003, 0.009, 0.038],
+              "armR": [-69, 14, 48],
+              "elbowR": [-13, 0, 0],
+              "armR.pos": [0.003, 0.014, 0.013]
+            }
+          ]
+        },
+        {
+          "pos": [0, 0, -0.015],
+          "leg": [-15.41, 14.6, 12.64],
+          "knee": [28, 0, 0],
+          "foot": [-9.74, -9.59, -7.88],
+          "spine": [6, -6, -2],
+          "neck": [41, 11, 3],
+          "armL": [-110, 59, -30],
+          "elbowL": [-127, 0, 0],
+          "armL.pos": [-0.021, 0.009, 0.059],
+          "armR": [-134, 12, 52],
+          "elbowR": [-3, 0, 0],
+          "armR.pos": [0.003, 0.028, 0.009],
+          "label": "Tuck left",
+          "hold": 0.6,
+          "via": [
+            {
+              "pos": [0, 0, -0.015],
+              "leg": [-10.56, 15.64, 11.22],
+              "knee": [18, 0, 0],
+              "foot": [-4.7, -9.59, -7.74],
+              "spine": [1, 0, 0],
+              "neck": [10, 5, 0],
+              "armL": [-61, 26, 11],
+              "elbowL": [-98, 0, 0],
+              "armL.pos": [0.003, 0.009, 0.038],
+              "armR": [-69, 14, 48],
+              "elbowR": [-13, 0, 0],
+              "armR.pos": [0.003, 0.014, 0.013]
+            }
+          ],
+          "handL": [-10, 0, 0]
         }
-      ]
+      ],
+      "view": "full",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 8,
+        "elevDeg": 12
+      }
     },
     {
       "id": "funny-floss",
@@ -2542,7 +2701,7 @@
       "name": "Robot dance",
       "category": "funny",
       "source": "desk-break",
-      "beat": 0.18,
+      "beat": 0.295,
       "amount": "20 seconds, no smiling",
       "steps": [
         "Forearms forward, choppy moves.",
@@ -2551,33 +2710,82 @@
       ],
       "poses": [
         {
-          "arm": [0, 0, 10],
-          "elbow": [-90, 0, 0],
-          "hold": 0.4
-        },
-        {
-          "armL": [0, 0, 88],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "armL": [0, 0, 8],
           "elbowL": [-90, 0, 0],
-          "armR": [0, 0, 10],
+          "armL.pos": [0.003, -0.005, 0.014],
+          "armR": [0, 0, 8],
           "elbowR": [-90, 0, 0],
-          "neck": [0, 60, 0],
-          "hold": 0.4
+          "armR.pos": [0.003, -0.005, 0.014],
+          "hold": 0.4,
+          "label": "Ready"
         },
         {
-          "armR": [0, 0, 88],
-          "elbowR": [-90, 0, 0],
-          "armL": [0, 0, 10],
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 55, 0],
+          "armL": [0, 0, 90],
           "elbowL": [-90, 0, 0],
-          "neck": [0, -60, 0],
-          "hold": 0.4
+          "armL.pos": [0.003, 0.01, 0.014],
+          "armR": [0, 0, 8],
+          "elbowR": [-90, 0, 0],
+          "armR.pos": [0.003, -0.005, 0.014],
+          "hold": 0.4,
+          "label": "Left elbow out"
         },
         {
-          "arm": [0, 0, 88],
-          "elbow": [-90, 0, 0],
-          "spine": [0, 35, 0],
-          "hold": 0.4
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, -55, 0],
+          "armL": [0, 0, 8],
+          "elbowL": [-90, 0, 0],
+          "armL.pos": [0.003, -0.005, 0.014],
+          "armR": [0, 0, 90],
+          "elbowR": [-90, 0, 0],
+          "armR.pos": [0.003, 0.01, 0.014],
+          "hold": 0.4,
+          "label": "Right elbow out"
+        },
+        {
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 29, 0],
+          "neck": [0, 6, 0],
+          "armL": [0, 0, 90],
+          "elbowL": [-90, 0, 0],
+          "armL.pos": [0.003, 0.01, 0.014],
+          "armR": [0, 0, 90],
+          "elbowR": [-90, 0, 0],
+          "armR.pos": [0.003, 0.01, 0.014],
+          "hold": 0.4,
+          "label": "Both elbows up"
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 31,
+        "elevDeg": 29
+      }
     },
     {
       "id": "funny-big-sneeze",
@@ -3766,7 +3974,7 @@
       "name": "Bodybuilder flex",
       "category": "funny",
       "source": "desk-break",
-      "beat": 0.6,
+      "beat": 0.88,
       "amount": "3 poses",
       "steps": [
         "Raise your elbows and flex your arm muscles.",
@@ -3775,25 +3983,62 @@
       ],
       "poses": [
         {
-          "arm": [0, 90, 88],
-          "elbow": [-120, 0, 0],
-          "hold": 0.6
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [0, 0, 0],
+          "arm": [0, 88, 96],
+          "elbow": [-115, 0, 0],
+          "arm.pos": [0.003, 0.014, 0.003],
+          "hand": [-14, 0, 0],
+          "fingers": "fist",
+          "hold": 0.62,
+          "label": "Both arms up"
         },
         {
-          "arm": [0, 90, 88],
-          "elbow": [-120, 0, 0],
-          "neck": [0, 40, 0],
-          "hold": 0.6
+          "pos": [0, 0, 0],
+          "hips": [0, 0, 0],
+          "leg": [-7.221, 6.616, 3.423],
+          "knee": [13, 0, 0],
+          "foot": [-5.426, 0, -2.542],
+          "spine": [0, 0, 0],
+          "neck": [12, 61, 0],
+          "arm": [0, 88, 96],
+          "elbow": [-115, 0, 0],
+          "arm.pos": [0.003, 0.014, 0.003],
+          "hand": [-14, 0, 0],
+          "fingers": "fist",
+          "hold": 0.62,
+          "label": "Look at the left arm"
         },
         {
-          "arm": [-30, 0, 25],
-          "elbow": [-100, 0, 0],
-          "spine": [15, 0, 0],
-          "knee": [15, 0, 0],
-          "neck": [-10, 0, 0],
-          "hold": 1
+          "hips": [7.35, 0, 0],
+          "pos": [0, 0, -0.05],
+          "leg": [-28.63, 14.36, 11.46],
+          "knee": [34, 0, 0],
+          "foot": [-10.48, -9.59, -5.13],
+          "spine": [13.65, 0, 0],
+          "neck": [-18, 0, 0],
+          "arm": [-38, -51, 32],
+          "elbow": [-103, 0, 0],
+          "arm.pos": [0.002, 0.01, 0.025],
+          "hand": [-8, 0, 0],
+          "fingers": "fist",
+          "hold": 1,
+          "label": "Lean in"
         }
-      ]
+      ],
+      "view": "upper",
+      "focus": ["arms"],
+      "contacts": ["footL", "footR"],
+      "curve": "smooth",
+      "camera": {
+        "azimDeg": 12,
+        "elevDeg": 12
+      }
     },
     {
       "id": "funny-banana-slip",

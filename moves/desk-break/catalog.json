@@ -1510,7 +1510,7 @@
       "id": "dance-sprinkler",
       "name": "The sprinkler",
       "category": "dance",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "dance.json"
@@ -1528,7 +1528,7 @@
       "id": "dance-robot-arms",
       "name": "Robot arms",
       "category": "dance",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "dance.json"
@@ -1665,7 +1665,7 @@
       "category": "dance",
       "view": "upper",
       "seated": false,
-      "poseCount": 4,
+      "poseCount": 8,
       "file": "dance.json"
     },
     {
@@ -1683,7 +1683,7 @@
       "category": "dance",
       "view": "full",
       "seated": false,
-      "poseCount": 2,
+      "poseCount": 4,
       "file": "dance.json"
     },
     {
@@ -1699,7 +1699,7 @@
       "id": "dance-ymca",
       "name": "YMCA",
       "category": "dance",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "dance.json"
@@ -2689,7 +2689,7 @@
       "id": "funny-robot-dance",
       "name": "Robot dance",
       "category": "funny",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 4,
       "file": "funny.json"
@@ -2824,7 +2824,7 @@
       "id": "funny-muscle-flex",
       "name": "Bodybuilder flex",
       "category": "funny",
-      "view": "full",
+      "view": "upper",
       "seated": false,
       "poseCount": 3,
       "file": "funny.json"

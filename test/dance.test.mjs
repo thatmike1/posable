@@ -291,3 +291,164 @@ test('each sway rolls onto the opposite toe as the weight changes sides', () => 
     }
   }
 });
+
+test('the robots keep square elbows and stop cleanly before each change of direction', () => {
+  for (const [i, id] of ['dance-robot-arms', 'funny-robot-dance'].entries()) {
+    const s = i ? solve(id) : onBeat(id, 4);
+    fixedShoes(s);
+    for (const { time, holdEnd } of s.poseTimes) {
+      assert.ok(holdEnd - time > 0.25);
+      const start = s.sampleAt(time).fk.worldPos;
+      for (const k of ['elbowL', 'elbowR', 'handL', 'handR']) {
+        assert.ok(v3Dist(start[k], s.sampleAt(holdEnd).fk.worldPos[k]) < 0.0001);
+      }
+    }
+    for (const f of s.frames) {
+      const w = f.fk.worldPos;
+      for (const side of ['L', 'R']) {
+        // with a square elbow the distance across the joint is the hypotenuse.
+        assert.ok(Math.abs(v3Dist(w['arm' + side], w['hand' + side]) - Math.hypot(0.29, 0.25)) < 0.001);
+      }
+    }
+    const [a, b, c] = keys(s);
+    if (i) {
+      assert.ok(a.elbowL[1] < a.armL[1] - 0.28);
+      assert.ok(b.elbowL[0] > 0.49 && c.elbowR[0] < -0.49);
+    } else {
+      assert.ok(a.palmL[1] > a.head[1] && c.palmR[1] > c.head[1]);
+      assert.ok(v3Dist(a.handL, b.handL) < 0.001 && v3Dist(a.handR, b.handR) < 0.001);
+      const face = i => s.sampleAt(s.poseTimes[i].time).fk.worldRot.neck[2];
+      assert.ok(face(0) < -0.8 && face(1) > 0.8);
+    }
+  }
+});
+
+test('the sprinkler advances in three stops with one hand behind the head', () => {
+  const s = onBeat('dance-sprinkler', 3);
+  const p = keys(s);
+  assert.equal(p.length, 4);
+  for (const [i, key] of p.entries()) {
+    if (i) assert.ok(key.palmR[0] > p[i - 1].palmR[0] + 0.17);
+    assert.ok(s.poseTimes[i].holdEnd - s.poseTimes[i].time > 0.1);
+  }
+  for (const f of s.frames) {
+    const p = measure(f).points;
+    assert.ok(p.palmL[2] < p.head[2] - 0.07 && v3Dist(p.palmL, p.head) < 0.18);
+    assert.ok(v3Dist(p.armR, p.handR) > 0.539 && Math.abs(p.palmR[1] - p.armR[1]) < 0.02);
+  }
+});
+
+test('the shrug lifts both shoulders with open palms up and the flex turns to a raised fist', () => {
+  const shrug = solve('funny-whatever-shrug');
+  fixedShoes(shrug);
+  const start = keys(shrug)[0];
+  for (const i of [1, 2]) {
+    const f = shrug.sampleAt(shrug.poseTimes[i].time);
+    const p = measure(f).points;
+    for (const side of ['L', 'R']) {
+      assert.ok(p['arm' + side][1] > start['arm' + side][1] + 0.06);
+      assert.ok(-f.fk.worldRot['hand' + side][5] > 0.99);
+      assert.ok(v3Dist(p['middle' + side], p['hand' + side]) > 0.17);
+    }
+  }
+  const flex = solve('funny-muscle-flex');
+  fixedShoes(flex);
+  const [pose, look, finish] = keys(flex);
+  assert.ok(pose.elbowL[0] > 0.48 && pose.elbowR[0] < -0.48);
+  assert.ok(look.palmL[1] > look.head[1] && v3Dist(look.middleL, look.handL) < 0.09);
+  assert.ok(flex.sampleAt(flex.poseTimes[1].time).fk.worldRot.neck[2] > 0.8);
+  assert.ok(finish.head[2] > pose.head[2] + 0.1);
+});
+
+function fourSteps(id) {
+  const s = solve(id);
+  assert.ok(Math.abs(s.duration - 240 / byId(moves, id).bpm) < 0.001, id);
+  const feet = trackFeet(s.frames);
+  assert.equal(feet.offFloor, 0);
+  assert.equal(s.armCorrection, undefined);
+  for (const foot of [feet.footL, feet.footR]) {
+    assert.ok(foot.maxLift.metres > 0.08 && (foot.maxSlide?.travel ?? 0) < 0.01);
+  }
+  return s;
+}
+
+test('the running man drives the opposite fist ahead and the shopping cart reaches with both hands', () => {
+  for (const [id, cart] of [['dance-running-man-step', false], ['dance-shopping-cart', true]]) {
+    const s = fourSteps(id), p = keys(s);
+    for (const [i, lead, back] of [[0, 'L', 'R'], [2, 'R', 'L']]) {
+      const up = p[i], down = p[i + 1];
+      assert.ok(up['knee' + lead][1] > up['knee' + back][1] + 0.12);
+      assert.ok(up['toe' + lead][2] > down['toe' + lead][2] + 0.44);
+      assert.ok(up['palm' + back][2] - down['palm' + back][2] > 0.45);
+      if (cart) {
+        assert.ok(v3Dist(up.middleL, up.handL) > 0.17 && v3Dist(down.middleL, down.handL) < 0.09);
+        for (const f of s.frames) {
+          const { palmL, palmR } = measure(f).points;
+          assert.ok(Math.abs(palmL[2] - palmR[2]) < 0.002 && Math.abs(palmL[1] - palmR[1]) < 0.002);
+        }
+      } else {
+        assert.ok(up['palm' + lead][2] < up.hips[2] && down['palm' + lead][2] > down.hips[2] + 0.5);
+      }
+    }
+  }
+});
+
+test('both hands swing across with the wide step and the hitchhiker points each thumb back', () => {
+  const [left, middle, right] = keys(fourSteps('dance-carlton'));
+  assert.ok(left.palmR[0] > left.hips[0] + 0.21 && right.palmL[0] < right.hips[0] - 0.21);
+  assert.ok(left.footL[0] > middle.footL[0] + 0.2 && right.footR[0] < middle.footR[0] - 0.2);
+  const s = fourSteps('dance-hitchhike');
+  for (const [i, side, sign] of [[0, 'R', -1], [2, 'L', 1]]) {
+    const f = s.sampleAt(s.poseTimes[i].time);
+    const p = measure(f).points;
+    const d = v3Sub(p['thumb' + side], p['index' + side]);
+    assert.ok(d[0] * sign > 0.04 && d[1] > 0.01 && d[2] < -0.02);
+    assert.ok(p['hand' + side][1] > p['arm' + side][1] + 0.14);
+    assert.ok(f.fk.worldRot.neck[2] * sign > 0.85);
+  }
+});
+
+test('the dab tucks the face into one elbow and stretches the opposite arm diagonally', () => {
+  for (const [i, id] of ['dance-dab', 'funny-dab'].entries()) {
+    const s = i ? solve(id) : onBeat(id, 4);
+    fixedShoes(s);
+    for (const n of [1, 3]) {
+      const bent = (n === 1) !== !!i ? 'L' : 'R', raised = bent === 'L' ? 'R' : 'L';
+      const p = keys(s)[n];
+      const elbow = p['elbow' + bent];
+      assert.ok(Math.abs(elbow[0] - p.head[0]) < 0.04 && elbow[2] > p.head[2] + 0.14);
+      assert.ok(p['palm' + raised][1] > p.head[1] + 0.1);
+      assert.ok(v3Dist(p['arm' + raised], p['hand' + raised]) > 0.53);
+    }
+  }
+});
+
+test('each letter holds for a beat, from the wide Y to touching palms in the A', () => {
+  const s = onBeat('dance-ymca', 8);
+  const [y, m, c, a] = keys(s);
+  for (const { time, holdEnd } of s.poseTimes) assert.ok(Math.abs(holdEnd - time - s.duration / 8) < 0.001);
+  assert.ok(y.palmL[0] - y.palmR[0] > 1.15);
+  for (const side of ['L', 'R']) {
+    assert.ok(y['palm' + side][1] > y.head[1] + 0.23);
+    const tip = m['middle' + side];
+    assert.ok(v3Dist(tip, m.head) < 0.14 && tip[1] > m.head[1] + 0.08);
+    assert.ok(c['palm' + side][0] > c.head[0] + 0.04);
+  }
+  assert.ok(c.palmR[1] > c.head[1] && c.palmL[1] < c.head[1] - 0.6);
+  assert.ok(a.palmL[1] > a.head[1] + 0.33 && v3Dist(a.palmL, a.palmR) < 0.002);
+});
+
+test('each shoulder gets two outward brushes with an open hand', () => {
+  const s = solve('dance-brush-shoulders');
+  fixedShoes(s);
+  assert.ok(Math.abs(s.duration - 240 / byId(moves, s.move.id).bpm) < 0.001);
+  const p = keys(s);
+  assert.equal(p.length, 8);
+  for (let i = 0; i < p.length; i += 2) {
+    const hand = i < 4 ? 'R' : 'L', shoulder = i < 4 ? 'L' : 'R';
+    assert.ok(v3Dist(p[i]['palm' + hand], p[i]['arm' + shoulder]) < 0.15);
+    assert.ok(v3Dist(p[i]['middle' + hand], p[i]['hand' + hand]) > 0.17);
+    const flick = v3Sub(p[i + 1]['palm' + hand], p[i]['palm' + hand]);
+    assert.ok(flick[0] * (i < 4 ? 1 : -1) > 0.15 && flick[2] > 0.05);
+  }
+});

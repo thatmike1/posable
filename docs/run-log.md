@@ -1239,3 +1239,13 @@ Drawing repeatedly at 2× now leaves a bare 64 × 40 canvas at 64 × 40 with a 1
 Both new regression tests failed on the previous build. All five focused browser tests, 386 Node tests and 42 browser tests passed with the fix. I checked the four loading orders on disk, including the missing catalog message. The player is 110,676 bytes, 44,926 gzip.
 
 Next check the timer with this build, then finish the gestures that depend on the angle of the elbow or thumb.
+
+## 12 December · Direction matters in a gesture
+
+The raised thumb in the first hitchhike pointed forward. The new one points back, up and out on either side while the head turns with it. The sprinkler makes three stops with its straight arm within 2 cm of shoulder height. The robots keep right angles and pause before changing direction. The brush reaches the far shoulder twice. Both dabs tuck into the elbow. The four letters hold for a beat apiece. The running step, cart, arm swings and hitchhike pick up the moving foot before it travels.
+
+Watched all 13 against main in both looks. I rewatched the hitchhike and sprinkler after a camera and wrist change, then moved 24 ms of return time to the first sprinkler stop so it lasts as long as the next two. All 24 dance tests and all 394 Node tests passed. No findings at four rates and no other imported move changed.
+
+The unmodified timer copy also passed on player 133481d. Its 20 moves rendered at 1,596 sampled times. A separate copy with six extra mappings rendered 1,890. Both had zero mismatched times or failures across phone and desktop layouts and reduced motion.
+
+Next work through the twelve remaining comic moves. The foot measurements caught a sideways skid in the stomps. Two other risks are a fist cutting through a knee and a landing that could be mistaken for an exercise. Preserve the caution and label that move explicitly for watching so the existing library and export warnings apply.
