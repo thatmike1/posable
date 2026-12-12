@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure, trackFeet } from 'posable/author';
+import { measure, playbackFrames, trackFeet } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist, v3Lerp } from '../dist/esm/math.js';
 
@@ -326,5 +326,26 @@ test('both shoes lift cleanly before turning in all three gate sequences', () =>
       assert.ok(foot.maxSlide.travel < 0.008, id);
       assert.ok(foot.maxLift.metres > 0.24);
     }
+  }
+});
+
+test('lifting into a balance does not sweep the sole across the floor', () => {
+  for (const id of ['balance-single-leg-stand', 'balance-foot-behind-hold', 'balance-knee-raise-hold', 'balance-slow-march',
+    'single-leg-cross-reach', 'balance-airplane-mild', 'balance-back-leg-raise-hold',
+    'balance-side-leg-raise-hold', 'warrior-3-gentle']) {
+    const s = solve(id);
+    const feet = trackFeet(playbackFrames(s));
+    assert.equal(feet.offFloor, 0, id);
+    assert.ok(feet.maxGap.metres < 0.03, id);
+    for (const foot of [feet.footL, feet.footR]) {
+      assert.ok(foot.maxSlide.travel < 0.01, id);
+    }
+    const start = s.poseTimes[0].holdEnd, duration = s.poseTimes[1].time - start;
+    const active = id === 'warrior-3-gentle' ? 'footR' : 'footL';
+    const ankle = Array.from({ length: 33 }, (_, i) =>
+      s.sampleAt(start + duration * i / 32).fk.worldPos[active]);
+    const steps = ankle.slice(1).map((a, i) => v3Dist(a, ankle[i]));
+    const average = steps.reduce((sum, d) => sum + d, 0) / steps.length;
+    assert.ok(Math.max(...steps) < 2.75 * average, id + ' rushes into the hold');
   }
 });

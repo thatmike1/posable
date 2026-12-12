@@ -1389,3 +1389,11 @@ I revised the two standing knee hugs, three standing crunches, the cross-knee ta
 The cross-knee tap used to travel 150 mm near the ground in one contact. Its maximum is now under 4 mm over the four rates and the extra playback samples. All eight stay under 10 mm on those runs. The new test failed on the previous data. All 35 cardio and upright tests pass, including the grip, elbow reach and highlight checks. No audit findings on the eight at 15, 30, 60 or 120 Hz or on the subdivided 30 Hz path.
 
 Next inspect the backward balances in profile. The head and the leg should move together through the hinge. Retiming just the shoe can make the head lurch at the end.
+
+## 12 December · A planted leg carries the hinge
+
+The new test reproduced a sliding foot in the one-leg balances. I watched the releases alongside the earlier versions, including the two chair holds and Warrior III. I kept the old hinge timing at the start of the lean, then coordinated the head and reaching arms with the free leg. The long holds still land on the same poses. I removed the recordings.
+
+The maximum sole travel per contact on the 30 Hz path with four subdivisions stays under 10 mm on all nine. Each has a supporting foot throughout. All 32 balance, support and yoga tests passed. The nine had no findings at 15, 30, 60 or 120 Hz, or between the 30 Hz samples.
+
+Next check the sideways step and the three clock taps. In the step, the estimated centre of mass gets 16 cm outside the sole footprint before the new foot lands. A premature transfer can read as a fall. In the tap, too much lift might hide the intended toe touch. Keep the two-second balance and all three floor contacts.
