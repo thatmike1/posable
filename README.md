@@ -16,7 +16,7 @@ Until 11 Dec 2026 this was `figure-player`; the bundle, global, custom element a
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
 - [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
 - [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
-- [The move library](pages/demo.html) searches all 456 moves offline by name, ID, support or equipment. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
+- [The move library](pages/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
 
 Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](pages/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
 
@@ -68,6 +68,18 @@ The player fits the whole motion once so a reaching hand stays in view and a sta
 `mountPlayer` and `player.setMove()` accept a raw move or a previously solved one. Keep the solved version when showing one move in several places. `play()`, `pause()`, `isPlaying()`, `getTime()`, `setTime(seconds)`, `stepPose(1)` and `stepPose(-1)` control playback. `setSpeed(0.5)` plays at half speed, negative values reverse it and zero pauses. `setAngle(azimuth, elevation)` adjusts the current view in degrees. Reset with `setAngle(0)`. `setControls(false)` hides the controls.
 
 To draw into an existing canvas, call `Posable.renderFrameToCanvas(canvas, solved, { time: seconds })`. The bitmap scales with the display density up to 2×. Give the canvas a CSS width such as `width: 100%` to make it responsive. With no CSS the first draw keeps the canvas at its original display size. For an export, use a detached canvas with `width`, `height` and `dpr: 1` in the render options.
+
+## Find a starting point for a new move
+
+Search the same library from a terminal. You can use words from an instruction even if you don't know the name of the exercise.
+
+```bash
+node cli/find.mjs "hands behind one knee"
+node cli/find.mjs dumbbell --category strength --json
+node cli/find.mjs floor-lying/bird-dog --out .check/draft.json
+```
+
+Search returns the best ten matches or all matches with `--json`. To save an editable copy, pass an exact ID and a new filename. The copy keeps the original ID, movement cues and any Desk Break attribution. Give your adaptation its own ID and follow the [authoring guide](AUTHORING.md).
 
 ## Take just the moves you need
 

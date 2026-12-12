@@ -9,7 +9,7 @@
   let downloadUrl, selected;
   const keyOf = m => m.category + '/' + m.id;
   const matches = (m, id) => m.id === id || keyOf(m) === id;
-  const simplify = value => value.toLowerCase().replace(/[-_–]/g, ' ').replace(/\s+/g, ' ').trim();
+  const find = PosableRoutine.createSearch(moves);
   const names = new Map(categories.map(c => [c.id, c.id === 'custom' ? 'Stretching routine' : c.name]));
   const list = $('move-list'), search = $('search-input'), filter = $('cat-select');
   const palette = $('pal-select'), view = $('view'), turn = $('turn'), speed = $('speed');
@@ -27,7 +27,6 @@
     const n = moves.filter(m => m.category === id).length;
     filter.add(new Option(name + ' (' + n + ')', id));
   }
-  search.placeholder = 'Search ' + moves.length + ' moves';
   for (const p of Posable.listPalettes()) {
     const option = new Option(p.id[0].toUpperCase() + p.id.slice(1), p.id);
     option.title = p.name;
@@ -181,24 +180,23 @@
   }
   function renderList(reset = false) {
     if (reset) page = 0;
-    const term = simplify(search.value);
-    const words = term.split(' ');
-    const visible = moves.filter(m => {
-      if (filter.value !== 'all' && filter.value !== m.category) return false;
-      const tags = simplify([m.name, keyOf(m), m.support, m.equipment].join(' '));
-      return words.every(word => tags.includes(word));
-    });
-    if (term) {
-      const exact = m => simplify(m.id) === term || simplify(m.name) === term;
-      visible.sort((a, b) => Number(exact(b)) - Number(exact(a)));
-    }
+    const visible = find(search.value, filter.value === 'all' ? undefined : filter.value);
     const first = page * pageSize, end = Math.min(visible.length, first + pageSize);
     $('previous').disabled = page === 0;
     $('next').disabled = end >= visible.length;
     $('lib-count').textContent = (end ? (first + 1) + '–' + end + ' of ' : '') + visible.length + (visible.length === 1 ? ' move' : ' moves');
     $('empty').hidden = visible.length > 0;
-    const rows = visible.slice(first, end).map(m => {
-      const b = button(m.name);
+    const rows = visible.slice(first, end).map(({ move: m, cue }) => {
+      const b = button('');
+      const label = document.createElement('span');
+      label.textContent = m.name;
+      if (cue) {
+        const match = document.createElement('small');
+        match.className = 'match';
+        match.textContent = cue.replace(/^!/, '');
+        label.append(match);
+      }
+      b.append(label);
       b.className = 'move-item';
       b.dataset.id = keyOf(m);
       b.setAttribute('aria-current', String(active === m));
@@ -230,7 +228,12 @@
   speed.onchange = () => { player.setSpeed(Number(speed.value)); remember(); };
   search.oninput = filter.onchange = () => renderList(true);
   search.onkeydown = e => {
-    if (!e.isComposing && e.key === 'Enter' && list.firstChild) list.firstChild.click();
+    if (!e.isComposing && e.key === 'Enter' && list.firstChild) {
+      // selecting a move returns focus to the phone's browse button.
+      // don't let the same Enter press activate that button a second time.
+      e.preventDefault();
+      list.firstChild.click();
+    }
   };
   $('library').onkeydown = e => {
     if (e.key === 'Escape' && browse.getAttribute('aria-expanded') === 'true' && !search.value) {

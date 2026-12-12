@@ -25,6 +25,15 @@ export function loadLibrary(root = ROOT) {
   };
 }
 
+export function moveJSON(data) {
+  // keep angles and lists of joint names on one line. only match simple
+  // tokens between real newlines, never spaces or escapes inside a label.
+  return JSON.stringify(data, null, 2).replace(
+    /\[\n(?: +(?:-?\d[\d.e+-]*|"[\w-]+"),?\n)+ +\]/g,
+    list => list.replace(/\s+/g, '').replaceAll(',', ', '),
+  ) + '\n';
+}
+
 export function readMove(file, id) {
   const raw = json(file);
   const items = raw?.exercises ?? raw?.moves;

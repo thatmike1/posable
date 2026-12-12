@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { ROOT } from './library.mjs';
+import { ROOT, moveJSON } from './library.mjs';
 import { applyOverrides } from './overrides.mjs';
 import { normalizeMove } from '../dist/esm/move.js';
 
@@ -144,13 +144,7 @@ if (live) {
 }
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const [id, data] of outputs) {
-  // keep angles and lists of joint names on one line. only match simple
-  // tokens between real newlines, never spaces or escapes inside a label.
-  const json = JSON.stringify(data, null, 2).replace(
-    /\[\n(?: +(?:-?\d[\d.e+-]*|"[\w-]+"),?\n)+ +\]/g,
-    list => list.replace(/\s+/g, '').replaceAll(',', ', '),
-  );
-  fs.writeFileSync(path.join(OUT_DIR, `${id}.json`), json + '\n', 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, `${id}.json`), moveJSON(data), 'utf8');
 }
 
 console.log(`Imported ${catalogMoves.length} Desk Break moves across ${catalogCategories.length} categories into ${path.relative(ROOT, OUT_DIR)}/`);

@@ -78,6 +78,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); p
 .move-item { display: flex; width: 100%; gap: 12px; justify-content: space-between; text-align: left; font-weight: 545; min-height: 54px; padding: 10px 12px; line-height: 1.25; overflow-wrap: anywhere }
 .move-item[aria-current="true"] { color: var(--accent-dark); background: var(--active); font-weight: 690 }
 .move-item[aria-current="true"]:hover { background-color: #f5d2e0 }
+.move-item .match { display: block; font-size: 0.88rem; font-weight: 450; color: var(--muted); line-height: 1.35; margin-top: 5px }
 .move-tag { font-size: 0.86rem; flex: none; color: var(--muted); font-weight: 445 }
 #empty p { margin-block: 12px }
 @media (max-width: 1000px) {

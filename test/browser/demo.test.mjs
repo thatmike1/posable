@@ -164,3 +164,18 @@ test('the player keeps meaningful cues while the pose list indexes unnamed waypo
     assert.equal(await cue.textContent(), 'Up');
   }, phone);
 });
+
+test('find an exercise from a cue and open the same result as the command line', async () => {
+  await inStaticPage('demo.html', async page => {
+    await page.click('#browse');
+    const box = page.locator('#search-input');
+    await box.fill('hands behind one knee');
+    const first = page.locator('.move-item').first();
+    assert.equal(await first.getAttribute('data-id'), 'custom/single-knee-hug-behind-knee');
+    assert.match(await first.locator('.match').textContent(), /hands behind one knee/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await box.press('Enter');
+    assert.match(page.url(), /#move=custom%2Fsingle-knee-hug-behind-knee/);
+    assert.equal(await page.locator('#browse').getAttribute('aria-expanded'), 'false');
+  }, phone);
+});

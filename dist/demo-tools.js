@@ -1,4 +1,4 @@
-"use strict";var PosableRoutine=(()=>{var s=Object.defineProperty;var v=Object.getOwnPropertyDescriptor;var j=Object.getOwnPropertyNames;var W=Object.prototype.hasOwnProperty;var k=(t,e)=>{for(var l in e)s(t,l,{get:e[l],enumerable:!0})},z=(t,e,l,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let a of j(e))!W.call(t,a)&&a!==l&&s(t,a,{get:()=>e[a],enumerable:!(n=v(e,a))||n.enumerable});return t};var E=t=>z(s({},"__esModule",{value:!0}),t);var M={};k(M,{embedCode:()=>H,playerTag:()=>d,routinePage:()=>L});var r=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),T=`
+"use strict";var PosableRoutine=(()=>{var v=Object.defineProperty;var W=Object.getOwnPropertyDescriptor;var L=Object.getOwnPropertyNames;var S=Object.prototype.hasOwnProperty;var z=(t,e)=>{for(var a in e)v(t,a,{get:e[a],enumerable:!0})},E=(t,e,a,i)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of L(e))!S.call(t,n)&&n!==a&&v(t,n,{get:()=>e[n],enumerable:!(i=W(e,n))||i.enumerable});return t};var T=t=>E(v({},"__esModule",{value:!0}),t);var M={};z(M,{createSearch:()=>k,embedCode:()=>C,playerTag:()=>j,routinePage:()=>H});function h(t){return t.toLowerCase().replace(/['’]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim()}function k(t){let e=t.map(a=>{let i=h(a.id),n=h(a.name),c=h(a.category+"/"+a.id),u=a.support??(a.seated?"chair":""),p=h([n,c,u,a.equipment].join(" ")),g=(a.steps??[]).map(s=>({text:s,value:h(s)}));return{move:a,id:i,key:c,name:n,tags:p,cues:g}});return function(i,n){let c=h(i),u=c.split(" "),p=s=>u.every(o=>s.includes(o)),g=[];for(let{move:s,id:o,key:b,name:$,tags:d,cues:f}of e){if(n&&s.category!==n)continue;let m,x;if(!c||b===c||o===c||$===c)m=0;else if(d.includes(c))m=1;else if(p(d))m=2;else{let w=f.find(y=>y.value.includes(c)),r=w||f.find(y=>p(y.value))||f.find(y=>p(d+" "+y.value));if(!r)continue;x=r.text,m=w?3:4}g.push({move:s,rank:m,cue:x})}return g.sort((s,o)=>s.rank-o.rank)}}var l=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),q=`
 *{box-sizing:border-box}
 body{margin:0 auto;padding:clamp(16px,5vw,56px);max-width:1120px;color:#362339;background:#fffafb;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 h1,h2{margin:0;line-height:1.13;letter-spacing:-.03em;text-wrap:balance}
@@ -17,23 +17,23 @@ a:hover,a:focus-visible{color:#38132d}
 article:only-child{padding-top:0;border-top:0}
 @media(max-width:720px){article{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0}}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
-`;function d(t,e={}){let l=["look","palette","view","turn","speed"].filter(a=>e[a]!=null&&e[a]!=="").map(a=>` ${a}="${r(e[a])}"`).join(""),n=e.inline?"'"+JSON.stringify(t).replace(/&/g,"&amp;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"'":'"'+r(t.category+"/"+t.id)+'"';return`<posable-player${l} move=${n}></posable-player>`}function H(t,e){return`<script src="posable.js"><\/script>
-`+e.steps.filter(n=>n.startsWith("!Watch only")).map(n=>"<p><strong>"+r(n.slice(1))+`</strong></p>
-`).join("")+d(t,e)}function L(t,e,l){let{title:n}=l;if(/<\/script|<!--/i.test(t))throw new Error("Unexpected HTML delimiter in script");let a=e.length>1||!!n,m=n||(a?"Exercises":e[0].name),f=e.map((o,p)=>`<a href="#move-${p+1}">${r(o.name)}</a>`),u=e.length>1?'<nav aria-label="Exercises">'+f.join("")+"</nav>":"",$=e.map((o,p)=>{let{name:w,amount:g,steps:c=[]}=o,y=c.filter(i=>i.startsWith("!Watch only")).map(i=>`<aside class="watch">${r(i.slice(1))}</aside>`),b=c.filter(i=>i.startsWith("!")&&!i.startsWith("!Watch only")).map(i=>`<aside>${r(i.slice(1))}</aside>`),h=c.filter(i=>!i.startsWith("!")).map(i=>`<li>${r(i)}</li>`),x=a?"h2":"h1";return`<article id="move-${p+1}">
-<div>${y.join("")}${d(o,l)}</div>
-<div><${x}>${r(w)}</${x}>
-${g?"<p>"+r(g)+"</p>":""}
-${b.join("")}
-${h.length?"<ol>"+h.join("")+"</ol>":""}</div>
+`;function j(t,e={}){let a=["look","palette","view","turn","speed"].filter(n=>e[n]!=null&&e[n]!=="").map(n=>` ${n}="${l(e[n])}"`).join(""),i=e.inline?"'"+JSON.stringify(t).replace(/&/g,"&amp;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"'":'"'+l(t.category+"/"+t.id)+'"';return`<posable-player${a} move=${i}></posable-player>`}function C(t,e){return`<script src="posable.js"><\/script>
+`+e.steps.filter(i=>i.startsWith("!Watch only")).map(i=>"<p><strong>"+l(i.slice(1))+`</strong></p>
+`).join("")+j(t,e)}function H(t,e,a){let{title:i}=a;if(/<\/script|<!--/i.test(t))throw new Error("Unexpected HTML delimiter in script");let n=e.length>1||!!i,c=i||(n?"Exercises":e[0].name),u=e.map((s,o)=>`<a href="#move-${o+1}">${l(s.name)}</a>`),p=e.length>1?'<nav aria-label="Exercises">'+u.join("")+"</nav>":"",g=e.map((s,o)=>{let{name:b,amount:$,steps:d=[]}=s,f=d.filter(r=>r.startsWith("!Watch only")).map(r=>`<aside class="watch">${l(r.slice(1))}</aside>`),m=d.filter(r=>r.startsWith("!")&&!r.startsWith("!Watch only")).map(r=>`<aside>${l(r.slice(1))}</aside>`),x=d.filter(r=>!r.startsWith("!")).map(r=>`<li>${l(r)}</li>`),w=n?"h2":"h1";return`<article id="move-${o+1}">
+<div>${f.join("")}${j(s,a)}</div>
+<div><${w}>${l(b)}</${w}>
+${$?"<p>"+l($)+"</p>":""}
+${m.join("")}
+${x.length?"<ol>"+x.join("")+"</ol>":""}</div>
 </article>`});return`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${r(m)}</title>
-<style>${T}</style>
+<title>${l(c)}</title>
+<style>${q}</style>
 <script>${t}<\/script>
 </head><body><main>
-${a?"<h1>"+r(m)+"</h1>":""}${u}
-${$.join(`
+${n?"<h1>"+l(c)+"</h1>":""}${p}
+${g.join(`
 `)}
 </main></body></html>
-`}return E(M);})();
+`}return T(M);})();

@@ -1421,3 +1421,21 @@ The hip flexor stretch and overhead lunge now bring the front foot back to a ste
 The new test failed on the old data. All 8 yoga tests passed. In these lunges the estimate of travel during one floor contact was 98 mm at 30 Hz. Neither now exceeds 8 mm over the 15, 30, 60 and 120 Hz checks and four-way playback samples. No checker findings, no gap between the planted heel and the floor during the hold.
 
 Next compare Warrior I, the reverse lunge, the forward toe tap and the step behind for a side stretch. Differentiate a heel that should roll and a sole that should stay down. The main risks are breaking the grip while stepping or letting the knees cross into each other.
+
+## 12 December · Finding an exercise by what the figure does
+
+While the next motion run waits for the machine, I am preparing one more part of the authoring workflow. Searching the imported index misses the 21 other exercises and cannot find cues such as “hands behind one knee”. The browser already offers a JSON download. I want the command line to locate the same starting points and save one move as editable data.
+
+The risks are confusing the two variants of bird dog or glute bridge, overwriting an existing draft, and dropping the Desk Break notice when extracting one move. Only an exact ID can create a copy. Keep the existing custom-first rule for short IDs and offer qualified IDs for both variants. Check all three cases and compare the offline page with the command.
+
+### A phone check that can leave the checkout
+
+The device test loads two scripts from a sibling directory, which makes the physical check hard to carry out on a phone. After the search and footwork checks I will have the build make a self-contained offline copy with just the timer's bird dog. The risk is timing an empty page or an offscreen player and reporting a smooth result. Test a file copied away from the rest of the checkout, require the player clock to advance, keep both figures' measurements visible, and interrupt measurements when hidden. The file is for a future physical check. Only headless browsers run here.
+
+## 12 December · One search for people and agents
+
+The offline move library and `node cli/find.mjs` now search the same names, full IDs, props, supports and cues. A cue match shows the sentence. `hands behind one knee` finds the timer grip in both places. The command can also write a single, editable move with the original credit. The search stays out of the player.
+
+All 456 qualified IDs found their own entry first. I saved the Desk Break bird dog outside the checkout. The strict checker passed its four poses and 8.8 seconds. Tests verified the full notice, the custom version for a bare ID, and that partial names and existing files do not get overwritten. Re-importing all 435 moves left their files unchanged. All 17 targeted Node tests and all nine browser tests passed. The first runs caught a command parser missing its positional arguments and Enter reopening the search on a phone after selecting a move. I fixed both. One browser launch also timed out in the external quiet-machine wait. On the rerun I waited before Playwright starts its launch timer as well.
+
+Next apply the four tested steps and taps, then verify the portable device page.

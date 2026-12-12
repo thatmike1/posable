@@ -1,3 +1,5 @@
+export { createSearch } from './search.mjs';
+
 // standalone HTML for a small selection of exercises. only the library and the
 // serialized catalog enter script context. titles, instructions and IDs are text.
 const escapeHTML = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')

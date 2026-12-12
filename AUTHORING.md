@@ -8,8 +8,10 @@ Use this guide when turning a written exercise description into a verified `move
    Extract the movement cues that change what a person actually does. Check the starting posture, limb order, free-hand placement, planted contacts, bilateral symmetry and the angle that best shows the motion.
    *Done when:* you have a short pose list covering setup, each distinct phase, hold, return, and second side (if bilateral).
 
-2. **Check the imported Desk Break catalog first.**
-   Search `moves/desk-break/catalog.json` for a close match. Reuse its base angles when the posture matches, then adapt every cue that differs from the target description.
+2. **Look for a move with the same starting position or grip.**
+   Search all the exercises by name, equipment or movement cue. For example, `node cli/find.mjs "hands behind one knee"` returns the exercise ID with the matching instruction. Add `--json` for structured results. The [move library](pages/demo.html) has the same search.
+
+   Copy a match with `node cli/find.mjs floor-lying/bird-dog --out .check/draft.json`. Use the full ID to distinguish it from `custom/bird-dog`. The command only writes a new file. Give a new move its own ID and name, keep any attribution and adapt each cue that differs.
 
 3. **Write one move JSON file.**
    Store custom moves in `moves/custom/<id>.json`. Declare `contacts` for the feet, hands, knees or pelvis that stay planted, and `focus` on the active moving limbs so colour guides attention.
