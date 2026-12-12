@@ -813,3 +813,13 @@ The checker now reports the deepest overlap of the two arms and of the two legs,
 Two clear poses that swap the forearms now trigger a warning halfway through. A guide pose keeps them apart. The check also caught a narrow-stance pivot test where both toes stayed put but the heels changed sides. I kept that failure and tested a wider stance in the same turn. `npm test` passed 260/260 and `npm run test:browser` passed 33/33. All 451 moves checked clean at 15, 30 and 60 Hz.
 
 At 120 Hz there were still no crossings or errors, but the existing jump checks gave 22 warnings on 21 moves. All pointed to knees. Next trace those jumps. Changing contact handling risks moving the planted feet or changing unrelated exercises. Compare against this commit, measure the foot paths and keep the warning thresholds intact.
+
+## 12 December · Before changing the generated files
+
+While the machine is reserved for timings, prepare the importer to keep joint triples and short contact lists on one line. This touches all 11 category files. The risk is accidentally changing a number, a caption or a pose. Check the parsed objects against the previous commit, compare the packed catalog byte for byte and repeat the import into an empty directory.
+
+## 12 December · Shorter move files
+
+The generated files now occupy 41,929 lines instead of 131,080. I compared the parsed input and output for every category. All 435 moves stayed identical, as did the packed browser catalog. A second import matched byte for byte. The new test exercises an exponent, quotes and escapes in labels. `npm test` passed 261/261.
+
+The 120 Hz trace has also come back. In the march, the automatic foot plant lowers the pelvis 5 mm and pushes a near-straight knee forward about 4 cm in one frame. Some lateral steps do the reverse on release. Next smooth that automatic correction across the approach to the floor.

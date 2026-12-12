@@ -110,7 +110,13 @@ outputs.set('catalog', {
 });
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const [id, data] of outputs) {
-  fs.writeFileSync(path.join(OUT_DIR, `${id}.json`), JSON.stringify(data, null, 2) + '\n', 'utf8');
+  // keep angles and lists of joint names on one line. only match simple
+  // tokens between real newlines, never spaces or escapes inside a label.
+  const json = JSON.stringify(data, null, 2).replace(
+    /\[\n(?: +(?:-?\d[\d.e+-]*|"[\w-]+"),?\n)+ +\]/g,
+    list => list.replace(/\s+/g, '').replaceAll(',', ', '),
+  );
+  fs.writeFileSync(path.join(OUT_DIR, `${id}.json`), json + '\n', 'utf8');
 }
 
 console.log(`Imported ${catalogMoves.length} Desk Break moves across ${catalogCategories.length} categories into ${path.relative(ROOT, OUT_DIR)}/`);

@@ -98,3 +98,17 @@ test('every replacement sequence agrees with the fully expanded move in the cata
     if (entry.poses) assert.deepEqual(applyOverrides({ id }, entry).poses, move.poses, id);
   }
 });
+
+test('joint triples stay on one line without changing small values or strings', t => {
+  const f = fixture(t);
+  const keys = [{ arm: [-4.25, 1e-8, 0], label: 'Keep [0, 1, 2]\n  and "quotes".', contacts: ['footL', 'footR'] }];
+  const steps = ['A, B', '[\n  1,\n  2\n]', 'a  b'];
+  f.add('angles', 'test', [{ id: 'plain', keys, steps_en: steps }]);
+  f.run();
+  const text = readFileSync(join(f.out, 'test.json'), 'utf8');
+  assert.ok(text.includes('"arm": [-4.25, 1e-8, 0]'));
+  assert.ok(text.includes('"contacts": ["footL", "footR"]'));
+  const [move] = JSON.parse(text).moves;
+  assert.deepEqual(move.poses, keys);
+  assert.deepEqual(move.steps, steps);
+});
