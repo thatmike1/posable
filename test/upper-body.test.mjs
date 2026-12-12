@@ -172,3 +172,47 @@ test('the wood chop keeps the hands together from above each shoulder to the opp
     assert.ok(trackPoint(s.frames, 'heel' + side).distance.max.metres < 0.001);
   }
 });
+
+test('both overhead bends keep a distinct hand shape as the torso leans each way', () => {
+  for (const id of ['standing-crescent-side-bend', 'overhead-side-stretch-clasped']) {
+    const s = solve(id);
+    assert.equal(s.armCorrection, undefined);
+    for (const foot of ['heelL', 'heelR', 'toeL', 'toeR']) {
+      assert.ok(trackPoint(s.frames, foot).distance.max.metres < 0.001);
+    }
+    const clasp = id === 'overhead-side-stretch-clasped';
+    const palms = trackPoint(s.frames, 'palmL', 'palmR').distance;
+    const wrists = trackPoint(s.frames, 'handL', 'handR').distance;
+    assert.ok(palms.max.metres < (clasp ? 0.058 : 0.002));
+    assert.ok(Math.abs(wrists.min.metres - (clasp ? 0.158 : 0.051)) < 0.005);
+    assert.ok(wrists.max.metres - wrists.min.metres < 0.001);
+    for (const side of sides) {
+      const above = trackPoint(s.frames, 'palm' + side, 'head').y;
+      assert.ok(above.min.metres > 0.27);
+    }
+    assert.ok(key(s, 1).palmL[0] < -0.32 && key(s, 3).palmR[0] > 0.32);
+  }
+});
+
+test('the seated reach joins both hands before raising them for a five-second hold', () => {
+  const s = solve('chair-reach-up-stretch');
+  stableBase(s);
+  assert.equal(s.armCorrection, undefined);
+  const [start, top] = s.poseTimes;
+  assert.ok(Math.abs(top.holdEnd - top.time - 5) < 0.001);
+  assert.ok(key(s, 1).palmL[1] > key(s, 1).head[1] + 0.3);
+  const joined = s.frames.filter(f => f.time >= start.via[1].time && f.time <= top.via[2].time);
+  const gap = trackPoint(joined, 'palmL', 'palmR').distance;
+  assert.ok(gap.max.metres < 0.058 && gap.min.metres > 0.044);
+  assert.ok(v3Dist(key(s, 0).palmL, key(s, 0).palmR) > 0.6);
+});
+
+test('the C curve reaches forward with the hands together while tucking the chin', () => {
+  const s = solve('standing-c-curve'), start = key(s, 0), end = key(s, 1);
+  assert.equal(s.armCorrection, undefined);
+  assert.ok(end.head[1] < start.head[1] - 0.11 && end.head[2] > start.head[2] + 0.2);
+  assert.ok(end.palmL[2] > start.palmL[2] + 0.13);
+  const wrists = trackPoint(s.frames, 'handL', 'handR').distance;
+  assert.ok(wrists.min.metres > 0.15 && wrists.max.metres < 0.16);
+  assert.ok(trackPoint(s.frames, 'palmL', 'palmR').distance.max.metres < 0.05);
+});

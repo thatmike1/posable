@@ -1147,3 +1147,11 @@ The resting palm now stays within 4 mm of its starting point on the thigh during
 I watched all five in both looks against main. The table reach hid its second arm and the star briefly highlighted both legs. I changed the angle, lengthened the reach and kept the active side highlighted through the intermediate poses. I watched those changes again. All 353 Node tests passed with no findings at four rates on those five moves. No other move data changed.
 
 Next compare the two-arm overhead stretches. Check both palms stay together, give a five-second hold to the chair reach as cued, and distinguish moving the hips from leaning the trunk.
+
+## 12 December · A clasp, a palm press and a five-second reach
+
+The crescent now keeps the palm centres within 2 mm. The overhead side stretch and the C curve use overlapping simple hands for a clasp, with the wrists 16 cm apart. They suggest a clasp without modelling interlaced fingers. The chair stretch joins the hands in front before reaching overhead and holds for five seconds as cued. Reducing the neck counter-tilt also got rid of a 5 cm automatic wrist correction.
+
+I watched all four against main in both looks. All 356 Node tests passed, including three for the grips, reach and hold. Only those four moves changed and all four checked clean at 15, 30, 60 and 120 Hz.
+
+Next distinguish shifting the hips from bending the trunk while keeping the palms in place.
