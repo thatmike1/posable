@@ -311,3 +311,11 @@ In open book the mat sometimes runs across the body because the spread arms set 
 The mat follows the average direction of a horizontal pelvis over the numbered poses. Seated straddles still use the extent of the movement. I compared eight poses side by side and checked the painted path in both looks for the open book, seated straddle and a 45° diagonal. The long edge now runs from the feet toward the head in open book, and the mat stays still during the reach. Node passed 131/131 and Chromium 15/15. The script is 89,253 bytes raw and 35,929 gzip.
 
 The hands-and-knees moves are next. The existing page version of bird dog has the right sequence, while the separate Desk Break version has hovering hand warnings. Mixing the two would change the page's timing. Keep the two records distinct, verify the number and order of each one's poses and check support points throughout the reaches.
+
+## 12 December · Both bird dogs keep their sequence
+
+The page version still reaches first with the arm, then adds the opposite leg. Its six poses, timings and side split are unchanged. The four-pose Desk Break version extends the pair together, now with the two-second hold its cue asks for. The easier version slides the toe back along the mat. Fire hydrant opens the knee sideways. Donkey kick turns the heel up.
+
+I watched all five beside main in both looks. The page version looks down over level arms and back. The two sides stay separate in the new view. At 30 Hz, the loaded wrists and knees stayed within 2 mm of their anchors through all five movements and the easy reach kept its sliding shoe within 2 mm of the mat. All five checked clean at three rates. Exactly four imported records and one custom move changed. Node passed 134/134. The 30 Hz audit gave 51 errors on 20 moves and 37 warnings on 27.
+
+Next I will look at the trunk and the hand and knee anchors as the figure rounds, arches, rocks back or threads an arm through. A risk is using joint positions alone as evidence of a readable curve in cat–cow. I will compare silhouettes in both looks, including the actual page palette.
