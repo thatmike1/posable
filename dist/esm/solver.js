@@ -604,7 +604,8 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             }
             let drop = 0;
             if (!sample.anchored && !move.seated) {
-                const fullReach = (hasFlight && !declared) || declared?.has('handL') || declared?.has('handR');
+                const wallBrace = surface?.kind === 'wall' && (declared?.has('supportHandL') || declared?.has('supportHandR'));
+                const fullReach = (hasFlight && !declared) || wallBrace || declared?.has('handL') || declared?.has('handR');
                 for (const [li, goal] of goals) {
                     const limb = LIMBS[li];
                     if (limb.kind !== 'leg')

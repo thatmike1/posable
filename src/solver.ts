@@ -770,8 +770,9 @@ export function solveMove(move: NormalizedMove, { fps = BAKE_FPS, maxFrames = 18
       let drop = 0;
       if (!sample.anchored && !move.seated) {
         // keep standing knees soft. a jump needs full reach on takeoff and
-        // landing. lowering the hips in a plank would break the body line.
-        const fullReach = (hasFlight && !declared) || declared?.has('handL') || declared?.has('handR');
+        // landing. a plank or a wall stretch can also use the full leg length.
+        const wallBrace = surface?.kind === 'wall' && (declared?.has('supportHandL') || declared?.has('supportHandR'));
+        const fullReach = (hasFlight && !declared) || wallBrace || declared?.has('handL') || declared?.has('handR');
         for (const [li, goal] of goals) {
           const limb = LIMBS[li];
           if (limb.kind !== 'leg') continue;

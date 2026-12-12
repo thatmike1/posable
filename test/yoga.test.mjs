@@ -144,3 +144,22 @@ test('the reverse lunge pushes off the back toe into a high knee and swings the 
     assert.ok(drive['hand' + front][2] > drive['hand' + back][2] + 0.4);
   }
 });
+
+test('both heels lower in turn during the wall stretch while the palms stay planted', () => {
+  const s = solve('wall-calf-stretch'), start = key(s, 0);
+  for (const f of s.frames) {
+    const { points: p, lowestY } = measure(f);
+    for (const palm of ['palmL', 'palmR']) {
+      assert.ok(Math.abs(p[palm][2] - 0.54) < 0.001 && v3Dist(start[palm], p[palm]) < 0.001);
+    }
+    assert.ok(Math.abs(Math.min(lowestY.footL, lowestY.footR)) < 0.001);
+  }
+  for (const [i, back, front] of sides) {
+    const a = key(s, i - 1), b = key(s, i), heel = 'heel' + back;
+    const t = s.poseTimes[i];
+    steady(s, s.poseTimes[i - 1].time, t.holdEnd, ['toe' + front, 'heel' + front, 'toe' + back]);
+    steady(s, t.time, t.holdEnd, [heel]);
+    assert.ok(a[heel][1] > 0.09 && b.head[2] > a.head[2] + 0.08);
+    assert.ok(v3Dist(b['leg' + back], b['foot' + back]) > 0.818);
+  }
+});

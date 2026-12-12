@@ -527,3 +527,13 @@ A wall can now support a standing figure. It takes its heading from the first po
 All 451 frame hashes and full reports match the pre-wall scan. I tried five headings and deliberately introduced 8 cm of vertical drift, 10 cm of lift and a miss off the edge. The checker distinguished them and caught a head pushing through the wall by over 5 cm in a deeper lean. Pixel checks from 0°, 38° and 180° found both wall and shirt in each look. `npm test` passed 179/179, `npm run test:browser` passed 19/19. The classic script is 92,953 bytes, 37,414 gzip.
 
 Next apply this to the calf stretch, planting the back toe and front sole as the rear heel comes down and keeping both palms fixed through the change of side.
+
+The first trial lowered the heel but still bent the back knee 12.35° when the authored bend was 6°. The solver keeps standing knees soft by default. Allow full leg length only while braced on the new wall. Watch for knee snaps through the step and check the other moves again.
+
+## 12 December · Both sides against the wall
+
+I watched the whole calf stretch against main and went back over the weight transfer at closer intervals. The figure starts with the back heel raised 9.1 cm. The heel now comes down to the floor, the knee straightens to about 6°, the torso leans forward and both elbows bend. The feet come together before the opposite leg steps back. Through each bend the front sole and rear toe stay within 1 mm. The hands stay that close to their original spots throughout.
+
+All 451 old frame hashes and diagnostics still matched before I changed the move. Only this one changed on import. It checks cleanly at 15, 30 and 60 Hz. `npm test` passed 180/180 and `npm run test:browser` passed 19/19. The script is 93,028 bytes, 37,443 gzip. The audit still finds 10 errors and 23 warnings across 21 of 451 entries.
+
+Next tackle arm swings, skating steps and knee taps. A straight interpolation from an overhead reach to a backswing can run the wrong way through the shoulder. Guide the path and check where the hands actually pass the torso.
