@@ -545,3 +545,11 @@ The skier now swings down in front of the chest and back past the hips. The old 
 I watched both looks alongside main and changed the skater's angle so the back leg stays visible on both sides. `npm test` passed 184/184. All four pass at 15, 30 and 60 Hz. At 30 Hz 434 of 451 are clean with eight errors on five moves and 20 warnings on 14.
 
 Next the wave, twist, swims, floss and disco moves. A full arm circle can take the shortcut through an impossible shoulder angle. Follow the actual route out to the side and back over the top, then check every intermediate frame.
+
+## 12 December · A wave across the shoulders
+
+I measured eight height peaks from one fingertip to the other. The wrist rises, then the elbow, then each shoulder in turn. They reverse in the same order. A round trip takes four beats at the original 90 bpm. The twist turns the hips and shoulders in opposite directions over two still feet. For the two swims a bent elbow now leads the recovery out to the side while the other hand pulls forward and down. I watched the new moves alongside main in both looks and tried several angles. The dance shows the stroke from the side and the air swim shows the head turn from the front.
+
+All four check cleanly at 15, 30 and 60 Hz. `npm test` passed 187/187. At 30 Hz 438 of 451 are clean with two errors and 18 warnings on the remaining 13.
+
+Next the disco point calls for a single finger. The five hand shapes couple all four fingers. Add an optional way to override individual fingers and turn the thumb, useful for hand exercises too. The risks are changing existing glides, moving a finger that should stay still or missing a one-finger jump in the checker. Compare the old geometry and rendered pixels first, then test the new motion from both sides.
