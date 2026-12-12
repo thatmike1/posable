@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMove, solveMove } from 'posable';
-import { measure } from 'posable/author';
+import { measure, playbackFrames, trackFeet } from 'posable/author';
 import { byId, loadLibrary } from '../cli/library.mjs';
 import { v3Dist, v3Dot, v3Norm, v3Scale, v3Sub } from '../dist/esm/math.js';
 
@@ -161,5 +161,31 @@ test('both heels lower in turn during the wall stretch while the palms stay plan
     steady(s, t.time, t.holdEnd, [heel]);
     assert.ok(a[heel][1] > 0.09 && b.head[2] > a.head[2] + 0.08);
     assert.ok(v3Dist(b['leg' + back], b['foot' + back]) > 0.818);
+  }
+});
+
+test('the lunge change of side rolls through the leading heel before transferring weight', () => {
+  for (const id of ['lunge-hip-flexor-stretch', 'lunge-stretch-reach']) {
+    const s = solve(id);
+    const frames = playbackFrames(s);
+    for (let j = 1; j < frames.length; j++) {
+      const now = frames[j], last = frames[j - 1];
+      for (const hand of ['handL', 'handR']) {
+        const travel = v3Dist(now.fk.worldPos[hand], last.fk.worldPos[hand]);
+        assert.ok(travel < 2.5 * (now.time - last.time), id + ' drops an arm too fast');
+      }
+    }
+    const { footL, footR, maxGap, offFloor } = trackFeet(frames);
+    assert.equal(offFloor, 0, id);
+    assert.ok(maxGap.metres < 0.07, id + ' steps past the supporting foot');
+    for (const foot of [footL, footR]) assert.ok(foot.maxSlide.travel < 0.01, id);
+    for (const [i, front] of sides) {
+      const t = s.poseTimes[i];
+      assert.ok(t.via.some(v => {
+        const { points: p } = measure(s.sampleAt(v.time));
+        const heel = p['heel' + front];
+        return heel[2] > 0.7 && Math.abs(heel[1]) < 0.001 && p['toe' + front][1] > 0.05;
+      }), id + ' ' + front + ' heel');
+    }
   }
 });

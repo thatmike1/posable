@@ -1413,3 +1413,11 @@ The previous animation turned the whole skeleton by 40 degrees and moved the sho
 From the front quarter and side I watched the new circle in both looks alongside the previous one, then deleted the video. The waist turns on a radius of 104 to 105 mm. The old palms moved up to 97 mm vertically relative to the hips. Each now stays within a millimetre of its target. The test failed on the old version and all 18 upright tests passed on the new one. The four bake rates and four-way playback check were clean.
 
 Next check the long step between the lunges, including the hand on the hip as the pelvis tucks. I’ll watch the crossing foot as well as measuring the floor contacts.
+
+## 12 December · The heel leads the step between lunges
+
+The hip flexor stretch and overhead lunge now bring the front foot back to a steady stance before the next step. The figure rolls from the front heel onto a flat shoe. I watched both directions against the previous take in both looks. The first attempt shortened the overhead arm's return too much. A second recording confirmed the fix. Its peak hand speed is 2.18 m/s, down from 4.05 in that draft and close to the prior 2.26. Both recordings are gone.
+
+The new test failed on the old data. All 8 yoga tests passed. In these lunges the estimate of travel during one floor contact was 98 mm at 30 Hz. Neither now exceeds 8 mm over the 15, 30, 60 and 120 Hz checks and four-way playback samples. No checker findings, no gap between the planted heel and the floor during the hold.
+
+Next compare Warrior I, the reverse lunge, the forward toe tap and the step behind for a side stretch. Differentiate a heel that should roll and a sole that should stay down. The main risks are breaking the grip while stepping or letting the knees cross into each other.
