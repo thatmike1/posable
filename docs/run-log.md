@@ -629,3 +629,17 @@ The old body finished with the hip joint 44 cm up and the hand beside the hip. T
 I watched it against main. `npm test` passed 209/209, including the brow and toe positions at 15, 30 and 60 Hz. The 30 Hz audit has 448 clean entries, no errors and six warnings on three moves.
 
 Next the staged falls and flips. These are watch-only examples in the source. Keep their cautions. The danger in fitting a rotation to floor height is that a swinging limb changes the path of the whole airborne body. Check height, travel, the order of contacts and the frame either side of landing. If a change to the solver is useful for other jumps, isolate it from moves that do not ask for it.
+
+## 12 December · Before changing airborne motion
+
+In the old data, `lift` sets the distance of the lowest body point from the floor. When an arm or leg swings through during a jump that makes the whole body follow that limb. I will keep the existing meaning of `lift`. Try an opt-in airborne pose between takeoff and landing, with a parabolic path for a weighted centre of this particular drawing. This is a visual approximation. The risks are a new flight affecting old automatic contacts, hiding an impossible landing or changing a short hop with the sampling rate. Compare all existing move hashes, check the arc numerically with straight and tucked legs and make sure a bad arc reaches the checker.
+
+## 12 December · Jump arcs
+
+Added `airborne: true` for one or more poses or waypoints between takeoff and landing. The solver releases contacts and follows a parabola through the drawing's weighted balance point. It adjusts the hips as legs tuck and arms swing. The weights approximate this figure. The checker reports a flight crossing the floor by more than 1 mm, including a deliberate test that extends the legs too soon. The existing `lift` still means height over the floor or seat.
+
+A prototype moved by 1.8 cm at the end of a 125 ms hold at 15 Hz. Moves using this feature now sample exact key times and the checker uses the elapsed time between successive positions. Takeoff and landing come from the settled contacts. I checked the curve between frames and through two consecutive flights at 15, 30 and 60 Hz. In the [tuck example](../examples/tuck-jump.json) both feet return to the same spot within 1 mm. I watched it in both looks and brought the knees up to the waist.
+
+All 451 earlier move hashes and complete checker results matched the previous build. `npm test` passed 214/214, `npm run test:browser` passed 20/20. The script is 97,488 bytes, 39,264 gzip.
+
+Next apply this to the two staged falls and the flip. The first prototypes landed too abruptly or let a heel hit before the hips. Inspect the flight and ground phases separately, including the lowest limb and joint speeds around impact.

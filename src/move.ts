@@ -18,6 +18,7 @@ type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
 type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
   label?: string;
+  airborne?: boolean;
   lift?: number;
   pos?: Vec3;
   contacts?: Contact[];
@@ -62,6 +63,7 @@ export type MoveInput = Move | DeskBreakMove;
 export interface NormalizedWaypoint {
   index: number;
   label: string;
+  airborne?: boolean;
   hold: number;
   lift: number;
   contacts: Contact[] | null;
@@ -101,7 +103,7 @@ export interface NormalizedMove {
 
 const RESERVED_POSE_KEYS = new Set([
   'label', 'hold', 'transition', 'via', 'lift', 'pos', 'contacts', 'focus', 'bones', 'prop', 'propRot', 'curve',
-  'fingers', 'fingersL', 'fingersR',
+  'fingers', 'fingersL', 'fingersR', 'airborne',
 ]);
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -176,6 +178,7 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
     errors.push('hold must be a non-negative number of seconds');
   }
   if (raw.lift !== undefined && !Number.isFinite(raw.lift)) errors.push('lift must be a finite number');
+  if (raw.airborne !== undefined && typeof raw.airborne !== 'boolean') errors.push('airborne must be a boolean');
   const source = record(raw.bones) ? raw.bones : raw;
   if (source !== raw) {
     for (const key of Object.keys(raw)) {
@@ -244,11 +247,16 @@ export function expandPose(value: unknown, { useRestPose = true } = {}) {
     if (key !== 'fingersR') fingers.L = angles;
     if (key !== 'fingersL') fingers.R = angles;
   }
+  const contacts = contactsOf(raw.contacts, 'contacts', errors);
+  if (raw.airborne === true && (raw.hold || raw.lift || posOffsets.hips || contacts?.length)) {
+    errors.push('put holds, lift, root position and planted contacts on the poses around an airborne pose');
+  }
   return {
     label: typeof raw.label === 'string' ? raw.label : null,
+    ...(raw.airborne === true ? { airborne: true } : {}),
     hold: typeof raw.hold === 'number' && raw.hold > 0 && Number.isFinite(raw.hold) ? raw.hold : 0,
     lift: typeof raw.lift === 'number' && Number.isFinite(raw.lift) ? raw.lift : 0,
-    contacts: contactsOf(raw.contacts, 'contacts', errors),
+    contacts: raw.airborne === true ? [] : contacts,
     focus: list(raw.focus, 'focus', isFocus, errors),
     rotDeg, posOffsets, fingers, errors,
   };
@@ -323,6 +331,10 @@ export function normalizeMove(raw: unknown): NormalizedMove {
   }
   const support = isSupport(raw.support) ? raw.support : raw.seated ? 'chair' : null;
   const seated = support === 'chair' || support === 'stool' || support === 'couch';
+  if (all[0].airborne || (!loop && all[all.length - 1].airborne)) {
+    errors.push('an airborne pose needs a takeoff before it and a landing after it');
+  }
+  if (seated && all.some(p => p.airborne)) errors.push('use lift for a seated move, not airborne');
   if (raw.support !== undefined && !isSupport(raw.support)) errors.push(`move.support: unknown support "${raw.support}"`);
   if (typeof raw.seated === 'boolean' && raw.seated !== seated) errors.push('move.seated conflicts with move.support');
   const braced = (p: NormalizedWaypoint) => p.contacts?.some(isSupportHand);

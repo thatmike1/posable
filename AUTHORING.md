@@ -62,6 +62,14 @@ Use this guide when turning a written exercise description into a verified `move
 - `focus`: array of bone/limb names highlighted in accent colour (`"armL"`, `"armR"`, `"legL"`, `"legR"`, `"footL"`, `"handR"`, `"arms"`, `"legs"`, `"torso"`, `"hips"`, `"spine"`, `"neck"`). Can be set at move level or per pose.
 - `definingPose`: 0-based index shown when paused under `prefers-reduced-motion`.
 
+### Showing a jump
+
+For a fixed height above the floor, use `lift` in metres. To show a tuck or turn in the air, put `"airborne": true` on one or more poses or waypoints **between** takeoff and landing. See the [tuck jump](examples/tuck-jump.json). Start on the ground. A loop can land on pose 0. Put the horizontal position, foot contacts and any pauses on the ground poses. Leave `pos`, `lift`, `hold` and planted contacts off the airborne poses. They release the move's normal contacts until landing.
+
+The length of the flight sets its height. With equally high endpoints a 0.4 second flight gives a rise of about 20 cm. The drawing's weighted balance point follows one parabola through all the airborne poses and moves horizontally at constant speed. Changing the shape in the air moves the hips around that point. This simple estimate belongs to this figure. It cannot assess how a person would balance or land.
+
+Check `measure(frame).points.balance`, `airborne` and `lowestY` across the jump. The checker reports a flight that goes more than 1 mm below the floor. Try a longer flight, bend the legs or delay straightening. When a move uses `airborne`, the solver samples each pose, waypoint and contact time exactly. Use `frame.time` or `solved.sampleAt(seconds)` since the spacing can vary slightly.
+
 ### Drawing a circle
 
 Check the wrist path from the side. With `arm: [x, 0, 90]` the straight arm lies along X. Changing `x` mostly twists it in place. In [arm-circles-small](moves/desk-break/neck-shoulders-arms.json) the arm changes tilt and twist together through eight poses. The wrist traces a circle about 22 cm across in both height and depth. Use `measure(frame).points` to subtract the shoulder position from the wrist position, especially if the body is moving too.

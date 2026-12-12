@@ -9,7 +9,7 @@ The articulated human body — a fixed-length skeleton of 15 named bones with an
 _Avoid_: Rig, character, model, avatar, mannequin
 
 **Pose**:
-One static configuration of the figure, expressed as bone rotations in degrees (plus optional root offset, lift, and active contacts).
+One configuration of the figure, expressed as bone rotations in degrees with optional joint offsets, finger shapes, contacts or a lift. An airborne pose shapes the body on the flight between takeoff and landing.
 _Avoid_: Keyframe, frame, posture, stance
 
 **Move**:

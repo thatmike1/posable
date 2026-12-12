@@ -2,6 +2,7 @@
 import type { Frame } from './solver.js';
 import { PALM } from './support.js';
 import { HEAD_OFFSET } from './body.js';
+import { balancePoint } from './flight.js';
 import {
   BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES,
   boneLowestY, filledBones, isBone, type Bone, type FK, type Limb,
@@ -166,6 +167,7 @@ export function measure(frame: Frame) {
   const points = {
     ...joints,
     ...tips,
+    balance: balancePoint(fk),
     head: pointOn(fk, 'neck', HEAD_OFFSET),
     palmL: pointOn(fk, 'handL', PALM), palmR: pointOn(fk, 'handR', PALM),
     heelL: contactOrigin(fk, 'heelL'), heelR: contactOrigin(fk, 'heelR'),
@@ -173,6 +175,7 @@ export function measure(frame: Frame) {
   };
   return {
     time: frame.time, label: frame.label, poseIndex: frame.poseIndex, points, lowestY,
+    airborne: !!frame.airborne,
     planted: [...frame.planted], declared: frame.declaredContacts?.slice(),
   };
 }

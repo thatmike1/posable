@@ -1,5 +1,6 @@
 import { BONE_NAMES, boneLowestY, filledBones, isBone, BONE_OFFSETS, BONE_PARENTS, CONTACT_POINTS, LIMBS, SEAT_HEIGHT, evaluateFK, figureBounds, lowestContactY, } from './figure.js';
 import { clearArms } from './arm-clearance.js';
+import { flightShift, framePosition, planFlights, settleFlights } from './flight.js';
 import { clamp, m3FromEulerYZX, m3FromQuat, m3Mul, m3MulVec, m3RotX, m3Swing, m3ToEulerYZX, m3Transpose, quatDot, quatFromM3, quatIdentity, quatNeg, quatSlerp, smoothstep, v3Add, v3Dist, v3Len, v3Lerp, v3Scale, v3Sub, } from './math.js';
 import { offsetLimit } from './move.js';
 import { braceHand, supportSurface } from './support.js';
@@ -134,6 +135,7 @@ function buildTimeline(move) {
             time: t,
             poseIndex: pose.index,
             label: pose.label,
+            airborne: pose.airborne,
             quats,
             posOffsets: pose.posOffsets,
             rootOffset,
@@ -369,7 +371,8 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         throw new RangeError('maxFrames must be an integer of at least 2');
     const timeline = buildTimeline(move);
     const surface = supportSurface(move);
-    const numFrames = Math.max(2, Math.round(timeline.duration * fps) + 1);
+    const flights = planFlights(timeline.keyframes, fps, maxFrames);
+    const numFrames = flights?.times.length ?? Math.max(2, Math.round(timeline.duration * fps) + 1);
     if (numFrames > maxFrames || !Number.isFinite(numFrames)) {
         throw new RangeError(`Move exceeds ${maxFrames} frames. Check beat, holds and fps or increase maxFrames`);
     }
@@ -379,13 +382,19 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
     let prevAnchorPts = null;
     let accumXZ = [0, 0];
     for (let f = 0; f < numFrames; f++) {
-        const t = (f / (numFrames - 1)) * timeline.duration;
+        const t = flights?.times[f] ?? (f / (numFrames - 1)) * timeline.duration;
         const raw = sampleRawAt(timeline, t, move.linear);
-        const fk = evaluateFK({
-            quats: raw.quats,
-            posOffsets: raw.posOffsets,
-            rootOffset: raw.rootOffset,
-        });
+        const fk = evaluateFK(raw);
+        const arc = flights?.segments[f];
+        if (arc && f > arc.first) {
+            raw.airborne = true;
+            raw.contacts = [];
+            const shift = flightShift(arc, t, fk);
+            shifts.push([shift[0] + accumXZ[0], shift[1], shift[2] + accumXZ[1]]);
+            prevAnchorPts = null;
+            rawSamples.push({ t, raw, fk, anchored: false, restingLimb: [] });
+            continue;
+        }
         let dy = 0;
         if (move.seated) {
             dy = Math.max(0, SEAT_HEIGHT - lowestContactY(fk, true));
@@ -462,7 +471,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         const endDx = shifts[numFrames - 1][0] - shifts[0][0];
         const endDz = shifts[numFrames - 1][2] - shifts[0][2];
         for (let f = 0; f < numFrames; f++) {
-            const alpha = f / (numFrames - 1);
+            const alpha = flights ? flights.times[f] / timeline.duration : f / (numFrames - 1);
             shifts[f][0] -= endDx * alpha;
             shifts[f][2] -= endDz * alpha;
         }
@@ -477,7 +486,9 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             return row.map(() => 0);
         const prev = f === 0 ? numFrames - 2 : f - 1;
         const next = f < numFrames - 1 ? f + 1 : cyclic ? 1 : f;
-        const rate = next === f ? sampleRate : sampleRate / 2;
+        const rate = flights
+            ? 1 / (flights.times[next] - flights.times[prev] + (prev >= next ? timeline.duration : 0))
+            : next === f ? sampleRate : sampleRate / 2;
         return row.map((_, li) => v3Dist(fkEnds[prev][li], fkEnds[next][li]) * rate);
     });
     const limbState = LIMBS.map(() => ({ mode: 'free' }));
@@ -652,7 +663,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 posOffsets: sample.raw.posOffsets,
                 rootOffset: finalRoot,
             });
-            if ((surface && !move.seated) || (drop > 0 && !declared)) {
+            if (!sample.raw.airborne && ((surface && !move.seated) || (drop > 0 && !declared))) {
                 for (const [li, limb] of LIMBS.entries()) {
                     if (limb.kind !== 'leg' || goals.has(li))
                         continue;
@@ -669,7 +680,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                     finalFk = evaluateFK({ quats, posOffsets: sample.raw.posOffsets, rootOffset: finalRoot });
                 }
             }
-            if (!move.seated) {
+            if (!move.seated && !sample.raw.airborne) {
                 const minY = lowestContactY(finalFk, false);
                 if (minY < -0.003 && (sample.raw.lift || 0) === 0) {
                     finalRoot = [finalRoot[0], finalRoot[1] - minY, finalRoot[2]];
@@ -690,7 +701,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 }
             }
             for (const b of ['kneeL', 'kneeR']) {
-                if (boneLowestY(finalFk, b) < 0.025)
+                if (!sample.raw.airborne && boneLowestY(finalFk, b) < 0.025)
                     plantedNow.add(b);
             }
             if (declared?.has('hips') && Math.abs(boneLowestY(finalFk, 'hips') - (move.seated ? SEAT_HEIGHT : 0)) < 0.025) {
@@ -698,6 +709,7 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             }
             bakedFrames.push({
                 time: sample.t,
+                ...(sample.raw.airborne ? { airborne: true } : {}),
                 poseIndex: sample.raw.poseIndex,
                 label: sample.raw.label,
                 quats,
@@ -724,6 +736,8 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         const last = rawSamples[numFrames - 1];
         bakedFrames.push({ ...bakedFrames[0], time: last.t });
     }
+    if (flights)
+        settleFlights(flights.arcs, bakedFrames);
     const overallBounds = {
         center: [0, 0, 0],
         min: [Infinity, Infinity, Infinity],
@@ -762,13 +776,14 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
         else {
             t = clamp(t, 0, dur);
         }
-        const pos = dur > 0 ? (t / dur) * (bakedFrames.length - 1) : 0;
+        const pos = flights ? framePosition(flights.times, t) : dur > 0 ? (t / dur) * (bakedFrames.length - 1) : 0;
         const i0 = Math.floor(pos);
         const i1 = Math.min(bakedFrames.length - 1, i0 + 1);
         const alpha = pos - i0;
-        if (alpha < 1e-4 || i0 === i1) {
+        if (flights && 1 - alpha < 1e-9)
+            return bakedFrames[i1];
+        if (alpha < (flights ? 1e-9 : 1e-4) || i0 === i1)
             return bakedFrames[i0];
-        }
         const f0 = bakedFrames[i0];
         const f1 = bakedFrames[i1];
         const quats = filledBones(quatIdentity());
@@ -779,10 +794,16 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
                 posOffsets[b] = v3Lerp(f0.posOffsets[b] || [0, 0, 0], f1.posOffsets[b] || [0, 0, 0], alpha);
             }
         }
-        const rootOffset = v3Lerp(f0.rootOffset, f1.rootOffset, alpha);
-        const fk = evaluateFK({ quats, posOffsets, rootOffset });
+        let rootOffset = v3Lerp(f0.rootOffset, f1.rootOffset, alpha);
+        let fk = evaluateFK({ quats, posOffsets, rootOffset });
+        const arc = flights?.segments[i0];
+        if (arc) {
+            rootOffset = v3Add(rootOffset, flightShift(arc, t, fk));
+            fk = evaluateFK({ quats, posOffsets, rootOffset });
+        }
         return {
             time: t,
+            ...(arc ? { airborne: true } : {}),
             poseIndex: alpha < 0.5 ? f0.poseIndex : f1.poseIndex,
             label: alpha < 0.5 ? f0.label : f1.label,
             quats,
@@ -790,8 +811,8 @@ export function solveMove(move, { fps = BAKE_FPS, maxFrames = 18001 } = {}) {
             rootOffset,
             fk,
             bounds: figureBounds(fk),
-            planted: alpha < 0.5 ? f0.planted : f1.planted,
-            declaredContacts: alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
+            planted: arc ? [] : alpha < 0.5 ? f0.planted : f1.planted,
+            declaredContacts: arc ? [] : alpha < 0.5 ? f0.declaredContacts : f1.declaredContacts,
             focus: alpha < 0.5 ? f0.focus : f1.focus,
             fingers: interpolateFingers(f0.fingers, f1.fingers, alpha),
             focusWeights: lerpFocusWeights(f0.focusWeights || {}, f1.focusWeights || {}, alpha),

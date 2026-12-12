@@ -18,6 +18,7 @@ type FocusWeights = Partial<BoneMap<number>>;
 type Sample = {
     poseIndex: number;
     label: string;
+    airborne?: boolean;
     quats: BoneMap<Quat>;
     posOffsets: Offsets;
     rootOffset: Vec3;

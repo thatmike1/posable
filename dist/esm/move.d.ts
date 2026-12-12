@@ -15,6 +15,7 @@ type Translation = 'hips' | 'arm' | 'armL' | 'armR' | 'neck';
 type BoneInput = Partial<Record<Bone | PairedBone | `${Translation}.pos`, Vec3>>;
 type PoseOptions = {
     label?: string;
+    airborne?: boolean;
     lift?: number;
     pos?: Vec3;
     contacts?: Contact[];
@@ -70,6 +71,7 @@ export type MoveInput = Move | DeskBreakMove;
 export interface NormalizedWaypoint {
     index: number;
     label: string;
+    airborne?: boolean;
     hold: number;
     lift: number;
     contacts: Contact[] | null;
@@ -109,6 +111,7 @@ export declare function expandPose(value: unknown, { useRestPose }?: {
     useRestPose?: boolean | undefined;
 }): {
     label: string | null;
+    airborne?: boolean | undefined;
     hold: number;
     lift: number;
     contacts: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[] | null;

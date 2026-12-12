@@ -59,7 +59,7 @@ function violations(x, y, z, limits) {
 function motionLocked({ move, frames }) {
     const first = move.poses[0];
     const zero = [0, 0, 0];
-    const intended = move.poses.flatMap((p) => [p, ...(p.via ?? [])]).some((p) => Math.abs(p.lift - first.lift) > 0.01 || SIDES.some((s) => curlChange(p.fingers, first.fingers, s) > 2) ||
+    const intended = move.poses.flatMap((p) => [p, ...(p.via ?? [])]).some((p) => p.airborne || Math.abs(p.lift - first.lift) > 0.01 || SIDES.some((s) => curlChange(p.fingers, first.fingers, s) > 2) ||
         BONE_NAMES.some((bone) => v3Dist(p.rotDeg[bone] ?? zero, first.rotDeg[bone] ?? zero) > 2 ||
             v3Dist(p.posOffsets[bone] ?? zero, first.posOffsets[bone] ?? zero) > 0.01));
     if (!intended)
@@ -83,8 +83,7 @@ export function checkSolvedMove(solved) {
         });
     }
     let maxStretch = 0;
-    let worstFloorY = 0;
-    let worstFloorTime = 0;
+    const grounded = { y: 0, time: 0 }, flying = { y: 0, time: 0 };
     const surface = supportSurface(move);
     const wallHit = { bone: 'neck', depth: 0, time: 0 };
     const checkWall = surface?.kind === 'wall' ? (bone, pos, time, radius = 0) => {
@@ -96,7 +95,13 @@ export function checkSolvedMove(solved) {
             Object.assign(wallHit, { bone, depth, time });
     } : null;
     const romWorst = new Map();
-    let maxStepJump = { deg: 0, bone: 'hips', time: 0 };
+    let maxStepJump = 0;
+    let fastest = { deg: 0, speed: 0, bone: 'hips', time: 0 };
+    function checkSpeed(bone, deg, time, dt) {
+        maxStepJump = Math.max(maxStepJump, deg);
+        if (deg / dt > fastest.speed)
+            fastest = { deg, speed: deg / dt, bone, time: Number(time.toFixed(2)) };
+    }
     let maxStep = 0;
     let maxChange = 0;
     let changeBone = 'hips';
@@ -130,9 +135,14 @@ export function checkSolvedMove(solved) {
                     }
                 }
             }
-        if (minY < worstFloorY) {
-            worstFloorY = minY;
-            worstFloorTime = frame.time;
+        if (frame.airborne) {
+            const head = v3Add(fk.worldPos.neck, m3MulVec(fk.worldRot.neck, HEAD_OFFSET));
+            minY = Math.min(minY, head[1] - HEAD_RADIUS);
+        }
+        const floor = frame.airborne ? flying : grounded;
+        if (minY < floor.y) {
+            floor.y = minY;
+            floor.time = frame.time;
         }
         if (checkWall) {
             for (const { bone, pos } of getWorldContactPoints(fk))
@@ -168,11 +178,11 @@ export function checkSolvedMove(solved) {
         if (f > 0) {
             const prev = frames[f - 1];
             const earlier = f > 1 ? frames[f - 2] : move.loop && frames.length > 2 ? frames[frames.length - 2] : null;
+            const dt = frame.time - prev.time;
+            const before = earlier ? (f > 1 ? prev.time : solved.duration) - earlier.time : dt;
             if (frame.fingers)
                 for (const side of SIDES) {
-                    const deg = curlChange(frame.fingers, prev.fingers, side);
-                    if (deg > maxStepJump.deg)
-                        maxStepJump = { deg, bone: `hand${side}`, time: Number(frame.time.toFixed(2)) };
+                    checkSpeed(`hand${side}`, curlChange(frame.fingers, prev.fingers, side), frame.time, dt);
                 }
             for (const bone of BONE_NAMES) {
                 const dDeg = quatAngleDeg(prev.quats[bone], frame.quats[bone]);
@@ -180,16 +190,14 @@ export function checkSolvedMove(solved) {
                 maxStep = Math.max(maxStep, v3Dist(p, q));
                 if (earlier) {
                     const o = earlier.fk.worldPos[bone];
-                    const change = Math.hypot(q[0] - 2 * p[0] + o[0], q[1] - 2 * p[1] + o[1], q[2] - 2 * p[2] + o[2]) / frameDt;
+                    const change = Math.hypot((q[0] - p[0]) / dt - (p[0] - o[0]) / before, (q[1] - p[1]) / dt - (p[1] - o[1]) / before, (q[2] - p[2]) / dt - (p[2] - o[2]) / before);
                     if (change > maxChange) {
                         maxChange = change;
                         changeBone = bone;
                         changeTime = prev.time;
                     }
                 }
-                if (dDeg > maxStepJump.deg) {
-                    maxStepJump = { deg: dDeg, bone, time: Number(frame.time.toFixed(2)) };
-                }
+                checkSpeed(bone, dDeg, frame.time, dt);
             }
         }
         const vols = bodyVolumes(fk);
@@ -225,12 +233,19 @@ export function checkSolvedMove(solved) {
             message: `Skeleton bone stretched by ${(maxStretch * 100).toFixed(2)} cm (limit ${(LENGTH_TOLERANCE * 100).toFixed(2)} cm)`,
         });
     }
-    if (worstFloorY < FLOOR_TOLERANCE) {
+    if (flying.y < -0.001) {
         errors.push({
             code: 'floor-penetration',
-            message: `Body penetrates floor by ${(-worstFloorY * 100).toFixed(1)} cm at t=${worstFloorTime.toFixed(2)}s`,
-            time: Number(worstFloorTime.toFixed(2)),
-            depthCm: Number((-worstFloorY * 100).toFixed(1)),
+            message: `Flight crosses the floor by ${(-flying.y * 100).toFixed(1)} cm at t=${flying.time.toFixed(2)}s (adjust the airborne poses or flight time)`,
+            time: Number(flying.time.toFixed(3)), depthCm: Number((-flying.y * 100).toFixed(1)),
+        });
+    }
+    if (grounded.y < FLOOR_TOLERANCE) {
+        errors.push({
+            code: 'floor-penetration',
+            message: `Body penetrates floor by ${(-grounded.y * 100).toFixed(1)} cm at t=${grounded.time.toFixed(2)}s`,
+            time: Number(grounded.time.toFixed(2)),
+            depthCm: Number((-grounded.y * 100).toFixed(1)),
         });
     }
     if (wallHit.depth > -FLOOR_TOLERANCE) {
@@ -258,12 +273,12 @@ export function checkSolvedMove(solved) {
             warnings.push(entry);
         }
     }
-    if (maxStepJump.deg > MAX_STEP_DEG * 30 * frameDt) {
+    if (fastest.speed > MAX_STEP_DEG * 30) {
         warnings.push({
             code: 'sudden-jump',
-            bone: maxStepJump.bone,
-            time: maxStepJump.time,
-            message: `${maxStepJump.bone} jumps ${maxStepJump.deg.toFixed(0)}° in one frame at t=${maxStepJump.time}s (add an intermediate pose if crossing 170°)`,
+            bone: fastest.bone,
+            time: fastest.time,
+            message: `${fastest.bone} jumps ${fastest.deg.toFixed(0)}° in one frame at t=${fastest.time}s (add an intermediate pose if crossing 170°)`,
         });
     }
     if (maxChange > MAX_SPEED_CHANGE) {
@@ -388,7 +403,7 @@ export function checkSolvedMove(solved) {
         for (const bone of ['handL', 'handR', 'kneeL', 'kneeR']) {
             const y = boneLowestY(frame.fk, bone);
             const run = hoverRuns.get(bone);
-            const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / frameDt < HOVER_PARKED_SPEED;
+            const parked = v3Dist(frame.fk.worldPos[bone], prevFrame.fk.worldPos[bone]) / (frame.time - prevFrame.time || frameDt) < HOVER_PARKED_SPEED;
             if (parked && y > HOVER_LO && y < HOVER_HI && !declared.has(bone) && supporting(frame.fk, bone)) {
                 if (run) {
                     run.end = frame.time;
@@ -458,8 +473,8 @@ export function checkSolvedMove(solved) {
         warnings,
         metrics: {
             maxBoneStretchCm: Number((maxStretch * 100).toFixed(3)),
-            lowestFloorCm: Number((worstFloorY * 100).toFixed(2)),
-            maxStepJumpDeg: Number(maxStepJump.deg.toFixed(1)),
+            lowestFloorCm: Number((Math.min(grounded.y, flying.y) * 100).toFixed(2)),
+            maxStepJumpDeg: Number(maxStepJump.toFixed(1)),
             maxStepCm: Number((maxStep * 100).toFixed(2)),
             maxVelocityChange: Number(maxChange.toFixed(2)),
             maxArmCorrectionCm: Number(((correction?.distance ?? 0) * 100).toFixed(2)),

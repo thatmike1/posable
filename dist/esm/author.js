@@ -1,5 +1,6 @@
 import { PALM } from './support.js';
 import { HEAD_OFFSET } from './body.js';
+import { balancePoint } from './flight.js';
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
 import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
@@ -154,6 +155,7 @@ export function measure(frame) {
     const points = {
         ...joints,
         ...tips,
+        balance: balancePoint(fk),
         head: pointOn(fk, 'neck', HEAD_OFFSET),
         palmL: pointOn(fk, 'handL', PALM), palmR: pointOn(fk, 'handR', PALM),
         heelL: contactOrigin(fk, 'heelL'), heelR: contactOrigin(fk, 'heelR'),
@@ -161,6 +163,7 @@ export function measure(frame) {
     };
     return {
         time: frame.time, label: frame.label, poseIndex: frame.poseIndex, points, lowestY,
+        airborne: !!frame.airborne,
         planted: [...frame.planted], declared: frame.declaredContacts?.slice(),
     };
 }

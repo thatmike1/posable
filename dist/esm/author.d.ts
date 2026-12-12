@@ -34,6 +34,7 @@ export declare function measure(frame: Frame): {
     label: string;
     poseIndex: number;
     points: {
+        balance: Vec3;
         head: Vec3;
         palmL: Vec3;
         palmR: Vec3;
@@ -68,6 +69,7 @@ export declare function measure(frame: Frame): {
         thumbR?: Vec3 | undefined;
     };
     lowestY: import("./figure.js").BoneMap<number>;
+    airborne: boolean;
     planted: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[];
     declared: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[] | undefined;
 };

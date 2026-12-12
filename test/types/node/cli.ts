@@ -17,3 +17,7 @@ aimLimb(frame.fk, { ...goal, rotation: undefined });
 aimLimb(frame.fk, { ...goal, along: 0.1 });
 // @ts-expect-error a solver import must not introduce DOM globals
 document.createElement('canvas');
+
+const jumping: Move = { poses: [{ via: [{ airborne: true }] }, { airborne: true }] };
+const inAir = measure(solveMove(normalizeMove(jumping)).sampleAt(0.2));
+if (inAir.airborne) Math.round(inAir.points.balance[1]);
