@@ -73,3 +73,50 @@ export declare function measure(frame: Frame): {
     planted: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[];
     declared: ("footL" | "footPivotL" | "footPivotR" | "footR" | "handL" | "handR" | "heelL" | "heelR" | "hips" | "kneeL" | "kneeR" | "supportHandL" | "supportHandR" | "toeL" | "toeR")[] | undefined;
 };
+export type PointName = keyof ReturnType<typeof measure>['points'];
+export type Reference = PointName | readonly [PointName, PointName];
+export declare function trackPoint(frames: readonly Frame[], point: PointName, relativeTo?: Reference): {
+    point: "armL" | "armR" | "balance" | "elbowL" | "elbowR" | "footL" | "footR" | "handL" | "handR" | "head" | "heelL" | "heelR" | "hips" | "indexL" | "indexR" | "kneeL" | "kneeR" | "legL" | "legR" | "littleL" | "littleR" | "middleL" | "middleR" | "neck" | "palmL" | "palmR" | "ringL" | "ringR" | "spine" | "thumbL" | "thumbR" | "toeL" | "toeR";
+    relativeTo: Reference | undefined;
+    x: {
+        min: {
+            metres: number;
+            time: number;
+        };
+        max: {
+            metres: number;
+            time: number;
+        };
+    };
+    y: {
+        min: {
+            metres: number;
+            time: number;
+        };
+        max: {
+            metres: number;
+            time: number;
+        };
+    };
+    z: {
+        min: {
+            metres: number;
+            time: number;
+        };
+        max: {
+            metres: number;
+            time: number;
+        };
+    };
+    distance: {
+        min: {
+            metres: number;
+            time: number;
+        };
+        max: {
+            metres: number;
+            time: number;
+        };
+    };
+    travel: number;
+};

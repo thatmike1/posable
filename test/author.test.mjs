@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BONE_NAMES, evaluateFK, expandPose, normalizeMove, solveMove } from 'posable';
-import { aimLimb, measure, mirrorPose, pointOn } from 'posable/author';
+import { aimLimb, measure, mirrorPose, pointOn, trackPoint } from 'posable/author';
 import { loadLibrary } from '../cli/library.mjs';
 import { m3FromEulerYZX, m3MulVec, v3Add, v3Dist } from '../dist/esm/math.js';
 
@@ -116,4 +116,42 @@ test('an oriented point lands on target and an impossible reach reports the dist
   assert.ok(!miss.ok && miss.distance > miss.max);
   assert.ok(Math.abs(miss.max - 0.54) < 1e-7);
   assert.throws(() => aimLimb(fk, { end: 'footR', target: [-0.09, 0.4, 0], bendToward: fk.worldPos.legR }), /bendToward/);
+});
+
+test('track a point, its drift and its distance from a moving point or segment', () => {
+  const { frames } = solveMove(normalizeMove({
+    loop: false, beat: 1, contacts: [], poses: [{}, { pos: [0.6, 0, 0.8] }, {}],
+  }));
+  const hand = trackPoint(frames, 'handL');
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, a + ' vs ' + b);
+  near(hand.x.max.metres - hand.x.min.metres, 0.6);
+  near(hand.distance.max.metres, 1);
+  near(hand.distance.max.time, 1);
+  near(hand.travel, 2);
+  const local = trackPoint(frames, 'handL', 'elbowL');
+  near(local.distance.min.metres, 0.25);
+  near(local.distance.max.metres, 0.25);
+  near(local.travel, 0);
+  const mid = trackPoint(frames.slice(15, 44), 'hips', ['legL', 'legR']);
+  near(mid.x.min.metres, 0);
+  near(mid.distance.min.metres, 0.05);
+  near(mid.distance.max.metres, 0.05);
+  const endpoint = trackPoint(frames, 'footL', ['legL', 'kneeL']);
+  near(endpoint.distance.min.metres, 0.4);
+  const point = trackPoint(frames, 'handL', ['elbowL', 'elbowL']);
+  near(point.distance.min.metres, local.distance.min.metres);
+});
+
+test('track individual fingertips when present and reject unavailable or inherited names', () => {
+  const { frames } = solveMove(normalizeMove({
+    poses: [{ fingersL: 'open' }, { fingersL: 'fist' }],
+  }));
+  const curl = trackPoint(frames, 'indexL', 'handL');
+  assert.ok(curl.distance.max.metres > curl.distance.min.metres + 0.04);
+  for (const key of ['indexR', 'wrong', 'toString', '__proto__']) {
+    assert.throws(() => trackPoint(frames, key), /unavailable point/);
+    assert.throws(() => trackPoint(frames, 'handL', ['handL', key]), /unavailable point/);
+  }
+  assert.throws(() => trackPoint([], 'toeL'), /at least one/);
+  assert.throws(() => trackPoint(frames, 'toeL', []), /two points/);
 });

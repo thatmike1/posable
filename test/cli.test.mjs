@@ -49,3 +49,32 @@ test('a pose index is unambiguous and a frame rate is bounded', () => {
   assert.equal(frameRate('15'), 15);
   for (const value of ['0', 'NaN', '121', '1.25']) assert.throws(() => frameRate(value), /--fps/);
 });
+
+test('tracks report metres and seconds, with repeated --track measured over the same solve', () => {
+  const heel = check(tmpdir(), 0, 'toe-raise', '--track', 'toeL', '--track', 'toeL, heelL', '--track', 'toeL,footL,kneeL');
+  const [single, pair, segment] = heel.tracks;
+  assert.equal(single.point, 'toeL');
+  assert.equal(single.distance.min.metres, 0);
+  assert.ok(single.y.max.metres > 0.09 && single.y.max.metres < 0.11);
+  const atTop = check(tmpdir(), 0, 'toe-raise', '--time', String(single.y.max.time));
+  assert.ok(Math.abs(atTop.sample.points.toeL[1] - single.y.max.metres) < 1e-7);
+  assert.equal(pair.relativeTo, 'heelL');
+  assert.ok(Math.abs(pair.distance.max.metres - 0.2) < 1e-6);
+  assert.deepEqual(segment.relativeTo, ['footL', 'kneeL']);
+  for (const bad of ['ankle', 'handL,', 'footL,footR,head,hips']) {
+    assert.match(check(tmpdir(), 2, 'toe-raise', '--track', bad).error, /point/);
+  }
+});
+
+test('strict mode makes a warning fail the authoring command without changing its severity', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'posable-warning-'));
+  t.after(() => rmSync(dir, { force: true, recursive: true }));
+  writeFileSync(join(dir, 'warn.json'), JSON.stringify({ poses: [{ leg: [0, 79, 0] }], contacts: [] }));
+  const normal = check(dir, 0, 'warn.json');
+  const strict = check(dir, 1, 'warn.json', '--strict');
+  assert.equal(normal.ok, true);
+  assert.equal(strict.ok, false);
+  assert.deepEqual(strict.errors, []);
+  assert.ok(strict.warnings.length > 0);
+  assert.deepEqual(normal.warnings, strict.warnings);
+});

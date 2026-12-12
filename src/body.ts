@@ -59,7 +59,7 @@ export function armSpheres(fk: FK, side: Side): ArmSphere[] {
   ];
 }
 
-function closestOnSegment(p: Vec3, a: Vec3, b: Vec3) {
+export function closestOnSegment(p: Vec3, a: Vec3, b: Vec3) {
   const ab = v3Sub(b, a);
   const len2 = v3Dot(ab, ab);
   const t = len2 > 1e-12 ? Math.max(0, Math.min(1, v3Dot(v3Sub(p, a), ab) / len2)) : 0;

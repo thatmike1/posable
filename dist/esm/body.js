@@ -37,7 +37,7 @@ export function armSpheres(fk, side) {
         { part: 'hand', p: v3Add(H, m3MulVec(fk.worldRot[`hand${side}`], HAND_OFFSET)), r: HAND_R },
     ];
 }
-function closestOnSegment(p, a, b) {
+export function closestOnSegment(p, a, b) {
     const ab = v3Sub(b, a);
     const len2 = v3Dot(ab, ab);
     const t = len2 > 1e-12 ? Math.max(0, Math.min(1, v3Dot(v3Sub(p, a), ab) / len2)) : 0;

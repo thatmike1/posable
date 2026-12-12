@@ -701,3 +701,11 @@ Figures shows eight pairs. Each pair can use both current defaults or a shared p
 `npm run test:browser` passed 26/26, including the highlight toggle, both sides of the pause and reset, filtering the mobile grid and following links to both featured exercises. The two pages showed no unexpected layout shifts, overflow or external requests at 320, 360, 620, 880, 1280 and both 2560 sizes. All four pages also loaded offline in Firefox at 1280 and 360.
 
 Next check the gallery exercises and the other library variants against their written cues. Seated cat-cow promises hands on the knees. Both happy baby variants describe holding the legs. A clean motion check cannot tell whether those grips actually meet. I will measure them and watch the results. Before further catalog work, test a small CLI improvement to expose these distances and the time they peak across a move, keeping the browser script unchanged.
+
+## 12 December · Measure the grip
+
+`node cli/check-move.mjs seated-cat-cow --no-sheet --track palmL,kneeL` found a 17.01 to 23.78 cm gap on a passing move. One name tracks a joint or surface marker in the world. Two names track the first point relative to the second. Three track from the nearest point on a segment. Each extreme comes with a timestamp. The same measurements are available from `trackPoint` in `posable/author`. The single-move command now takes `--strict` to fail on warnings too.
+
+`npm run typecheck` passed including the new Node examples and 451 moves. `npm test` passed 222/222, including a known path, a moving reference, a segment with coincident ends, invalid points and the JSON and exit status of the CLI. The classic script is unchanged.
+
+Next bring the palms onto the knees in the seated bends. A target at the joint centre would bury a hand in the thigh. Check the direction of the offset and watch the contact through the whole loop.

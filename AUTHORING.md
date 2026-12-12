@@ -99,6 +99,21 @@ At `[0, 0, 0]` the figure stands straight facing `+Z` with arms hanging down.
 - A free arm can bend or turn to clear the body. The solver spreads that change across neighbouring frames, keeping a hold still. A planted hand stays on its support. When a grip matters, pose it explicitly. Inspect `solved.armCorrection` for the largest resulting wrist displacement, in metres, with its time and side. If the solver is moving the hand away from the intended target, add a `via` pose with the elbow clear of the obstacle.
 - **Grounding.** The solver brings the lowest point to the floor or the pelvis to the seat, then uses two-bone IK to hold planted contacts without stretching bones. Use `"lift"` in metres for a jump or to lift the hips off a seat. Use `"pos": [x, 0, z]` for horizontal weight shifts. The pelvis can move forward while lifted. A resting pelvis stays anchored on the seat.
 
+## Measure a whole move
+
+Check the action the cue describes. A heel can stay planted without the toes ever lifting. Hands can miss their target even when every joint stays within its limits.
+
+```bash
+node cli/check-move.mjs toe-raise --no-sheet --track heelL --track toeL
+node cli/check-move.mjs seated-cat-cow --no-sheet --track palmL,kneeL --track palmL,legL,kneeL
+```
+
+With one name, the checker prints world coordinates and drift from the first frame. With two, it subtracts the reference point at each sample. Three names measure from the nearest point on a segment, such as the thigh from hip to knee. Distance to the joint centre includes the thickness of the leg. Inspect the height and sideways offset too. The path length adds up the travel in the same coordinates.
+
+The text uses centimetres. Add `--json` for `tracks` in metres with the time of each extreme in seconds. Use `--time` to see that frame, or `--fps 60` for closer sampling. The default check fails on errors. Add `--strict` to fail on warnings too. Taking measurements adds no automatic limits.
+
+In an ES module, `import { trackPoint } from 'posable/author'`. Use `trackPoint(solved.frames, 'palmL', ['legL', 'kneeL']).distance.max` for the farthest separation and when it occurs. Pass a slice of the frames to check a single hold. Any point listed by `--pose 0 --json` under `sample.points` works, including fingertips on a detailed hand.
+
 ## Aim a hand or foot
 
 Measure the current version first. After building, `node cli/check-move.mjs bird-dog --time 2.71 --no-sheet --json` gives the pose times and a `sample` with the right hand and left knee planted. Use `--pose 2` to inspect the third pose, or replace the id with a JSON filename. Leave off `--no-sheet` to mark the requested sample in both views. The indices on the sheet match `poses` and the timer.

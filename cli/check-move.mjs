@@ -5,12 +5,18 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, frameRate, loadMove, sampleTime } from './library.mjs';
 
-const usage = 'node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index | --time seconds] [--fps 30] [--look blocky|round] [--palette id] [--out file.png] [--no-sheet] [--json]';
+const usage = `node cli/check-move.mjs <[category/]id | file.json> [--id id] [--pose index | --time seconds]
+  [--fps 30] [--look blocky|round] [--palette id] [--out file.png] [--no-sheet] [--json]
+  --strict         fail on warnings too
+  --track point    measure a point over the full move, e.g. toeL
+  --track p,q      measure p relative to q, e.g. palmL,kneeL
+  --track p,a,b    measure p relative to segment a to b, e.g. palmL,kneeL,legL`;
 
 async function main() {
   const string = { type: 'string' }, flag = { type: 'boolean' };
   const { positionals, values: args } = parseArgs({
-    options: { id: string, pose: string, time: string, fps: string, look: string, palette: string, out: string, json: flag, 'no-sheet': flag, help: flag },
+    options: { id: string, pose: string, time: string, fps: string, look: string, palette: string, out: string,
+      track: { type: 'string', multiple: true }, strict: flag, json: flag, 'no-sheet': flag, help: flag },
     allowPositionals: true,
   });
   if (args.help) return console.log(usage);
@@ -28,9 +34,15 @@ async function main() {
   if (args.palette && !api.getPalette(args.palette)) throw new Error('Unknown palette: ' + args.palette);
   const solved = api.solveMove(move, { fps });
   const report = api.checkSolvedMove(solved);
+  if (args.strict && report.warnings.length) report.ok = false;
   const time = sampleTime(args, solved);
-  const sample = time === undefined ? undefined
-    : (await import('../dist/esm/author.js')).measure(solved.sampleAt(time));
+  const { measure, trackPoint } = await import('../dist/esm/author.js');
+  const sample = time === undefined ? undefined : measure(solved.sampleAt(time));
+  const tracks = args.track?.map(spec => {
+    const names = spec.split(',').map(p => p.trim());
+    if (names.some(p => !p) || names.length > 3) throw new Error('--track needs one, two or three point names');
+    return trackPoint(solved.frames, names[0], names.length === 3 ? names.slice(1) : names[1]);
+  });
   let contactSheet = null;
   let schedule;
   if (!args['no-sheet']) {
@@ -44,7 +56,7 @@ async function main() {
     });
   }
   if (args.json) {
-    console.log(JSON.stringify({ ...report, fps: solved.fps, poseTimes: solved.poseTimes, contactSheet, schedule, sample }, null, 2));
+    console.log(JSON.stringify({ ...report, fps: solved.fps, poseTimes: solved.poseTimes, contactSheet, schedule, sample, tracks }, null, 2));
   } else {
     const m = report.metrics;
     console.log(`[${report.ok ? 'PASS' : 'FAIL'}] ${move.name} (${move.id}) — ${report.duration}s, ${report.poseCount} poses`);
@@ -52,6 +64,16 @@ async function main() {
     console.log(`  path at ${solved.fps} Hz: largest step ${m.maxStepCm}cm, velocity change ${m.maxVelocityChange}m/s, wrist correction ${m.maxArmCorrectionCm}cm`);
     for (const [bone, { maxSlideCm, maxLiftCm }] of Object.entries(m.contacts)) {
       console.log(`  contact ${bone}: maxSlide=${maxSlideCm}cm, maxLift=${maxLiftCm}cm`);
+    }
+    for (const t of tracks ?? []) {
+      const relative = Array.isArray(t.relativeTo) ? t.relativeTo.join(' to ') : t.relativeTo;
+      const label = relative ? `${t.point} relative to ${relative}` : `${t.point} in world space`;
+      console.log(`  ${label} · path ${(t.travel * 100).toFixed(2)} cm`);
+      const mark = m => `${(m.metres * 100).toFixed(2)} cm at ${m.time.toFixed(3)}s`;
+      for (const axis of ['x', 'y', 'z', 'distance']) {
+        const key = !relative && axis === 'distance' ? 'drift' : axis;
+        console.log(`    ${key}: ${mark(t[axis].min)} to ${mark(t[axis].max)}`);
+      }
     }
     if (sample) {
       console.log(`  At ${sample.time.toFixed(3)}s · ${sample.label} · world metres [x, y, z]`);

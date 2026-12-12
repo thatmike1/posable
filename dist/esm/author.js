@@ -1,8 +1,8 @@
 import { PALM } from './support.js';
-import { HEAD_OFFSET } from './body.js';
+import { closestOnSegment, HEAD_OFFSET } from './body.js';
 import { balancePoint } from './flight.js';
 import { BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES, boneLowestY, filledBones, isBone, } from './figure.js';
-import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
+import { RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose, v3Add, v3Cross, v3Dist, v3Len, v3Norm, v3Scale, v3Sub, } from './math.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
 import { handGeometry } from './hands.js';
 function swap(source, left, right) {
@@ -166,4 +166,43 @@ export function measure(frame) {
         airborne: !!frame.airborne,
         planted: [...frame.planted], declared: frame.declaredContacts?.slice(),
     };
+}
+function range() {
+    return { min: { metres: Infinity, time: 0 }, max: { metres: -Infinity, time: 0 } };
+}
+function include(values, metres, time) {
+    if (metres < values.min.metres)
+        values.min = { metres, time };
+    if (metres > values.max.metres)
+        values.max = { metres, time };
+}
+export function trackPoint(frames, point, relativeTo) {
+    if (!frames.length)
+        throw new RangeError('Choose at least one frame to track');
+    if (Array.isArray(relativeTo) && relativeTo.length !== 2)
+        throw new RangeError('A segment needs two points');
+    const x = range(), y = range(), z = range(), distance = range();
+    let first, previous, travel = 0;
+    for (const frame of frames) {
+        const { points, time } = measure(frame);
+        const get = (key) => {
+            const position = points[key];
+            if (!Array.isArray(position))
+                throw new RangeError(`Unknown or unavailable point "${key}"`);
+            return position;
+        };
+        const p = get(point);
+        first ?? (first = p);
+        const reference = relativeTo === undefined ? undefined : typeof relativeTo === 'string'
+            ? get(relativeTo) : closestOnSegment(p, get(relativeTo[0]), get(relativeTo[1]));
+        const delta = reference ? v3Sub(p, reference) : p;
+        include(x, delta[0], time);
+        include(y, delta[1], time);
+        include(z, delta[2], time);
+        include(distance, v3Dist(p, reference ?? first), time);
+        if (previous)
+            travel += v3Dist(previous, delta);
+        previous = delta;
+    }
+    return { point, relativeTo, x, y, z, distance, travel };
 }

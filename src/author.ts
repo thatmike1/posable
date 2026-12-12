@@ -1,7 +1,7 @@
 // authoring helpers. return ordinary pose data and stay out of the browser player.
 import type { Frame } from './solver.js';
 import { PALM } from './support.js';
-import { HEAD_OFFSET } from './body.js';
+import { closestOnSegment, HEAD_OFFSET } from './body.js';
 import { balancePoint } from './flight.js';
 import {
   BONE_NAMES, BONE_OFFSETS, BONE_PARENTS, LIMBS, SIDED_BASES,
@@ -9,7 +9,7 @@ import {
 } from './figure.js';
 import {
   RAD, clamp, m3FromEulerYZX, m3Mul, m3MulVec, m3RotX, m3ToEulerYZX, m3Transpose,
-  v3Add, v3Cross, v3Len, v3Norm, v3Scale, v3Sub, type Mat3, type Vec3,
+  v3Add, v3Cross, v3Dist, v3Len, v3Norm, v3Scale, v3Sub, type Mat3, type Vec3,
 } from './math.js';
 import type { Pose } from './move.js';
 import { CONTACTS, contactOrigin } from './contacts.js';
@@ -178,4 +178,45 @@ export function measure(frame: Frame) {
     airborne: !!frame.airborne,
     planted: [...frame.planted], declared: frame.declaredContacts?.slice(),
   };
+}
+
+export type PointName = keyof ReturnType<typeof measure>['points'];
+export type Reference = PointName | readonly [PointName, PointName];
+
+function range() {
+  return { min: { metres: Infinity, time: 0 }, max: { metres: -Infinity, time: 0 } };
+}
+function include(values: ReturnType<typeof range>, metres: number, time: number) {
+  if (metres < values.min.metres) values.min = { metres, time };
+  if (metres > values.max.metres) values.max = { metres, time };
+}
+
+// with no reference the axes are world coordinates and distance is drift
+// from the first frame. otherwise all readings use the reference at that
+// instant, including the closest point on a moving segment.
+export function trackPoint(frames: readonly Frame[], point: PointName, relativeTo?: Reference) {
+  if (!frames.length) throw new RangeError('Choose at least one frame to track');
+  if (Array.isArray(relativeTo) && relativeTo.length !== 2) throw new RangeError('A segment needs two points');
+  const x = range(), y = range(), z = range(), distance = range();
+  let first: Vec3 | undefined, previous: Vec3 | undefined, travel = 0;
+  for (const frame of frames) {
+    const { points, time } = measure(frame);
+    const get = (key: PointName) => {
+      const position = points[key];
+      if (!Array.isArray(position)) throw new RangeError(`Unknown or unavailable point "${key}"`);
+      return position;
+    };
+    const p = get(point);
+    first ??= p;
+    const reference = relativeTo === undefined ? undefined : typeof relativeTo === 'string'
+      ? get(relativeTo) : closestOnSegment(p, get(relativeTo[0]), get(relativeTo[1]));
+    const delta = reference ? v3Sub(p, reference) : p;
+    include(x, delta[0], time);
+    include(y, delta[1], time);
+    include(z, delta[2], time);
+    include(distance, v3Dist(p, reference ?? first), time);
+    if (previous) travel += v3Dist(previous, delta);
+    previous = delta;
+  }
+  return { point, relativeTo, x, y, z, distance, travel };
 }
