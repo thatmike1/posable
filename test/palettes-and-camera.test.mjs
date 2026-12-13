@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { VIEW_PRESETS, defaultViewFor } from '../dist/esm/camera.js';
-import { DEFAULT_LOOK, PALETTES, blockyLook, getPalette, listLooks, listPalettes, roundLook } from '../dist/esm/looks/index.js';
+import { DEFAULT_LOOK, PALETTES, blockyLook, getLook, getPalette, listLooks, listPalettes, roundLook } from '../dist/esm/looks/index.js';
 import { m3MulVec, v3Add, v3Dist, v3Lerp } from '../dist/esm/math.js';
 import { normalizeMove } from '../dist/esm/move.js';
 import { solveMove } from '../dist/esm/solver.js';
@@ -36,7 +36,10 @@ test('floor camera preset is side-on and auto-selected for unannotated floor mov
 
 test('palettes live as data on the two existing looks with current defaults preserved', () => {
   assert.deepEqual(listLooks().map((l) => l.id), ['blocky', 'round']);
-  assert.equal(DEFAULT_LOOK, 'blocky');
+  assert.equal(DEFAULT_LOOK, 'round');
+  assert.equal(getLook(), roundLook);
+  assert.equal(getLook('unknown'), roundLook);
+  assert.equal(getLook('blocky'), blockyLook);
   assert.equal(blockyLook.palette.id, 'warm');
   assert.equal(roundLook.palette.id, 'sage');
 

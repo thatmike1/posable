@@ -1,7 +1,7 @@
 import { blockyLook } from './blocky.js';
 import { roundLook } from './round.js';
 import { PALETTES, PALETTE_KEYS, getPalette, listPalettes, registerPalette } from './primitives.js';
-export const DEFAULT_LOOK = 'blocky';
+export const DEFAULT_LOOK = 'round';
 const registry = new Map([
     [blockyLook.id, blockyLook],
     [roundLook.id, roundLook],
@@ -16,7 +16,7 @@ export function registerLook(look) {
 export function getLook(id) {
     if (id && typeof id === 'object' && typeof id.render === 'function')
         return id;
-    return registry.get(typeof id === 'string' ? id : DEFAULT_LOOK) ?? registry.get(DEFAULT_LOOK) ?? blockyLook;
+    return registry.get(typeof id === 'string' ? id : DEFAULT_LOOK) ?? registry.get(DEFAULT_LOOK) ?? roundLook;
 }
 export function listLooks() {
     return [...registry.values()];

@@ -8,7 +8,7 @@ Open the [move library](pages/demo.html) to play a move, save an editable copy o
 - One skeleton plays all **456 moves**. That includes adaptations of all 435 [Desk Break](https://github.com/shlomorsh/desk-break) exercises, 16 stretching moves and five strength exercises.
 - The **checker** looks for joint-limit errors, sliding contacts, collisions and jumps in motion. It draws a **contact sheet** from two angles. Record and watch a complete cycle to check that the movement matches its cues.
 - The **player** runs from `file://` and respects `prefers-reduced-motion`. Use the classic script `dist/posable.js`, or import the typed ES modules. The build reports raw and compressed sizes.
-- Switch between two **looks**, `blocky` (the current default) and `round`. Add your own with `registerLook()` or supply new colours with `registerPalette()`.
+- Switch between two **looks**, `round` (the default) and `blocky`. Add your own with `registerLook()` or supply new colours with `registerPalette()`.
 - Mike's stretching page (`ccChat-general/life/stretching`) uses the round look and sandstone palette. Its `figure/vendor.mjs` copies `dist/posable.js` and only the moves the timer uses.
 
 This project was called `figure-player` until 11 Dec 2026. Its current script globals are `Posable` and `POSABLE_MOVES`, and its custom element is `<posable-player>`.
@@ -47,7 +47,7 @@ In JavaScript, assign a move to the element’s `.move` property or mount a play
 const containerEl = document.body.appendChild(document.createElement('div'));
 const player = Posable.mountPlayer(containerEl, {
   move: { name: 'Reach', poses: [{}, { arm: [-90, 0, 0], hold: 1 }] },
-  look: 'blocky',   // 'blocky' | 'round'
+  look: 'round',    // 'round' (default) | 'blocky'
   view: 'auto',     // or 'full', 'front', 'three-quarter', 'side', 'floor', 'overhead', 'upper', 'head', 'hands', 'feet', 'focus'
   controls: true,
 });
@@ -211,7 +211,7 @@ npm run audit:moves
 npm run test:browser
 ```
 
-The renderer plays one cycle from the built classic script. PNGs default to the defining pose. `--look both` stacks blocky above round. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
+The renderer plays one cycle from the built classic script. Videos and stills use Round unless you choose a look. PNGs default to the defining pose. `--look both` stacks blocky above round. Short ids prefer custom moves. Use `floor-lying/bird-dog` to select the imported variant, or pass a category file and `--id bird-dog`.
 
 Repeat `--view` to see multiple angles in one recording. The example above shows the original and the draft from their own angles, then the same pair from the side. `--before` accepts a library ID, a single move file, or the path to another built checkout with a matching ID. The reference plays on the left at the same fraction of its cycle as the draft. A checkout uses its own player. An ID or a file uses the current player.
 

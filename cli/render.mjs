@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, statSync, write
 import { dirname, extname, join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
+import { DEFAULT_LOOK } from '../dist/esm/looks/index.js';
 import { inBrowser } from './browser.mjs';
 import { ROOT, byId, frameRate, loadLibrary, loadMove, sampleTime } from './library.mjs';
 
@@ -15,7 +16,7 @@ node cli/render.mjs <[category/]id | file.json> --strict [--look both] [--json]
   --time seconds   still time, defaulting to the defining pose
   --pose index     still at this zero-based pose instead
   --via index      select a zero-based waypoint after --pose
-  --look name      blocky (default), round or both
+  --look name      round, blocky or both (default: ${DEFAULT_LOOK}, both for playback checks)
   --palette name   e.g. sandstone
   --view name      auto (default) or a preset. repeat to see several angles side by side
   --size WxH       even pixels per figure, default 480x360 (240x180 for --all)
@@ -50,7 +51,7 @@ function options() {
     throw new Error('--size needs even dimensions between 32 and 4096');
   }
   const fps = frameRate(args.fps) ?? (checkPlayback ? 12 : 24);
-  const look = args.look ?? (checkPlayback ? 'both' : 'blocky');
+  const look = args.look ?? (checkPlayback ? 'both' : DEFAULT_LOOK);
   if (!['blocky', 'round', 'both'].includes(look)) throw new Error('Unknown look: ' + look);
   const moves = args.all ? loadLibrary().moves : [loadMove(key, args.id)];
   const views = args.view ?? ['auto'];

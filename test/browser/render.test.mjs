@@ -31,6 +31,7 @@ test('a move from disk encodes exactly one silent cycle with a frame clock', (t)
   const out = join(dir, 'cycle.mp4');
   writeFileSync(file, JSON.stringify({ poses: [{}, { arm: [-90, 0, 0] }], beat: 0.5 }));
   const result = JSON.parse(render(file, '--size', '160x120', '--fps', '8', '--out', out, '--json'));
+  assert.deepEqual(result.looks, ['round']);
   assert.equal(result.samples, 8);
   const { streams } = JSON.parse(execFileSync('ffprobe', [
     '-v', 'error', '-show_entries', 'stream=codec_type,nb_frames,duration', '-of', 'json', out,
@@ -48,7 +49,7 @@ test('the still for a pose matches the still for its exact time', (t) => {
   const first = join(dir, 'first.png'), second = join(dir, 'second.png');
   const { results } = JSON.parse(render('custom/bird-dog', '--size', '160x120', '--pose', '2', '--json', '--out', first));
   assert.equal(results[0].time, time);
-  render(file, '--size', '160x120', '--time', String(time), '--out', second);
+  render(file, '--size', '160x120', '--look', 'round', '--time', String(time), '--out', second);
   assert.deepEqual(readFileSync(first), readFileSync(second));
 });
 

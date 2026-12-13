@@ -7,7 +7,7 @@ import type { Context, Mesh, MeshFace, RenderState } from './types.js';
 
 import { convexHull2D, m3MulVec, v3Add, v3Dot, v3Norm, v3Cross, v3Sub } from '../math.js';
 
-// shared warm stone & terracotta palette (blocky's current default until Mike picks from palettes.html)
+// shared warm stone & terracotta palette for Blocky
 export const WARM_PALETTE = {
   id: 'warm',
   name: 'Warm stone & terracotta',

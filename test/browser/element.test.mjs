@@ -34,7 +34,7 @@ test('player properties read back before mounting, after setting and after recon
       el.look = 'round';
       return { defaults, before, during, gone, renewed, after, calls, end: [el.look, el.face] };
     });
-    assert.deepEqual(state.defaults, ['blocky', 'warm', null, null, null, null]);
+    assert.deepEqual(state.defaults, ['round', 'warm', null, null, null, null]);
     for (const key of ['before', 'during', 'after']) assert.deepEqual(state[key], [true, true, true, 'side']);
     assert.ok(state.gone && state.renewed);
     assert.deepEqual(state.calls.slice(0, 2), [[true, true, 'side'], [true, true, 'side']]);
@@ -65,8 +65,8 @@ test('a late move autoplays, controls do not shift on pause, and attributes upda
     const changed = await page.evaluate(() => {
       const snapshot = () => travel.player.getCanvas().toDataURL();
       const before = snapshot();
-      travel.setAttribute('look', 'round');
-      const rounded = snapshot();
+      travel.setAttribute('look', 'blocky');
+      const angular = snapshot();
       travel.setAttribute('view', 'side');
       const side = snapshot();
       travel.setAttribute('palette', 'aubergine');
@@ -76,7 +76,7 @@ test('a late move autoplays, controls do not shift on pause, and attributes upda
       const paused = !travel.player.isPlaying() && !travel.querySelector('button');
       travel.removeAttribute('paused');
       travel.removeAttribute('controls');
-      return { redraws: before !== rounded && rounded !== side && side !== dark, paused,
+      return { redraws: before !== angular && angular !== side && side !== dark, paused,
         resumed: travel.player.isPlaying() && !!travel.querySelector('button'), fits: document.body.scrollWidth <= innerWidth };
     });
     assert.deepEqual(changed, { redraws: true, paused: true, resumed: true, fits: true });
@@ -169,4 +169,42 @@ test('offscreen players stop scheduling and resume without catching up on hidden
     assert.equal(frozen[0], frozen[1]);
     await page.waitForFunction((t) => p.getTime() > t, frozen[0]);
   }, { body: '<div style="width:260px"></div>' });
+});
+
+test('omitting a look draws Round and clearing a Blocky override restores it', async () => {
+  await inPlayerPage(async page => {
+    const matches = await page.evaluate(() => {
+      const move = { poses: [{ arm: [-90, 0, 0] }] };
+      const el = document.createElement('posable-player');
+      el.setAttribute('paused', '');
+      el.move = move;
+      document.body.append(el);
+      const host = document.body.appendChild(document.createElement('div'));
+      const mounted = Posable.mountPlayer(host, { move, autoplay: false });
+      const check = (player, setLook) => {
+        const pixels = () => player.getCanvas().toDataURL();
+        const initial = pixels();
+        setLook('round');
+        const round = pixels();
+        setLook('blocky');
+        const blocky = pixels();
+        setLook(null);
+        return initial === round && blocky !== round && pixels() === round;
+      };
+      const result = [
+        check(el.player, look => look ? el.setAttribute('look', look) : el.removeAttribute('look')),
+        check(mounted, look => mounted.setLook(look ?? 'unknown')),
+      ];
+      const canvas = document.createElement('canvas');
+      const draw = opts => {
+        Posable.renderFrameToCanvas(canvas, mounted.getSolved(), { width: 240, height: 180, ...opts });
+        return canvas.toDataURL();
+      };
+      result.push(draw({}) === draw({ look: 'round' }) && draw({}) !== draw({ look: 'blocky' }));
+      mounted.destroy();
+      el.remove();
+      return result;
+    });
+    assert.deepEqual(matches, [true, true, true]);
+  });
 });

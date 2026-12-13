@@ -2,9 +2,9 @@
 
 ## Result
 
-[Watch all 20 timer moves and two foot exercises against main](../pages/before-after.html). Choose **Play all** to run through them. The original side follows the new holds and transitions so the two figures reach each pose together. The six exercises below the comparison would complete the timer’s coverage.
+[Watch all 20 timer moves and two foot exercises against the original player](../pages/before-after.html). Choose **Play all** to run through them. The original side follows the new holds and transitions so the two figures reach each pose together. The six exercises below the comparison would complete the timer’s coverage.
 
-All 456 moves play in both looks. The checker went from 73 errors and 121 warnings on 445 entries to zero of either on 456. The classic script still works with the timer’s original data. Posable now ships the TypeScript declarations, [a headless video tool](../cli/render.mjs), and [a searchable library](../pages/demo.html) that can save an exercise as a playable file.
+Round is now the default. Select Blocky to keep the angular figure. All 456 moves play in both looks. The checker went from 73 errors and 121 warnings on 445 entries to zero of either on 456. The classic script still works with the timer’s original data. Posable now ships the TypeScript declarations, [a headless video tool](../cli/render.mjs), and [a searchable library](../pages/demo.html) that can save an exercise as a playable file.
 
 The [final checks](#final-checks) cover a fresh build, the full library and the unmodified timer. The [release list](before-public-release.md) records the remaining physical phone check and Mike’s decisions. Nothing has been published.
 
@@ -1575,3 +1575,13 @@ Restored those seven files. A recursive comparison of both `dist` and `pages` ag
 **Follow-up for old files.** Revisit automatic ankle pivots separately. Both standing and seated toe raises in the current library already lift. For an older draft, use `"contacts": ["footPivotL", "footPivotR"]` or take the updated moves with the script. Keep the existing warning for an intentional flat plant that erases the motion.
 
 I recommend merging the private branch and trying the [device check](../dist/device.html) on a physical phone before a release. Mike decides on the six optional timer additions, the default look (still Blocky), a project licence and whether to publish anything. I left main and the stretching code untouched. Next record the results on the bead and sync it.
+
+## 13 December · Round and private main
+
+Mike chose Round, requested the merge and asked for a landing page and a portfolio toy. Keep Posable private. The risk in changing the default is a mismatch between the browser, exported exercises and command-line renders. Use the same setting throughout and compare the actual canvases. Keep explicit Blocky, palette choices, the order in side-by-side comparisons and the original snapshot intact.
+
+Before moving main, check that the checkout is clean, both refs still match their remote heads, the update is a fast-forward and the repo is private with no Pages or publishing workflow. Push without force. The portfolio is a public repo with automatic deployments. Stage its section in this private repo and test it against an isolated copy of the portfolio so the demo cannot go live with an unrelated push.
+
+The registry and command-line renderer now share Round as their default. The checker, player and library already read the registry. I compared default, explicit Round, explicit Blocky and restored or unknown choices on the custom element, mounted player and canvas. One browser test had been setting Round to check for a change. It caught the new default, so it now switches to Blocky. The renderer test also compares a default PNG against explicit Round.
+
+`npm run typecheck` passed, including 456 library moves and 435 originals. `npm test` passed 445/445, `npm run test:browser` passed 55/55, and `node cli/audit.mjs --strict --details` reported 456 clean, zero errors and zero warnings. The player is 112,528 bytes, 45,786 gzipped. Next run the unmodified timer against this clean commit, fast-forward private main and build the landing page.
