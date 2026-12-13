@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  --accent-ink: var(--dance-ink, #30162e);
+  --press: 160ms cubic-bezier(.2,.7,.25,1);
+}
+* { box-sizing: border-box }
+.crew {
+  width: 100%;
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: clamp(15px, 2.7cqi, 18px);
+  text-align: center;
+}
+.scene {
+  position: relative;
+  height: clamp(235px, 58cqi, 420px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+canvas { display: block; width: 100%; height: 100%; pointer-events: none }
+button {
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  font-weight: 680;
+  letter-spacing: -.015em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: 46px;
+  min-width: 46px;
+  touch-action: manipulation;
+  transition: background-color var(--press), transform var(--press), color var(--press), opacity var(--press);
+}
+.hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+  transition-property: opacity;
+}
+.hand::before {
+  content: "";
+  position: absolute;
+  width: clamp(23px, 5cqi, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #fffaf5;
+  box-shadow: 0 0 0 2px #8e1651, inset 0 0 0 1.5px #8e1651;
+  transition: transform var(--press), background-color var(--press), box-shadow var(--press);
+}
+.hand:hover::before, .hand:focus-visible::before {
+  transform: scale(1.13);
+  background: #fff2f53d;
+  box-shadow: 0 0 0 3px #8e1651, inset 0 0 0 1.5px #8e1651;
+}
+.hand:active { cursor: grabbing }
+.hand:active::before { transform: scale(.89) }
+.hand:disabled { pointer-events: none; opacity: 0 }
+.hand:focus-visible { outline: 2px dashed currentColor; outline-offset: 3px }
+.buttons { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.6cqi, 16px); min-height: 56px }
+.buttons button {
+  position: relative;
+  padding: 0 clamp(10px, 3.1cqi, 23px);
+  clip-path: polygon(0 11px,1px 5px,3px 2px,6px 1px,11px 0,calc(100% - 11px) 0,
+    calc(100% - 6px) 1px,calc(100% - 3px) 2px,calc(100% - 1px) 5px,100% 11px,
+    100% calc(100% - 11px),calc(100% - 1px) calc(100% - 5px),calc(100% - 3px) calc(100% - 2px),
+    calc(100% - 6px) calc(100% - 1px),calc(100% - 11px) 100%,11px 100%,6px calc(100% - 1px),
+    3px calc(100% - 2px),1px calc(100% - 5px),0 calc(100% - 11px));
+}
+@supports (corner-shape: squircle) {
+  .buttons button { clip-path: none; corner-shape: squircle; border-radius: 17px }
+}
+.buttons button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px }
+.buttons button:hover { background-color: color-mix(in srgb, currentColor 9%, transparent) }
+.buttons button:active { transform: scale(.95) }
+.buttons svg {
+  flex: none;
+  width: 1.18em;
+  height: 1.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--press);
+}
+.shuffle:hover svg { transform: rotate(12deg) }
+.reset:hover svg { transform: rotate(-32deg) }
+.buttons .play { color: #30162e; background: #ffca58; min-width: 7em }
+.buttons .play:hover { background: #ffdb82 }
+.play svg { width: .96em; height: .96em; stroke: none; fill: currentColor }
+.buttons .reset { padding-inline: 8px }
+.buttons .reset svg { width: 1.32em; height: 1.32em }
+.buttons .play span { display: grid }
+.play span b { transition: opacity var(--press); font-weight: inherit; grid-area: 1/1 }
+.play path { transition: opacity var(--press) }
+.play .pause, .playing .play .start { opacity: 0 }
+.playing .play .pause { opacity: 1 }
+.sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+@container (max-width: 340px) {
+  .buttons .play { min-width: 6.1em }
+  .buttons .shuffle { padding-inline: 7px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important }
+}

@@ -176,6 +176,10 @@ h1 svg {
 }
 h2 { font-size: clamp(42px, 4.2vw, 66px); font-weight: 795; letter-spacing: -.043em; line-height: 1.02 }
 .spread p { margin-top: 1em; max-width: 34ch }
+#dance { grid-template-columns: minmax(0,33fr) minmax(0,62fr) }
+#dance h2 { max-width: 9ch }
+#dance p { max-width: 29ch }
+#dance [data-dance] { min-width: 0 }
 .bar { gap: clamp(10px, 1.7vw, 24px) }
 .bar .action { margin: 0 }
 .sample { width: min(100%, 500px); justify-self: center }
@@ -226,10 +230,11 @@ footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color:
   .wordmark img { width: 32px; height: 32px }
   .top { min-height: 68px }
   nav a { font-size: 16px }
-  nav a:not(:last-child) { display: none }
-  #show, .spread { grid-template-columns: minmax(0,1fr); gap: 24px }
+  nav a.desk { display: none }
+  #show, .spread, #dance { grid-template-columns: minmax(0,1fr); gap: 24px }
   #show { margin-block: 18px 42px }
   .intro { padding: 0 }
+  #dance h2, #dance p { max-width: none }
   h1 { font-size: clamp(42px,11.45vw,79px) }
   h1 br { display: none }
   .intro p, .spread p { font-size: clamp(17px,3.8vw,20px); margin-top: 1.13em; max-width: 41ch }
@@ -256,6 +261,9 @@ footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color:
 }
 @media (max-width: 370px) {
   #reel button { font-size: 13px }
+  nav { gap: 12px }
+  nav a { font-size: 15px }
+  nav .down { display: none }
   #copy { font-size: 15px; padding-inline: 4px }
   .bar .action { padding-inline: 12px }
   .bar { gap: 8px }

@@ -1,10 +1,11 @@
 import type { MoveCatalog, SolvedMove } from '../../dist/esm/index.js';
-import { clock, costume, lessMotion, prepare } from './stage.js';
+import { clock, costume, motionPreference, prepare } from './stage.js';
 
 declare const LIBRARY_SIZE: number;
 declare const SAMPLER: { prefix: string; json: string; suffix: string };
 type Exercise = MoveCatalog['moves'][number];
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const lessMotion = motionPreference();
 const canvas = $<HTMLCanvasElement>('figure'), layer = document.createElement('canvas');
 const toggle = $<HTMLButtonElement>('toggle'), scrub = $<HTMLInputElement>('scrub');
 const preview = document.querySelector('posable-player')!;

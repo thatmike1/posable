@@ -2,7 +2,7 @@
 import { build } from 'esbuild';
 import { compile } from './compiler.mjs';
 import { ROOT, byId, loadLibrary } from './library.mjs';
-import { catalogParts } from './catalog.mjs';
+import { catalogParts, deskBreakNotice } from './catalog.mjs';
 
 const library = loadLibrary();
 const moves = [
@@ -19,8 +19,15 @@ const categories = library.categories.filter(c => moves.some(m => m.category ===
 const sample = catalogParts({ moves, categories, attribution: library.attribution });
 
 compile('pages/tsconfig.json');
+const browser = {
+  absWorkingDir: ROOT, outdir: 'dist',
+  loader: { '.css': 'text' }, bundle: true, format: 'iife', platform: 'browser', target: 'es2020', minify: true,
+};
 await build({
-  absWorkingDir: ROOT, entryPoints: ['pages/src/landing.ts'], outdir: 'dist',
-  bundle: true, format: 'iife', platform: 'browser', target: 'es2020', minify: true,
+  ...browser, entryPoints: ['pages/src/toy.ts'],
+  banner: { js: deskBreakNotice('joint layout and pose conventions') },
+});
+await build({
+  ...browser, entryPoints: ['pages/src/landing.ts'],
   define: { LIBRARY_SIZE: String(library.moves.length), SAMPLER: JSON.stringify(sample) },
 });

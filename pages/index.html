@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="landing.css">
   <script defer id="script" data-posable-source src="../dist/posable.js"></script>
   <script defer blocking="render" src="../dist/landing.js"></script>
+  <script defer blocking="render" src="../dist/toy.js"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,8 +30,8 @@
         <img src="assets/pose.svg" width="42" height="42" alt="">Posable
       </a>
       <nav aria-label="Main">
-        <a href="looks.html">Figures</a>
-        <a href="palettes.html">Palettes</a>
+        <a href="#dance">Dance</a>
+        <a class="desk" href="looks.html">Figures</a>
         <a href="#embed">Use Posable<svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
       </nav>
     </header>
@@ -56,6 +57,14 @@
           </div>
         </div>
         <div id="reel" role="group" aria-label="Pick a move"></div>
+      </section>
+
+      <section id="dance" class="spread" aria-labelledby="crew-title">
+        <div>
+          <h2 id="crew-title">Teach them a move.</h2>
+          <p>Drag the middle dancer’s hands, or tap one to try a pose. Hit <strong>Dance</strong> and the other two will follow your lead.</p>
+        </div>
+        <div data-dance></div>
       </section>
 
       <section id="embed" class="spread" aria-labelledby="embed-title">

@@ -16,6 +16,7 @@ This project was called `figure-player` until 11 Dec 2026. Its current script gl
 ## Pages to open
 
 - [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
+- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
 - [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.

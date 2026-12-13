@@ -9,13 +9,13 @@ export const costume = {
   mat: 'rgba(126,65,136,.10)', matBorder: 'transparent', joint: '#3e2549', chair: '#d3b7dc',
 } satisfies PaletteOverrides;
 
-export const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+export const motionPreference = () => matchMedia('(prefers-reduced-motion: reduce)');
 
 // the two stages each keep their own time. hidden time never counts as movement.
-export function clock(stage: Element, tick: (delta: number) => void) {
+export function clock(stage: Element, tick: (delta: number) => void, signal?: AbortSignal) {
   let visible = false, running = false, last = 0, request = 0;
   function refresh() {
-    if (running && visible && !document.hidden) {
+    if (running && visible && !document.hidden && !signal?.aborted) {
       if (!request) request = requestAnimationFrame(frame);
     } else {
       cancelAnimationFrame(request);
@@ -28,11 +28,16 @@ export function clock(stage: Element, tick: (delta: number) => void) {
     last = time;
     refresh();
   }
-  new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     refresh();
-  }).observe(stage);
-  document.addEventListener('visibilitychange', refresh);
+  });
+  observer.observe(stage);
+  document.addEventListener('visibilitychange', refresh, { signal });
+  signal?.addEventListener('abort', () => {
+    observer.disconnect();
+    refresh();
+  });
   return (play: boolean) => {
     running = play;
     refresh();
