@@ -31,3 +31,7 @@ SOFTWARE.
 ## Figtree
 
 The offline pages use the Latin variable font from [Figtree](https://github.com/erikdkennedy/figtree), copyright 2022 The Figtree Project Authors. The font is embedded in `pages/assets/figtree.css`. The [SIL Open Font License 1.1](pages/assets/figtree-OFL.txt) is included alongside it.
+
+## Sora and Martian Mono
+
+The private portfolio preview embeds the unmodified Latin variable fonts from [Sora](https://github.com/sora-xor/sora-font) and [Martian Mono](https://github.com/evilmartians/mono) in `pages/assets/portfolio-fonts.css`. The [copyright notices and SIL Open Font License 1.1](pages/assets/portfolio-OFL.txt) are included alongside them.

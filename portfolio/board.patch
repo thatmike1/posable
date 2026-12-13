@@ -1,0 +1,171 @@
+diff --git a/src/lib/showcase.ts b/src/lib/showcase.ts
+--- a/src/lib/showcase.ts
++++ b/src/lib/showcase.ts
+@@ -192,11 +192,11 @@
+     {
+         id: "different-itches",
+         label: "different itches",
+-        count: "7 · plus the archive",
++        count: "8 · plus the archive",
+         lede: {
+             lead: "one lives on ",
+             mark: "two phones at home",
+-            tail: ", one knows what the hills hide, one plays drums, one sells for $29, one is all sand, and two are smaller things i keep around.",
++            tail: ", one knows what the hills hide, one plays drums, one sells for $29, one is all sand, one dances, and two are smaller things i keep around.",
+         },
+         sub: "the older experiments are folded away at the end, still standing.",
+     },
+@@ -730,6 +730,25 @@
+         hire: { list: "also", order: 30 },
+     },
+     {
++        id: "posable",
++        name: "posable",
++        state: "live",
++        shown: true,
++        place: { shelf: "different-itches", size: "wide", order: 45 },
++        hue: 312,
++        window: "live",
++        reach: "private",
++        purpose: "a little figure that shows you a move",
++        summary: "i made a figure for my stretching timer. now it has backup dancers.",
++        line: { lead: "i made a figure for my stretching timer. now it has ", mark: "backup dancers", tail: "." },
++        detail: "i tell it where the hand goes and which way the elbow bends. it works out the angles in between. the same trick keeps both feet on the floor while the hips swing.",
++        use: "one script · works offline",
++        stack: "typescript · canvas",
++        when: "december 2026",
++        shots: [],
++        links: [],
++    },
++    {
+         id: "ssscribe",
+         name: "ssscribe",
+         state: "live",
+diff --git a/src/components/windows/index.tsx b/src/components/windows/index.tsx
+--- a/src/components/windows/index.tsx
++++ b/src/components/windows/index.tsx
+@@ -10,6 +10,7 @@
+  *
+  * - diskzokej: the radio's real dial right now, through /api/dial. no sound
+  * - breakbeat: the loom's fast jungle, playable; sound only on a press
++ * - posable: the stretching figure, with two partners and a pose to change
+  * - powder-lab: the falling-sand world, boxed, spelling "sand"
+  * - model-map: the frontier miniature, live through /api/model-map
+  */
+@@ -23,7 +24,7 @@
+     caption: ReactNode;
+ };
+
+-export const WINDOWS: Record<"diskzokej" | "breakbeat" | "powder-lab" | "model-map", LiveWindow> = {
++export const WINDOWS: Record<"diskzokej" | "breakbeat" | "posable" | "powder-lab" | "model-map", LiveWindow> = {
+     diskzokej: {
+         toy: lazy(() => import("./dial-window")),
+         label: "a live window into diskzokej's dial: its lanes and stations right now, with a needle to move",
+@@ -43,6 +44,16 @@
+             <>
+                 <b>try it:</b> press play for the loom's fast jungle, rendered by its own code. nothing
+                 plays until you press, and stop is right there the whole time.
++            </>
++        ),
++    },
++    posable: {
++        toy: lazy(() => import("./posable-window")),
++        label: "three figures dancing a move you give them",
++        minHeight: "calc(clamp(235px, 58cqi, var(--dance-max)) + 56px)",
++        caption: (
++            <>
++                <b>drag or tap</b> either hand on the middle dancer, then press dance.
+             </>
+         ),
+     },
+diff --git a/src/components/board.css b/src/components/board.css
+--- a/src/components/board.css
++++ b/src/components/board.css
+@@ -453,7 +453,34 @@
+   border-top: 1px solid var(--hairline);
+ }
+
+-/* a live window standing in for the picture (powder lab's sand) */
++/* reserve the same space before and after the dancers arrive */
++#posable .mini {
++  container-type: inline-size;
++  --dance-max: clamp(420px, 25vw, 600px);
++  --dance-ink: var(--ink);
++  --dance-fill: var(--rasp);
++  --dance-label: var(--on-pen);
++  text-transform: lowercase;
++}
++
++#posable .mini-caption {
++  width: fit-content;
++  max-width: 100%;
++  margin-inline: auto;
++}
++
++@media (min-width: 1200px) {
++  #posable {
++    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
++    align-items: center;
++  }
++
++  #posable .tile-head {
++    padding-top: 0;
++  }
++}
++
++/* a live window standing in for the picture */
+ .tile-shot.tile-window .mini-stage {
+   overflow: hidden;
+ }
+diff --git a/src/components/board.test.ts b/src/components/board.test.ts
+--- a/src/components/board.test.ts
++++ b/src/components/board.test.ts
+@@ -62,6 +62,7 @@
+             "nakup",
+             "canisee+breakbeat",
+             "good-cookie+powder-lab",
++            "posable",
+             "rooms(ssscribe,reader,on-task,cc-bench,aw-watcher-git)",
+         ]);
+     });
+@@ -105,8 +106,8 @@
+         // every leading screenshot says it is a picture, and the day it was taken
+         expect(page).toContain('<span class="shot-stamp">picture · 4 dec 2026</span>');
+         expect(page).toContain('<span class="shot-stamp">picture · 2 oct 2026</span>');
+-        // each of the four live windows is stamped live, each toy a miniature
+-        expect(page.match(/<span class="mini-stamp">live<\/span>/g)).toHaveLength(4);
++        // each of the five live windows is stamped live, each toy a miniature
++        expect(page.match(/<span class="mini-stamp">live<\/span>/g)).toHaveLength(5);
+         expect(page.match(/<span class="mini-stamp">miniature<\/span>/g)).toHaveLength(4);
+     });
+
+diff --git a/src/lib/showcase.test.ts b/src/lib/showcase.test.ts
+--- a/src/lib/showcase.test.ts
++++ b/src/lib/showcase.test.ts
+@@ -116,7 +116,7 @@
+
+     it("marks the projects that get a live window", () => {
+         const live = PROJECTS.filter((p) => p.window === "live").map((p) => p.id);
+-        expect(live.sort()).toEqual(["breakbeat", "diskzokej", "model-map", "powder-lab"]);
++        expect(live.sort()).toEqual(["breakbeat", "diskzokej", "model-map", "posable", "powder-lab"]);
+     });
+
+     it("says what is invented wherever the real thing is private", () => {
+diff --git a/DESIGN.md b/DESIGN.md
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -79,3 +79,3 @@
+ - **the sand, in detail**: full-bleed canvas band (`clamp(380px, 62vh, 640px)`), falling-sand engine under a pixel weather sim. "mike" stamped in raspberry+amber sand on a rock island in a lake. The word is kinetic sand: every grain is packed (a flag bit the automaton never moves) so hovering does nothing to it, the brush digs it loose in a ring around the pour, and a grain whose support is dug out lets go, so an undermined letter collapses upward the way sand does instead of floating. Rain erodes it: a drop landing on the word has an 8% chance to wash the grain under it off to an adjacent air cell, a puddle sitting on it 0.04% per tick, so edges nibble first and dunes form at the letters' feet. Water standing over sand (packed, or the loose grains washed into the crook of the k) drinks away at 0.6% per cell per tick, so a downpour leaves a wet crook and not a lake; only water over the rock floor is the lake. The erosion odds scale with the word's height so a phone's small word weathers at about the same pace. Pace at desktop: roughly a quarter of the word gone after three minutes of weather. Birds: a small flock (`src/lib/flock.ts`), six at noon, three at dusk, none at night, fewer under heavy cloud, drawn last as three- or five-cell silhouettes with a four-frame wing cycle and the odd glide. Now and then one lands on a letter (at most two sitting at once), head bobbing, and takes off at a raindrop, lightning, or the brush coming within twelve cells. Clouds are fbm noise quantised to three tones with a Bayer dither; dense cells rain, rain fills the lake, the lake spills off both ends of the island and falls past the intro copy (water is a conserved budget, so it cycles). Material chips (raspberry / amber / water / rock / moss / cloud / snow / lightning / erase) + reset in a pill bottom-left, swatches only under 720px so nine chips stay one row and off the word (cloud paints into the deck instead of the sand: a soft disc of density that drifts with the weather, rains through the shower gate on its own, and spends itself with every drop, so a stroke is about a minute of local shower; lightning is a press, not a stroke: a bolt drops from the cloud base over that column, or from the top of the sky when it is clear, and where it hits sand it does what lightning does to sand. Fulgurite first: the grains along the strike fuse into a pale aqua glass, a tube about twelve cells deep that wanders and thickens like the bolt, crosses the gap from the dot of the i to its stem, and stops at rock, water or ink. Glass is static and rain has nothing to wash off it, so a struck letter keeps a spine. Then the blast: every grain within four cells of the hit comes loose, most of it thrown up and out to fall back as a spray, the rest caving in after it. The weather's own night bolts do the same at a third of the size, so a storm leaves nicks and slivers of glass. A bolt that comes down on snow or ice melts everything frozen within five cells (two for the weather's own), and the blast around a sand hit melts what it reaches. Moss (`src/lib/moss.ts`) is the living layer: the chip drops a pinch of seed grains that fall like sand, and a perched bird leaves one behind now and then. A seed that comes to rest on soaked sand takes; on dry sand it waits for rain. Sand beside water is soaked and dries over about 25 seconds, and moss spreads from a soaked patch onto sand it touches, upward for preference, wicking onto dry sand from a wet patch, so after a shower the caps of the letters green first and vines creep down the sides. Moss is static and rain washes nothing off it, so a mossy edge stops eroding and the grain under it is bound; it is capped at 30% of the word so it crowns the letters and never carpets them; moss with nothing left around it drops off; lightning burns it). The moss brings company. At night, once the birds have gone, fireflies (`src/lib/fireflies.ts`) come out over it, one per ten cells of moss up to nine, each drifting around a patch of it on a curling wander and pulsing on its own clock, drawn as a warm yellow cell with a faint cross of halo mixed over whatever is under it. Three or more of them bring a frog (`src/lib/frog.ts`): a toad really, rust body and sandy head so it shows against the moss, set down on a letter near the moss. It sits, hops a few cells now and then (toward the fireflies more often than not, never off a drop deeper than four), and when a firefly comes within four cells of its head the tongue goes out, a pink line to the bug, and the bug is gone. Ten seconds with no fireflies (or ten afloat, if it did fall in the lake) and it hops off toward an edge. A snail (`src/lib/snail.ts`) turns up once there are fifteen cells of moss: amber shell, pale body, a horn up when it is not chewing. It crawls the surface of the letters at a step every nine ticks, climbs a one-cell step, lets itself down a drop of up to four, turns from anything deeper, wades a puddle and sinks through the lake to crawl its floor, and stops to graze any moss under or ahead of it back to packed sand, a mouthful taking fifty ticks. Half a minute without a mouthful and it wanders off an edge, or is simply gone after ten seconds of trying. Fish (`src/lib/fish.ts`) come with the water: one per sixty lake cells that have water over and under them, up to three, fading in one at a time and fading out as the lake goes down (with slack, so a lake at the margin does not blink them). Orange, two cells and a flicking fin, drawn a shade under the water and hidden behind a letter's overhang; they cruise the basin at a step every eight ticks, turn at the banks, keep a cell of water over their backs, and now and then one leaps clear on an arc that carries it six cells, only where the arc comes down in water rather than on a letter. A frozen-over lake keeps them under the ice. Snow (`src/lib/frost.ts`) is a cold cloud: the chip paints chill into the deck alongside density, and a raining cell over a chilled column lets go a flake instead of every other drop. Flakes are not grains: they drift at a tenth of a cell per tick with a sway and a lean into the wind, pass falling rain, and land on the first thing under them, capping sand, rock, moss or glass with a cell of snow; a flake over standing water freezes it to ice, and while it snows the ice creeps sideways across the lake at 2% per cell every four frames, so a long shower sheets the lake over. Snow and ice are static and shed rain. The sun takes them back: an open-faced cell of either turns to water at 0.6% every four frames scaled by how far the sun is above 0.35 and by clear sky, so at noon the caps go in half a minute and soak the word for the moss, at dusk they barely soften, and at night nothing melts. Flakes, snow and ice all count in the water budget, so a snowed-in word means a shallower lake until it thaws; the three looks in a pill top-right (swatches only under 720px); a mono readout pill bottom-right: "touch the sand" until woken, then humidity and cloud cover (under 720px the readout moves top-left and shows only the nudge until the first touch, then only the numbers). The pills are frosted glass: half-transparent page background over a 14px backdrop blur, hairline edge at 16% ink, a thin highlight along the top, so each look tints them and the clouds smear through. Solid page background where backdrop-filter is unsupported. The island dissolves into the page over its last 12 rows with a two-tone dither whose tones sink toward the page together, so the seam is a texture and never a checkerboard on white. No glow pass: night grains are moonlit by an ambient multiply, not bloomed.
+-- **the board** (`src/components/board.tsx`, `board.css`): three shelves, "the desk" (beadside, oneset, tally, the t3 fork), "the choosers" (model map, then font tinder beside diskzokej) and "different itches" (nákup, canisee beside breakbeat loom, good cookie beside powder lab, then the smaller rooms and the archive). Each shelf opens on a header that sits on the page's ground (a label with its count, a sentence headline, a muted sub-line), and its projects follow as colour blocks running edge to edge, butted against each other with no gaps or rules between them. The board's text hangs off the red pen's edge (`--edge`, the same clamp as `--rp-pad`). Nothing is hidden behind a tab.
++- **the board** (`src/components/board.tsx`, `board.css`): three shelves, "the desk" (beadside, oneset, tally, the t3 fork), "the choosers" (model map, then font tinder beside diskzokej) and "different itches" (nákup, canisee beside breakbeat loom, good cookie beside powder lab, posable, then the smaller rooms and the archive). Each shelf opens on a header that sits on the page's ground (a label with its count, a sentence headline, a muted sub-line), and its projects follow as colour blocks running edge to edge, butted against each other with no gaps or rules between them. The board's text hangs off the red pen's edge (`--edge`, the same clamp as `--rp-pad`). Nothing is hidden behind a tab.
+ - **the layout is data**: each project's `place` in `src/lib/showcase.ts` says its shelf, its size and its order on the shelf (lower first, in tens), and optionally `shot`, which of its shots leads on the board when it is not the first (the model map leads with its table, because its live window already draws the chart; the chart stays first for /hire and the viewer). `shelfRows` lays a shelf out from that alone: two halves in a row pair up, the rooms and the archive gather into one block. Moving or resizing a tile is one edit there, no jsx or css.
+@@ -84,3 +84,3 @@
+   - **oneset** keeps the setup sheet beside the story and notes from 900px, with the working demo below. From 1840px the demo takes the right half of the same row. The viewer keeps both full-size pictures.
+-  - **plain** (the t3 fork, a heavyweight without a toy): the story beside a screen it is about as tall as from 1200px; spread across the block below that.
++  - **plain** (the t3 fork and posable, which uses its live dancers in place of a picture): the story beside a screen it is about as tall as from 1200px; spread across the block below that.
+   - **half** (font tinder and diskzokej, canisee and breakbeat loom, good cookie and powder lab): head on top, the screen across the tile, its live window under it, then the words beside the notes (three columns of words from 1840px). Pairs sit side by side from 1200px and stack below it; a pair's two blocks meet with nothing between them, and the taller one sets the row. Breakbeat loom is a half on purpose: Mike ranks diskzokej above it, so it never gets a bigger tile than the radio. Powder lab has no screenshot: its live sand window stands where the picture would.
+@@ -89,3 +89,3 @@
+ - **then and now** (`progress` on an entry, two indexes into its shots): beadside shows its october light look beside its december one, small, each labelled "before" or "now" with its day, under the line "the same board, 2 oct 2026 and 4 dec 2026". Both open the viewer at their own shot; the old dark shot stays a click further in.
+-- **live windows** (`src/components/windows/`, the windows helper's): diskzokej's real dial (silent), breakbeat loom's beat with play and a visible stop (sound only on a press), powder lab's sand and the model map's frontier on today's data. `WINDOWS` there is keyed by project id; a tile whose entry says `window: "live"` mounts its window through the same lazy slot as the toys, under its picture, or in its place when it has none.
++- **live windows** (`src/components/windows/`, the windows helper's): diskzokej's real dial (silent), breakbeat loom's beat with play and a visible stop (sound only on a press), powder lab's sand, posable's three dancers and the model map's frontier on today's data. `WINDOWS` there is keyed by project id; a tile whose entry says `window: "live"` mounts its window through the same lazy slot as the toys, under its picture, or in its place when it has none.
+ - **nákup** is the warm one, kept tight: the line and the words in a column, three phones from one evening (tomáš at home, bára adding while he shops, the shop with her late addition lit) at no more than 190 css px each on a laptop and 250 from 1840px, and the toy of the list beside them, all in one row from 1200px. Under that the phones sit beside the toy with the words under the phones; on a phone the three phones are a swipe strip. The phones keep a phone's corners (squircles where `corner-shape` is supported, plain rounding in Firefox). The toy speaks english for visitors and its try-it line says the real app is czech. Its enlarge chip sits under the phone, beside the caption.

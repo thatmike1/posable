@@ -17,6 +17,7 @@ This project was called `figure-player` until 11 Dec 2026. Its current script gl
 
 - [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
 - [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
+- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [private integration](portfolio/README.md) includes the React component and the changes to the board.
 - [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
@@ -199,7 +200,7 @@ Set `ready: true` to preview a cycle before starting. Use `reducedMotion: true` 
 
 ## Watch a move before accepting it
 
-Install the development tools with `npm ci`. Rendering uses headless Chromium (set `POSABLE_CHROME` to an executable if necessary). Only video output needs FFmpeg with libx264. Neither is used by the static player.
+Install the development tools with `npm ci`. Rendering uses headless Chromium (set `POSABLE_CHROME` to an executable if necessary). Only video output needs FFmpeg with libx264. The portfolio browser test uses Git to check a patch in a temporary directory. Neither is used by the static player.
 
 ```bash
 npm run build

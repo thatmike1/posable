@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Posable · Private portfolio preview</title>
+  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/portfolio-fonts.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script>document.fonts.load('650 16px "Sora Variable"'); document.fonts.load('12px "Martian Mono Variable"')</script>
+  <script defer src="../dist/posable.js"></script>
+  <script defer blocking="render" src="../dist/toy.js"></script>
+</head>
+<body>
+  <!-- this is the one section in isolation. the portfolio mounts it through its own lazy window. -->
+  <main id="posable" aria-labelledby="name-posable">
+    <div class="tile-story">
+      <header class="tile-head">
+        <h1 class="tile-name" id="name-posable"><span>posable</span><span class="tile-reach">stays at home</span></h1>
+        <p class="tile-line">i made a figure for my stretching timer. now it has <em>backup dancers</em>.</p>
+      </header>
+      <p class="tile-detail">i tell it where the hand goes and which way the elbow bends. it works out the angles in between. the same trick keeps both feet on the floor while the hips swing.</p>
+      <p class="tile-use">one script · works offline</p>
+      <div class="tile-spec">
+        <p>typescript · canvas</p>
+        <p>december 2026</p>
+      </div>
+    </div>
+    <figure class="mini" aria-label="three figures dancing a move you give them">
+      <figcaption>
+        <span><span class="mini-stamp">live</span> <b>drag or tap</b> either hand on the middle dancer, then press dance.</span>
+      </figcaption>
+      <div data-dance></div>
+    </figure>
+  </main>
+</body>
+</html>
