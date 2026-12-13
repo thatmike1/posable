@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Show an exercise on any page with an animated 3D figure. Pick a move, turn it around and try the offline player.">
+  <title>Posable · Show the move</title>
+  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/figtree.css">
+  <script>document.fonts.load('600 16px Figtree')</script>
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="landing.css">
+  <script defer id="script" data-posable-source src="../dist/posable.js"></script>
+  <script defer blocking="render" src="../dist/landing.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-2 2-1l12 7.3q1.6 1.2 0 2.4L8 20.5q-2 1-2-1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M6 7C.2 8.6.7 14.3 8.7 15.4m5.4 0C24 14.2 25 8.7 18 7M5.5 11.6l3.4 3.9-4.5 2.8M12 5v7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="copy-mark" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="wordmark" href="index.html" aria-label="Posable home">
+        <img src="assets/pose.svg" width="42" height="42" alt="">Posable
+      </a>
+      <nav aria-label="Main">
+        <a href="looks.html">Figures</a>
+        <a href="palettes.html">Palettes</a>
+        <a href="#embed">Use Posable<svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="show" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">Show the<br> <span>move.<svg viewBox="0 0 280 33" preserveAspectRatio="none" aria-hidden="true"><path d="M6 25C72 4 216 0 273 18C224 11 158 18 135 22"/></svg></span></h1>
+          <p>A little 3D figure that shows any exercise from any angle. Add it to a web page with one script.</p>
+          <a class="action primary" id="browse" href="demo.html">Explore <span id="count"></span> moves <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+
+        <div class="viewer">
+          <div class="studio">
+            <canvas id="figure" width="660" height="430" tabindex="0" role="slider" aria-label="Turn the figure with the arrow keys" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-describedby="hint"></canvas>
+            <span id="hint"><svg viewBox="0 0 106 54" aria-hidden="true"><path d="M101 8C79 43 26 45 6 20m1 18L4 17l23 5"/></svg>Drag to turn</span>
+          </div>
+          <div class="transport">
+            <button type="button" class="icon" id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+            <span id="current" aria-live="polite"></span>
+            <input id="scrub" aria-label="Exercise position" type="range" min="0" max="1000" value="0">
+            <button type="button" class="icon" id="angle" aria-label="Turn a quarter circle" title="Turn a quarter circle"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+          </div>
+        </div>
+        <div id="reel" role="group" aria-label="Pick a move"></div>
+      </section>
+
+      <section id="embed" class="spread" aria-labelledby="embed-title">
+        <div class="example">
+          <h2 id="embed-title">Take it with you.</h2>
+          <p>Save the script next to your HTML and paste these two lines. All six moves are in the file. It works offline, too.</p>
+          <pre tabindex="0" aria-label="HTML for your page"><code id="snippet"></code></pre>
+          <div class="bar">
+            <a class="action primary" id="save" download="posable-sampler.js"><svg aria-hidden="true"><use href="#download"/></svg>Save the script</a>
+            <button id="copy" type="button"><svg aria-hidden="true"><use href="#copy-mark"/></svg>Copy HTML</button>
+          </div>
+        </div>
+        <div class="sample">
+          <div class="bar">
+            <label for="example-move">Move</label>
+            <select id="example-move"></select>
+            <a id="open" href="demo.html">Move library <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <posable-player></posable-player>
+        </div>
+      </section>
+      <div role="status" id="toast"></div>
+    </main>
+    <footer>
+      <span>Posable</span>
+      <a href="looks.html">Figures</a>
+      <a href="palettes.html">Palettes</a>
+      <a href="demo.html">Move library</a>
+    </footer>
+  </div>
+</body>
+</html>

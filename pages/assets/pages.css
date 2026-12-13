@@ -39,9 +39,10 @@ svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; s
 .masthead, footer { display: flex; align-items: center; gap: 18px; min-height: 82px }
 .masthead { border-bottom: 1px solid var(--line) }
 .brand, .masthead a, footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px }
-.brand { font-size: 24px; font-weight: 790; letter-spacing: -0.04em }
+.brand:hover { text-decoration: none }
+.brand { color: var(--ink); font-size: 24px; font-weight: 790; letter-spacing: -0.04em }
 .section-name { color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: 18px }
-.masthead a, footer a { margin-inline-start: auto; white-space: nowrap }
+.masthead a:not(.brand), footer a { margin-inline-start: auto; white-space: nowrap }
 .masthead a svg, footer a svg { width: 18px; transition: transform var(--ease) }
 .masthead a:hover svg, footer a:hover svg { transform: translateX(3px) }
 footer { margin-top: 44px; padding-block: 14px; color: var(--muted); font-size: 0.94rem; border-top: 1px solid var(--line) }
@@ -74,7 +75,7 @@ button[aria-pressed="true"]:hover { background-color: #f5d2e0 }
   .masthead, footer { min-height: 64px; gap: 8px }
   .section-name { display: none }
   h1 + p, h2 + p { font-size: 1rem }
-  .masthead a, footer a { font-size: 0.95rem }
+  .masthead a:not(.brand), footer a { font-size: 0.95rem }
   footer { margin-top: 26px; flex-wrap: wrap }
 }
 @media (prefers-reduced-motion: reduce) {

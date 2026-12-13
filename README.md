@@ -2,7 +2,7 @@
 
 Show an exercise on a static page with one script and a JSON move. Posable animates a simple 3D figure, keeps its hands and feet planted where needed and lets you change how it looks. It runs offline with no runtime dependencies.
 
-Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
+Start on the [landing page](pages/index.html) to spin a figure and try a two-line embed. Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
 
 - A **move** is a sequence of timed **poses** with joint angles in degrees and optional **contacts**. The solver keeps all 15 bone lengths fixed.
 - One skeleton plays all **456 moves**. That includes adaptations of all 435 [Desk Break](https://github.com/shlomorsh/desk-break) exercises, 16 stretching moves and five strength exercises.
@@ -14,6 +14,9 @@ Open the [move library](pages/demo.html) to play a move, save an editable copy o
 This project was called `figure-player` until 11 Dec 2026. Its current script globals are `Posable` and `POSABLE_MOVES`, and its custom element is `<posable-player>`.
 
 ## Pages to open
+
+- [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
+- [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
 - [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
@@ -106,7 +109,7 @@ The packer checks the whole selection before writing. Errors stop the export. Ad
 
 ## TypeScript and ES modules
 
-The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data.
+The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog, the interactive examples and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data.
 
 To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog or a pack. Keep `dist/esm/` alongside the declarations. `MoveCatalog` describes `POSABLE_MOVES`. Read the optional credit with `POSABLE_MOVES.attribution?.notice`. A pack without Desk Break moves leaves it out.
 

@@ -1585,3 +1585,17 @@ Before moving main, check that the checkout is clean, both refs still match thei
 The registry and command-line renderer now share Round as their default. The checker, player and library already read the registry. I compared default, explicit Round, explicit Blocky and restored or unknown choices on the custom element, mounted player and canvas. One browser test had been setting Round to check for a change. It caught the new default, so it now switches to Blocky. The renderer test also compares a default PNG against explicit Round.
 
 `npm run typecheck` passed, including 456 library moves and 435 originals. `npm test` passed 445/445, `npm run test:browser` passed 55/55, and `node cli/audit.mjs --strict --details` reported 456 clean, zero errors and zero warnings. The player is 112,528 bytes, 45,786 gzipped. Next run the unmodified timer against this clean commit, fast-forward private main and build the landing page.
+
+The timer's own vendor script copied the player and 20 moves into scratch. All 76 mapped segments matched at 532 times each on phone-sized Round, desktop Blocky and phone-sized Round with reduced motion (1,596 comparisons altogether). Both refs were current and the main checkout clean. I fast-forwarded main from `e4175d9` to `c6b13d8` and verified the push. GitHub reported private, no Pages and no workflow on the branch.
+
+Next make an offline front door using poses sampled from the actual moves. Risks include unreadable overlapping figures, movement for a reader who turned it off, shifts while a script or font loads and overspending on frames while the page is hidden. Keep the new drawing code out of the embeddable player. Check the exercise choices, pauses, angle changes, keyboard, touch and narrow screens.
+
+### 13 December · The landing page plays its own examples
+
+[Show the move](../pages/index.html) draws three real samples from a single solved movement. The two earlier poses get the flat colours. Six thumbnails, a timeline, a turnable camera and the live embed all use the same selection. The example uses the unmodified player and carries the selected angle into both the snippet and the full library. The six-move script includes the Desk Break notice.
+
+I found and fixed an obscured thumbnail strip, an icon with the same ID as the copy button, an instruction over a lifted weight and a cropped skater silhouette. A direct download link opened the script as text in Chromium over `file://`. The page now uses the player’s source and a local Blob. The test saved it, put just the copied HTML beside it and played the correct bird dog at the dragged angle. I also tested the clipboard-denied path.
+
+The frame sweep checked eight points in each example and a full turn in 30° increments at 320, 360, 880, 1280 and 2560 px. No sampled silhouette hit the side of the stage or the hint after the adjustments. The Chromium layout check recorded zero shifts or remote requests at 360 × 800, 768 × 768, 1280 × 840, 2560 × 1080 and 2560 × 1440. Firefox also loaded the examples with no network or horizontal scrolling. `npm run typecheck`, 445 Node tests and 58 browser tests passed. The new page code is separate from the classic script.
+
+Next build the portfolio toy. A visitor will drag the hands of one dancer and see two others copy the pose. Keep each arm within reach, the feet planted and the rest of the page scrollable. Verify a keyboard-only path, including a way to pose the arms without dragging, and stop all background work on removal. Test the actual portfolio integration in scratch only.

@@ -1,0 +1,265 @@
+:root {
+  --bg: #fffaf6;
+  --ink: #30162e;
+  --accent: #ab1555;
+  --accent-dark: #780d3e;
+  --line: #e8d8d8;
+  --soft: #f7e9e9;
+  --coral: #ff6688;
+  --gold: #ffc34e;
+  --spring: 200ms cubic-bezier(.2,.8,.35,1);
+  scroll-behavior: smooth;
+}
+body { padding-inline: clamp(18px, 5.7vw, 88px) }
+.wrap { max-width: 1336px }
+.top, .wordmark, nav, nav a, .action, .transport, .bar, #open { display: flex; align-items: center }
+.top { justify-content: space-between; min-height: clamp(80px, 11svh, 115px) }
+.wordmark { gap: 7px; color: var(--ink); font-size: 30px; letter-spacing: -.055em; font-weight: 835 }
+.wordmark img { transition: transform var(--spring) }
+.wordmark:hover img { transform: rotate(12deg) }
+.wordmark, nav a { min-height: 44px }
+.wordmark:hover, nav a:hover, .action:hover { text-decoration: none }
+nav { gap: clamp(16px, 3.2vw, 48px) }
+nav a { font-size: 17px; font-weight: 640; color: var(--ink); gap: 6px }
+nav a:hover { color: var(--accent) }
+nav a:last-child { color: var(--accent) }
+nav .down { width: 17px; transform: rotate(90deg); transition: transform var(--spring) }
+nav a:hover .down { transform: translateY(3px) rotate(90deg) }
+
+#show {
+  display: grid;
+  grid-template-columns: 41% 56%;
+  column-gap: 3%;
+  align-items: center;
+  margin: clamp(15px, 3svh, 46px) 0 clamp(56px, 9svh, 100px);
+}
+h1 { font-size: clamp(70px, 7.95vw, 122px); font-weight: 810; letter-spacing: -.052em; line-height: .96 }
+h1 span { display: inline-block; position: relative; z-index: 0 }
+h1 svg {
+  color: var(--coral);
+  position: absolute;
+  height: .28em;
+  width: 100%;
+  top: 89%;
+  left: 1%;
+  stroke-width: 10px;
+  z-index: -1;
+}
+.intro { padding-bottom: 12px }
+.intro p, .spread p {
+  max-width: 33ch;
+  font-size: clamp(18px, 1.65vw, 24px);
+  letter-spacing: -.021em;
+  line-height: 1.43;
+  font-weight: 460;
+  margin-top: 1.65em;
+  text-wrap: pretty;
+}
+.action {
+  width: fit-content;
+  min-height: 55px;
+  padding: 14px 23px;
+  gap: .35em;
+  margin-top: clamp(20px, 2.45vw, 36px);
+  font-size: clamp(17px, 1.36vw, 20px);
+  letter-spacing: -.01em;
+  --curve: 21px;
+}
+.action svg, #open svg { transition: transform var(--spring); margin-left: .35em }
+.action:active, nav a:active, #open:active { transform: scale(.97) }
+.action:hover svg:last-child, #open:hover svg { transform: translateX(4px) }
+.action svg:first-child { margin: 0 5px 0 0 }
+.action:hover svg:first-child { transform: translateY(2px) }
+.viewer { min-width: 0 }
+.studio { position: relative }
+#figure {
+  width: 100%;
+  height: clamp(340px, min(34vw, 51svh), 540px);
+  display: block;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  outline: 3px dashed transparent;
+  outline-offset: -2px;
+  transition: opacity var(--ease), outline-color var(--ease);
+}
+#figure:focus-visible { outline-color: var(--accent) }
+#figure:active { cursor: grabbing }
+#hint {
+  position: absolute;
+  right: 3%;
+  top: 6%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  pointer-events: none;
+  transform: rotate(8deg);
+  font-size: clamp(15px, 1.34vw, 20px);
+  font-weight: 685;
+  letter-spacing: -.02em;
+  color: var(--accent);
+  transition: opacity var(--ease);
+}
+#hint svg { width: 4.2em; height: auto; margin: .15em 0 0 -2em; stroke-width: 4 }
+#figure:active + #hint, #hint.away { opacity: 0 }
+.transport { width: min(91%, 530px); gap: 14px; margin: 6px auto 0 }
+#current { font-size: clamp(16px,1.4vw,20px); font-weight: 680; letter-spacing: -.024em; white-space: nowrap }
+#toggle { color: var(--bg); background-color: var(--ink); clip-path: circle(50%); border-radius: 0 }
+#toggle:focus-visible { outline-offset: -8px; outline-color: var(--gold) }
+#toggle:hover { background-color: var(--accent) }
+#angle { color: var(--ink) }
+#angle svg { width: 26px; height: 26px }
+#angle:hover { color: var(--accent) }
+#scrub {
+  flex: 1 1 0;
+  min-width: 44px;
+  height: 44px;
+  margin-left: 6px;
+  appearance: none;
+  color: var(--accent);
+  background: linear-gradient(to right, currentColor 0 var(--at,0%), var(--line) var(--at,0%) 100%) center / 100% 4px no-repeat;
+}
+#scrub::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; background: currentColor; border-radius: 50%; transition: transform var(--ease) }
+#scrub::-moz-range-thumb { border: none; width: 15px; height: 15px; background: currentColor; border-radius: 50%; transition: transform var(--ease) }
+#scrub:is(:hover, :focus-visible)::-webkit-slider-thumb { transform: scale(1.24) }
+#scrub:is(:hover, :focus-visible)::-moz-range-thumb { transform: scale(1.24) }
+#scrub:focus-visible { outline-offset: 3px }
+
+#reel {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: clamp(30px, 5.2svh, 68px);
+  gap: clamp(8px, 1.1vw, 18px);
+}
+#reel button {
+  position: relative;
+  padding: 0;
+  display: grid;
+  grid-template-rows: clamp(104px, min(10vw, 16svh), 152px) auto;
+  gap: 9px;
+  font-size: clamp(15px, 1.28vw, 19px);
+  background: none;
+  color: var(--ink);
+  grid-template-columns: 100%;
+  letter-spacing: -.015em;
+  clip-path: none;
+  border-radius: 0;
+}
+#reel button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: clamp(104px, min(10vw, 16svh), 152px);
+  background: var(--tint);
+  clip-path: var(--mask);
+  transition: background-color var(--ease), box-shadow var(--ease), transform var(--spring);
+}
+@supports (corner-shape: squircle) {
+  #reel button::before { clip-path: none; corner-shape: squircle; border-radius: 25px }
+}
+#reel canvas { position: relative; width: 100%; height: 100%; transition: transform var(--spring) }
+#reel button:hover canvas { transform: scale(1.04) translateY(-2px) }
+#reel button:focus-visible { outline-offset: 3px }
+#reel button[aria-pressed=true], #reel button:hover { color: var(--accent) }
+#reel button[aria-pressed=true]::before { box-shadow: inset 0 0 0 3px var(--accent) }
+#reel svg { position: absolute; top: 10px; right: 10px; width: 23px; height: 23px; opacity: 0; transform: scale(.7); transition: opacity var(--ease), transform var(--spring) }
+#reel button[aria-pressed=true] svg { opacity: 1; transform: scale(1) }
+
+.spread {
+  display: grid;
+  gap: 5%;
+  grid-template-columns: minmax(0, 51fr) minmax(0, 44fr);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(52px, 7vw, 98px);
+  align-items: center;
+}
+h2 { font-size: clamp(42px, 4.2vw, 66px); font-weight: 795; letter-spacing: -.043em; line-height: 1.02 }
+.spread p { margin-top: 1em; max-width: 34ch }
+.bar { gap: clamp(10px, 1.7vw, 24px) }
+.bar .action { margin: 0 }
+.sample { width: min(100%, 500px); justify-self: center }
+.sample .bar { margin-bottom: 12px; gap: 10px }
+.example p { max-width: 39ch }
+.sample select { max-width: 53% }
+.sample #open { margin-left: auto }
+.bar label, .bar select { font-weight: 620 }
+.bar select { padding-right: 10px; background: var(--soft); color: var(--accent-dark) }
+#copy { color: var(--accent); font-size: 17px }
+#copy svg { width: 18px }
+pre { margin: 21px 0 24px; min-height: 8.3em; display: flex; align-items: center; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; background: #f4e9f4; clip-path: var(--mask); padding: 26px 24px; font-size: clamp(15px, 1.26vw, 19px); line-height: 1.9 }
+pre:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px }
+code { padding: 0; background: none }
+#open { width: fit-content; min-height: 44px }
+#toast {
+  position: fixed;
+  inset: auto auto 22px 50%;
+  z-index: 5;
+  max-width: calc(100vw - 28px);
+  width: max-content;
+  transform: translate(-50%, 6px);
+  padding: 10px 21px;
+  background: var(--ink);
+  color: white;
+  font-weight: 620;
+  opacity: 0;
+  clip-path: var(--mask);
+  pointer-events: none;
+  transition: opacity var(--ease), transform var(--spring);
+}
+#toast.visible { opacity: 1; transform: translate(-50%, 0) }
+footer { margin-top: 0; gap: 26px }
+footer a { margin-inline-start: 0 }
+footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color: var(--ink); margin-right: auto }
+@media (max-width: 1000px) {
+  body { padding-inline: 3.8vw }
+  #show { grid-template-columns: 42% 56%; column-gap: 2% }
+  .transport { width: 100%; gap: 10px }
+  .bar .action { padding-inline: 13px }
+  .bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #reel { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 12px }
+  #reel button { gap: 5px }
+}
+@media (max-width: 760px) {
+  body { padding-inline: clamp(16px,5vw,36px) }
+  .wordmark { font-size: 24px; gap: 4px }
+  .wordmark img { width: 32px; height: 32px }
+  .top { min-height: 68px }
+  nav a { font-size: 16px }
+  nav a:not(:last-child) { display: none }
+  #show, .spread { grid-template-columns: minmax(0,1fr); gap: 24px }
+  #show { margin-block: 18px 42px }
+  .intro { padding: 0 }
+  h1 { font-size: clamp(42px,11.45vw,79px) }
+  h1 br { display: none }
+  .intro p, .spread p { font-size: clamp(17px,3.8vw,20px); margin-top: 1.13em; max-width: 41ch }
+  .action { font-size: 16px; padding: 10px 16px; margin-top: 16px; min-height: 46px }
+  #figure { height: clamp(251px, 68vw, 385px) }
+  #hint { right: 2%; top: -1%; font-size: 13px }
+  #hint svg { width: 3em; margin: 0 0 0 -1em }
+  .transport { gap: 8px; margin-top: 0 }
+  #scrub { margin-left: 0 }
+  #reel { margin-top: 3px; gap: 14px 8px }
+  #reel button { grid-template-rows: clamp(80px,24vw,128px) auto; gap: 5px; font-size: 14px }
+  #reel button::before { height: clamp(80px,24vw,128px) }
+  #reel svg { width: 18px; height: 18px; top: 5px; right: 5px }
+  .spread { padding-block: 46px }
+  #copy { padding-inline: 6px; font-size: 16px }
+  .bar { gap: 4px }
+  .bar select { padding-inline: 8px; max-width: 51% }
+  pre { min-height: 9.5em; font-size: 15px; padding: 16px; margin: 15px 0 }
+  footer { gap: 14px; justify-content: space-between }
+}
+@media (max-width: 430px) {
+  footer span { display: none }
+  #current { font-size: 15px }
+}
+@media (max-width: 370px) {
+  #reel button { font-size: 13px }
+  #copy { font-size: 15px; padding-inline: 4px }
+  .bar .action { padding-inline: 12px }
+  .bar { gap: 8px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+}
