@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { buffer, text } from 'node:stream/consumers';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, loadLibrary } from '../../cli/library.mjs';
-import { inStaticPage } from './fixture.mjs';
+import { inHTML, inStaticPage } from './fixture.mjs';
 
 const phone = { viewport: { width: 360, height: 800 }, reducedMotion: 'reduce', deviceScaleFactor: 2 };
 
@@ -117,4 +118,43 @@ test('a clipboard denial selects the snippet and the library link opens the actu
     await page.getByRole('link', { name: 'Posable home' }).click();
     assert.match(page.url(), /pages\/index\.html$/);
   }, { reducedMotion: 'reduce' });
+});
+
+test('the preview, downloads and style comparison follow the selected exercise', async () => {
+  const html = await inStaticPage('index.html', async page => {
+    await page.selectOption('#example-move', 'seated-press');
+    await page.click('#angle');
+    await page.selectOption('#speed', '0.5');
+    await page.selectOption('#look', 'blocky');
+    await page.selectOption('#palette', 'forest');
+    const snippet = await page.textContent('#snippet');
+    assert.match(snippet, /move="seated-press" turn="90" look="blocky" palette="forest" speed="0.5"/);
+    const save = async selector => {
+      const [file] = await Promise.all([page.waitForEvent('download'), page.click(selector)]);
+      return file.createReadStream();
+    };
+    const png = await buffer(await save('#save-pose'));
+    assert.equal(png.readUInt32BE(16), 1600);
+    assert.equal(png.readUInt32BE(20), 1200);
+    const html = await text(await save('#save-page'));
+    await page.getByRole('link', { name: 'Customize' }).click();
+    await page.waitForSelector('.tile');
+    assert.equal(await page.inputValue('#exercise'), 'strength/seated-press');
+    await page.click('#figures');
+    await page.click('#palettes');
+    await page.locator('.tile').first().click();
+    await page.waitForSelector('#move-title:not(:empty)');
+    assert.equal(await page.inputValue('#speed'), '0.5');
+    assert.equal(await page.inputValue('#turn'), '90');
+    assert.equal(await page.textContent('#move-title'), 'Seated dumbbell press');
+    return html;
+  }, phone);
+  await inHTML(html, async page => {
+    const player = page.locator('posable-player');
+    assert.equal(await player.getAttribute('look'), 'blocky');
+    assert.equal(await player.getAttribute('palette'), 'forest');
+    assert.equal(await player.getAttribute('speed'), '0.5');
+    assert.equal(await player.getAttribute('turn'), '90');
+    assert.equal(await player.evaluate(el => el.player.getSolved().move.id), 'seated-press');
+  }, phone);
 });

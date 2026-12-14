@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Posable · Move library</title>
+  <title>Posable · Exercise library</title>
   <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/figtree.css">
   <script>document.fonts.load('600 16px Figtree')</script>
@@ -12,21 +12,18 @@
   <script defer id="posable-script" data-posable-source src="../dist/posable.js"></script>
   <script defer src="../dist/demo-tools.js"></script>
   <script defer src="../dist/demo-moves.js"></script>
+  <script defer src="assets/downloads.js"></script>
   <script defer blocking="render" src="demo.js"></script>
 </head>
 <body>
   <div class="wrap">
-    <header class="masthead">
-      <a class="brand" href="index.html" aria-label="Posable home"><img src="assets/pose.svg" width="36" height="36" alt="">Posable</a>
-      <span class="section-name">Move library</span>
-      <nav><a href="before-after.html">Before and after</a><a href="looks.html">Figures</a><a href="palettes.html">Palettes</a></nav>
-    </header>
+    <header class="masthead"><script src="assets/header.js"></script></header>
     <main>
-      <aside aria-label="Move library">
-        <button id="browse" class="clip" type="button" aria-expanded="false" aria-controls="library">Find a move</button>
+      <aside aria-label="Exercise library">
+        <button id="browse" class="clip" type="button" aria-expanded="false" aria-controls="library">Find an exercise</button>
         <div id="library">
-          <h2>Find a move</h2>
-          <input type="search" id="search-input" class="clip" placeholder="Search moves or cues" aria-label="Search moves or cues" autocomplete="off">
+          <h2>Find an exercise</h2>
+          <input type="search" id="search-input" class="clip" placeholder="Search exercises or cues" aria-label="Search exercises or cues" autocomplete="off">
           <select id="cat-select" aria-label="Filter by category"></select>
           <div class="pager">
             <span id="lib-count" role="status"></span>
@@ -69,26 +66,23 @@
           <output for="turn" id="degrees">0°</output>
           <button type="button" id="reset">Reset</button>
         </div>
+        <div class="export-actions">
+          <button type="button" class="primary" id="save-page">Save playable HTML</button>
+          <button type="button" id="save-pose">Save pose PNG</button>
+        </div>
         <section class="notes">
           <h2>Movement cues</h2>
           <ol id="steps-list"></ol>
         </section>
         <details id="export">
-          <summary>Save or embed this exercise</summary>
-          <p>Save the moving figure and its cues in one offline file, or take a picture of the current pose.</p>
-          <p>Posable is <a href="../LICENSE">MIT licensed</a>. Keep the notices in the downloaded script. <a href="https://github.com/thatmike1/posable">View source on GitHub</a>.</p>
-          <div class="export-actions">
-            <button type="button" class="primary" id="save-page">Save playable HTML</button>
-            <button type="button" id="save-pose">Save pose PNG</button>
-          </div>
-          <h3>Use it on your own page</h3>
+          <summary>Embed this exercise</summary>
+          <p>Posable is <a href="../LICENSE">MIT licensed</a>. Keep the notices in the downloaded script.</p>
           <p>Put the player script next to your HTML and paste this snippet. It includes the move and your display settings.</p>
           <textarea id="snippet" rows="5" spellcheck="false" aria-label="HTML to embed this exercise" readonly></textarea>
           <div class="export-actions">
             <button type="button" id="copy">Copy HTML</button>
             <button type="button" id="save-script">Save player script</button>
           </div>
-          <p id="export-status" role="status"></p>
         </details>
         <details id="checks">
           <summary id="check-pill"></summary>
@@ -105,9 +99,11 @@
           <pre id="json"></pre>
         </details>
       </section>
+      <div role="status" id="export-status"></div>
     </main>
     <footer>
       <span>Desk Break moves © 2026 Shlomy Reshef (parametric.co.il), MIT. <a href="../THIRD_PARTY_NOTICES.md">Notices</a></span>
+      <a href="before-after.html">How it works</a>
       <a href="../AUTHORING.md">Authoring guide</a>
     </footer>
   </div>

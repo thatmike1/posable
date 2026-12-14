@@ -11,7 +11,7 @@ For a first move, start with the [JSON example](#move-schema). To position one p
    *Done when:* you have a short pose list covering setup, each distinct phase, hold, return, and second side (if bilateral).
 
 2. **Look for a move with the same starting position or grip.**
-   Search all the exercises by name, equipment or movement cue. For example, `node cli/find.mjs "hands behind one knee"` returns the exercise ID with the matching instruction. Add `--json` for structured results. The [move library](pages/demo.html) has the same search.
+   Search all the exercises by name, equipment or movement cue. For example, `node cli/find.mjs "hands behind one knee"` returns the exercise ID with the matching instruction. Add `--json` for structured results. The [exercise library](pages/demo.html) has the same search.
 
    Copy a match with `node cli/find.mjs floor-lying/bird-dog --out .check/draft.json`. Use the full ID to distinguish it from `custom/bird-dog`. The command only writes a new file. Give a new move its own ID and name, keep any attribution and adapt each cue that differs.
 
@@ -34,7 +34,7 @@ The JSON sheet report names both views in `schedule.primaryView` and `schedule.s
 
 For a draft based on an existing exercise, add `--before floor-lying/bird-dog` or the pathname of the previous JSON file. Use `--view auto --view side` together to compare both versions twice. Each pair shows the reference on the left, the draft on the right, at the same fraction of a cycle. The actual pose times can differ.
 
-For a closer look, drop one JSON file on [the move library](pages/demo.html) or use **Open JSON**. The page reads the file locally. Choose **Poses and timing** to jump to a pose or a point along the path. A checker message with a time pauses the player there. Drag the figure or use **Turn the figure** to see a hidden hand. Opening invalid data keeps the last working preview. **Move data** saves a copy, including the Desk Break notice for an imported exercise.
+For a closer look, drop one JSON file on [the exercise library](pages/demo.html) or use **Open JSON**. The page reads the file locally. Choose **Poses and timing** to jump to a pose or a point along the path. A checker message with a time pauses the player there. Drag the figure or use **Turn the figure** to see a hidden hand. Opening invalid data keeps the last working preview. **Move data** saves a copy, including the Desk Break notice for an imported exercise.
 
 ### Check a shoulder or hip that pops
 

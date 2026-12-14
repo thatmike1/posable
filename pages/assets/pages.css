@@ -37,12 +37,10 @@ a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-
 .icons { display: none }
 svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
 .masthead, footer { display: flex; align-items: center; gap: 18px; min-height: 82px }
-.masthead { border-bottom: 1px solid var(--line) }
+.masthead { position: relative; justify-content: space-between; border-bottom: 1px solid var(--line) }
 .brand, .masthead a, footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px }
 .brand:hover { text-decoration: none }
-.brand { color: var(--ink); font-size: 24px; font-weight: 790; letter-spacing: -0.04em }
-.section-name { color: var(--muted); border-inline-start: 1px solid var(--line); padding-inline-start: 18px }
-.masthead a:not(.brand), footer a { margin-inline-start: auto; white-space: nowrap }
+footer a { margin-inline-start: auto; white-space: nowrap }
 .masthead a svg, footer a svg { width: 18px; transition: transform var(--ease) }
 .masthead a:hover svg, footer a:hover svg { transform: translateX(3px) }
 footer { margin-top: 44px; padding-block: 14px; color: var(--muted); font-size: 0.94rem; border-top: 1px solid var(--line) }
@@ -73,7 +71,6 @@ button[aria-pressed="true"]:hover { background-color: #f5d2e0 }
 .choice button[aria-pressed="false"]:hover { background-color: #fff9fb }
 @media (max-width: 620px) {
   .masthead, footer { min-height: 64px; gap: 8px }
-  .section-name { display: none }
   h1 + p, h2 + p { font-size: 1rem }
   .masthead a:not(.brand), footer a { font-size: 0.95rem }
   footer { margin-top: 26px; flex-wrap: wrap }
@@ -81,3 +78,43 @@ button[aria-pressed="true"]:hover { background-color: #f5d2e0 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+.brand { color: var(--ink); font-size: 28px; letter-spacing: -.055em; font-weight: 835; gap: 5px }
+.brand img { transition: transform var(--ease) }
+.brand:hover img { transform: rotate(12deg) }
+.masthead nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 46px) }
+.masthead nav a { color: var(--ink); font-size: 17px; gap: 4px; margin: 0 }
+.masthead nav a:is(:hover, [aria-current], :last-child) { color: var(--accent) }
+.masthead nav a:hover { text-decoration: none }
+.masthead nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px }
+.masthead a:active { transform: scale(.97) }
+.masthead nav a:hover svg { transform: translate(2px,-2px) }
+@media (max-width: 720px) {
+  .masthead { display: block; padding-top: 8px }
+  .brand { font-size: 24px }
+  .brand img { width: 32px; height: 32px }
+  .masthead nav { justify-content: space-between; gap: 6px }
+  .masthead nav a { font-size: 16px }
+  .masthead nav a:last-child { position: absolute; top: 8px; right: 0 }
+}
+@media (max-width: 350px) {
+  .masthead nav a { font-size: 14px }
+}
+
+#export-status {
+  position: fixed;
+  inset: auto auto 22px 50%;
+  z-index: 5;
+  max-width: calc(100vw - 28px);
+  width: max-content;
+  transform: translate(-50%, 6px);
+  padding: 10px 21px;
+  background: var(--ink);
+  color: white;
+  font-weight: 620;
+  opacity: 0;
+  clip-path: var(--mask);
+  pointer-events: none;
+  transition: opacity var(--ease), transform var(--ease);
+}
+#export-status.visible { opacity: 1; transform: translate(-50%, 0) }

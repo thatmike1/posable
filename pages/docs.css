@@ -1,0 +1,14 @@
+main { max-width: 1120px; margin: 0 auto; font-size: clamp(17px, 1.4vw, 19px) }
+.intro, section { padding-block: clamp(32px, 5vw, 64px) }
+.intro p { font-size: 1.16em; max-width: 52ch }
+section { border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7% }
+section p { font-size: inherit; margin: 16px 0; text-wrap: pretty }
+section div > a { display: inline-flex; min-height: 44px; align-items: center }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px; background: var(--soft); margin: 18px 0 8px; font-size: .94em }
+pre code { padding: 0 }
+posable-player { min-width: 0; align-self: center }
+footer { margin-top: 0 }
+@media (max-width: 760px) {
+  section { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  footer { flex-wrap: wrap }
+}

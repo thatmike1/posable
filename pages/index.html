@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Show an exercise on any page with an animated 3D figure. Pick a move, turn it around and try the offline player.">
-  <title>Posable · Show the move</title>
+  <title>Posable · 3D exercise player</title>
   <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/figtree.css">
   <script>document.fonts.load('600 16px Figtree')</script>
   <link rel="stylesheet" href="assets/pages.css">
   <link rel="stylesheet" href="landing.css">
   <script defer id="script" data-posable-source src="../dist/posable.js"></script>
+  <script defer src="../dist/demo-tools.js"></script>
+  <script defer src="assets/downloads.js"></script>
   <script defer blocking="render" src="../dist/landing.js"></script>
-  <script defer blocking="render" src="../dist/toy.js"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,23 +26,17 @@
   </svg>
 
   <div class="wrap">
-    <header class="top">
-      <a class="wordmark" href="index.html" aria-label="Posable home">
-        <img src="assets/pose.svg" width="42" height="42" alt="">Posable
-      </a>
-      <nav aria-label="Main">
-        <a href="#dance">Dance</a>
-        <a class="desk" href="looks.html">Figures</a>
-        <a href="#embed">Use Posable<svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
-      </nav>
-    </header>
+    <header class="masthead"><script src="assets/header.js"></script></header>
 
     <main>
       <section id="show" aria-labelledby="headline">
         <div class="intro">
           <h1 id="headline">Show the<br> <span>move.<svg viewBox="0 0 280 33" preserveAspectRatio="none" aria-hidden="true"><path d="M6 25C72 4 216 0 273 18C224 11 158 18 135 22"/></svg></span></h1>
-          <p>A little 3D figure that shows any exercise from any angle. Add it to a web page with one script.</p>
-          <a class="action primary" id="browse" href="demo.html">Explore <span id="count"></span> moves <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>Turn a 3D exercise around, slow it down and save the pose. Or put the moving figure on your own page.</p>
+          <div class="hero-actions">
+            <a class="action primary" id="browse" href="demo.html">Browse <span id="count"></span> exercises <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#embed">Save or embed ↓</a>
+          </div>
         </div>
 
         <div class="viewer">
@@ -53,47 +48,49 @@
             <button type="button" class="icon" id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
             <span id="current" aria-live="polite"></span>
             <input id="scrub" aria-label="Exercise position" type="range" min="0" max="1000" value="0">
+            <select id="speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option><option value="2">2×</option>
+            </select>
             <button type="button" class="icon" id="angle" aria-label="Turn a quarter circle" title="Turn a quarter circle"><svg aria-hidden="true"><use href="#turn"/></svg></button>
           </div>
         </div>
         <div id="reel" role="group" aria-label="Pick a move"></div>
       </section>
 
-      <section id="dance" class="spread" aria-labelledby="crew-title">
-        <div>
-          <h2 id="crew-title">Teach them a move.</h2>
-          <p>Drag or tap a hand to set the pose. Press <strong>Dance</strong> and the other two will follow. Drag anywhere else on the stage to turn them.</p>
-        </div>
-        <div data-dance></div>
-      </section>
-
       <section id="embed" class="spread" aria-labelledby="embed-title">
+        <div class="sample">
+          <h2 id="embed-title">Save an exercise.</h2>
+          <p>Pick a figure and a palette. Pause on a pose for a PNG, or save the whole exercise with its instructions to play offline.</p>
+          <div class="options">
+            <label>Exercise<select id="example-move"></select></label>
+            <label>Figure<select id="look"></select></label>
+            <label>Palette<select id="palette"><option value="">Default</option></select></label>
+          </div>
+          <posable-player></posable-player>
+          <div class="bar">
+            <button id="save-pose" type="button">Save pose PNG</button>
+            <button id="save-page" type="button">Save playable HTML</button>
+          </div>
+        </div>
         <div class="example">
-          <h2 id="embed-title">Take it with you.</h2>
-          <p>Save the script next to your HTML and paste these two lines. All six moves are in the file. It works offline, too.</p>
-          <p>Posable is <a href="../LICENSE">MIT licensed</a>. Keep the notices in the downloaded script. <a href="https://github.com/thatmike1/posable">View source on GitHub</a>.</p>
+          <h2>Embed the player.</h2>
+          <p>Save the script beside your web page and paste these two lines into the HTML. The script includes all six examples.</p>
           <pre tabindex="0" aria-label="HTML for your page"><code id="snippet"></code></pre>
           <div class="bar">
             <a class="action primary" id="save" download="posable-sampler.js"><svg aria-hidden="true"><use href="#download"/></svg>Save the script</a>
             <button id="copy" type="button"><svg aria-hidden="true"><use href="#copy-mark"/></svg>Copy HTML</button>
           </div>
-        </div>
-        <div class="sample">
-          <div class="bar">
-            <label for="example-move">Move</label>
-            <select id="example-move"></select>
-            <a id="open" href="demo.html">Move library <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <posable-player></posable-player>
+          <p class="fine">Posable is <a href="../LICENSE">MIT licensed</a>. Keep the notices in the script.</p>
+          <a id="open" href="demo.html">Open in exercise library <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
-      <div role="status" id="toast"></div>
+      <div role="status" id="export-status"></div>
     </main>
     <footer>
       <span>Posable</span>
-      <a href="looks.html">Figures</a>
-      <a href="palettes.html">Palettes</a>
-      <a href="demo.html">Move library</a>
+      <a href="before-after.html">How it works</a>
+      <a href="docs.html#authoring">Create an exercise</a>
+      <a href="../THIRD_PARTY_NOTICES.md">Notices</a>
     </footer>
   </div>
 </body>

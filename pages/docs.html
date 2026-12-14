@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posable · Docs</title>
+  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/figtree.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="docs.css">
+  <script defer blocking="render" src="../dist/posable.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead"><script src="assets/header.js"></script></header>
+    <main>
+      <div class="intro">
+        <h1>Use Posable</h1>
+        <p>Save a single exercise, add a player to your site or describe a new movement in JSON.</p>
+      </div>
+      <section id="embed">
+        <div>
+          <h2>Embed an exercise</h2>
+          <p>In the <a href="demo.html?move=custom/bird-dog">exercise library</a>, pick the figure, angle and playback speed. Open <strong>Embed this exercise</strong> and save the player script beside your page. Copy the HTML into the page where the figure should appear.</p>
+          <p>The snippet contains the exercise data, so it works offline. For a shorter example, <a href="index.html#embed">try the six-exercise sampler</a>.</p>
+          <p>To share the exercise on its own, choose <strong>Save playable HTML</strong>. That file includes the player and the movement cues.</p>
+        </div>
+        <div>
+          <h2>Control playback</h2>
+          <p>Use <code>speed="0.5"</code> for half speed or <code>turn="90"</code> for a quarter turn. To step through a rep with your own timer, run this after the player loads.</p>
+          <pre class="clip"><code>const figure = document.querySelector('posable-player');
+figure.player.pause();
+figure.player.setTime(1.5);</code></pre>
+          <a href="https://github.com/thatmike1/posable#player-api">Player API on GitHub ↗</a>
+        </div>
+      </section>
+      <section id="authoring">
+        <div>
+          <h2>Create an exercise</h2>
+          <p>This reach uses two poses. Both arms start at rest, lift and hold for one second. Save the example as a JSON file and choose <strong>Open JSON</strong> in the <a href="demo.html">exercise library</a> to try your own edits.</p>
+          <pre class="clip"><code>{
+  "name": "Reach",
+  "poses": [
+    {},
+    { "arm": [-90, 0, 0], "hold": 1 }
+  ]
+}</code></pre>
+          <a href="../AUTHORING.md">Read the authoring guide ↗</a>
+        </div>
+        <posable-player move='{"name":"Reach","poses":[{},{"arm":[-90,0,0],"hold":1}]}'></posable-player>
+      </section>
+    </main>
+    <footer>
+      <span>Posable is <a href="../LICENSE">MIT licensed</a>. Keep the notices in the script.</span>
+      <a href="before-after.html">How it works</a>
+      <a href="../THIRD_PARTY_NOTICES.md">Notices</a>
+    </footer>
+  </div>
+</body>
+</html>

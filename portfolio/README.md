@@ -1,6 +1,6 @@
 # The [portfolio section](https://thatmike1.dev/#posable)
 
-[Try the section offline](../pages/portfolio.html). The dancers use the same [arm controls](../pages/src/dance.ts) and [side step](../pages/src/choreography.ts) as the [landing page](https://posable.thatmike1.dev/#dance). The preview includes the portfolio’s type and paper texture and leaves out the rest of the site.
+[Try the section offline](../pages/portfolio.html). The [arm controls](../pages/src/dance.ts) and [side step](../pages/src/choreography.ts) belong to the [portfolio](https://thatmike1.dev/#posable). Its link opens the [exercise player](https://posable.thatmike1.dev/). The preview includes the portfolio’s type and paper texture and leaves out the rest of the site.
 
 The preview opens the local landing page. The board patch opens the [live demo](https://posable.thatmike1.dev/). Both link to [the source on GitHub](https://github.com/thatmike1/posable). The [static site](../docs/before-public-release.md) and portfolio deploy separately.
 

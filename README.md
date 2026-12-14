@@ -2,7 +2,7 @@
 
 Put a moving 3D figure on a web page with a script and a few lines of HTML. Posable plays **456 exercises** on Canvas, including stretches, strength exercises and dances. You can turn the figure during playback, switch between two looks or drive each rep from your own timer. It runs offline with no runtime dependencies.
 
-[Try the demo](https://posable.thatmike1.dev/) · [Browse all 456 moves](https://posable.thatmike1.dev/demo.html) · [Author a move](AUTHORING.md) · [MIT licence](LICENSE)
+[Try the demo](https://posable.thatmike1.dev/) · [Exercise library](https://posable.thatmike1.dev/demo.html) · [Customize](https://posable.thatmike1.dev/customize.html) · [Docs](https://posable.thatmike1.dev/docs.html) · [Author a move](AUTHORING.md) · [MIT licence](LICENSE)
 
 ## Quick embed on any static page
 
@@ -32,23 +32,21 @@ node cli/find.mjs custom/bird-dog --out .check/draft.json
 node cli/check-move.mjs .check/draft.json --no-sheet --strict
 ```
 
-Open the file with **Open JSON** in the [move library](https://posable.thatmike1.dev/demo.html). Turn the figure and watch a complete cycle. The checker can catch sliding feet and joint limits, but only playback tells you whether a gesture reads correctly. The [authoring guide](AUTHORING.md) covers poses, contacts, mirroring and rendering a contact sheet.
+Open the file with **Open JSON** in the [exercise library](https://posable.thatmike1.dev/demo.html). Turn the figure and watch a complete cycle. The checker can catch sliding feet and joint limits, but only playback tells you whether a gesture reads correctly. The [authoring guide](AUTHORING.md) covers poses, contacts, mirroring and rendering a contact sheet.
 
 ## Pages to open
 
 - [Show the move](https://posable.thatmike1.dev/) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
-- [Teach them a move](https://posable.thatmike1.dev/#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
-- The [offline portfolio example](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
-- [Take it with you](https://posable.thatmike1.dev/#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
-
-- [`pages/before-after.html`](pages/before-after.html) plays 22 exercises side by side with an earlier version of the player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
-- [Compare palettes](https://posable.thatmike1.dev/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
-- [Compare figures](https://posable.thatmike1.dev/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
-- [The move library](https://posable.thatmike1.dev/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
+- [Save or embed](https://posable.thatmike1.dev/#embed) lets you choose a figure and palette, save a PNG or playable file, and copy the HTML for the preview. **Save the script** downloads the player and those six exercises together. The snippet keeps your angle, speed and appearance.
+- [Customize](https://posable.thatmike1.dev/customize.html) compares both figures and eight palettes. Start from the exercise library to bring your exercise, camera and speed. Pick a preview to open that combination in the library.
+- [Docs](https://posable.thatmike1.dev/docs.html) covers embedding, controlling playback and writing your first exercise.
+- [How it works](https://posable.thatmike1.dev/before-after.html) compares 22 exercises with an earlier version of the player. Scrub or change the camera on both sides together. The original side follows the current pose timing.
+- The [portfolio](https://thatmike1.dev/#posable) lets you move the middle dancer’s hands, then play the pose with two partners. See the [offline preview](pages/portfolio.html) and [integration guide](portfolio/README.md).
+- [The exercise library](https://posable.thatmike1.dev/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
 
 Links such as [the custom bird dog](https://posable.thatmike1.dev/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](https://posable.thatmike1.dev/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
 
-Open **Save or embed this exercise** to download a single playable HTML file with the movement cues, or a 1600 × 1200 PNG of the current frame. To put the exercise on another page, save the player script next to that page and paste the HTML from the same panel. It includes the move, figure, palette, angle and speed. These exports also work with your own JSON files.
+Use **Save playable HTML** for an offline file with movement cues or **Save pose PNG** for a 1600 × 1200 image of the current frame. To put the exercise on another page, open **Embed this exercise**, save the player script next to that page and paste the HTML from the panel. It includes the move, figure, palette, angle and speed. These exports also work with your own JSON files.
 
 ## Player API
 
@@ -74,7 +72,7 @@ To add a pair of weights or a band, set `equipment: 'dumbbells'` or `equipment: 
 
 A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. Choosing a preset such as `side` overrides that angle. Use `player.setView('auto')` to follow the move again.
 
-Choose **Close-up** in the [move library](https://posable.thatmike1.dev/demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone) or use `player.setView('focus')` to see the highlighted area from the move’s own angle. The view stays still even when the highlight changes sides. A move without highlights shows the whole figure.
+Choose **Close-up** in the [exercise library](https://posable.thatmike1.dev/demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone) or use `player.setView('focus')` to see the highlighted area from the move’s own angle. The view stays still even when the highlight changes sides. A move without highlights shows the whole figure.
 
 The player fits the whole motion once so a reaching hand stays in view and a stationary foot stays at the same spot on screen. `head` and `upper` follow the figure's anatomy, including when seated or lying down. For the same framing in a custom renderer, pass `boundsForView(solved, view)` as the `bounds` option to `createCamera`. Passing `solved.overallBounds` still gives a simple box fit.
 

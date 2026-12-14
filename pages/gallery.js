@@ -1,7 +1,12 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const figures = document.body.dataset.gallery === 'looks';
+  const query = new URLSearchParams(location.search);
+  const requested = POSABLE_MOVES.moves.find(m => m.category + '/' + m.id === query.get('move'));
+  const turn = Math.max(-180, Math.min(180, Number(query.get('turn')) || 0));
+  const rate = Number(query.get('speed'));
+  const speed = [-1, .25, .5, 1, 1.5, 2].includes(rate) ? rate : 1;
+  let figures;
   const entries = [
     ['custom/standing-side-stretch', 'Side stretch', 'One hand rests on the hip as the other passes the head.'],
     ['custom/bird-dog', 'Bird dog', 'The palm and opposite knee stay grounded.'],
@@ -15,6 +20,14 @@
     const raw = POSABLE_MOVES.moves.find(m => m.category + '/' + m.id === key);
     return { key, title, description, index: index ?? raw.definingPose ?? 1, raw };
   });
+  if (requested) {
+    const key = query.get('move');
+    const index = entries.findIndex(e => e.key === key);
+    const entry = index < 0
+      ? { key, title: requested.name, description: 'Selected exercise', index: requested.definingPose ?? 0, raw: requested }
+      : entries.splice(index, 1)[0];
+    entries.unshift(entry);
+  }
   const looks = ['blocky', 'round'].map(id => Posable.getLook(id));
   const palettes = ['sandstone', 'aubergine', 'graphite', 'ink', 'linen', 'forest', 'warm', 'sage'].map(id => Posable.getPalette(id));
   const examples = $('examples'), play = $('play'), highlight = $('highlight'), stills = $('stills');
@@ -48,9 +61,11 @@
   }
 
   function tile(parent, entry, look, colour) {
-    const view = camera?.value || 'auto';
+    const view = camera.value;
     const link = add(parent, 'a', null, 'tile');
     const params = new URLSearchParams({ move: entry.key, look: look.id, view });
+    if (turn) params.set('turn', turn);
+    if (speed !== 1) params.set('speed', speed);
     if (colour) params.set('palette', colour.id);
     link.href = 'demo.html?' + params;
     link.setAttribute('aria-label', [entry.title, look.name, (colour || look.palette).name].join(', ') + ' in the player');
@@ -95,6 +110,7 @@
   function rebuild() {
     examples.replaceChildren();
     tiles = [];
+    examples.classList.remove('single');
     if (figures) entries.forEach(figurePair);
     else {
       const selected = exercise.value ? entries.filter(e => e.key === exercise.value) : entries.slice(0, 4);
@@ -105,6 +121,9 @@
       }
     }
     draw(true);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      examples.animate([{ opacity: .55 }, { opacity: 1 }], 160);
+    }
   }
 
   // read dimensions before drawing. while playing, skip offscreen rows and
@@ -115,8 +134,9 @@
       const { top, bottom, width, height } = boxes[i];
       if (!width || !height || (!all && (top > innerHeight || bottom < 0))) continue;
       const s = solve(tile.entry);
-      const time = (s.poseTimes[tile.entry.index].time + elapsed) % s.duration;
-      Posable.renderFrameToCanvas(tile.canvas, s, { time, look: tile.look, palette: tile.palette, view: tile.view,
+      const offset = (elapsed * speed) % s.duration;
+      const time = (s.poseTimes[tile.entry.index].time + offset + s.duration) % s.duration;
+      Posable.renderFrameToCanvas(tile.canvas, s, { time, look: tile.look, palette: tile.palette, view: tile.view, azimuthOffsetDeg: turn,
         width: Math.round(width), height: Math.round(height), dpr: Math.min(2, devicePixelRatio) });
     }
   }
@@ -151,14 +171,30 @@
     highlight.setAttribute('aria-pressed', String(accent));
     draw(true);
   };
-  if (figures) {
-    for (const p of palettes) palette.add(new Option(label(p), p.id));
-    camera.onchange = palette.onchange = rebuild;
-  } else {
-    for (const e of entries) exercise.add(new Option(e.title, e.key));
-    if (matchMedia('(max-width: 720px)').matches) exercise.value = entries[1].key;
-    scheme.onchange = exercise.onchange = rebuild;
+  for (const p of palettes) palette.add(new Option(label(p), p.id));
+  for (const e of entries) exercise.add(new Option(e.title, e.key));
+  if (requested) exercise.value = entries[0].key;
+  else if (matchMedia('(max-width: 720px)').matches) exercise.value = entries[1].key;
+  if (palettes.some(p => p.id === query.get('palette'))) palette.value = query.get('palette');
+  const view = query.get('view');
+  if (Object.hasOwn(Posable.VIEW_PRESETS, view)) {
+    if (![...camera.options].some(o => o.value === view)) camera.add(new Option(label({ id: view }), view));
+    camera.value = view;
+  }
+  camera.onchange = palette.onchange = scheme.onchange = exercise.onchange = rebuild;
+  function compare() {
+    figures = location.hash ? location.hash !== '#palettes' : !requested;
+    document.body.dataset.gallery = figures ? 'looks' : 'palettes';
+    $('figures').setAttribute('aria-pressed', String(figures));
+    $('palettes').setAttribute('aria-pressed', String(!figures));
+    rebuild();
+  }
+  for (const mode of ['figures', 'palettes']) {
+    $(mode).onclick = () => {
+      history.replaceState(null, '', '#' + mode);
+      compare();
+    };
   }
   window.addEventListener('resize', () => draw(true));
-  rebuild();
+  compare();
 })();

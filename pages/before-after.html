@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Posable · Before and after</title>
+  <title>Posable · How it works</title>
   <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/figtree.css">
   <script>document.fonts.load('600 16px Figtree')</script>
@@ -26,16 +26,12 @@
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></symbol>
   </svg>
   <div class="wrap">
-    <header class="masthead">
-      <a class="brand" href="index.html" aria-label="Posable home"><img src="assets/pose.svg" width="36" height="36" alt="">Posable</a>
-      <span class="section-name">Before and after</span>
-      <a href="demo.html">Move library <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </header>
+    <header class="masthead"><script src="assets/header.js"></script></header>
     <main>
       <div class="introduction">
         <div>
-          <h1>See what stays planted.</h1>
-          <p>Compare the original and updated versions of 22 exercises.</p>
+          <h1>How it works</h1>
+          <p>Drag the slider to compare the original and current player across 22 exercises.</p>
         </div>
         <div class="appearance">
           <div class="choice" role="group" aria-label="Figure">
@@ -94,17 +90,16 @@
         </div>
       </section>
       <section class="more" aria-labelledby="more">
-        <h2 id="more">Six new moves fill the gaps.</h2>
+        <h2 id="more">Try six more exercises.</h2>
         <p>Choose a move to see it in action.</p>
         <div id="additions"></div>
       </section>
       <section class="summary" aria-labelledby="summary">
-        <h2 id="summary">What changed</h2>
+        <h2 id="summary">From poses to motion</h2>
         <ul>
-          <li>An external timer can control every hold and rep. Posable runs offline from one script and now includes TypeScript definitions.</li>
-          <li>Both figures bend through the back, grip <a href="demo.html?move=strength/hammer-curl&amp;look=round&amp;palette=sandstone">weights</a> and cast shadows where they touch the floor.</li>
-          <li>Use <a href="demo.html?move=standing-pelvic-tilt&amp;view=focus&amp;look=round&amp;palette=sandstone">Close-up</a> to see a small movement. Save any exercise as a playable page or a still image.</li>
-          <li>The original 445 moves had 73 errors and 121 warnings. All 456 now pass the movement checks without a warning.</li>
+          <li>Each exercise starts with a few poses. A pose specifies joint angles and how long the figure holds them. The player fills in the frames between poses.</li>
+          <li>A contact pins a hand or foot to a surface. Try the couch figure four above and watch the palms stay on the seat as the torso leans forward.</li>
+          <li>The camera frames the whole movement. Turn the figure to check a grip on the <a href="demo.html?move=strength/hammer-curl&amp;look=round&amp;palette=sandstone">dumbbells</a> or use a <a href="demo.html?move=standing-pelvic-tilt&amp;view=focus&amp;look=round&amp;palette=sandstone">close-up</a> to see a small tilt.</li>
         </ul>
       </section>
     </main>

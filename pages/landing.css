@@ -12,19 +12,13 @@
 }
 body { padding-inline: clamp(18px, 5.7vw, 88px) }
 .wrap { max-width: 1336px }
-.top, .wordmark, nav, nav a, .action, .transport, .bar, #open { display: flex; align-items: center }
-.top { justify-content: space-between; min-height: clamp(80px, 11svh, 115px) }
-.wordmark { gap: 7px; color: var(--ink); font-size: 30px; letter-spacing: -.055em; font-weight: 835 }
-.wordmark img { transition: transform var(--spring) }
-.wordmark:hover img { transform: rotate(12deg) }
-.wordmark, nav a { min-height: 44px }
-.wordmark:hover, nav a:hover, .action:hover { text-decoration: none }
-nav { gap: clamp(16px, 3.2vw, 48px) }
-nav a { font-size: 17px; font-weight: 640; color: var(--ink); gap: 6px }
-nav a:hover { color: var(--accent) }
-nav a:last-child { color: var(--accent) }
-nav .down { width: 17px; transform: rotate(90deg); transition: transform var(--spring) }
-nav a:hover .down { transform: translateY(3px) rotate(90deg) }
+.masthead { border: 0; min-height: clamp(80px, 11svh, 115px) }
+.action, .transport, .bar, #open, .hero-actions { display: flex; align-items: center }
+.hero-actions { gap: 4px 24px; flex-wrap: wrap; margin-top: clamp(20px, 2.45vw, 36px) }
+.hero-actions a { display: inline-flex; align-items: center; min-height: 44px }
+.action:hover { text-decoration: none }
+#speed { background: var(--soft); color: var(--ink); padding-inline: 8px; width: 74px }
+#speed:hover { background: var(--active) }
 
 #show {
   display: grid;
@@ -60,13 +54,12 @@ h1 svg {
   min-height: 55px;
   padding: 14px 23px;
   gap: .35em;
-  margin-top: clamp(20px, 2.45vw, 36px);
   font-size: clamp(17px, 1.36vw, 20px);
   letter-spacing: -.01em;
   --curve: 21px;
 }
 .action svg, #open svg { transition: transform var(--spring); margin-left: .35em }
-.action:active, nav a:active, #open:active { transform: scale(.97) }
+.action:active, #open:active { transform: scale(.97) }
 .action:hover svg:last-child, #open:hover svg { transform: translateX(4px) }
 .action svg:first-child { margin: 0 5px 0 0 }
 .action:hover svg:first-child { transform: translateY(2px) }
@@ -169,49 +162,45 @@ h1 svg {
 .spread {
   display: grid;
   gap: 5%;
-  grid-template-columns: minmax(0, 51fr) minmax(0, 44fr);
+  grid-template-columns: minmax(0, 44fr) minmax(0, 51fr);
   border-top: 1px solid var(--line);
   padding-block: clamp(52px, 7vw, 98px);
-  align-items: center;
+  align-items: start;
 }
 h2 { font-size: clamp(42px, 4.2vw, 66px); font-weight: 795; letter-spacing: -.043em; line-height: 1.02 }
 .spread p { margin-top: 1em; max-width: 34ch }
-#dance { grid-template-columns: minmax(0,33fr) minmax(0,62fr) }
-#dance h2 { max-width: 9ch }
-#dance p { max-width: 29ch }
-#dance [data-dance] { min-width: 0 }
 .bar { gap: clamp(10px, 1.7vw, 24px) }
 .bar .action { margin: 0 }
-.sample { width: min(100%, 500px); justify-self: center }
-.sample .bar { margin-bottom: 12px; gap: 10px }
+.sample { min-width: 0 }
+.options { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr; gap: 8px; margin: 22px 0 14px }
+.options label { font-weight: 580; min-width: 0 }
+.options select { display: block; width: 100%; margin-top: 4px; padding-inline: 8px }
+.options select, .sample button { background: var(--soft); color: var(--accent-dark) }
+.options select:hover, .sample button:hover { background: var(--active) }
+.sample .bar { margin-top: 16px; gap: 8px }
+.sample button { flex: 1; padding-inline: 5px }
+.example .fine { margin: 24px 0 6px; font-size: 16px; max-width: none }
+@media (max-width: 1100px) {
+  .options { grid-template-columns: 1fr 1fr }
+  .options label:first-child { grid-column: span 2 }
+}
+@media (max-width: 760px) {
+  .hero-actions { margin-top: 16px; gap: 0 14px }
+  .hero-actions a { font-size: 15px }
+  .hero-actions .primary { padding-inline: 12px }
+  #speed { width: 62px; padding-inline: 4px }
+  .sample .bar { font-size: 15px }
+  .example { padding-top: 32px }
+  .spread h2 { font-size: clamp(32px, 9.5vw, 44px) }
+  footer { flex-wrap: wrap }
+}
 .example p { max-width: 39ch }
-.sample select { max-width: 53% }
-.sample #open { margin-left: auto }
-.bar label, .bar select { font-weight: 620 }
-.bar select { padding-right: 10px; background: var(--soft); color: var(--accent-dark) }
 #copy { color: var(--accent); font-size: 17px }
 #copy svg { width: 18px }
 pre { margin: 21px 0 24px; min-height: 8.3em; display: flex; align-items: center; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; background: #f4e9f4; clip-path: var(--mask); padding: 26px 24px; font-size: clamp(15px, 1.26vw, 19px); line-height: 1.9 }
 pre:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px }
 code { padding: 0; background: none }
 #open { width: fit-content; min-height: 44px }
-#toast {
-  position: fixed;
-  inset: auto auto 22px 50%;
-  z-index: 5;
-  max-width: calc(100vw - 28px);
-  width: max-content;
-  transform: translate(-50%, 6px);
-  padding: 10px 21px;
-  background: var(--ink);
-  color: white;
-  font-weight: 620;
-  opacity: 0;
-  clip-path: var(--mask);
-  pointer-events: none;
-  transition: opacity var(--ease), transform var(--spring);
-}
-#toast.visible { opacity: 1; transform: translate(-50%, 0) }
 footer { margin-top: 0; gap: 26px }
 footer a { margin-inline-start: 0 }
 footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color: var(--ink); margin-right: auto }
@@ -220,25 +209,18 @@ footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color:
   #show { grid-template-columns: 42% 56%; column-gap: 2% }
   .transport { width: 100%; gap: 10px }
   .bar .action { padding-inline: 13px }
-  .bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   #reel { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 12px }
   #reel button { gap: 5px }
 }
 @media (max-width: 760px) {
   body { padding-inline: clamp(16px,5vw,36px) }
-  .wordmark { font-size: 24px; gap: 4px }
-  .wordmark img { width: 32px; height: 32px }
-  .top { min-height: 68px }
-  nav a { font-size: 16px }
-  nav a.desk { display: none }
-  #show, .spread, #dance { grid-template-columns: minmax(0,1fr); gap: 24px }
+  #show, .spread { grid-template-columns: minmax(0,1fr); gap: 24px }
   #show { margin-block: 18px 42px }
   .intro { padding: 0 }
-  #dance h2, #dance p { max-width: none }
   h1 { font-size: clamp(42px,11.45vw,79px) }
   h1 br { display: none }
   .intro p, .spread p { font-size: clamp(17px,3.8vw,20px); margin-top: 1.13em; max-width: 41ch }
-  .action { font-size: 16px; padding: 10px 16px; margin-top: 16px; min-height: 46px }
+  .action { font-size: 16px; padding: 10px 16px; min-height: 46px }
   #figure { height: clamp(251px, 68vw, 385px) }
   #hint { right: 2%; top: -1%; font-size: 13px }
   #hint svg { width: 3em; margin: 0 0 0 -1em }
@@ -251,7 +233,6 @@ footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color:
   .spread { padding-block: 46px }
   #copy { padding-inline: 6px; font-size: 16px }
   .bar { gap: 4px }
-  .bar select { padding-inline: 8px; max-width: 51% }
   pre { min-height: 9.5em; font-size: 15px; padding: 16px; margin: 15px 0 }
   footer { gap: 14px; justify-content: space-between }
 }
@@ -261,13 +242,14 @@ footer span { font-size: 20px; font-weight: 790; letter-spacing: -.035em; color:
 }
 @media (max-width: 370px) {
   #reel button { font-size: 13px }
-  nav { gap: 12px }
-  nav a { font-size: 15px }
-  nav .down { display: none }
   #copy { font-size: 15px; padding-inline: 4px }
   .bar .action { padding-inline: 12px }
   .bar { gap: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
+}
+@media (max-width: 400px) {
+  #browse svg { display: none }
+  .hero-actions { gap: 0 12px }
 }

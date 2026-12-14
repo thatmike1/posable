@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posable · Customize</title>
+  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/figtree.css">
+  <script>document.fonts.load('600 16px Figtree')</script>
+  <link rel="stylesheet" href="assets/pages.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="../dist/posable.js"></script>
+  <script defer src="../dist/demo-moves.js"></script>
+  <script defer blocking="render" src="gallery.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead"><script src="assets/header.js"></script></header>
+    <main>
+      <div class="intro">
+        <h1>Customize the figure</h1>
+        <p>Compare shapes or colours side by side. Pick a figure to use it in the exercise library.</p>
+      </div>
+      <div class="choice" role="group" aria-label="Compare">
+        <button id="figures" type="button">Figures</button>
+        <button id="palettes" type="button">Palettes</button>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="play" class="primary" type="button">Play</button>
+          <button id="stills" type="button" disabled>Key poses</button>
+          <button id="highlight" aria-pressed="true" type="button">Highlight limbs</button>
+        </div>
+        <label class="shapes">Palette<select id="palette"><option value="">Defaults</option></select></label>
+        <label class="shapes">Camera<select id="camera"><option value="auto">Auto</option><option value="front">Front</option><option value="three-quarter">Three-quarter</option><option value="side">Side</option><option value="floor">Floor</option><option value="overhead">Overhead</option></select></label>
+        <label class="colours">Exercise<select id="exercise"><option value="">Four poses</option></select></label>
+        <label class="colours">Show<select id="scheme"><option value="both">All colours</option><option value="light">Light</option><option value="dark">Dark</option><option value="defaults">Defaults</option></select></label>
+      </div>
+      <div id="examples"></div>
+    </main>
+    <footer>
+      <span>Desk Break moves © 2026 Shlomy Reshef (parametric.co.il), MIT. <a href="../THIRD_PARTY_NOTICES.md">Notices</a></span>
+      <a href="before-after.html">How it works</a>
+    </footer>
+  </div>
+</body>
+</html>

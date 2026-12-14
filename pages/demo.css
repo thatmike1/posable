@@ -1,4 +1,3 @@
-nav { margin-inline-start: auto; display: flex; gap: clamp(14px, 2vw, 32px); align-items: center }
 main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(306px, 25vw, 382px); align-items: start; gap: clamp(30px, 4vw, 68px); margin-block: 34px }
 .exercise { grid-column: 1; grid-row: 1; min-width: 0 }
 aside { grid-column: 2; grid-row: 1; min-width: 0 }
@@ -65,7 +64,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 .export-actions button:not(.primary):hover { background: var(--active) }
 #snippet { display: block; width: 100%; padding: 14px; margin-block: 14px 0; resize: vertical; font: 14px/1.5 monospace; background: var(--soft); border: 0; color: var(--ink); overflow-wrap: anywhere }
 #snippet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-#export-status { min-height: 1.55em; color: var(--accent-dark); font-weight: 565; margin-block: 0 4px }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 1em; font-size: 14px }
 #library h2 { margin-block: 0 20px }
 #search-input { padding: 8px 14px; cursor: text; border: 0; background-color: var(--soft) }
@@ -98,12 +96,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); p
   .heading { margin-bottom: 12px }
   .heading #open { font-size: 0.92rem; padding-inline: 10px }
   .move-item { min-height: 48px }
-  .section-name { display: none }
 }
 @media (max-width: 510px) {
-  .masthead { flex-wrap: wrap; gap: 5px; padding-top: 8px }
-  .masthead nav { margin-left: 0; width: 100%; justify-content: space-between }
-  .masthead nav a { min-height: 44px }
   .heading { align-items: start }
   .angle { gap: 5px }
   #reset { padding-inline: 8px }

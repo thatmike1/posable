@@ -41,13 +41,15 @@
   });
   const canvas = $('player-mount').querySelector('canvas');
 
-  function remember() {
+  const customize = document.querySelector('nav a[href="customize.html"]');
+  function remember(updateLocation = true) {
     updateSnippet();
     if (!active) return;
     const saved = new URLSearchParams({ move: keyOf(active), look, palette: palette.value, view: view.value });
     if (turn.valueAsNumber) saved.set('turn', turn.value);
     if (speed.value !== '1') saved.set('speed', speed.value);
-    history.replaceState(null, '', '#' + saved.toString());
+    customize.href = 'customize.html?' + saved;
+    if (updateLocation) history.replaceState(null, '', '#' + saved.toString());
   }
   function showProblem(message = '') {
     problem.hidden = !message;
@@ -272,8 +274,7 @@
   canvas.onlostpointercapture = remember;
 
   // reuse the same exercise template as the command line. local pages have no server.
-  const source = $('posable-script').posableSource;
-  const snippet = $('snippet'), message = $('export-status');
+  const snippet = $('snippet');
   const fileStem = () => $('download').download.replace(/\.json$/, '');
   const settings = () => ({
     inline: true, steps: player.getSolved().move.steps,
@@ -281,55 +282,10 @@
   });
   function updateSnippet() {
     if (!$('export').open) return;
-    message.textContent = '';
     snippet.value = PosableRoutine.embedCode(selected, settings());
   }
   $('export').ontoggle = updateSnippet;
-  $('copy').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(snippet.value);
-      message.textContent = 'HTML copied.';
-    } catch {
-      snippet.focus();
-      snippet.select();
-      message.textContent = 'HTML selected. Use Copy to put it on your clipboard.';
-    }
-  };
-  function save(blob, filename) {
-    const link = document.createElement('a');
-    link.download = filename;
-    link.href = URL.createObjectURL(blob);
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-  }
-  $('save-script').onclick = () => {
-    if (!source) {
-      message.textContent = 'Copy dist/posable.js from the library folder.';
-      return;
-    }
-    save(new Blob([source], { type: 'text/javascript' }), 'posable.js');
-  };
-  $('save-page').onclick = () => {
-    if (!source) {
-      message.textContent = 'This browser cannot copy the script. Use the HTML snippet below.';
-      return;
-    }
-    const { name, steps } = player.getSolved().move;
-    const html = PosableRoutine.routinePage(source, [{ ...selected, name, steps }], settings());
-    save(new Blob([html], { type: 'text/html' }), fileStem() + '.html');
-  };
-  $('save-pose').onclick = () => {
-    const image = document.createElement('canvas');
-    const filename = fileStem() + '.png';
-    Posable.renderFrameToCanvas(image, player.getSolved(), {
-      width: 1600, height: 1200, dpr: 1, time: player.getTime(), look,
-      palette: palette.value || null, view: view.value, azimuthOffsetDeg: turn.valueAsNumber,
-    });
-    image.toBlob(blob => {
-      if (blob) save(blob, filename);
-      else message.textContent = 'This browser could not save the image.';
-    });
-  };
+  bindDownloads(player, () => ({ raw: selected, filename: fileStem(), settings: settings() }));
 
   async function loadFile(file) {
     if (!file) return;
@@ -344,6 +300,7 @@
       const solved = Posable.solveMove(move);
       show(raw, solved, file.name);
       active = null;
+      customize.href = 'customize.html';
       history.replaceState(null, '', '#local');
       $('move-title').scrollIntoView({ block: 'nearest' });
     } catch (error) {
@@ -367,5 +324,6 @@
   renderList();
   show(active, Posable.solveMove(Posable.normalizeMove(active)));
   if (Number.isFinite(Number(param('turn')))) setAngle(Number(param('turn')));
+  remember(false);
   if (param('move') && !matches(active, param('move'))) showProblem('Move not found. Showing ' + active.name + ' instead.');
 })();

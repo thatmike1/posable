@@ -2,44 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Posable · Palettes</title>
-  <link rel="icon" href="assets/pose.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/figtree.css">
-  <script>document.fonts.load('600 16px Figtree')</script>
-  <link rel="stylesheet" href="assets/pages.css">
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="../dist/posable.js"></script>
-  <script defer src="../dist/demo-moves.js"></script>
-  <script defer blocking="render" src="gallery.js"></script>
+  <title>Posable · Customize</title>
+  <script>location.replace('customize.html' + location.search + '#palettes')</script>
 </head>
-<body data-gallery="palettes">
-  <div class="wrap">
-    <header class="masthead">
-      <a class="brand" href="index.html" aria-label="Posable home"><img src="assets/pose.svg" width="36" height="36" alt="">Posable</a>
-      <span class="section-name">Palettes</span>
-      <nav><a href="before-after.html">Before and after</a><a href="demo.html">Move library</a><a href="looks.html">Figures</a></nav>
-    </header>
-    <main>
-      <div class="intro">
-        <h1>Compare palettes</h1>
-        <p>Track the moving limb in light and dark colours. Pick a pose to try it in the player.</p>
-      </div>
-      <div class="controls">
-        <div class="transport">
-          <button id="play" class="primary" type="button">Play</button>
-          <button id="stills" type="button" disabled>Key poses</button>
-          <button id="highlight" aria-pressed="true" type="button">Highlight limbs</button>
-        </div>
-        <label>Exercise<select id="exercise"><option value="">Four poses</option></select></label>
-        <label>Show<select id="scheme"><option value="both">All colours</option><option value="light">Light</option><option value="dark">Dark</option><option value="defaults">Defaults</option></select></label>
-      </div>
-      <div id="examples"></div>
-    </main>
-    <footer>
-      <span>Desk Break moves © 2026 Shlomy Reshef (parametric.co.il), MIT. <a href="../THIRD_PARTY_NOTICES.md">Notices</a></span>
-      <a href="demo.html">Move library</a>
-    </footer>
-  </div>
-</body>
+<body><a href="customize.html#palettes">Customize the figure</a></body>
 </html>

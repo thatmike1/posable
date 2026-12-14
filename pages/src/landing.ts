@@ -1,15 +1,23 @@
-import type { MoveCatalog, SolvedMove } from '../../dist/esm/index.js';
+import type { MoveCatalog, Player, SolvedMove } from '../../dist/esm/index.js';
 import { clock, costume, motionPreference, prepare, turnControl } from './stage.js';
 
 declare const LIBRARY_SIZE: number;
 declare const SAMPLER: { prefix: string; json: string; suffix: string };
 type Exercise = MoveCatalog['moves'][number];
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+declare function bindDownloads(player: Player, selection: () => {
+  raw: Exercise; filename: string; settings: Record<string, string>;
+}): void;
 const lessMotion = motionPreference();
 const canvas = $<HTMLCanvasElement>('figure'), layer = document.createElement('canvas');
 const toggle = $<HTMLButtonElement>('toggle'), scrub = $<HTMLInputElement>('scrub');
 const preview = document.querySelector('posable-player')!;
+const customize = document.querySelector<HTMLAnchorElement>('nav a[href="customize.html"]')!;
 const picker = $<HTMLSelectElement>('example-move');
+const speed = $<HTMLSelectElement>('speed'), look = $<HTMLSelectElement>('look'), palette = $<HTMLSelectElement>('palette');
+for (const item of Posable.listLooks()) look.add(new Option(item.name, item.id));
+look.value = Posable.DEFAULT_LOOK;
+for (const item of Posable.listPalettes()) palette.add(new Option(item.id[0].toUpperCase() + item.id.slice(1), item.id));
 const variants: Record<string, [string, string]> = {
   'high-knee-march': ['High knees', '#fce0e5'],
   'reverse-warrior-gentle': ['Warrior', '#e3dcfc'],
@@ -19,7 +27,7 @@ const variants: Record<string, [string, string]> = {
   'dance-dab': ['The dab', '#eee0f1'],
 };
 const { prefix, json, suffix } = SAMPLER;
-const { moves } = JSON.parse(json) as MoveCatalog;
+const { moves, attribution } = JSON.parse(json) as MoveCatalog;
 
 // file URLs cannot reliably download a sibling .js file. capture the same source
 // as the move library and use a page-owned blob for the lifetime of the link.
@@ -40,7 +48,7 @@ function still(solved: SolvedMove) {
 let index = 0, current = solve(moves[0]), time = still(current), angle = 0;
 let playing = !lessMotion.matches;
 const run = clock(canvas, delta => {
-  time = (time + delta) % current.duration;
+  time = (time + delta * Number(speed.value)) % current.duration;
   draw();
 });
 function playback(play: boolean) {
@@ -84,17 +92,29 @@ function draw() {
   scrub.setAttribute('aria-valuetext', time.toFixed(1) + ' of ' + current.duration.toFixed(1) + ' seconds');
 }
 
+const settings = () => ({ turn: String(angle), look: look.value, palette: palette.value, speed: speed.value });
 function example() {
   const move = moves[index];
   if (preview.move !== current) preview.move = current;
-  preview.setAttribute('turn', String(angle));
-  const turn = angle ? ' turn="' + angle + '"' : '';
-  $('snippet').textContent = '<script src="posable-sampler.js"></script>\n' +
-    '<posable-player move="' + move.id + '"' + turn + '></posable-player>';
   const query = new URLSearchParams({ move: move.category + '/' + move.id });
-  if (angle) query.set('turn', String(angle));
-  $<HTMLAnchorElement>('open').href = 'demo.html?' + query;
+  let attrs = '';
+  for (const [key, value] of Object.entries(settings())) {
+    if (!value || (key === 'turn' && !angle) || (key === 'speed' && value === '1') ||
+        (key === 'look' && value === Posable.DEFAULT_LOOK)) {
+      preview.removeAttribute(key);
+      continue;
+    }
+    preview.setAttribute(key, value);
+    query.set(key, value);
+    attrs += ' ' + key + '="' + value + '"';
+  }
+  $('snippet').textContent = '<script src="posable-sampler.js"></script>\n' +
+    '<posable-player move="' + move.id + '"' + attrs + '></posable-player>';
+  for (const id of ['open', 'browse']) $<HTMLAnchorElement>(id).href = 'demo.html?' + query;
+  customize.href = 'customize.html?' + query;
 }
+
+look.onchange = palette.onchange = speed.onchange = example;
 
 const rotate = turnControl(canvas, (value, dragging) => {
   angle = value;
@@ -146,33 +166,28 @@ function thumbnails() {
 }
 $('angle').onclick = () => rotate(angle + 90);
 let manual = false;
-toggle.onclick = () => { manual = true; playback(!playing); };
+toggle.onclick = () => {
+  manual = true;
+  playback(!playing);
+  preview.player!.setTime(time);
+  if (playing) preview.player!.play();
+  else preview.player!.pause();
+};
 scrub.oninput = () => {
   manual = true;
   playback(false);
   time = current.duration * scrub.valueAsNumber / 1000;
+  preview.player!.pause();
+  preview.player!.setTime(time);
   draw();
 };
 picker.onchange = () => select(picker.selectedIndex);
 
-let dismiss = 0;
-$('copy').onclick = async () => {
-  const toast = $('toast'), code = $('snippet');
-  try {
-    await navigator.clipboard.writeText(code.textContent!);
-    toast.textContent = 'HTML copied';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    const selection = getSelection()!;
-    selection.removeAllRanges();
-    selection.addRange(range);
-    toast.textContent = 'HTML selected. Use Copy to finish.';
-  }
-  toast.classList.add('visible');
-  clearTimeout(dismiss);
-  dismiss = window.setTimeout(() => toast.classList.remove('visible'), 2600);
-};
+bindDownloads(preview.player!, () => {
+  const move = moves[index];
+  const raw = move.source === 'desk-break' ? { ...move, attribution } : move;
+  return { raw, filename: move.id, settings: settings() };
+});
 
 lessMotion.addEventListener('change', () => {
   if (lessMotion.matches || !manual) playback(!lessMotion.matches);
