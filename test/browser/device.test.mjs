@@ -30,8 +30,14 @@ test('the device check runs with no sibling files and keeps the results for both
 
 test('the device check discards a paused or offscreen measurement', async () => {
   await inHTML(portable(), async page => {
-    await page.click('#run');
-    await page.evaluate(() => player.pause());
+    // pause before the first measurement frame, even when the test runner is busy.
+    const started = await page.evaluate(() => {
+      document.getElementById('run').click();
+      const playing = player.isPlaying() && document.getElementById('run').disabled;
+      player.pause();
+      return playing;
+    });
+    assert.equal(started, true);
     await page.waitForFunction(() => !document.getElementById('run').disabled);
     assert.match(await page.textContent('#status'), /Paused/);
     await page.click('#run');
