@@ -1,37 +1,14 @@
 # Posable
 
-Show an exercise on a static page with one script and a JSON move. Posable animates a simple 3D figure, keeps its hands and feet planted where needed and lets you change how it looks. It runs offline with no runtime dependencies.
+Put a moving 3D figure on a web page with a script and a few lines of HTML. Posable plays **456 exercises** on Canvas, including stretches, strength exercises and dances. You can turn the figure during playback, switch between two looks or drive each rep from your own timer. It runs offline with no runtime dependencies.
 
-Start on the [live site](https://posable.thatmike1.dev/) or [open the landing page offline](pages/index.html) to spin a figure and try a two-line embed. Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
-
-- A **move** is a sequence of timed **poses** with joint angles in degrees and optional **contacts**. The solver keeps all 15 bone lengths fixed.
-- One skeleton plays all **456 moves**. That includes adaptations of all 435 [Desk Break](https://github.com/shlomorsh/desk-break) exercises, 16 stretching moves and five strength exercises.
-- The **checker** looks for joint-limit errors, sliding contacts, collisions and jumps in motion. It draws a **contact sheet** from two angles. Record and watch a complete cycle to check that the movement matches its cues.
-- The **player** runs from `file://` and respects `prefers-reduced-motion`. Use the classic script `dist/posable.js`, or import the typed ES modules. The build reports raw and compressed sizes.
-- Switch between two **looks**, `round` (the default) and `blocky`. Add your own with `registerLook()` or supply new colours with `registerPalette()`.
-- Mike's stretching page (`ccChat-general/life/stretching`) uses the round look and sandstone palette. Its `figure/vendor.mjs` copies `dist/posable.js` and only the moves the timer uses.
-
-This project was called `figure-player` until 11 Dec 2026. Its current script globals are `Posable` and `POSABLE_MOVES`, and its custom element is `<posable-player>`.
-
-## Pages to open
-
-- [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
-- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
-- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
-- [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
-
-- [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
-- [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
-- [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
-- [The move library](pages/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
-
-Links such as [the timer’s bird dog](pages/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](pages/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
-
-Open **Save or embed this exercise** to download a single playable HTML file with the movement cues, or a 1600 × 1200 PNG of the current frame. To put the exercise on another page, save the player script next to that page and paste the HTML from the same panel. It includes the move, figure, palette, angle and speed. These exports also work with your own JSON files.
+[Try the demo](https://posable.thatmike1.dev/) · [Browse all 456 moves](https://posable.thatmike1.dev/demo.html) · [Author a move](AUTHORING.md) · [MIT licence](LICENSE)
 
 ## Quick embed on any static page
 
-Load the catalog once. Pick a move by ID, or use `category/id` to choose between variations. A bare ID prefers the custom move.
+For six examples in one file, use **Save the script** and **Copy HTML** in the [live demo](https://posable.thatmike1.dev/#embed). Save the HTML beside the downloaded script and open it in a browser.
+
+For the whole library, download or clone this repository. Put the following in an HTML file beside the `dist` directory and open it directly. The built scripts are included. Use `category/id` to choose between variations. A bare ID prefers the custom move.
 
 ```html
 <script src="dist/demo-moves.js"></script>
@@ -45,6 +22,35 @@ For a single exercise, put the JSON directly in the tag and skip the catalog. Es
 <script src="dist/posable.js"></script>
 <posable-player move='{"name":"Reach","poses":[{},{"arm":[-90,0,0],"hold":1}]}'></posable-player>
 ```
+
+## Make your own move
+
+A move is a JSON file of timed poses. Set joint angles in degrees and use contacts to keep a hand or foot planted. Start with a copy of an existing exercise, change its ID and poses, then check it. These commands use the built player and Node.js 22.15 or later.
+
+```bash
+node cli/find.mjs custom/bird-dog --out .check/draft.json
+node cli/check-move.mjs .check/draft.json --no-sheet --strict
+```
+
+Open the file with **Open JSON** in the [move library](https://posable.thatmike1.dev/demo.html). Turn the figure and watch a complete cycle. The checker can catch sliding feet and joint limits, but only playback tells you whether a gesture reads correctly. The [authoring guide](AUTHORING.md) covers poses, contacts, mirroring and rendering a contact sheet.
+
+## Pages to open
+
+- [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
+- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
+- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
+- [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
+
+- [`pages/before-after.html`](pages/before-after.html) plays 22 exercises side by side with an earlier version of the player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
+- [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
+- [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
+- [The move library](pages/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
+
+Links such as [the custom bird dog](https://posable.thatmike1.dev/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](https://posable.thatmike1.dev/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
+
+Open **Save or embed this exercise** to download a single playable HTML file with the movement cues, or a 1600 × 1200 PNG of the current frame. To put the exercise on another page, save the player script next to that page and paste the HTML from the same panel. It includes the move, figure, palette, angle and speed. These exports also work with your own JSON files.
+
+## Player API
 
 In JavaScript, assign a move to the element’s `.move` property or mount a player inside any container.
 
@@ -62,13 +68,13 @@ The element accepts its `move` before or after it connects. The `move`, `look`, 
 
 Omit autoplay settings to respect the viewer's reduced-motion preference. The built-in clock stops while the player is offscreen or its tab is hidden.
 
-The [strength moves](pages/demo.html?move=strength/hammer-curl&look=round&palette=sandstone) include a hammer curl, a supported row, a seated press, a band pull-apart and a ball squat. Search for `dumbbell` to see which moves use weights.
+The [strength moves](https://posable.thatmike1.dev/demo.html?move=strength/hammer-curl&look=round&palette=sandstone) include a hammer curl, a supported row, a seated press, a band pull-apart and a ball squat. Search for `dumbbell` to see which moves use weights.
 
 To add a pair of weights or a band, set `equipment: 'dumbbells'` or `equipment: 'band'` on a move. Both looks draw the grip and follow the wrists. See [holding an object](AUTHORING.md#holding-a-weight-a-band-or-a-ball) for single weights, a ball and how to let go.
 
 A move can start at a custom angle, for example `camera: { azimDeg: -68, elevDeg: 26 }` to see the far ankle of a lying figure four. Choosing a preset such as `side` overrides that angle. Use `player.setView('auto')` to follow the move again.
 
-Choose **Close-up** in the [move library](pages/demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone) or use `player.setView('focus')` to see the highlighted area from the move’s own angle. The view stays still even when the highlight changes sides. A move without highlights shows the whole figure.
+Choose **Close-up** in the [move library](https://posable.thatmike1.dev/demo.html?move=standing-pelvic-tilt&view=focus&look=round&palette=sandstone) or use `player.setView('focus')` to see the highlighted area from the move’s own angle. The view stays still even when the highlight changes sides. A move without highlights shows the whole figure.
 
 The player fits the whole motion once so a reaching hand stays in view and a stationary foot stays at the same spot on screen. `head` and `upper` follow the figure's anatomy, including when seated or lying down. For the same framing in a custom renderer, pass `boundsForView(solved, view)` as the `bounds` option to `createCamera`. Passing `solved.overallBounds` still gives a simple box fit.
 
@@ -86,7 +92,7 @@ node cli/find.mjs dumbbell --category strength --json
 node cli/find.mjs floor-lying/bird-dog --out .check/draft.json
 ```
 
-Search returns the best ten matches or all matches with `--json`. To save an editable copy, pass an exact ID and a new filename. The copy keeps the original ID, movement cues and any Desk Break attribution. Give your adaptation its own ID and follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
+Search returns the best ten matches or all matches with `--json`. To save an editable copy, pass an exact ID and a new filename. The copy keeps the original ID, movement cues and any Desk Break attribution. Give your adaptation its own ID and follow the [authoring guide](AUTHORING.md).
 
 ## Take just the moves you need
 
@@ -111,7 +117,7 @@ The packer checks the whole selection before writing. Errors stop the export. Ad
 
 ## TypeScript and ES modules
 
-The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog, the interactive examples and the ES modules with their declarations. Use Node 22 or later for development. Run `npm ci` once in a fresh Posable checkout before running a downstream vendor script that rebuilds this package. The browser only needs `dist/posable.js` and your chosen move data.
+The runtime is written in strict TypeScript. `npm ci` and `npm run build` produce the classic script, the demo catalog, the interactive examples and the ES modules with their declarations. Use Node 22.15 or later for development. For a local project, install the checkout with `npm install /path/to/posable` to use the package imports below. The browser only needs `dist/posable.js` and your chosen move data.
 
 To type a classic-script project include `dist/posable.d.ts` in your TypeScript project, plus `dist/demo-moves.d.ts` if you load the demo catalog or a pack. Keep `dist/esm/` alongside the declarations. `MoveCatalog` describes `POSABLE_MOVES`. Read the optional credit with `POSABLE_MOVES.attribution?.notice`. A pack without Desk Break moves leaves it out.
 
@@ -130,7 +136,7 @@ const player = mountPlayer(document.body, { move: reach, look: 'round' });
 
 The [authoring helpers](AUTHORING.md#build-a-step-from-footprints) in `posable/author` build a stance from two footprints, [place a palm against a surface](AUTHORING.md#rest-a-palm-on-the-waist), aim a hand or foot, mirror a pose and measure the result. They work in Node and add no code to the classic player.
 
-The stretching timer can keep all its current mappings. [Extra figures](examples/stretching.json) maps exercise IDs to optional `figure` values for new demonstrations, including [finger glides](moves/custom/tendon-glides.json). Add the values to the exercise data only if the page should start using them.
+See [example timer mappings](examples/stretching.json) for six exercises, including [finger glides](moves/custom/tendon-glides.json).
 
 ## Colours
 
@@ -260,5 +266,10 @@ Put [local edits](AUTHORING.md#editing-imported-moves) in `moves/desk-break-over
 - The [glossary](GLOSSARY.md) defines the terms used in moves and reports.
 - The [authoring guide](AUTHORING.md) covers the workflow, starting angles and diagnostics.
 - The [rendering decision](docs/adr/0001-projected-2d-engine-over-threejs.md) explains the choice of Canvas 2D for a 3D figure.
-- [Third-party notices](THIRD_PARTY_NOTICES.md) cover Desk Break and Figtree. Posable's own licence remains undecided.
-- [Release checklist](docs/before-public-release.md) records the remaining decisions and the physical phone check.
+- The [release checklist](docs/before-public-release.md) covers testing, static hosting and redistribution.
+
+## Licence
+
+Posable is [MIT licensed](LICENSE). Keep the copyright and permission notices when sharing the player or a substantial part of it.
+
+The library adapts 435 exercises from [Desk Break](https://github.com/shlomorsh/desk-break) by Shlomy Reshef, also under MIT. The joint layout and pose conventions come from the same project. The demo and portfolio fonts use the SIL Open Font License. See the [third-party notices](THIRD_PARTY_NOTICES.md) for the full credits and terms.

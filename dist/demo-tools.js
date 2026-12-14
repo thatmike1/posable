@@ -1,3 +1,27 @@
+/*! Posable
+
+MIT License
+
+Copyright (c) 2026 Michal Pšenčík
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 "use strict";var PosableRoutine=(()=>{var v=Object.defineProperty;var W=Object.getOwnPropertyDescriptor;var L=Object.getOwnPropertyNames;var S=Object.prototype.hasOwnProperty;var z=(t,e)=>{for(var a in e)v(t,a,{get:e[a],enumerable:!0})},E=(t,e,a,i)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of L(e))!S.call(t,n)&&n!==a&&v(t,n,{get:()=>e[n],enumerable:!(i=W(e,n))||i.enumerable});return t};var T=t=>E(v({},"__esModule",{value:!0}),t);var M={};z(M,{createSearch:()=>k,embedCode:()=>C,playerTag:()=>j,routinePage:()=>H});function h(t){return t.toLowerCase().replace(/['’]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim()}function k(t){let e=t.map(a=>{let i=h(a.id),n=h(a.name),c=h(a.category+"/"+a.id),u=a.support??(a.seated?"chair":""),p=h([n,c,u,a.equipment].join(" ")),g=(a.steps??[]).map(s=>({text:s,value:h(s)}));return{move:a,id:i,key:c,name:n,tags:p,cues:g}});return function(i,n){let c=h(i),u=c.split(" "),p=s=>u.every(o=>s.includes(o)),g=[];for(let{move:s,id:o,key:b,name:$,tags:d,cues:f}of e){if(n&&s.category!==n)continue;let m,x;if(!c||b===c||o===c||$===c)m=0;else if(d.includes(c))m=1;else if(p(d))m=2;else{let w=f.find(y=>y.value.includes(c)),r=w||f.find(y=>p(y.value))||f.find(y=>p(d+" "+y.value));if(!r)continue;x=r.text,m=w?3:4}g.push({move:s,rank:m,cue:x})}return g.sort((s,o)=>s.rank-o.rank)}}var l=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),q=`
 *{box-sizing:border-box}
 body{margin:0 auto;padding:clamp(16px,5vw,56px);max-width:1120px;color:#362339;background:#fffafb;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}

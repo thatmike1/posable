@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -17,6 +17,7 @@ test('the staged site plays offline and all its links stay within the release', 
     assert.ok(!existsSync(join(site, file)), file);
   }
   assert.ok(existsSync(join(site, 'assets/figtree-OFL.txt')));
+  assert.equal(readFileSync(join(site, 'LICENSE.txt'), 'utf8'), readFileSync(join(ROOT, 'LICENSE'), 'utf8'));
   const root = pathToFileURL(site + '/');
   for (const name of ['index.html', 'demo.html', 'looks.html', 'palettes.html']) {
     await inStaticPage(new URL(name, root), async page => {
@@ -27,7 +28,7 @@ test('the staged site plays offline and all its links stay within the release', 
         assert.ok(link.startsWith(root.href) && existsSync(new URL(link)), link);
       }
       if (name === 'index.html' || name === 'demo.html') {
-        assert.match(await page.locator('body').textContent(), /no public reuse licence/);
+        assert.equal(await page.getByText('MIT licensed').getAttribute('href'), 'LICENSE.txt');
       }
     }, { viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
   }

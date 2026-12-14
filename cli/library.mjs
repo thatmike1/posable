@@ -10,7 +10,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 export function loadLibrary(root = ROOT) {
   const dbDir = join(root, 'moves', 'desk-break');
   const catalog = json(join(dbDir, 'catalog.json'));
-  const local = [{ id: 'custom', name: 'Custom (Mike’s stretching)' }];
+  const local = [{ id: 'custom', name: 'Stretching' }];
   // a comparison checkout can predate the strength exercises.
   if (existsSync(join(root, 'moves', 'strength'))) local.push({ id: 'strength', name: 'Strength' });
   const authored = local.flatMap(({ id }) => {

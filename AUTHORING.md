@@ -20,7 +20,7 @@ For a first move, start with the [JSON example](#move-schema). To position one p
    *Done when:* every pose uses valid bones, stays under 170° rotation change per bone between neighbouring poses, and closes cleanly back to pose 0 (for loops).
 
 4. **Run the check loop until green.**
-   Set `id` to the move you’re checking. This example uses the timer's bird dog.
+   Set `id` to the move you’re checking. This example uses the custom bird dog.
    ```bash
    id=bird-dog
    node cli/check-move.mjs "moves/custom/$id.json" --strict --out ".check/$id.png"

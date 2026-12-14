@@ -39,6 +39,30 @@
 <output id="tab">No tab switch recorded.</output>
 <script>/* posable v0.1.0 • zero-dependency browser player */
 ;(function posableScript(){
+/*! Posable
+
+MIT License
+
+Copyright (c) 2026 Michal Pšenčík
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 /* third-party notice for the joint layout and pose conventions derived from Desk Break
 https://github.com/shlomorsh/desk-break
 
@@ -94,7 +118,7 @@ SOFTWARE.
 if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;
 if(typeof document!=="undefined"&&document?.currentScript?.hasAttribute?.("data-posable-source"))document.currentScript.posableSource="/* posable v0.1.0 • zero-dependency browser player */\n;("+posableScript+")();\n";
 })();
-window.POSABLE_MOVES = {"categories":[{"id":"custom","name":"Custom (Mike’s stretching)"}],"moves":[{"id":"bird-dog","name":"Bird dog","source":"custom","view":"floor","beat":0.95,"loop":true,"definingPose":2,"steps":["Start on hands and knees with shoulders above wrists and hips above knees.","Gently tighten your belly and reach one arm forward.","When steady, extend the opposite leg behind you. Pause, return to all fours and switch."],"poses":[{"label":"All fours","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"contacts":["kneeL","kneeR","handL","handR"],"hold":0.45,"focus":[]},{"label":"Reach left arm","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armL":[-170.98,0,4],"elbowL":[-4,0,0],"handL":[0,0,0],"contacts":["kneeL","kneeR","handR"],"hold":0.4,"focus":["armL"]},{"label":"Extend right leg","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armL":[-170.98,0,4],"elbowL":[-4,0,0],"handL":[0,0,0],"legR":[17,0,0],"kneeR":[4,0,0],"footR":[43,0,0],"contacts":["kneeL","handR"],"hold":1.2,"focus":["armL","legR"]},{"label":"All fours (reset)","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"contacts":["kneeL","kneeR","handL","handR"],"hold":0.45,"focus":[]},{"label":"Reach right arm","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armR":[-170.98,0,4],"elbowR":[-4,0,0],"handR":[0,0,0],"contacts":["kneeR","kneeL","handL"],"hold":0.4,"focus":["armR"]},{"label":"Extend left leg","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armR":[-170.98,0,4],"elbowR":[-4,0,0],"handR":[0,0,0],"legL":[17,0,0],"kneeL":[4,0,0],"footL":[43,0,0],"contacts":["kneeR","handL"],"hold":1.2,"focus":["armR","legL"]}],"camera":{"azimDeg":58,"elevDeg":17},"category":"custom"}]};
+window.POSABLE_MOVES = {"categories":[{"id":"custom","name":"Stretching"}],"moves":[{"id":"bird-dog","name":"Bird dog","source":"custom","view":"floor","beat":0.95,"loop":true,"definingPose":2,"steps":["Start on hands and knees with shoulders above wrists and hips above knees.","Gently tighten your belly and reach one arm forward.","When steady, extend the opposite leg behind you. Pause, return to all fours and switch."],"poses":[{"label":"All fours","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"contacts":["kneeL","kneeR","handL","handR"],"hold":0.45,"focus":[]},{"label":"Reach left arm","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armL":[-170.98,0,4],"elbowL":[-4,0,0],"handL":[0,0,0],"contacts":["kneeL","kneeR","handR"],"hold":0.4,"focus":["armL"]},{"label":"Extend right leg","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armL":[-170.98,0,4],"elbowL":[-4,0,0],"handL":[0,0,0],"legR":[17,0,0],"kneeR":[4,0,0],"footR":[43,0,0],"contacts":["kneeL","handR"],"hold":1.2,"focus":["armL","legR"]},{"label":"All fours (reset)","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"contacts":["kneeL","kneeR","handL","handR"],"hold":0.45,"focus":[]},{"label":"Reach right arm","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armR":[-170.98,0,4],"elbowR":[-4,0,0],"handR":[0,0,0],"contacts":["kneeR","kneeL","handL"],"hold":0.4,"focus":["armR"]},{"label":"Extend left leg","hips":[73,0,0],"spine":[9.98,0,0],"neck":[-16,0,0],"leg":[-73,0,0],"knee":[90,0,0],"foot":[63.8,0,0],"arm":[-81.36,0,0],"elbow":[-3.5,0,0],"hand":[-88.12,0,0],"armR":[-170.98,0,4],"elbowR":[-4,0,0],"handR":[0,0,0],"legL":[17,0,0],"kneeL":[4,0,0],"footL":[43,0,0],"contacts":["kneeR","handL"],"hold":1.2,"focus":["armR","legL"]}],"camera":{"azimDeg":58,"elevDeg":17},"category":"custom"}]};
 </script>
 <script>
   const byId = id => document.getElementById(id);

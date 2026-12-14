@@ -6,13 +6,13 @@ The preview links to the local landing page. The board patch points to `https://
 
 The integration adds Posable to **different itches**, between Powder Lab and the smaller rooms. Its story and live window are in [the board patch](board.patch). The [React component](posable-window.tsx) loads through the board’s existing lazy window. It mounts an isolated [ES module](../pages/src/portfolio.ts) and releases the observers, clock and markup on unmount. It needs no new packages, player globals, exercise catalogue or network access.
 
-## Check the integration privately
+## Reproduce the integration
 
 The public portfolio shipped this integration in [1c21953](https://github.com/thatmike1/portfolio/commit/1c219534c3440efbc7c7ffe1469b504905556f4a). Pushing its main branch deploys via Vercel. For later toy updates, regenerate the patch and extract its generated files in a disposable copy. Compare those with the live module and notice, then port the changes. The board already contains the entry.
 
 The steps below reproduce the original integration on its base, `thatmike1/portfolio` at `da214efe44ca66f280f5a89b79efe0c4c8947940`. Use a disposable copy at that revision.
 
-From the Posable root, after `npm ci` and `npm run build`, set `COPY` to the absolute path of that copy. The generator writes one patch to standard output. It includes the compiled module, its declaration and a separate upstream notice because the production build strips comments.
+From the Posable root, after `npm ci` and `npm run build`, set `COPY` to the absolute path of that copy. The generator writes one patch to standard output. It includes the compiled module, its declaration and a separate file with the Posable and Desk Break notices because the production build strips comments.
 
 ```sh
 mkdir -p .check

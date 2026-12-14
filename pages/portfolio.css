@@ -1,4 +1,4 @@
-/* the private, offline view of the portfolio section at its default paper setting */
+/* the offline view of the portfolio section at its default paper setting */
 :root {
   color-scheme: dark;
   --bg: oklch(.3 .075 312);

@@ -2,8 +2,9 @@
   "name": "posable",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "description": "Reusable zero-dependency 3D figure player, move library, and agent check loop for physical exercises.",
+  "description": "Animate 3D exercises on Canvas with a zero-dependency player, JSON moves and a motion checker.",
   "exports": {
     ".": {
       "types": "./dist/esm/index.d.ts",

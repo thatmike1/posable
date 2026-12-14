@@ -32,6 +32,7 @@ test('standalone and data-only packs keep just the requested moves, categories a
     const data = window.POSABLE_MOVES;
     assert.equal(typeof window.Posable, dataOnly ? 'undefined' : 'object');
     assert.ok(text.includes(data.attribution.notice));
+    assert.equal(text.split(readFileSync(join(ROOT, 'LICENSE'), 'utf8').trimEnd()).length, 2);
     assert.match(data.attribution.notice, /Shlomy Reshef/);
     assert.deepEqual(Array.from(data.categories, m => m.id), ['floor-lying', 'custom', 'local']);
     assert.deepEqual(Array.from(data.moves, m => m.category + '/' + m.id),

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { ROOT, byId, loadLibrary } from './library.mjs';
-import { catalogScript, deskBreakNotice } from './catalog.mjs';
+import { catalogScript, deskBreakNotice, projectNotice } from './catalog.mjs';
 
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 compile('tsconfig.json');
@@ -28,6 +28,7 @@ const { outputFiles } = await build({
   target: 'es2020',
   minify: true,
   banner: { js: `${prefix}function posableScript(){
+${projectNotice}
 ${deskBreakNotice('joint layout and pose conventions')}` },
   footer: { js: `if(typeof globalThis!=="undefined")globalThis.Posable=Posable;if(typeof window!=="undefined")window.Posable=Posable;
 if(typeof document!=="undefined"&&document?.currentScript?.hasAttribute?.("data-posable-source"))document.currentScript.posableSource=${JSON.stringify(prefix)}+posableScript+${JSON.stringify(suffix)};
@@ -57,7 +58,7 @@ const devicePage = readFileSync(join(ROOT, 'test/device.html'), 'utf8');
 const sample = catalogScript({
   moves: [byId(data.moves, 'custom/bird-dog')],
   categories: data.categories.filter(c => c.id === 'custom'),
-});
+}, { withPlayer: true });
 const scripts = outputFiles[0].text + sample;
 const marker = /<!-- begin device scripts -->[\s\S]*?<!-- end device scripts -->/;
 if (!marker.test(devicePage) || /<\/script|<!--/i.test(scripts)) throw new Error('Cannot inline device check');
@@ -74,4 +75,4 @@ const helper = await build({
   absWorkingDir: ROOT, entryPoints: ['cli/routine.mjs'], bundle: true, write: false,
   format: 'iife', globalName: 'PosableRoutine', platform: 'browser', target: 'es2020', minify: true,
 });
-emit('demo-tools.js', helper.outputFiles[0].text);
+emit('demo-tools.js', projectNotice + '\n' + helper.outputFiles[0].text);

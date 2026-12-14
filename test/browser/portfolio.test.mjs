@@ -18,7 +18,8 @@ function portfolioModule() {
     execFileSync('git', ['apply', '--whitespace=error-all', '--include=src/components/windows/posable-*',
       '--include=public/posable-notice.txt', '-'], { cwd: dir, input: patch });
     const text = readFileSync(join(dir, 'public/posable-notice.txt'), 'utf8');
-    assert.match(text, /Permission is hereby granted/);
+    assert.ok(text.includes(readFileSync(join(ROOT, 'LICENSE'), 'utf8').trimEnd()));
+    assert.match(text, /Shlomy Reshef/);
     const script = readFileSync(join(dir, 'src/components/windows/posable-dance.js'));
     assert.ok(script.includes(text.trim()));
     return 'data:text/javascript;base64,' + script.toString('base64');
@@ -27,7 +28,7 @@ function portfolioModule() {
   }
 }
 
-test('the private preview and the isolated portfolio module draw the same pose without host dependencies', async () => {
+test('the offline preview and the isolated portfolio module draw the same pose without host dependencies', async () => {
   const { start, raised, turned, width } = await inStaticPage('portfolio.html', async page => {
     const start = await frame(page);
     const width = await page.locator('canvas').evaluate(el => el.clientWidth);

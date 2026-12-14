@@ -44,7 +44,10 @@ test('the offline data script carries the complete Desk Break permission notice'
   vm.runInNewContext(data, { window });
   assert.equal(window.POSABLE_MOVES.moves.filter((m) => m.source === 'desk-break').length, 435);
   const player = fs.readFileSync(path.join(ROOT, 'dist/posable.js'), 'utf8');
-  assert.ok(!player.split('\n')[0].includes('MIT'));
+  const licence = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8').trimEnd();
+  for (const file of ['posable.js', 'demo-moves.js', 'demo-tools.js', 'toy.js', 'landing.js', 'device.html']) {
+    assert.ok(fs.readFileSync(path.join(ROOT, 'dist', file), 'utf8').includes(licence), file);
+  }
   assert.match(player, /joint layout and pose conventions derived from Desk Break/);
   assert.ok(player.includes(notices.split('```text\n')[1].split('```')[0]));
 });

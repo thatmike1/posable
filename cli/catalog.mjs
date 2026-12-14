@@ -2,6 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './library.mjs';
 
+export const projectLicense = readFileSync(join(ROOT, 'LICENSE'), 'utf8').trimEnd();
+export const projectNotice = `/*! Posable
+
+${projectLicense}
+*/`;
+
 const notices = readFileSync(join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8');
 const notice = notices.match(/\x60{3}text\n([\s\S]*?)\x60{3}/)?.[1];
 if (!notice) throw new Error('Missing Desk Break permission notice');
@@ -27,8 +33,9 @@ export function catalogParts({ moves, categories, attribution }) {
   return { prefix: header + 'window.POSABLE_MOVES = ', json, suffix: ';\n' };
 }
 
-export function catalogScript(input) {
+export function catalogScript(input, { withPlayer = false } = {}) {
   const { prefix, json, suffix } = catalogParts(input);
   const value = json.includes('"__proto__":') ? 'JSON.parse(' + JSON.stringify(json) + ')' : json;
-  return prefix + value + suffix;
+  // a pack with the player already carries the project licence.
+  return (withPlayer ? '' : projectNotice + '\n') + prefix + value + suffix;
 }

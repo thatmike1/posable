@@ -8,6 +8,7 @@ import { ROOT } from './library.mjs';
 if (process.argv.length !== 3) throw Error('Usage: node cli/stage-site.mjs <new directory>');
 const dest = resolve(process.argv[2]);
 mkdirSync(dest);
+copyFileSync(join(ROOT, 'LICENSE'), join(dest, 'LICENSE.txt'));
 for (const dir of ['assets', 'dist']) mkdirSync(join(dest, dir));
 
 const files = [
@@ -24,7 +25,7 @@ for (const name of ['index.html', 'demo.html', 'looks.html', 'palettes.html']) {
     .replace('href="../THIRD_PARTY_NOTICES.md"', 'href="THIRD_PARTY_NOTICES.md"')
     .replace('<a href="before-after.html">Before and after</a>', '')
     .replace('<a href="../AUTHORING.md">Authoring guide</a>', '')
-    .replace('<!-- licence -->', '<p>For local previews. Posable has no public reuse licence yet.</p>');
+    .replace('href="../LICENSE"', 'href="LICENSE.txt"');
   writeFileSync(join(dest, name), page);
 }
 console.log(join(dest, 'index.html'));
