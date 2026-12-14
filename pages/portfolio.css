@@ -48,11 +48,18 @@ p { text-wrap: pretty }
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 32px;
+  min-height: 44px;
+  margin-block: -6px;
+  transition: color .16s ease;
   text-underline-offset: .24em;
   font: .7rem/1.2 var(--mono);
   letter-spacing: normal;
   color: var(--muted);
+}
+.tile-reach:hover, .tile-reach:focus-visible { color: var(--ink) }
+.tile-reach:active { color: var(--rasp) }
+@media (prefers-reduced-motion: reduce) {
+  .tile-reach { transition: none }
 }
 .tile-reach::before {
   content: '';

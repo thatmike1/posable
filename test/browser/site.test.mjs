@@ -1,0 +1,34 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ROOT } from '../../cli/library.mjs';
+import { inStaticPage } from './fixture.mjs';
+
+test('the staged site plays offline and all its links stay within the release', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'posable-site-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const site = join(dir, 'site');
+  execFileSync(process.execPath, ['cli/stage-site.mjs', site], { cwd: ROOT });
+  for (const file of ['portfolio.html', 'before-after.html', 'src', 'dist/esm', 'AUTHORING.md']) {
+    assert.ok(!existsSync(join(site, file)), file);
+  }
+  assert.ok(existsSync(join(site, 'assets/figtree-OFL.txt')));
+  const root = pathToFileURL(site + '/');
+  for (const name of ['index.html', 'demo.html', 'looks.html', 'palettes.html']) {
+    await inStaticPage(new URL(name, root), async page => {
+      await page.locator('canvas').first().waitFor({ state: 'attached', timeout: 5000 });
+      const links = await page.locator('a[href]').evaluateAll(nodes => nodes.map(a => a.href));
+      for (const link of links) {
+        if (link.startsWith('blob:') || link.startsWith('data:')) continue;
+        assert.ok(link.startsWith(root.href) && existsSync(new URL(link)), link);
+      }
+      if (name === 'index.html' || name === 'demo.html') {
+        assert.match(await page.locator('body').textContent(), /no public reuse licence/);
+      }
+    }, { viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
+  }
+});

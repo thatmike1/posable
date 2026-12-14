@@ -2,6 +2,16 @@
 
 What the first real use (the stretching page, 11 Dec 2026) left open. Nothing here blocks the page.
 
+## Proposed demo at posable.thatmike1.dev
+
+Serve a static directory on Mike’s VPS with HTTPS. After `npm run build`, run `node cli/stage-site.mjs "$HOME/.cache/posable-run/site-$(git rev-parse --short HEAD)"`. The [staging command](../cli/stage-site.mjs) needs a fresh destination and prints its index path. It makes no network requests. Check the directory offline with `npm run test:browser`, which also stages a fresh copy. Only deploy the contents of the new directory, with its index at the domain root.
+
+Visitors would get the landing page and dance toy, move library, figures and palettes, styles, fonts, icon, browser scripts, all 456 moves and third-party notices. The player and data are readable and downloadable, including offline exports. The repository, development tools, source tree, timer comparison, device test and portfolio preview stay out. The [portfolio patch](../portfolio/README.md) would separately publish the board entry, component, compiled dancing module and upstream notice in the public portfolio repository.
+
+After approval, put the demo online first. Confirm the landing page, move links, turn controls and downloads over HTTPS. Then recheck the portfolio patch against the current board, test it privately, and only then push the portfolio change. To roll back, remove the portfolio entry before taking the host offline.
+
+The pending project licence leaves general reuse and redistribution terms undecided. The proposed launch is a hosted demo with local previews. It does not announce an open-source release or offer a project licence. The staged pages say so beside their export controls. Keep the Desk Break MIT and Figtree OFL notices with their respective assets.
+
 ## From Sol's review (`REVIEW-sol.md`)
 
 - **#6 covered.** Only root, shoulder and neck offsets are accepted. Shoulder and neck travel is bounded and the checker measures the translated joints.
