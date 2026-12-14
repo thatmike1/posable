@@ -36,6 +36,12 @@ For a draft based on an existing exercise, add `--before floor-lying/bird-dog` o
 
 For a closer look, drop one JSON file on [the move library](pages/demo.html) or use **Open JSON**. The page reads the file locally. Choose **Poses and timing** to jump to a pose or a point along the path. A checker message with a time pauses the player there. Drag the figure or use **Turn the figure** to see a hidden hand. Opening invalid data keeps the last working preview. **Move data** saves a copy, including the Desk Break notice for an imported exercise.
 
+### Check a shoulder or hip that pops
+
+Run `node cli/audit-order.mjs funny-dramatic-faint` after building, or omit the ID to sweep the library (Node 22.15+). This replays both looks’ layer builders at every baked frame, through a full turn and at each preset that draws a body. The separate hand close-up draws only wrists and hands. A change in the order of a whole thigh and its shorts, or an upper arm and its shirt, fails the audit. Which part shows through the overlap can still change as the figure turns.
+
+The audit records draw calls. It cannot see the resulting seam. The [browser checks](test/browser/looks.test.mjs) measure how much limb colour appears around a moving joint and during a turn. Compare the same frames in both looks when changing the cut. For a directional gesture, check the sign and slope of the wrist relative to its elbow as well as the elbow’s position. The [dab test](test/dance.test.mjs) checks the crossing point in front of the face on both sides.
+
 ## Move schema
 
 ```json

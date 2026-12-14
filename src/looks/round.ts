@@ -2,7 +2,7 @@ import type { Projection } from '../camera.js';
 import { LIMBS } from '../figure.js';
 import { thumbSide } from '../hands.js';
 import { clamp, convexHull2D, m3ToEulerYZX, smoothstep } from '../math.js';
-import { paint, span, type Layer } from './depth.js';
+import { paint, span, surface, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
 import { handLayers } from './hands.js';
 import { boneFocusWeight, lerpHexColor, SAGE_PALETTE, scaleHexColor, resolvePalette } from './primitives.js';
@@ -90,22 +90,26 @@ export const roundLook: Required<Look> = {
     const lower = convexHull2D(projectRings(state, shorts, 'hips'));
     const upper = projectRings(state, torso, 'spine');
     const belt = silhouette(lower), shirt = sectionPath(upper, torso[0].length);
-    const mask = silhouette(convexHull2D(upper));
-    layers.push({
+    const hull = convexHull2D(upper), mask = silhouette(hull);
+    const bottom: Layer = {
+      surface: surface(state, 'hips', lower),
       joint: 'pelvis', depth: hip.depth + 0.008, span: span(hip, body, 0.145),
       draw(c) {
         ink(c, belt, [mask]);
         c.fillStyle = softLight(c, lower, pelvisColour);
         c.fill(belt);
       },
-    }, {
+    };
+    const top: Layer = {
+      surface: surface(state, 'spine', hull),
       joint: 'chest', depth: (body.depth + neck.depth) / 2, span: span(body, neck, 0.165),
       draw(c) {
         ink(c, shirt, [belt], 0.48);
         c.fillStyle = shade(c, body, neck, body.scale * 0.178, torsoColour);
         c.fill(shirt);
       },
-    });
+    };
+    layers.push(bottom, top);
 
     const centre = at(fk, 'neck', [0, 0.186, 0.01]), head = point(centre);
     const radius = 0.132, headR = radius * head.scale;
@@ -163,6 +167,7 @@ export const roundLook: Required<Look> = {
       const colE = colour(end, side, true);
       const toe = point(at(fk, end, leg ? [0, -0.055, 0.128] : [0, -0.131, 0]));
       layers.push({
+        parent: leg ? bottom : top, outline: u,
         depth: (a.depth + b.depth) / 2, span: span(a, b, r0),
         draw(c) {
           ink(c, u, [v], crease, joint);
@@ -187,6 +192,6 @@ export const roundLook: Required<Look> = {
         },
       });
     }
-    paint(ctx, layers);
+    paint(ctx, layers, P.outline, line);
   },
 };

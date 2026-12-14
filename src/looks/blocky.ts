@@ -1,7 +1,7 @@
 import { LIMBS, type Bone, type Side } from '../figure.js';
 import { thumbSide } from '../hands.js';
 import { clamp, type Vec3 } from '../math.js';
-import { paint, span, type Layer } from './depth.js';
+import { paint, span, surface, type Layer } from './depth.js';
 import { drawFace } from './faces.js';
 import { handLayers } from './hands.js';
 import { boneFocusWeight, lerpHexColor, projectMesh, resolvePalette, tracePoly, WARM_PALETTE } from './primitives.js';
@@ -77,7 +77,7 @@ export const blockyLook: Required<Look> = {
       const outer = silhouette(hull);
       const shape = bone === 'spine' || bone === 'handL' || bone === 'handR' ? sectionPath(projVerts, 8) : outer;
       const around: Path2D[] = [];
-      layers.push({
+      const layer: Layer = {
         joint, depth: (pa.depth + pb.depth) / 2 + bias, span: span(pa, pb, r),
         draw(c) {
           const crease = lerpHexColor(P.joint, P.jointFocused, boneFocusWeight(bone, state));
@@ -98,8 +98,10 @@ export const blockyLook: Required<Look> = {
           if (joint === 'head') drawFace(c, state, { ...P, head: colour }, origin, 0.128, line, true);
           c.restore();
         },
-      });
-      return { around, shape: outer };
+      };
+      if (bone === 'hips' || bone === 'spine') layer.surface = surface(state, bone, hull);
+      layers.push(layer);
+      return { layer, around, shape: outer };
     }
     const belt = lerpHexColor(P.pelvis, P.accentNear, boneFocusWeight('hips', state));
     const shirt = lerpHexColor(P.torso, P.accentNear, boneFocusWeight('spine', state));
@@ -116,6 +118,8 @@ export const blockyLook: Required<Look> = {
       const leg = kind === 'leg';
       const u = part(start, leg ? thigh : upperArm, colour(start, side, false), w[start], w[mid], leg ? 0.078 : 0.056);
       const v = part(mid, leg ? calf : forearm, colour(mid, side, true), w[mid], w[end], leg ? 0.055 : 0.045);
+      u.layer.parent = leg ? pelvisPart.layer : top.layer;
+      u.layer.outline = u.shape;
       u.around.push(v.shape);
       v.around.push(u.shape);
       if (!leg && state.frame.fingers?.[side]) {
@@ -127,6 +131,6 @@ export const blockyLook: Required<Look> = {
         v.around.push(t.shape);
       }
     }
-    paint(ctx, layers);
+    paint(ctx, layers, P.outline, line);
   },
 };
