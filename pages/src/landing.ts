@@ -1,5 +1,5 @@
 import type { MoveCatalog, SolvedMove } from '../../dist/esm/index.js';
-import { clock, costume, motionPreference, prepare } from './stage.js';
+import { clock, costume, motionPreference, prepare, turnControl } from './stage.js';
 
 declare const LIBRARY_SIZE: number;
 declare const SAMPLER: { prefix: string; json: string; suffix: string };
@@ -96,16 +96,12 @@ function example() {
   $<HTMLAnchorElement>('open').href = 'demo.html?' + query;
 }
 
-function rotate(next: number) {
-  angle = Math.round(next) % 360;
-  if (angle < -180) angle += 360;
-  if (angle > 180) angle -= 360;
-  canvas.setAttribute('aria-valuenow', String(angle));
-  canvas.setAttribute('aria-valuetext', angle ? angle + ' degrees' : 'Original angle');
+const rotate = turnControl(canvas, (value, dragging) => {
+  angle = value;
   $('hint').classList.toggle('away', angle !== 0 || index !== 0);
-  if (!drag) example();
+  if (!dragging) example();
   draw();
-}
+}, example);
 
 function select(i: number) {
   const change = i !== index;
@@ -148,26 +144,6 @@ function thumbnails() {
     }
   });
 }
-let drag: { pointer: number; x: number; initial: number } | null = null;
-canvas.onpointerdown = event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  canvas.setPointerCapture(event.pointerId);
-  drag = { pointer: event.pointerId, x: event.clientX, initial: angle };
-};
-canvas.onpointermove = event => {
-  if (drag?.pointer === event.pointerId) rotate(drag.initial + (drag.x - event.clientX) * 330 / canvas.clientWidth);
-};
-canvas.onlostpointercapture = () => { drag = null; example(); };
-canvas.onkeydown = event => {
-  const angles: Record<string, number> = {
-    ArrowLeft: angle - 15, ArrowRight: angle + 15, ArrowDown: angle - 15, ArrowUp: angle + 15,
-    Home: 0, End: 180, PageUp: angle + 90, PageDown: angle - 90,
-  };
-  if (Object.prototype.hasOwnProperty.call(angles, event.key)) {
-    event.preventDefault();
-    rotate(angles[event.key]);
-  }
-};
 $('angle').onclick = () => rotate(angle + 90);
 let manual = false;
 toggle.onclick = () => { manual = true; playback(!playing); };

@@ -78,3 +78,61 @@ test('the dance waits for a press, pauses offscreen and respects a live reduced-
     assert.ok(await pixels(stage) === start);
   }, phone);
 });
+
+test('both stages turn by mouse, touch and keyboard without losing the pose or pausing the dance', async () => {
+  for (const file of ['portfolio.html', 'index.html#dance']) {
+    await inStaticPage(file, async page => {
+      const stage = page.locator('[data-dance]');
+      await stage.scrollIntoViewIfNeeded();
+      const canvas = stage.getByRole('slider');
+      const hand = stage.locator('[data-side=R]');
+      const angle = async () => Number(await canvas.getAttribute('aria-valuenow'));
+      const start = await pixels(stage);
+      const box = await canvas.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height * .7;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x - box.width / 6, y, { steps: 4 });
+      await page.mouse.up();
+      assert.ok(Math.abs(await angle() - 55) <= 2);
+      assert.ok(await pixels(stage) !== start);
+      await canvas.press('Home');
+      assert.ok(await pixels(stage) === start);
+
+      // from behind, the same hand is now on the visitor's right.
+      await canvas.press('End');
+      assert.equal(await angle(), 180);
+      assert.equal(await hand.getAttribute('aria-label'), 'Move the hand on your right');
+      const [u, v] = await centre(hand);
+      await page.mouse.move(u, v);
+      await page.mouse.down();
+      await page.mouse.move(u + 6, v - 12, { steps: 3 });
+      await page.mouse.up();
+      const [a, b] = await centre(hand);
+      assert.ok(Math.hypot(a - u - 6, b - v + 12) < 1.5);
+      assert.equal(await angle(), 180);
+      await canvas.press('Home');
+      assert.ok(await pixels(stage) !== start);
+
+      const play = stage.locator('.play');
+      await play.tap();
+      const session = await page.context().newCDPSession(page);
+      const touch = (type, dx) => session.send('Input.dispatchTouchEvent', {
+        type, touchPoints: dx === undefined ? [] : [{ x: x + dx, y }],
+      });
+      await touch('touchStart', 0);
+      for (const dx of [10, 25, 45, 70]) await touch('touchMove', dx);
+      // release at rest so Chromium does not treat the next tap as stopping a fling.
+      await afterFrames(page, 8);
+      await touch('touchEnd');
+      await session.detach();
+      assert.ok(await angle() < -45);
+      assert.equal(await play.getAttribute('aria-label'), 'Pause');
+      await play.tap();
+      assert.ok(await hand.isEnabled());
+      await stage.locator('.reset').tap();
+      assert.equal(await angle(), 0);
+      assert.ok(await pixels(stage) === start);
+    }, phone);
+  }
+});

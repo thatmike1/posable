@@ -15,7 +15,7 @@ diff --git a/src/lib/showcase.ts b/src/lib/showcase.ts
          },
          sub: "the older experiments are folded away at the end, still standing.",
      },
-@@ -730,6 +730,25 @@
+@@ -730,6 +730,26 @@
          hire: { list: "also", order: 30 },
      },
      {
@@ -26,7 +26,8 @@ diff --git a/src/lib/showcase.ts b/src/lib/showcase.ts
 +        place: { shelf: "different-itches", size: "wide", order: 45 },
 +        hue: 312,
 +        window: "live",
-+        reach: "private",
++        address: "https://posable.thatmike1.dev/",
++        reach: "live",
 +        purpose: "a little figure that shows you a move",
 +        summary: "i made a figure for my stretching timer. now it has backup dancers.",
 +        line: { lead: "i made a figure for my stretching timer. now it has ", mark: "backup dancers", tail: "." },
@@ -35,7 +36,7 @@ diff --git a/src/lib/showcase.ts b/src/lib/showcase.ts
 +        stack: "typescript · canvas",
 +        when: "december 2026",
 +        shots: [],
-+        links: [],
++        links: [{ href: "https://posable.thatmike1.dev/", label: "explore posable" }],
 +    },
 +    {
          id: "ssscribe",
@@ -74,7 +75,7 @@ diff --git a/src/components/windows/index.tsx b/src/components/windows/index.tsx
 +        minHeight: "calc(clamp(235px, 58cqi, var(--dance-max)) + 56px)",
 +        caption: (
 +            <>
-+                <b>drag or tap</b> either hand on the middle dancer, then press dance.
++                <b>drag or tap</b> a hand, then press dance. drag the stage to turn them.
              </>
          ),
      },

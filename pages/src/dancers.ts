@@ -3,7 +3,10 @@ import { poseArms, sides, sign, target, type Pose, type Rig } from './choreograp
 import { costume, prepare } from './stage.js';
 
 export type Company = Rig & Pick<typeof Posable, 'createCamera' | 'roundLook'>;
-export type Grip = { x: number; y: number; scale: number };
+export type Grip = {
+  x: number; y: number; scale: number; direction: number;
+  horizontal: number; vertical: number; perspective: number;
+};
 
 const mint = { ...costume, torso: '#3ac8ae', pelvis: '#254355', accentNear: '#37758e',
   accentNearLower: '#58a7bb', accentFar: '#214867', accentFarLower: '#315f7d' };
@@ -21,7 +24,7 @@ function view(engine: Company, azimDeg: number) {
 }
 
 export function dancers(canvas: HTMLCanvasElement, engine: Company, song: SolvedMove) {
-  const centre = view(engine, 0), left = view(engine, -18), right = view(engine, 18);
+  let angle: number, centre: Camera, left: Camera, right: Camera;
   const grips = {} as Record<Side, Grip>;
 
   function actor(ctx: CanvasRenderingContext2D, camera: Camera, x: number, floor: number,
@@ -45,12 +48,24 @@ export function dancers(canvas: HTMLCanvasElement, engine: Company, song: Solved
     if (camera === centre) {
       for (const side of sides) {
         const point = camera.project(target(frame, side, pose[side]));
-        grips[side] = { x: dx + point.x * k, y: dy + point.y * k, scale: point.scale * k };
+        const perspective = camera.forward[0] / point.depth;
+        const horizontal = camera.right[0] - (point.x - size / 2) * perspective / point.scale;
+        grips[side] = {
+          x: dx + point.x * k, y: dy + point.y * k, scale: point.scale * k,
+          horizontal, vertical: (point.y - size / 2) * perspective / point.scale,
+          direction: horizontal < 0 ? -1 : 1, perspective,
+        };
       }
     }
   }
 
-  return function paint(time: number, hands: (delay: number) => Pose) {
+  return function paint(time: number, hands: (delay: number) => Pose, turn: number) {
+    if (angle !== turn) {
+      angle = turn;
+      centre = view(engine, angle);
+      left = view(engine, angle - 18);
+      right = view(engine, angle + 18);
+    }
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const c = prepare(canvas, w, h);
@@ -70,5 +85,10 @@ export function dancers(canvas: HTMLCanvasElement, engine: Company, song: Solved
 }
 
 export function offset(side: Side, grip: Grip, dx: number, dy: number): [number, number] {
-  return [sign(side) * dx / grip.scale, -dy / grip.scale];
+  // intersect the pointer ray with the hand's fixed world-Z plane. from
+  // behind, dragging right decreases world X. limit gain near edge-on.
+  const x = dx / grip.scale, y = dy / grip.scale;
+  const divisor = grip.direction * (grip.horizontal - x * grip.perspective);
+  const across = grip.direction * x / Math.max(.25, divisor);
+  return [sign(side) * across, -y - across * (grip.vertical + y * grip.perspective)];
 }

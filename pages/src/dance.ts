@@ -1,7 +1,7 @@
 import type { Side } from '../../dist/esm/index.js';
 import { blend, constrain, dance, poses, sides, sign, step, type Hand, type Pose } from './choreography.js';
 import { dancers, offset, type Company, type Grip } from './dancers.js';
-import { clock, motionPreference } from './stage.js';
+import { clock, motionPreference, turnControl } from './stage.js';
 import styles from './dance.css';
 
 type Drag = { id: number; x: number; y: number; from: Hand; grip: Grip; moved: boolean };
@@ -17,7 +17,8 @@ const markup = `
 <div class="crew" role="group" aria-label="Pose the middle dancer">
   <p id="help" class="sr">Drag a hand or use the arrow keys. Press Enter to try another position. Home resets this hand.</p>
   <div class="scene">
-    <canvas aria-hidden="true"></canvas>
+    <canvas tabindex="0" role="slider" aria-label="Turn the dancers with the arrow keys"
+      aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></canvas>
     ${sides.map(handle).join('')}
   </div>
   <div class="buttons">
@@ -60,16 +61,22 @@ export function mountDance(host: HTMLElement, engine: Company) {
   let previous: Pose | undefined, age = 0, lastPreset = 0;
   let grips: Record<Side, Grip> | undefined;
   let drag: Drag | undefined;
+  let angle = 0;
+  const rotate = turnControl(canvas, value => {
+    angle = value;
+    draw();
+  });
 
   function now(delay = 0) {
     const next = dance(pose, Math.max(0, time - start - delay) / song.duration);
     return previous ? blend(previous, next, 1 - (1 - age / span) ** 3) : next;
   }
   function draw() {
-    grips = paint(time, now);
+    grips = paint(time, now, angle);
     if (!grips || playing) return;
     for (const [i, side] of sides.entries()) {
       const { x, y } = grips[side];
+      hands[i].setAttribute('aria-label', 'Move the hand on your ' + handName(side));
       hands[i].style.transform = `translate(${x}px, ${y}px)`;
     }
   }
@@ -95,9 +102,13 @@ export function mountDance(host: HTMLElement, engine: Company) {
     draw();
     run(playing || !!previous);
   }
+  function handName(side: Side) {
+    const left = grips && grips.R.x > grips.L.x ? 'L' : 'R';
+    return side === left ? 'left' : 'right';
+  }
   function announce(side: Side) {
     const [out, up] = pose[side];
-    status.textContent = (side === 'R' ? 'Left' : 'Right') + ' hand, ' + Math.round(out * 100) +
+    status.textContent = (handName(side) === 'left' ? 'Left' : 'Right') + ' hand, ' + Math.round(out * 100) +
       ' cm out, ' + Math.round(Math.abs(up) * 100) + (up < 0 ? ' cm down' : ' cm up');
   }
   function changeHand(side: Side, hand: Hand, ease: boolean) {
@@ -144,7 +155,7 @@ export function mountDance(host: HTMLElement, engine: Company) {
       if (!dx && !dy) return;
       e.preventDefault();
       const [out, up] = now()[side], step = e.shiftKey ? .1 : .04;
-      changeHand(side, constrain(out + dx * sign(side) * step, up + dy * step), false);
+      changeHand(side, constrain(out + dx * sign(side) * (grips?.[side].direction ?? 1) * step, up + dy * step), false);
     };
   }
   play.onclick = () => { if (!drag) setPlaying(!playing); };
@@ -158,6 +169,7 @@ export function mountDance(host: HTMLElement, engine: Company) {
     if (drag) return;
     setPlaying(false);
     time = start = lastPreset = 0;
+    rotate(0);
     change(poses[0]);
     status.textContent = 'Dance reset';
   };

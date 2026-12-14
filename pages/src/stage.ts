@@ -55,3 +55,43 @@ export function prepare(canvas: HTMLCanvasElement, width: number, height: number
   ctx.clearRect(0, 0, w, h);
   return ctx;
 }
+
+// keep the same drag distance, wrap and keyboard steps on both stages.
+// the hand buttons sit above the canvas and capture their own gestures.
+export function turnControl(canvas: HTMLCanvasElement, change: (angle: number, dragging: boolean) => void,
+                            finish?: () => void) {
+  let angle = 0;
+  let drag: { pointer: number; x: number; initial: number } | undefined;
+  function rotate(next: number) {
+    angle = Math.round(next) % 360;
+    if (angle < -180) angle += 360;
+    if (angle > 180) angle -= 360;
+    canvas.setAttribute('aria-valuenow', String(angle));
+    canvas.setAttribute('aria-valuetext', angle ? angle + ' degrees' : 'Original angle');
+    change(angle, !!drag);
+  }
+  canvas.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    canvas.setPointerCapture(event.pointerId);
+    drag = { pointer: event.pointerId, x: event.clientX, initial: angle };
+  };
+  canvas.onpointermove = event => {
+    if (drag?.pointer === event.pointerId) rotate(drag.initial + (drag.x - event.clientX) * 330 / canvas.clientWidth);
+  };
+  canvas.onlostpointercapture = event => {
+    if (drag?.pointer !== event.pointerId) return;
+    drag = undefined;
+    finish?.();
+  };
+  canvas.onkeydown = event => {
+    const angles: Record<string, number> = {
+      ArrowLeft: angle - 15, ArrowRight: angle + 15, ArrowDown: angle - 15, ArrowUp: angle + 15,
+      Home: 0, End: 180, PageUp: angle + 90, PageDown: angle - 90,
+    };
+    if (Object.prototype.hasOwnProperty.call(angles, event.key)) {
+      event.preventDefault();
+      rotate(angles[event.key]);
+    }
+  };
+  return rotate;
+}

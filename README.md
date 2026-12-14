@@ -16,7 +16,7 @@ This project was called `figure-player` until 11 Dec 2026. Its current script gl
 ## Pages to open
 
 - [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
-- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
+- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
 - [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [private integration](portfolio/README.md) includes the React component and the changes to the board.
 - [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
