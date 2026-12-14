@@ -416,7 +416,17 @@ test('the dab tucks the face into one elbow and stretches the opposite arm diago
       const bent = (n === 1) !== !!i ? 'L' : 'R', raised = bent === 'L' ? 'R' : 'L';
       const p = keys(s)[n];
       const elbow = p['elbow' + bent];
-      assert.ok(Math.abs(elbow[0] - p.head[0]) < 0.04 && elbow[2] > p.head[2] + 0.14);
+      const wrist = p['hand' + bent], sign = raised === 'L' ? 1 : -1;
+      // the bent forearm crosses the face on the same rising diagonal as the reach.
+      const across = v3Sub(wrist, elbow), reach = v3Sub(p['hand' + raised], p['arm' + raised]);
+      assert.ok(sign * across[0] > 0.16 && across[1] > 0.08, id + ' forearm points up toward the reach');
+      assert.ok(sign * reach[0] > 0.36 && reach[1] > 0.18);
+      assert.ok(Math.abs(across[1] / across[0] - reach[1] / reach[0]) < 0.25);
+      const t = (p.head[0] - elbow[0]) / across[0];
+      assert.ok(t > 0 && t < 0.5 && Math.abs(elbow[1] + t * across[1] - p.head[1]) < 0.05);
+      assert.ok(elbow[2] + t * across[2] > p.head[2] + 0.14 && v3Dist(p.head, elbow) < 0.23);
+      const face = s.sampleAt(s.poseTimes[n].time).fk.worldRot.neck;
+      assert.ok(face[5] < -0.5 && sign * face[2] < -0.2);
       assert.ok(p['palm' + raised][1] > p.head[1] + 0.1);
       assert.ok(v3Dist(p['arm' + raised], p['hand' + raised]) > 0.53);
     }
