@@ -1,16 +1,16 @@
-# Before a public release
+# Public demo and project licence
 
 What the first real use (the stretching page, 11 Dec 2026) left open. Nothing here blocks the page.
 
-## Proposed demo at posable.thatmike1.dev
+## [Live demo](https://posable.thatmike1.dev/)
 
-Serve a static directory on Mike’s VPS with HTTPS. After `npm run build`, run `node cli/stage-site.mjs "$HOME/.cache/posable-run/site-$(git rev-parse --short HEAD)"`. The [staging command](../cli/stage-site.mjs) needs a fresh destination and prints its index path. It makes no network requests. Check the directory offline with `npm run test:browser`, which also stages a fresh copy. Only deploy the contents of the new directory, with its index at the domain root.
+Caddy serves `/srv/posable/current` on Mike’s VPS over HTTPS. The read-only mount covers `/srv/posable`. To update, stage a new release, copy the contents into a new directory under `/srv/posable/releases/`, verify the files, then atomically switch the relative `current` symlink. Keep the previous directory for rollback. After `npm run build`, run `node cli/stage-site.mjs "$HOME/.cache/posable-run/site-$(git rev-parse --short HEAD)"`. The [staging command](../cli/stage-site.mjs) needs a fresh destination and prints its index path. It makes no network requests. Check the directory offline with `npm run test:browser`, which also stages a fresh copy. Only deploy the contents of the new directory, with its index at the domain root.
 
-Visitors would get the landing page and dance toy, move library, figures and palettes, styles, fonts, icon, browser scripts, all 456 moves and third-party notices. The player and data are readable and downloadable, including offline exports. The repository, development tools, source tree, timer comparison, device test and portfolio preview stay out. The [portfolio patch](../portfolio/README.md) would separately publish the board entry, component, compiled dancing module and upstream notice in the public portfolio repository.
+Visitors get the landing page and dance toy, move library, figures and palettes, styles, fonts, icon, browser scripts, all 456 moves and third-party notices. The player and data are readable and downloadable, including offline exports. The repository, development tools, source tree, timer comparison, device test and portfolio preview stay out. The [portfolio integration](../portfolio/README.md) separately publishes the board entry, component, compiled dancing module and upstream notice in the public portfolio repository.
 
-After approval, put the demo online first. Confirm the landing page, move links, turn controls and downloads over HTTPS. Then recheck the portfolio patch against the current board, test it privately, and only then push the portfolio change. To roll back, remove the portfolio entry before taking the host offline.
+When changing both sites, update the demo first. Confirm the landing page, move links, turn controls and downloads over HTTPS. Then test the updated portfolio module privately before pushing it. To roll back, remove the portfolio entry before taking the host offline.
 
-The pending project licence leaves general reuse and redistribution terms undecided. The proposed launch is a hosted demo with local previews. It does not announce an open-source release or offer a project licence. The staged pages say so beside their export controls. Keep the Desk Break MIT and Figtree OFL notices with their respective assets.
+The pending project licence leaves general reuse and redistribution terms undecided. The public site is a hosted demo with local previews. It does not announce an open-source release or offer a project licence. The public pages say so beside their export controls. Keep the Desk Break MIT and Figtree OFL notices with their respective assets.
 
 ## From Sol's review (`REVIEW-sol.md`)
 
@@ -37,4 +37,4 @@ The pending project licence leaves general reuse and redistribution terms undeci
 
 ## What remains a decision
 
-The repository stays private. Mike has approved the merge and chosen Round. A project licence and any future public release still need his approval. The six [extra timer mappings](../examples/stretching.json) are optional. The stretching page still works with its existing mappings.
+The repository stays private. Mike approved the public demo and portfolio toy on 14 December 2026. A project licence remains undecided. The six [extra timer mappings](../examples/stretching.json) are optional. The stretching page still works with its existing mappings.

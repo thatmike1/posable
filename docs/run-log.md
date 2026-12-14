@@ -2,13 +2,13 @@
 
 ## Result
 
-[Try six exercises on the landing page](../pages/index.html) or [lead the dancers in the portfolio preview](../pages/portfolio.html). Both run from disk. The [portfolio integration](../portfolio/README.md) is staged here in private. The public website has not changed.
+[Try six exercises on the landing page](../pages/index.html) or [lead the dancers in the portfolio preview](../pages/portfolio.html). Both run from disk. The [live portfolio toy](https://thatmike1.dev/#posable) now links to the [public demo](https://posable.thatmike1.dev/). The Posable repository stays private.
 
 [Watch all 20 timer moves and two foot exercises against the original player](../pages/before-after.html). Choose **Play all** to run through them. The original side follows the new holds and transitions so the two figures reach each pose together. The six exercises below the comparison would complete the timer’s coverage.
 
 Round is now the default. Select Blocky to keep the angular figure. All 456 moves play in both looks. The checker went from 73 errors and 121 warnings on 445 entries to zero of either on 456. The classic script still works with the timer’s original data. Posable now ships the TypeScript declarations, [a headless video tool](../cli/render.mjs), and [a searchable library](../pages/demo.html) that can save an exercise as a playable file.
 
-The [final checks](#final-checks) cover a fresh build, the full library and the unmodified timer. The [release list](before-public-release.md) records the remaining physical phone check and Mike’s decisions. Nothing has been published.
+The [final checks](#final-checks) cover a fresh build, the full library and the unmodified timer. The [release list](before-public-release.md) records the remaining physical phone check and Mike’s decisions. The demo and toy shipped on 14 December 2026.
 
 ## 12 December 2026 · Starting point
 
@@ -1642,3 +1642,9 @@ The old painter sorted whole parts by depth, including estimates at crossings. A
 `npm run typecheck`, `npm test` (447) and `npm run test:browser` (64) passed. The strict move audit was clean at 15, 30, 60 and 120 Hz and at four substeps (283,128 samples). Strict Chromium playback drew 28,283 samples per look, with no static moves. The timer in scratch matched at 1,596 instants with its original data and again with freshly vendored data, plus 1,890 with the six optional mappings. The offline comparison still covers all 22 pairs.
 
 Both pages worked from disk at 360 × 800, 1280 × 840, 2560 × 1080 and 2560 × 1440. I checked turning, posing after a turn, shuffle, dance, pause, reset and the portfolio link. Touch input used headless Chromium. A physical phone and live deployment remain untested. The [release notes](before-public-release.md) describe the 19-file static demo and the separate portfolio patch.
+
+### 14 December · Published the demo and portfolio toy
+
+The [demo](https://posable.thatmike1.dev/) serves the 19 files staged from `ccae586`. I checked every file over HTTPS against its local SHA-256 hash. GitHub reports that Posable is private with Pages off. The public [portfolio change](https://github.com/thatmike1/portfolio/commit/1c219534c3440efbc7c7ffe1469b504905556f4a) passed type checking, 215 tests and the production build. GitHub CI and Vercel completed successfully.
+
+In headless Chromium I checked both live sites at 360 × 800, 1280 × 840, 2560 × 1080 and 2560 × 1440. I dragged the stage, moved a hand, played, paused and reset. The demo opened the move library from the selected angle and downloaded the sampler. I followed the live portfolio link at 360 px and verified all six choices and the 456-move count. The project licence and physical phone check remain open.

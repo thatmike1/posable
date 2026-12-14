@@ -2,7 +2,7 @@
 
 Show an exercise on a static page with one script and a JSON move. Posable animates a simple 3D figure, keeps its hands and feet planted where needed and lets you change how it looks. It runs offline with no runtime dependencies.
 
-Start on the [landing page](pages/index.html) to spin a figure and try a two-line embed. Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
+Start on the [live site](https://posable.thatmike1.dev/) or [open the landing page offline](pages/index.html) to spin a figure and try a two-line embed. Open the [move library](pages/demo.html) to play a move, save an editable copy or export a standalone page. To build a new move from a written description, follow the [authoring guide](AUTHORING.md). An agent can search cues, measure a grip over a whole move and inspect checker results as JSON.
 
 - A **move** is a sequence of timed **poses** with joint angles in degrees and optional **contacts**. The solver keeps all 15 bone lengths fixed.
 - One skeleton plays all **456 moves**. That includes adaptations of all 435 [Desk Break](https://github.com/shlomorsh/desk-break) exercises, 16 stretching moves and five strength exercises.
@@ -17,7 +17,7 @@ This project was called `figure-player` until 11 Dec 2026. Its current script gl
 
 - [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
 - [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
-- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [private integration](portfolio/README.md) includes the React component and the changes to the board.
+- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
 - [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
 - [`pages/before-after.html`](pages/before-after.html) plays the 20 timer moves and two foot exercises side by side with the original `e4175d9` player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
