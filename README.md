@@ -36,15 +36,15 @@ Open the file with **Open JSON** in the [move library](https://posable.thatmike1
 
 ## Pages to open
 
-- [Show the move](pages/index.html) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
-- [Teach them a move](pages/index.html#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
-- [Preview the portfolio section](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
-- [Take it with you](pages/index.html#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
+- [Show the move](https://posable.thatmike1.dev/) plays six examples. The two silhouettes show earlier points in the same motion. Drag the figure or focus it and use the arrow keys to turn it. Press Home to reset the angle.
+- [Teach them a move](https://posable.thatmike1.dev/#dance) lets you drag or tap the middle dancer’s hands, then play the pose with two partners. Drag the stage to turn all three or use the arrow keys with the stage focused. With a hand focused, use the arrows to move, Enter for the next position or Home to reset.
+- The [offline portfolio example](pages/portfolio.html) shows the same dancers in the portfolio’s layout. The [live portfolio](https://thatmike1.dev/#posable) uses the [same component](portfolio/README.md).
+- [Take it with you](https://posable.thatmike1.dev/#embed) shows the actual player next to the HTML. **Save the script** downloads the player and those six moves together. Paste the HTML into a file in the same folder and open it directly. The snippet keeps the angle you chose.
 
 - [`pages/before-after.html`](pages/before-after.html) plays 22 exercises side by side with an earlier version of the player. Scrub, switch figures or choose the same camera angle on both sides. **Auto view** restores each move’s own angle. The original side follows the new pose timing. The six additions play separately.
-- [Compare palettes](pages/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
-- [Compare figures](pages/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
-- [The move library](pages/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
+- [Compare palettes](https://posable.thatmike1.dev/palettes.html) on both figures in four poses or a single exercise. Filter all eight palettes by light, dark or the two current defaults.
+- [Compare figures](https://posable.thatmike1.dev/looks.html) across eight exercises. Use each figure’s own colours or choose a shared palette. Play both in sync, pause on a frame or return to the key poses.
+- [The move library](https://posable.thatmike1.dev/demo.html) searches all 456 moves offline by name, ID, support, equipment or a phrase from the movement cues. Drag the figure to turn it, pick a pose to pause there, or open a local move JSON file. The checker links a timed finding to its frame. Save a move under **Move data**.
 
 Links such as [the custom bird dog](https://posable.thatmike1.dev/demo.html?move=custom/bird-dog&look=round&palette=sandstone) and [the Desk Break variant](https://posable.thatmike1.dev/demo.html?move=floor-lying/bird-dog) open exactly that entry. A bare ID prefers the custom version. Selecting a move, figure, angle, speed or palette updates the local link. Files that you open from your computer stay in the tab.
 

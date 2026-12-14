@@ -40,6 +40,7 @@ test('the offline preview and the isolated portfolio module draw the same pose w
     const turned = await frame(page);
     assert.ok(turned !== raised);
     assert.equal(await page.getByText('explore posable').getAttribute('href'), 'index.html');
+    assert.equal(await page.getByRole('link', { name: 'the source' }).getAttribute('href'), 'https://github.com/thatmike1/posable');
     for (const w of [320, 900, 1280, 2560]) {
       await page.setViewportSize({ width: w, height: 800 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

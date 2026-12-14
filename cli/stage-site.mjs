@@ -24,7 +24,7 @@ for (const name of ['index.html', 'demo.html', 'looks.html', 'palettes.html']) {
     .replaceAll('src="../dist/', 'src="dist/')
     .replace('href="../THIRD_PARTY_NOTICES.md"', 'href="THIRD_PARTY_NOTICES.md"')
     .replace('<a href="before-after.html">Before and after</a>', '')
-    .replace('<a href="../AUTHORING.md">Authoring guide</a>', '')
+    .replace('href="../AUTHORING.md"', 'href="https://github.com/thatmike1/posable/blob/main/AUTHORING.md"')
     .replace('href="../LICENSE"', 'href="LICENSE.txt"');
   writeFileSync(join(dest, name), page);
 }

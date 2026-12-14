@@ -1,5 +1,7 @@
 # Release checklist
 
+[Posable on GitHub](https://github.com/thatmike1/posable) is public under the [MIT licence](../LICENSE). The [live demo](https://posable.thatmike1.dev/) is a separate static deployment. Pushing to `main` updates the source on GitHub. To update the demo, build and stage the same revision.
+
 ## Build and verify
 
 Use Node.js 22.15 or later, Git, Chromium and FFmpeg with ffprobe. The browser checks run headlessly. Set `POSABLE_CHROME` if Chromium is outside the standard search paths.
@@ -24,7 +26,7 @@ Open [the examples](../pages/index.html) and [the library](../pages/demo.html) f
 
 After building, run `node cli/stage-site.mjs .check/site` with an existing parent directory and a fresh destination. The [staging command](../cli/stage-site.mjs) copies an explicit list of files and prints the path to the index. Serve the contents of that directory at the site root. The [live demo](https://posable.thatmike1.dev/) shows the expected layout.
 
-Verify the main page, exercise links, drag controls and downloads over HTTPS. Check that the licence and notices open. Keep the previous static directory until verification passes. The [portfolio example](../portfolio/README.md) is a separate integration.
+Verify the main page, exercise links, drag controls and downloads over HTTPS. Follow the source and authoring links while signed out of GitHub. Check that the licence and notices open locally. Keep the previous static directory until verification passes. The [portfolio example](../portfolio/README.md) is a separate integration.
 
 ## Notices to ship
 
